@@ -76,13 +76,17 @@ def metrics(rows, case, dt):
 
 
 def approach_setup(cfg, factors, case):
+    """Use an axis label or an explicit initial and target XY offset in world metres."""
     dt, n, phase, tol = factors
     spec = ChamferBore(segments=n, rotation_rad=0 if phase=="face" else math.pi/n,
                        axial_m=cfg["axial_m"], radial_m=cfg["radial_m"])
     motion = dict(cfg["motion"], physics_dt_s=dt)
     for key in ("initial_center_world_m", "target_center_world_m"):
         pos = list(motion[key])
-        pos["xy".index(case[1])] = cfg["offset_m"] * (1 if case[0]=="+" else -1)
+        if isinstance(case, str):
+            pos["xy".index(case[1])] = cfg["offset_m"] * (1 if case[0]=="+" else -1)
+        else:
+            pos[:2] = case
         motion[key] = pos
     root = ET.fromstring(bore_model_xml(motion, spec))
     root.find("option").set("ccd_tolerance", str(tol))

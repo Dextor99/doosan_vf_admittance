@@ -80,6 +80,13 @@ class GuiTests(unittest.TestCase):
                 command = clipboard.return_value.setText.call_args.args[0]
                 self.assertTrue(command.startswith("cd "))
                 self.assertIn("./run_viewer.sh --time 1.04", command)
+            sections = w.handbook.sections
+            timing = sections.findText("T19", Qt.MatchContains)
+            self.assertGreaterEqual(timing, 0)
+            sections.setCurrentIndex(timing)
+            self.assertIn(".venv/bin/python -m experiments.timing", w.handbook.text.toPlainText())
+            sections.setCurrentIndex(sections.findText("T20", Qt.MatchContains))
+            self.assertIn("experiments.replay_suite", w.handbook.text.toPlainText())
             w.handbook.close()
             QTest.mouseClick(w.play, Qt.LeftButton)
             QTest.qWait(140)

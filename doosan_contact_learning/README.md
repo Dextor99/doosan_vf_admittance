@@ -389,3 +389,79 @@ restore 每次独立重建模型和随机流。历史、待发消息和计分可
 默认浅接触点 1.0665 s，周期内第 13 步完成后保存。与连续运行逐字段对照，余下 2268 行及终端积分状态一致。
 
 [手册第 14 页](docs/operation_manual.pdf) · [快照模块](contact_sim/snapshot.py) · [验证入口](experiments/snapshot_check.py) · [结果](outputs/snapshot_check/20261221T113721_129787Z_e01f3f4aa773/summary.json) · [测试日志](outputs/viewer/t16_tests.log)
+
+## T17　同一浅接触点的动作分支与顺序验证
+
+```bash
+.venv/bin/python -m experiments.replay
+.venv/bin/python -m unittest discover -s tests -p test_replay.py -v
+```
+
++X 偏置 0.6 mm，32 段面中心，无附加外扰。T16 的 1.0665 s 快照位于控制周期中途。A 按原轨迹推进，B 自 1.08 s 起沿世界系 −X 每 20 ms 累加 0.025 mm，五次后保持 0.125 mm（名义间隙的四分之一）。两路 Z 指令一致，横向导纳均开启。偏移由外部动作函数在指令更新时叠加，复用快照时需重新指定动作。
+
+A、B 各自从初态连续运行作参照。按 ABA 和 BAB 恢复六次，每次 2268 行。逐行检查动作编号、终止、指令、接触和运动输出，以及积分结束时的 mjSTATE_INTEGRATION。状态最大绝对差按各分量原始单位取最大值，峰差为回放减参照的合力峰。六次均完全一致。首个不同指令与 X 反力在第 2160 步，X 位置与深度在第 2161 步分开。
+
+从快照到终点，A 和 B 的侧向冲量分别为 4.775 和 0.535 mN·s，终深分别为 4.98477 和 4.99995 mm。仅为单个浅接触点的固定动作对照。T20 将扩展到多个快照和观测队列。
+
+[手册第 15 页](docs/operation_manual.pdf) · [动作分支图](docs/assets/t17.png) · [实验程序](experiments/replay.py) · [逐分支复核](outputs/replay/20261221T114450_108036Z_44ba962908a4/replay_diff.csv) · [汇总](outputs/replay/20261221T114450_108036Z_44ba962908a4/summary.json) · [测试日志](outputs/viewer/t17_tests.log)
+
+## T18　三路传感观测与延迟队列
+
+```bash
+.venv/bin/python -m experiments.sensors
+.venv/bin/python -m unittest discover -s tests -p test_timing.py -v
+```
+
+默认实验对 T15 的 +X 轨迹做旁路采样，控制器仍使用原反馈。所有参数是调试假设，尚未经实机标定。以任务系表示，+Z 为插入方向。每条消息携带仿真时钟、序号、有效位和采样、接收步号。决策时只读已到达的测量，不插值。帧龄从采样时刻计算，skew_s 是三路最新样本间的最大时间差。最新有效帧超过 max_age_s 就停止提供该通道。腕力历史可覆盖更早的样本。
+
+| 通道 | 采样周期 | 延迟 | 最新帧有效期 | 内容 |
+|---|---:|---:|---:|---|
+| vision | 40 ms | 30 ms | 80 ms | 相对销尖、单位轴、位置半宽、方向半角、四次模拟定位的均方根离散度 |
+| wrist | 2 ms | 4 ms | 10 ms | 虚拟腕部 Fx、Fy、Fz、Mx、My、Mz，单位 N 与 N·m，保留最近 8 帧 |
+| pose | 4 ms | 2 ms | 12 ms | 中心位置和速度、名义参考、上一条已发送指令、实际减参考 |
+
+配置中 registration_m 是回合固定偏差。noise_std_m 是四次定位平均后的标准差，axis_noise_std_rad 是小角度扰动尺度。occluded_seq 为从零开始的遮挡序号，空列表关闭。腕力先加 bias 和 noise_std，再用 alpha 为当前样本权重进行指数平滑，设 1 关闭滤波。噪声由种子、通道和序号确定。姿态固定，位姿仅模拟采样与延迟。位姿和腕力的反馈延迟至少一个物理步，防止同一步刚求出的量回流。模式 waiting、expired、invalid、short_history 分别表示等待、过期、无有效帧和历史不足。
+
+110 个决策时刻中，前两个等待视觉，三个视觉过期，其余 105 个三路齐备。接触快照包含队列、历史、滤波记忆与上次指令。恢复后 57 个决策时刻的观测逐项一致。
+
+[操作手册第 16 页](docs/operation_manual.pdf) · [配置](configs/sensors.json) · [传感模块](contact_sim/sensors.py) · [观测图](docs/assets/t18.png) · [汇总](outputs/sensors/20261221T115037_106319Z_879f7edf7f64/summary.json) · [时序记录](outputs/sensors/20261221T115037_106319Z_879f7edf7f64/timing_audit.csv) · [测试日志](outputs/viewer/t18_tests.log)
+
+## T19　时序与数据泄漏验证
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_timing.py -v
+out=$(.venv/bin/python -m experiments.timing)
+cat "$out/summary.json"
+cat "$out/comparisons.csv"
+head -n 16 "$out/timing_audit.csv"
+```
+
+在 +X 浅接触轨迹的第 2120 步（1.060 s）求解前保存 before_decision.npz。每组单独恢复，和连续轨迹比较完整观测、三个测试特征和选择结果。腕力序号 521 至 528 进入历史，最后一帧恰在决策时到达。视觉 26 和腕力 529 已采样，分别到第 2140、2124 步才可用。
+
+| 组别 | 操作 | 结果 |
+|---|---|---|
+| 原样恢复 | 按原指令求解 | 与连续轨迹一致，选 test_A |
+| 8 组隔离检查 | 篡改在途帧、延迟、丢弃、追加未来样本、伪造提前到达、重复序号、同一步反馈、改变本步指令 | 观测、特征和选择均不变 |
+| 3 组阳性对照 | 分别修改已到达的视觉 X、腕力 Fx 或位姿 X 误差 | 三次特征均改变，均改选 test_B |
+
+测试选择器只读取观测。调试分数为 `tip_x_mm + mean_fx_mn / 10 + error_x_mm`，三项来自视觉销尖 X、腕力历史平均 Fx 和位姿 X 误差。分数非负时选 test_A，负时选 test_B。任何通道未齐备时不选。该规则仅检验输入隔离，正式候选筛选与排序留待 T26 以后验证。
+
+模拟传感器在截断历史前检查时钟、序号和有效位。采样步须等于序号乘通道周期。重复帧保留首个有效到达，晚到帧按采样顺序归入窗口，缺帧不补值。最新帧超过有效期才将整路标为 expired。腕力和位姿禁止在采样步回流。跳步或重复调用物理回调会报错。
+
+审计表以 case、channel、seq 定位消息。event 为 receive、decision 或 drop，分别表示到达、决策和主动丢弃。筛选 used_step 非空的行可核对实际使用的帧序号和时刻，reason 记录未使用原因。审计表包含未到帧的计划接收步号，仅供离线复核。复跑 `.venv/bin/python -m experiments.sensors` 可查整段轨迹。110 次观测与 T18 归档逐字节一致，1,086 条使用记录均满足采样步 ≤ 接收步 ≤ 使用步。原 T18 快照和新快照各恢复出 57 次一致观测。
+
+[手册第 17 页](docs/operation_manual.pdf#page=17) · [验证入口](experiments/timing.py) · [时序测试](tests/test_timing.py) · [逐组对照](outputs/timing/20261221T120425_485474Z_7ae3cabe9ced/comparisons.csv) · [干预审计](outputs/timing/20261221T120425_485474Z_7ae3cabe9ced/timing_audit.csv) · [全程审计](outputs/sensors/20261221T120423_693619Z_c8bb96ec264d/timing_audit.csv) · [测试日志](outputs/viewer/t19_tests.log)
+
+## T20　十个快照与审查复核
+
+```bash
+out=$(.venv/bin/python -m experiments.replay_suite)
+cat "$out/summary.json"
+src=outputs/closed_loop/20261221T113249_066791Z_6593351e4159
+audit=$(.venv/bin/python -m experiments.review "$src" --legacy ../doosan_vf_admittance)
+cat "$audit/depth_counts.csv"
+```
+
+在 Linux 项目根目录执行。没有旧工程时可省去 --legacy 及其路径。10 个快照分别执行 ABA、BAB，60 条恢复分支与从初态出发的对应参照完全一致。共比较 127440 行、3144 次决策，积分状态最大差和合力峰差均为零。32 段面中心基准另与 64 段、接缝和步长减半作单因素对照。当前 B 使用预设偏心方向，仅用于动作分支排错。
+
+[操作手册第 18、19 页](docs/operation_manual.pdf#page=18) · [审查复核和 T32 判据](docs/review_t20.md) · [配置](configs/replay_suite.json) · [回放差异](outputs/replay_suite/20261221T124740_327654Z_bcd79803ade2/replay_diff.csv) · [敏感性](outputs/replay_suite/20261221T124740_327654Z_bcd79803ade2/sensitivity.csv) · [历史日志复核](outputs/review/20261221T124735_291390Z_07f0eb033810/hardware_log_audit.csv) · [测试日志](outputs/viewer/t20_tests.log)

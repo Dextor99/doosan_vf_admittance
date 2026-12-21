@@ -43,7 +43,7 @@ def tracking_samples(model, cfg, *, contact_details=False, observe_solve=None, a
         contact_details=contact_details, observe_solve=observe_solve)
 
 
-def _tracking_samples(run, *, contact_details=False, observe_solve=None):
+def _tracking_samples(run, *, contact_details=False, observe_solve=None, command_offset=None):
     if run.finished:
         return
     model, cfg, data, admittance = run.model, run.cfg, run.data, run.admittance
@@ -72,6 +72,9 @@ def _tracking_samples(run, *, contact_details=False, observe_solve=None):
         update = i < steps and i % stride == 0
         if update:
             data.ctrl[:] = ref
+            if command_offset is not None:
+                # World-frame displacement sampled only at servo command boundaries.
+                data.ctrl[:] += command_offset(i)
             if admittance is not None and i:
                 # Average the completed interval [t-period, t), including free steps.
                 mean_task[:] = frame.vector_to_task(force_sum / stride)

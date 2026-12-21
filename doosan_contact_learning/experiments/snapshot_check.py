@@ -8,6 +8,17 @@ from .records import record_run
 from .sensitivity import approach_setup
 
 
+def shallow_contact(source):
+    """Pause with the original iterator alive, partway through a feedback period."""
+    stride = round(source.cfg["control_dt_s"] / source.model.opt.timestep)
+    rows = source.samples(contact_details=True)
+    for row in rows:
+        if (row["contacts"] and source.step % stride == stride // 3
+                and row["offset_x_task_m"] and source.force_sum.any()):
+            return rows, row, stride
+    raise RuntimeError("Missing mid-cycle contact")
+
+
 def run():
     with record_run("snapshot_check", CONFIG) as rec:
         cfg = rec.parameters
@@ -15,14 +26,7 @@ def run():
         model = mj.MjModel.from_xml_string(xml)
         control = LateralAdmittance(AdmittanceConfig(**cfg["controller"]))
         source = TrackingRun(model, motion, control)
-        stride = round(motion["control_dt_s"] / model.opt.timestep)
-        rows = source.samples(contact_details=True)
-        for row in rows:
-            if (row["contacts"] and source.step % stride == stride // 3
-                    and row["offset_x_task_m"] and source.force_sum.any()):
-                break
-        else:
-            raise RuntimeError("Missing mid-cycle contact")
+        rows, row, stride = shallow_contact(source)
         path = rec.path / "contact.npz"
         Snapshot.capture(source, rec.path.name).save(path)
         restored = Snapshot.load(path).restore()

@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T16 · 2026-12-21
+**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T20 · 2026-12-21
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷，第 11 页查数值敏感性，第 12 页查固定导纳，第 13 页查闭环对照，第 14 页查快照恢复。
+第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷，第 11 页查数值敏感性，第 12 页查固定导纳，第 13 页查闭环对照，第 14 页查快照恢复，第 15 页查动作分支，第 16 页查三路观测，第 17 页查时序验证，第 18 页查 T20，第 19 页查终深和历史测量。
 
 ## 通用操作与读数
 
@@ -444,3 +444,170 @@ PY
 ```bash
 .venv/bin/python -m unittest discover -s tests -p test_snapshot.py -v
 ```
+
+## T17　同一接触状态的动作分支
+
+在项目根目录运行。工作台按 F1 从目录选择本页。离线实验沿用 T16 的浅接触点，A 保持原推进，B 从下一控制时刻起分五次沿 −X 共修正 0.125 mm，之后保持修正。两路都开启横向导纳。
+
+```bash
+out=$(.venv/bin/python -m experiments.replay)
+echo "$out"
+cat "$out/replay_diff.csv"
+cat "$out/summary.json"
+xdg-open "$out/figures/branches.png"
+```
+
+![T17 两个动作分支](assets/t17.png)
+
+### 读图与检查
+
+橙色 A，绿色 B。零点为 1.0800 s，阴影为五个控制周期。左上看 X 指令，右上看圆销 X，左下看侧向力，右下看全程剩余插深轨迹。第 2160 步指令和侧向力分开，第 2161 步位置分开。
+
+在 outputs/replay 的本次目录中，contact.npz 是快照，trace_A.csv 和 trace_B.csv 是连续参照。两种顺序共六行对照，equal 均应为 True，状态最大差和合力峰差应为零。两动作间的差异见 summary.json。
+
+若回放失败，打开本次目录中的 replay_diff.csv，按 first_step、first_time_s 和 fields 查首处差异。integration_end 表示该步积分后的状态。程序报错时从终端读取失败目录。
+
+## T18　三路传感观测与延迟队列
+
+在项目根目录执行。工作台按 F1 可查本页。实验沿用 T15 的 +X 工况，记录每次决策时已到达的观测。当前导纳仍用原接触力反馈，模拟观测用于离线检验。
+
+```bash
+out=$(.venv/bin/python -m experiments.sensors)
+echo "$out"
+cat "$out/summary.json"
+xdg-open "$out/figures/observations.png"
+```
+
+![T18 三路观测](assets/t18.png)
+
+### 查看读数和缺帧
+
+左上为视觉销尖 X，右上为腕力 Fx，左下为销中心轴向跟随误差，右下为最新帧龄。腕力和位姿帧龄均为 4 ms，线条重合。两帧遮挡后视觉在 1.14、1.16、1.18 s 过期，1.20 s 恢复。
+
+outputs/sensors 下本次目录中，observations.jsonl 每行一次决策，timing_audit.csv 可查采样步、接收步和状态。步号乘 0.0005 得秒。默认 110 次决策有 105 次齐备，恢复后 57 次一致。
+
+### 调参和复核
+
+将 configs/sensors.json 另存为 configs/trial.json。将 registration_m 三项清零关闭配准偏差，各噪声标准差清零关闭噪声，history 设 1 只保留最新腕力。周期和延迟应为物理步长的整数倍。
+
+```bash
+.venv/bin/python -m experiments.sensors --config configs/trial.json
+.venv/bin/python -m unittest discover -s tests -p test_timing.py -v
+```
+
+## T19　时序与数据泄漏验证
+
+在项目根目录运行。第一行检查异常帧和快照恢复。后四行复核浅接触时的选择。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_timing.py -v
+out=$(.venv/bin/python -m experiments.timing)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/comparisons.csv"
+```
+
+### 核对选择是否改变
+
+在 outputs/timing 的本次目录查看 before_decision.npz 和 comparisons.csv。每次恢复到第 2120 步求解前，与连续轨迹在 1.060 s 的观测比较。12 行 passed 都应为 True。
+
+| 行 | 改动 | 预期选择 |
+| --- | --- | --- |
+| baseline | 恢复后原样运行 | test_A |
+| 8 组隔离检查 | 改未到帧、注入异常帧或改本步指令 | 均为 test_A |
+| 3 组 visible 对照 | 逐路改已到达的视觉、腕力或位姿 | 均为 test_B |
+
+若某行失败，按 observations_equal、features_equal 和 choice_equal 查差异。隔离检查应全为 True，已到达对照应全为 False。选择器仅检验输入隔离，不代表正式策略。
+
+### 追溯每一帧
+
+```bash
+head -n 16 "$out/timing_audit.csv"
+grep -E 'rejected|simulated_loss' "$out/timing_audit.csv"
+```
+
+按 case、channel、seq 查帧。sampled、received、used_step 为采样、接收、使用步号。末项为空表示本行未使用。未到或丢失时接收步号为计划值。腕力第 528 帧在第 2120 步可用，第 529 帧要等到第 2124 步。
+
+| reason | 如何判断 |
+| --- | --- |
+| not_received / simulated_loss | 尚未到达 / 模拟丢帧，不补样 |
+| duplicate / outside_history | 同序号保留首个有效帧 / 晚到且超出历史窗口 |
+| future_sample / same_step_feedback | 采样在未来 / 腕力或位姿在同一步回流 |
+| clock_jump / wrong_clock | 步号关系异常 / 时钟来源不符 |
+| invalid / expired | 有效位为假 / 最新有效帧已过期 |
+
+要查整段轨迹，按第 16 页复跑，在 outputs/sensors 中查看同名审计表。审计包含未到帧的元数据，决策输入只读 observations.jsonl。
+
+## T20　十个快照交换动作顺序
+
+在 Linux 项目根目录运行。工作台按 F1，从目录选本页。默认使用 4 个进程，内存不足时在 experiments.replay_suite 后加 --workers 1。每次新建 outputs/replay_suite 子目录。
+
+```bash
+out=$(.venv/bin/python -m experiments.replay_suite)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/snapshots.csv"
+head -n 7 "$out/replay_diff.csv"
+```
+
+### 如何核对回放
+
+A 沿原参考推进。B 叠加五次等量横移，共 0.125 mm，之后保持。方向取初始偏心的反向，同轴时沿世界系 −X 做探测。两路各自从初态连续积分。随后每次从同一磁盘快照恢复，分别执行 ABA、BAB。每个字母代表一条独立分支。
+
+| 工况 | 数量 | 截取时间 |
+| --- | --- | --- |
+| 同轴接近、自由进入 | 2 | 0.8065、1.3265 s |
+| 正负 X、正负 Y | 4 | 1.0665 s |
+| 两个斜向浅接触 | 2 | 1.0665 s |
+| 偏载、撤力后 | 2 | 1.3665、1.4865 s |
+
+默认 matched 为 60，逐步比较 127440 行，含 3144 次决策。max_state_abs 和 max_peak_abs_n 都应为零。若失败，查看终端给出的目录，按 replay_diff.csv 的 first_step 和 fields 定位。pending 为待收队列，observation 为当时可见输入。
+
+### 查看动作后果和数值敏感性
+
+```bash
+head -n 11 "$out/pairs.csv"
+head -n 9 "$out/sensitivity.csv"
+.venv/bin/python -m unittest discover -s tests -p test_replay_suite.py -v
+```
+
+snapshots 目录按工况存快照、连续参照轨迹和决策观测。pairs.csv 统计首个动作指令至终点的合力峰、侧向冲量、终深和销尖圆面完全落入名义孔腔时的最大深度。delta 为 B 减 A。最后一项仅作几何诊断，未检查保持和违规。
+
+在 32 段面中心、0.5 ms 基础上，分别改 64 段、转到接缝或减半步长。三组只重跑连续参照。sensitivity.csv 中 reversed 表示差值变号，zero_changed 表示一侧恰为零。比较时同时查看差值大小。配置见 configs/replay_suite.json。
+
+## 复核终深判据与历史测量
+
+### 复查 T15 的 32 组导纳开关对照
+
+以下命令读取本机已归档的 T15 数据和旧工程文件，全程离线。缺少旧日志时去掉 --legacy 和后面的路径，仅复查 T15。若找不到原目录，按第 13 页复跑，将 src 改为新目录。
+
+```bash
+src=outputs/closed_loop/20261221T113249_066791Z_6593351e4159
+out=$(.venv/bin/python -m experiments.review "$src" --legacy ../doosan_vf_admittance)
+echo "$out"
+cat "$out/depth_counts.csv"
+cat "$out/summary.json"
+```
+
+| 假设终深下限 | 关闭导纳达标数 | 开启导纳达标数 |
+| --- | --- | --- |
+| 4.90 mm | 32 | 32 |
+| 4.95 mm | 0 | 32 |
+| 4.98 mm | 0 | 32 |
+| 5.00 mm | 0 | 0 |
+
+这些数字仅检验深度判据的敏感性。正式合格率还需预先明确有效孔腔、独立深度测量、保持时间、卡滞、载荷违规、滑移和超时条件。不能根据本表挑选阈值。
+
+### 查看历史数据（仅带 --legacy 时生成）
+
+```bash
+cat "$out/baseline.csv"
+cat "$out/hardware_log_audit.csv"
+xdg-open "$out/figures/tracking.png"
+```
+
+在 outputs/review 本次目录中，feedback.csv 记录每组控制周期平均横向力的峰值，范围 10.55 至 23.80 mN。baseline.csv 记录旧传感器系 40 帧空载数据，三轴力样本标准差约为 5.06、3.89、6.30 mN。不同坐标系、带宽和工况下不能直接推算动态可分辨性。
+
+跟踪图左右分别对应 153058、154440。由上到下看距起点位移、位置误差、主机采样差与反馈更新间隔、控制输入力矩。阴影表示保持。第一份缺反馈序号与控制器目标。第二份更新间隔中位数约 100 ms。停止文件与末行分开读，空白字段表示缺失。
+
+缺少文件或摘要不符时，核对源目录及 manifest.json，勿改写原始记录。旧日志仅用于排查，停止根因和动态测量能力仍待核验。

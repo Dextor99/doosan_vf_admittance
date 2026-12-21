@@ -15,10 +15,10 @@ T13,S1,第09节,扫描步长和几何离散误差,T12,experiments/sensitivity.py
 T14,S1,第09节,实现固定导纳与限幅测试,T13,contact_sim/admittance.py,验证阶跃、撤力、正负对称和限幅恢复,已完成,outputs/admittance/20261221T112817_031373Z_1e3abc2ccc44/summary.json,2026-12-21,阶跃与撤力、镜像、零刚度和限幅恢复通过。独立复跑一致。
 T15,S1,第09节,复核导纳开启后的动态响应,T14,导纳开关及步长对照表,同一参考下对比进度及载荷并复核步长,已完成,outputs/closed_loop/20261221T113249_066791Z_6593351e4159/summary.json,2026-12-21,32组配对侧向冲量下降72.45%至72.69%。终深增加0.0389至0.0527 mm。残余偏心约0.50 mm。
 T16,S2,第10节,实现跨模块快照恢复,T15,contact_sim/snapshot.py,保存积分状态、模型参数、控制器和外扰,已完成,outputs/snapshot_check/20261221T113721_129787Z_e01f3f4aa773/summary.json,2026-12-21,浅接触周期中途恢复后2268行和终端积分状态完全一致。
-T17,S2,第10节,检查连续运行与A、B、A恢复,T16,experiments/replay.py,恢复前后A结论一致且定位首个分歧,待实施,,,
-T18,S2,第11节,实现三路传感观测与延迟队列,T15,contact_sim/sensors.py,配准偏差、噪声和真实历史可分别开关,待实施,,,
-T19,S2,第11节,加入时间与数据泄漏反例,T18,tests/test_timing.py,未来样本变化不影响当前选择,待实施,,,
-T20,S2,第10节,10个快照交换顺序复核,T17 T19,replay_diff.csv,候选顺序改变不影响分支结果,待实施,,,
+T17,S2,第10节,检查连续运行与A、B、A恢复,T16,experiments/replay.py,恢复前后A结论一致且定位首个分歧,已完成,outputs/replay/20261221T114450_108036Z_44ba962908a4/replay_diff.csv,2026-12-21,ABA和BAB六次回放与各自连续轨迹一致。指令第2160步分开。位置第2161步分开。
+T18,S2,第11节,实现三路传感观测与延迟队列,T15,contact_sim/sensors.py,配准偏差、噪声和真实历史可分别开关,已完成,outputs/sensors/20261221T115037_106319Z_879f7edf7f64/summary.json,2026-12-21,110次决策中105次三路齐备。恢复后57次观测一致。独立调参测试通过。
+T19,S2,第11节,加入时间与数据泄漏反例,T18,tests/test_timing.py、experiments/timing.py、timing_audit.csv,未来样本变化不影响当前选择,已完成,outputs/timing/20261221T120425_485474Z_7ae3cabe9ced/comparisons.csv,2026-12-21,第2120步8组隔离检查观测与测试选择不变。3组已到达输入对照均改变选择。正式策略待T26以后验证。
+T20,S2,第10节,10个快照交换顺序复核,T17 T19,replay_diff.csv,候选顺序改变不影响分支结果,已完成,outputs/replay_suite/20261221T124740_327654Z_bcd79803ade2/replay_diff.csv,2026-12-21,10个快照60条分支与连续参照完全一致。40组动作对照含三种单因素变化。审查及T32判据见docs/review_t20.md。
 T21,S2,第12节,定义数据契约与分组清单,T05,split.json、字段说明,父轨迹和工装家族不跨用途泄漏,待实施,,,
 T22,S3,第13节,取得独立拟合与校准轨迹,T20 T21,辨识数据清单,阶段、误差与动作覆盖可查,待实施,,,
 T23,S3,第13节,拟合分阶段载荷模型,T22,policy/load_model.py,逐通道报告留出误差与有效秩,待实施,,,
