@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T12 · 2026-12-21
+**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T16 · 2026-12-21
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷与四向对照。
+第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷，第 11 页查数值敏感性，第 12 页查固定导纳，第 13 页查闭环对照，第 14 页查快照恢复。
 
 ## 通用操作与读数
 
@@ -299,8 +299,6 @@ VIEWER_GUI_TEST=1 .venv/bin/python -m unittest discover -s tests -v
 
 ## T10–T12　六维载荷与四向对照
 
-### 查看静态读数
-
 运行 ./run_viewer.sh --chamfer，在右下角查看世界系 X、Y、Z 三个分量。依次点「+0.6 mm」和「−0.6 mm」，比较横向力符号。力用 mN，上端和销尖两行是力矩，单位 μN·m。T07 也有此面板。
 
 ### 复核计算并生成动态数据
@@ -314,16 +312,135 @@ xdg-open "$out/figures/mirror.png"
 
 ![T12 四向镜像对照](assets/t12.png)
 
-上排对比世界系横向力，下排为轴向阻力。绿色实线为正偏移，橙色虚线为负偏移。检查 summary.json 中的 direction_passed。默认配置下应为 true。静态面板与动态实验分别求解，读数不宜直接互比。
+上排横向力反号，下排轴向阻力同向。默认 summary.json 中 direction_passed 应为 true。
 
 ### 查找记录
 
 在 outputs/wrench 下选择一次运行。wrench_points.csv 记录接触点，wrench_sum.csv 每步一行，按 case 和 step 关联。w 表示世界系，t 表示任务系。S 取上端面中心，P 取销尖中心，间距 24 mm。CSV 使用 m、N、N·m。模型尚无实体腕部传感器。
-
-### 对照原碰撞容差
 
 ```bash
 .venv/bin/python -m experiments.wrench --config configs/wrench_original_ccd.json
 ```
 
 原容差 1e-6 下曾出现横向反力异常，查看 mirror.x.same_sign_steps。默认力觉实验使用 1e-12。运行完成只表示文件写出，方向判定另查摘要。
+
+## T13　数值敏感性扫描
+
+在项目根目录运行。按 F1 后从目录选择本页可查看说明。
+
+```bash
+out=$(.venv/bin/python -m experiments.sensitivity)
+echo "$out"
+cat "$out/summary.json"
+xdg-open "$out/figures/sensitivity.png"
+```
+
+内存紧张时加 --workers 1。进度见 outputs/sensitivity 下本次运行的 events.csv。
+
+![T13 数值敏感性](assets/t13.png)
+
+### 如何判读
+
+图中取最小碰撞容差，曲线为四向偏置的均值。横轴从左到右依次缩小积分步长。各轨迹的首触、力峰、穿入量、冲量及终深见 sensitivity.csv。单因素对照见 comparisons.csv。
+
+峰值差超过参考值的 5% 或终深差超过 0.05 mm 时，分别标记 peak_flag 和 depth_flag。它们用于发现数值敏感性，不能用作硬件安全限值。
+
+同配置复跑用第一行。第二、三行额外复核 64 段、±X 的两个最小步长。
+
+```bash
+.venv/bin/python -m experiments.sensitivity --config "$out/config.json"
+dir=outputs/sensitivity_refine/20261221T112450_136970Z_be17f7fab981
+PYTHONPATH=. .venv/bin/python "$dir/refine13.py"
+```
+
+## T14　固定导纳响应与限幅
+
+### 运行阶跃和撤力实验
+
+在项目根目录运行。工作台按 F1 后可在章节列表查看本页。图表和数据由离线力输入生成。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_admittance.py -v
+out=$(.venv/bin/python -m experiments.admittance)
+cat "$out/summary.json"
+xdg-open "$out/figures/response.png"
+```
+
+![T14 固定导纳响应](assets/t14.png)
+
+### 对照默认结果
+
+任务系 X、Y 各自施加正、负力，1.2 s 后撤力。0.03 N 时偏移约 0.600 mm。0.25 N 时速度和位移分别受限于 5 mm/s 和 1 mm。撤力 1.2 s 后偏移均小于 1 µm。damping_only 用零刚度检查速度衰减。
+
+### 数据和复跑
+
+本次目录位于 outputs/admittance。response.csv 的每行记录该周期的力输入和周期末的状态，标记速度、位移触限轴。summary.json 汇总恢复、对称和限幅结果。
+
+```bash
+.venv/bin/python -m experiments.admittance --config "$out/config.json"
+```
+
+## T15　销孔闭环导纳对照
+
+在项目根目录运行。按 F1 可从目录查看本页。实验用四向 0.6 mm 偏移，分别关闭和开启导纳，比较 32 段、64 段及两种接缝朝向。每种工况用 0.5 ms 和 0.25 ms 各跑一次。
+
+```bash
+out=$(.venv/bin/python -m experiments.closed_loop)
+echo "$out"
+cat "$out/summary.json"
+xdg-open "$out/figures/comparison.png"
+```
+
+![T15 闭环导纳对照](assets/t15.png)
+
+### 读图与查表
+
+橙线为关闭，绿线为开启。图示 +X、32 段、面中心、0.5 ms。上排读侧向力与累计侧向冲量，下排读销中心 X 和销尖深度。开启后终深约 4.985 mm，仍有约 0.501 mm 偏心。
+
+在 outputs/closed_loop 下选择本次目录。pairs.csv 每行一组开关对照，delta 为开启减关闭。steps.csv 比较积分步长。commands.csv 记录各周期反馈和补偿。trace_on.csv 和 trace_off.csv 保存图示轨迹的物理步数据。
+
+### 用原配置复跑
+
+```bash
+.venv/bin/python -m experiments.closed_loop --config "$out/config.json"
+```
+
+## T16　保存并恢复接触快照
+
+### 生成快照并自动检查
+
+在项目根目录运行。工作台按 F1，从目录选本页。此项为离线验证，无需打开仿真窗口。
+
+```bash
+out=$(.venv/bin/python -m experiments.snapshot_check)
+echo "$out"
+cat "$out/summary.json"
+```
+
+实验沿用 T15 的 +X 偏移 0.6 mm、32 段面中心工况。在导纳生效后的浅接触阶段保存快照，保持原仿真连续运行，另从磁盘恢复一条轨迹。逐步比较位姿、速度、指令、接触、载荷与导纳输出，最后核对积分状态。
+
+### 如何判断成功
+
+在 outputs/snapshot_check 的本次目录中查看 contact.npz 和 summary.json。默认 next_step 为 2133，对应 1.0665 s。当前控制周期已累计 13 个物理步，共 40 步。identical_rows 应为 2268，含终端样本，terminal_integration_equal 应为 true。
+
+### 从文件读取并继续一步
+
+沿用上面的终端变量 out。恢复后先调用 samples 取得该步接触与力，首行应该是第 2133 步。每次 restore 都创建独立的模型和状态。
+
+```bash
+.venv/bin/python - "$out/contact.npz" <<'PY'
+import sys
+from contact_sim.snapshot import Snapshot
+run = Snapshot.load(sys.argv[1]).restore()
+row = next(run.samples(contact_details=True))
+print(row["step"], row["time_s"], row["contacts"])
+PY
+```
+
+### 排查与限制
+
+仅加载本项目生成的可信文件。模型版本不匹配时，在当前环境重新生成快照。若出现轨迹差异，查看报错步号和字段，再运行下列测试。此处检查单一路径，候选动作顺序交换由 T17 验证。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_snapshot.py -v
+```

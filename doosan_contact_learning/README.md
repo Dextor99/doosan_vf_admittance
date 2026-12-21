@@ -287,3 +287,105 @@ cat "$out/summary.json"
 **T12**　直孔同轴对照零接触。32 段倒角孔沿世界系 ±X、±Y 分别偏移 0.6 mm，四条轨迹均在 1.043 s 首触。每组 786 对共同接触样本，横向力反号、轴向阻力同向。[镜像叠图](outputs/wrench/20261221T111907_001832Z_1f8da024db42/figures/mirror.png) · [默认摘要](outputs/wrench/20261221T111907_001832Z_1f8da024db42/summary.json) · [复跑](outputs/wrench/20261221T111916_979801Z_269ab5baf4f7/manifest.json)
 
 [原碰撞容差对照](outputs/wrench/20261221T111911_918285Z_3fd03b7da2aa/summary.json) 使用 1e-6。第 1937 步两个 X 方向均短暂向外，第 2022 步仅 +X 向外，镜像对同号。合力仍与求解器约束力一致。仅将本次动态实验的 ccd_tolerance 收紧至 1e-12 后这些反转消失。T06–T09 及静态界面沿用原设置。该对照提示结果对碰撞容差敏感，T13 需继续比较步长、分段和冲量。方向检查以 direction_passed 为准。
+
+## T13　积分步长、孔壁与碰撞容差
+
+[操作手册第 11 页](docs/operation_manual.pdf) · [扫描配置](configs/sensitivity.json) · [单次轨迹表](outputs/sensitivity/20261221T112316_482206Z_493a52ef9611/sensitivity.csv) · [单因素配对表](outputs/sensitivity/20261221T112316_482206Z_493a52ef9611/comparisons.csv) · [汇总](outputs/sensitivity/20261221T112316_482206Z_493a52ef9611/summary.json) · [对照图](docs/assets/t13.png) · [测试日志](outputs/viewer/t13_tests.log)
+
+```bash
+out=$(.venv/bin/python -m experiments.sensitivity)
+cat "$out/summary.json"
+.venv/bin/python -m experiments.sensitivity --config "$out/config.json" --workers 2
+```
+
+保持 T12 的 0.6 mm 偏移、四个世界轴方向、20 ms 位置指令周期和 2.2 s 轨迹。导纳关闭。5 个积分步长 × 2 种分段 × 面中心或接缝 × 2 个碰撞容差 × 4 个方向，共 160 条轨迹，2,182,400 个积分步。所有轨迹运行至规定时长。本阶段没有任务成功标签或候选动作排序，不能由终止原因相同推断策略表现相同。
+
+**测量方法**　T12 已验证此三平移模型中仅有销壁接触约束。用三轴约束力模长取峰值，记录峰值所在时刻、深度、接触点数量及几何对。最大几何穿入量取所有接触中的最大负距离绝对值。轴向冲量按世界系 +Z 积分，内向冲量按初始偏移反方向投影后积分，单位 N·s。各物理步按 Euler 左端值计入，终点独立求解仅参与极值统计。力模长积分与矢量冲量分开保存。两种容差下的 1 ms、32 段、面中心四向结果均与 T12 逐步表重算的峰值及轴向冲量吻合，绝对误差小于 1e-12。
+
+**筛查方法**　配对只改变一个因素，比较相邻设置。差值为当前值减参考值，参考分别取更小步长、64 段、接缝或更小碰撞容差。峰值相对差分母为参考力峰。参考值接近零时用 1e-10 N 绝对容差。开发排查线为 5% 和 0.05 mm。
+
+| 改变因素 | 配对数 | 力峰差超过 5% | 最大终深差 |
+|---|---:|---:|---:|
+| 相邻步长 | 128 | 8 | 0.00730 mm |
+| 32 与 64 段 | 80 | 80 | 0.02290 mm |
+| 面中心与接缝 | 80 | 54 | 0.01754 mm |
+| 碰撞容差 | 80 | 18 | 0.00866 mm |
+
+**差异定位**　容差 1e-6 下有 77 个向外反力采样，1e-12 下为 0。后者的首触深度为 0.9001 至 0.9066 mm，峰值深度集中在 0.9903 至 1.0051 mm，接近斜面和直壁交界。轴向冲量范围 27.13 至 36.37 mN·s，向内冲量范围 17.64 至 17.92 mN·s。几何离散影响轴向载荷，终深一致不足以证明载荷收敛。
+
+8 组步长超线都在 64 段面中心的 ±X 方向。以 +X、1e-12 为例，0.25、0.125、0.0625 ms 的力峰依次为 0.19893、0.18658、0.19892 N，对应峰值时 3、5、3 个接触点。峰值时刻在约 1.22 和 1.20 s 之间切换，提示不同接触组合下局部峰值交替成为全局最大值。仅凭采样不能确定单一成因。
+
+[附加细化试验](outputs/sensitivity_refine/20261221T112450_136970Z_be17f7fab981/refine.csv) 将 64 段面中心、1e-12、±X 的步长从 0.0625 ms 再减半。力峰由 0.198920 N 变为 0.198929 N，轴向冲量由 36.222 变为 36.274 mN·s。这两档结果接近，尚不能据此排除几何离散影响。可在项目目录执行下列归档脚本复核。
+
+```bash
+dir=outputs/sensitivity_refine/20261221T112450_136970Z_be17f7fab981
+PYTHONPATH=. .venv/bin/python "$dir/refine13.py"
+```
+
+**后续建议**　保留 T12 的 32 段和 1e-12 作为开发对照，导纳接入后先按 0.5 ms 调试，0.25 ms 复核，再交叉测试 64 段和接缝。联合比较进度、冲量和力峰。T13 未修改已有实验默认参数。
+
+## T14　固定导纳控制器
+
+控制器按任务系 X、Y 两个轴计算位置补偿，输出的 Z 补偿恒为零。实测力采用环境施于工具的符号，输入为实测力减参考力。轴向参考轨迹由外部给定。T14 以规定力脉冲验证控制器，T15 通过 MuJoCo 的逐步接触力验证闭环响应。[操作手册第 12 页](docs/operation_manual.pdf) · [控制器](contact_sim/admittance.py) · [离线实验配置](configs/admittance.json)
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_admittance.py -v
+out=$(.venv/bin/python -m experiments.admittance)
+cat "$out/summary.json"
+.venv/bin/python -m experiments.admittance --config "$out/config.json"
+```
+
+两轴采用相同的调试参数。期望 0.03 N 横向力产生 0.6 mm 静态偏移，得到 K = 50 N/m。取自然角频率 10 rad/s 和阻尼比 1，反算 M = 0.5 kg、D = 10 N·s/m。控制周期为 20 ms，每轴位移上限 1 mm、速度上限 5 mm/s。均为仿真验证设置。
+
+每个控制周期用半隐式 Euler 更新，按速度、位移的顺序限幅。抵达位移边界时清零向外的速度，记录触限轴。反向速度可在下一个周期释放。速度触限标记对应限速前的计算值，位移触限标记对应本周期触及或尝试越过边界。使用零刚度时，撤力后速度衰减，偏移保留。配置校验采用未饱和线性更新的稳定性条件，每轴要求 2Δt·D/M + Δt²·K/M < 4。K = 0 时该条件约束速度模态。
+
+| 默认力输入 | 1.2 s 加载结束 | 撤力 1.2 s 后 |
+|---|---:|---:|
+| +0.03 N，临界阻尼 | +0.599766 mm | +0.234 µm |
+| +0.25 N，触发限幅 | +1.000000 mm | +0.390 µm |
+| +0.00375 N，K = 0 | +0.438750 mm | +0.450000 mm，速度衰减至 2 × 10⁻¹⁴ mm/s 以下 |
+
+限幅脉冲在 0.2 s 首次达到位移上限，触限时保存的外向速度为零，撤力后的第一个周期即离开边界。X、Y 两轴各自的正负脉冲偏移精确反号。0.03 N 线性响应与连续临界阻尼解析解相比，20 ms 离散步长下最大瞬态差为 0.039 mm。
+
+[响应图](outputs/admittance/20261221T112817_031373Z_1e3abc2ccc44/figures/response.png) · [逐周期数据](outputs/admittance/20261221T112817_031373Z_1e3abc2ccc44/response.csv) · [汇总](outputs/admittance/20261221T112817_031373Z_1e3abc2ccc44/summary.json)
+
+## T15　横向导纳的销孔闭环对照
+
+[操作手册第 13 页](docs/operation_manual.pdf) · [实验配置](configs/closed_loop.json) · [实验入口](experiments/closed_loop.py) · [测试日志](outputs/viewer/t15_tests.log)
+
+```bash
+out=$(.venv/bin/python -m experiments.closed_loop)
+cat "$out/summary.json"
+.venv/bin/python -m experiments.closed_loop --config "$out/config.json" --workers 2
+```
+
+**反馈时序**　沿用 T12 已核对的三平移轴约束力，取前一完整 20 ms 周期内所有物理步的平均值，包括零接触样本。转到任务系后，T14 控制器以零参考力更新 X、Y 偏移。将偏移旋回世界系加到本周期名义指令，Z 轴执行原轨迹。初始补偿为零。终端样本只做正向求解。碰撞容差 1e-12，位置伺服和导纳增益分别沿用 T13、T14。
+
+**配对设计**　世界系 ±X、±Y 各偏心 0.6 mm，使用 32 和 64 段倒角孔，分别对准面中心和接缝，步长 0.5 与 0.25 ms。32 组共 64 条轨迹。逐步核对时间、三轴参考、Z 指令，并核对首次接触时间和深度。关闭组逐条与 T13 对应工况的所有原有指标一致。侧向冲量使用侧向力模长的时间积分。默认运行中控制器触限周期数为零。
+
+| 量 | 开启相对关闭的配对变化范围 |
+|---|---|
+| 侧向力峰值 | 下降 12.16% 至 24.92% |
+| 侧向冲量 | 下降 72.45% 至 72.69% |
+| 轴向阻力冲量 | 下降 37.54% 至 46.96% |
+| 终深 | 增加 0.0389 至 0.0527 mm |
+| 最终径向偏心 | 减少 1.59 至 4.68 µm |
+
+开启后残余偏心 0.5010 至 0.5028 mm，接近直孔的 0.5 mm 径向间隙，实验主要观察到减载。步长减半时，开启组终深最大变化 0.091 µm，侧向冲量最大变化 0.00577 mN·s。两组的合力峰值步长对照均在 5% 排查线内。结论限于当前初始偏移、理想力反馈和固定姿态。图中展示 +X、32 段、面中心、0.5 ms 的代表轨迹。各组完整指标、控制更新行和步长复核表可在本次目录查看。
+
+[代表轨迹](docs/assets/t15.png) · [配对表](outputs/closed_loop/20261221T113249_066791Z_6593351e4159/pairs.csv) · [步长对照](outputs/closed_loop/20261221T113249_066791Z_6593351e4159/steps.csv) · [汇总](outputs/closed_loop/20261221T113249_066791Z_6593351e4159/summary.json) · [复跑记录](outputs/closed_loop/20261221T113325_288287Z_81166c06637b/manifest.json)
+
+## T16　跨模块快照恢复
+
+```bash
+.venv/bin/python -m experiments.snapshot_check
+.venv/bin/python -m unittest discover -s tests -p test_snapshot.py -v
+```
+
+在 TrackingRun.samples 每次产出样本后调用 Snapshot.capture。样本代表本步求解，快照指向下一步。编译模型、MuJoCo 版本、积分状态、运动配置、导纳状态、周期内累计力及上一反馈随快照保存。步号确定参考轨迹、阶段、控制时钟和三轴外力序列索引。外力按世界系 N 给出，序列结束后补零。完成标志防止重复输出终端行。
+
+restore 每次独立重建模型和随机流。历史、待发消息和计分可通过 records 保存 JSON 数据，实际传感器和计分逻辑留待对应阶段接入。恢复后由下一步求解刷新接触派生量。仅使用同版本环境的可信快照。
+
+默认浅接触点 1.0665 s，周期内第 13 步完成后保存。与连续运行逐字段对照，余下 2268 行及终端积分状态一致。
+
+[手册第 14 页](docs/operation_manual.pdf) · [快照模块](contact_sim/snapshot.py) · [验证入口](experiments/snapshot_check.py) · [结果](outputs/snapshot_check/20261221T113721_129787Z_e01f3f4aa773/summary.json) · [测试日志](outputs/viewer/t16_tests.log)
