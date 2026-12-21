@@ -1,0 +1,298 @@
+# Doosan 接触仿真操作手册
+
+## 快速启动
+
+**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T09 · 2026-12-21
+
+### 第一次打开
+
+按 Ctrl + Alt + T 打开终端，复制下面两行。窗口出现后，按空格播放。想看圆销进入孔内，直接在顶部下拉框中选择「T08 同轴动态插入」。
+
+```bash
+cd /home/hzy/Code/Doosan/doosan_contact_learning
+./run_viewer.sh
+```
+
+本机已配好项目虚拟环境，无需激活 Conda、启动 ROS 或连接机械臂。后面的命令都从这个项目目录执行。每开一个新终端，先执行上面的 cd 命令。
+
+### 直接打开指定界面
+
+| 想做什么 | 复制这一条命令 | 操作方式 |
+| --- | --- | --- |
+| T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
+| T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
+| T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
+| T09 看倒角接触 | ./run_viewer.sh --chamfer | 点深度预设 |
+
+每次选一条命令即可。启动后终端会等待窗口关闭。需要并排比较时，可另开终端启动第二个窗口。用窗口右上角的关闭按钮退出。
+
+### 下次在哪里查
+
+在新启动的工作台点「手册 F1」或按 F1 可打开本手册。也可以在项目目录运行下面的命令，或在编辑器中打开 docs/operation_manual.md 复制指令。
+
+```bash
+xdg-open docs/operation_manual.pdf
+```
+
+### 阅读顺序
+
+第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。
+
+## 通用操作与读数
+
+### 鼠标和键盘速查
+
+| 使用位置 | 操作 | 作用 |
+| --- | --- | --- |
+| 三维视图 | 按住左键拖动 | 旋转观察方向 |
+| 三维视图 | 按住右键拖动 | 平移视野 |
+| 三维视图 | 滚轮 | 放大或缩小 |
+| 视图上方 | 正视 / 俯视 / 复位 | 看深度 / 看偏心 / 恢复默认视角 |
+| 任意模式 | R / F1 | 复位相机 / 打开手册 |
+| T06、T08 | 空格 / Home | 播放或暂停 / 回到起点 |
+| T06、T08 | 左右方向键 | 后退或前进一个物理步 |
+| T06、T08 | 拖动进度条或点击曲线 | 暂停并定位到相应时刻 |
+| T07、T09 | 拖动右侧方形图中的点 | 同时调整 X、Y 偏移 |
+
+速度框可选 0.1、0.25、0.5、1、2 倍速，默认 0.25 倍。勾选「循环」可反复观察。倍速只改变回放速度。换模式后会重新定位，想保留当前画面时先点「保存截图」。
+
+### 先确认坐标和单位
+
+世界系 W 原点在板厚中心。任务系 T 原点在孔口，正 Z 指向孔内，沿世界系负 Z 推进。两组坐标轴可以独立开关。默认几何下，销尖深度等于 17 mm 减去圆销中心高度。
+
+| 中心高度 Z | 销尖深度 | 含义 |
+| --- | --- | --- |
+| 20 mm | −3 mm | 在孔口上方 |
+| 17 mm | 0 mm | 到达孔口平面 |
+| 12 mm | +5 mm | 销尖低于孔口 5 mm |
+
+### 区分几种力
+
+Z 伺服力来自执行器，空场运动也会有读数。静态界面用 mN 显示侧向合力，红点表示接触，橙色箭头只表示受力方向。CSV 使用 m、s、N。1 mm = 0.001 m，1 mN = 0.001 N。
+
+当前模型为固定姿态的三平移轴圆销。正深度只表示轴向位置。静态穿入量和约束力不能直接当作真机腕部载荷。
+
+## T06　空场位置跟随
+
+从 1.04 秒开始，观察跟踪误差较大的时刻。
+
+```bash
+./run_viewer.sh --time 1.04
+```
+
+![T06 空场位置跟随](assets/t06.png)
+
+### 操作一次
+
+1. 点击「正视」，勾选「轨迹与孔口」。金色点标记销尖，白色虚线是经过的路径，橙色虚线环标记虚拟孔口。这个场景没有实体孔壁。
+
+2. 按 Home 回到起点，勾选「循环」，以 0.25 倍速播放。观察前 2 秒推进、最后 0.2 秒保持。按空格暂停，用左右键逐步检查。
+
+3. 点击右侧曲线中段。在默认配置下，1.04 秒对应第 1040 步，跟踪误差约 0.3569 mm。接触点数应保持为 0。
+
+### 如何读图
+
+上两图对比实际中心高度、世界系 Z 速度与连续参考。下图是下发位置指令与实际位置之差的三维模长。默认指令每 20 ms 更新，积分每 1 ms 一步，曲线中的细小起伏可以逐步查看。
+
+需要保存完整实验时使用第 8 页的 T06 命令。仅打开窗口会在内存中计算默认轨迹。
+
+## T07　直孔静态接触
+
+用同一深度比较同轴和偏心状态，熟悉接触点及受力方向。
+
+```bash
+./run_viewer.sh --probe
+```
+
+![T07 直孔静态接触](assets/t07.png)
+
+### 操作一次
+
+1. 点「同轴」。默认深度回到 5 mm，X、Y 均为 0。此时应显示「无接触」。切到俯视，查看圆销和内壁间隙。
+
+2. 点「+0.6 mm」。此时偏移超过径向间隙 0.5 mm。勾选「接触力」查看红点和橙色箭头。点「−0.6 mm」观察接触侧变化。
+
+3. 保持偏心，把销尖深度拖到负值。圆销位于孔口上方，接触消失。再向下推进，观察从无接触到触壁的变化。
+
+4. 用右侧下拉框切换 32 段、64 段和接缝朝向。切换工装会保留当前销位置和相机，方便比较接触点数量。
+
+### 操作提示
+
+方形图虚线圈代表名义径向间隙。X、Y 各可调 ±1 mm，销尖深度范围为 −5 至 10 mm。这里每次改变位置都会重新求解静态接触，没有播放条。默认预设按钮同时重置 Y 和深度。
+
+## T08　同轴动态插入
+
+从 1.6 秒打开，可直接看到销尖已进入直孔。要从头观看，去掉 --time 1.6 或按 Home。
+
+```bash
+./run_viewer.sh --bore --time 1.6
+```
+
+![T08 同轴动态插入](assets/t08.png)
+
+### 操作一次
+
+1. 点「正视」，打开「销尖轨迹」。孔壁半透明，金色点表示销尖。按 Home，然后按空格播放。
+
+2. 在 0.89 秒附近暂停，用左右键逐步观察。默认 1 ms 积分下，首次出现非负深度的采样时刻约为 0.891 秒。右侧阶段从「接近」变为「孔内」。
+
+3. 定位到末端 2.2 秒，查看深度约 +5 mm、接触点数为 0。此时系统处于「保持」。
+
+### 为什么两条曲线重合
+
+T08 上两图对比直孔和空场的实际高度与速度。圆销与孔完全同轴且留有径向间隙，两组轨迹应该重合。下图仍显示指令跟踪误差，该误差可以大于零。
+
+要复查指定实验，使用第 7 页的「打开运行记录」。想观察偏心触壁，可切换到 T07 或 T09。
+
+## T09　倒角接触检查
+
+比较圆销从宽口进入斜面、再进入直壁时的接触变化。
+
+```bash
+./run_viewer.sh --chamfer
+```
+
+![T09 倒角接触检查](assets/t09.png)
+
+### 依次点击三个深度按钮
+
+先点「+0.6 mm」恢复 X 偏移和 Y = 0。选择 32 段、+X 对准面中心。使用下方三个深度按钮，保持横向偏移不变。
+
+| 点击按钮 | 观察重点 |
+| --- | --- |
+| 入口 0 mm | 入口直径 13 mm，圆销在宽口处无接触 |
+| 斜面 0.95 mm | 红点出现在收窄处，观察斜面受力方向 |
+| 直壁 1.2 mm | 销尖越过 1 mm 倒角，检查直孔段接触 |
+
+### 进一步比较
+
+点击「同轴」再点「斜面 0.95 mm」，接触应消失。重新设置 +0.6 mm，切换面中心和分段接缝，比较相同位置的接触点。右侧虚线圈仍按下方直孔的径向间隙绘制。
+
+界面用于手动静态检查。连续推进数据由 T09 命令行实验生成，查看 approach.csv 和 figures/forces.png。静态侧向合力与动态约束力峰值的单位、分量及求解条件均有差异。
+
+## 回放历史实验与保存截图
+
+### 方法一　从窗口打开
+
+点击右上角「打开运行记录」，进入 outputs/approach_free 或 outputs/approach_bore。选中一次已完成运行的时间戳文件夹，点击确认。选择包含 manifest.json 的那一级，界面会识别模式。
+
+| 记录 | 选择目录时应看到的文件 |
+| --- | --- |
+| T06 空场 | manifest.json、config.json、model.xml、samples.csv |
+| T08 直孔 | manifest.json、config.json、model.xml、tracking.csv |
+
+### 方法二　直接回放已归档的基准
+
+下面两段可独立复制。要看其他记录，把 run 的值换成实际目录。使用 --run 时让程序自动识别模式，--time 以秒计，可省略。
+
+```bash
+run=outputs/approach_free/20261221T075205_955079Z_6e5fc9ba1ce1
+./run_viewer.sh --run "$run" --time 1.04
+```
+
+```bash
+run=outputs/approach_bore/20261221T081552_581987Z_8a41f95ce1d4
+./run_viewer.sh --run "$run" --time 1.6
+```
+
+回放时程序检查配置、模型、采样表摘要及时间轴。T07、T09 的扫描目录没有回放入口。请在文件管理器打开相应运行目录的 figures 文件夹和 CSV 文件。
+
+### 保存当前画面
+
+点「保存截图」，窗口标题会显示保存路径。也可执行下列命令，前两条分别保存 T08 指定时刻和 T09 默认静态画面后退出，最后一条打开截图目录。
+
+```bash
+./run_viewer.sh --bore --time 1.6 --snapshot
+./run_viewer.sh --chamfer --snapshot
+xdg-open outputs/viewer
+```
+
+文件名前缀依次为 approach、probe、bore、chamfer，后缀含 UTC 时间。截图只保存 PNG。要一并保存模型、配置和采样数据，使用下一页的实验命令。
+
+## 生成实验数据与复跑
+
+### 每次选择一行执行
+
+
+```bash
+# T01 运行单元测试
+.venv/bin/python -m unittest discover -s tests -v
+# T02 直孔 49 点检查
+.venv/bin/python -m contact_sim.check
+# T03、T04 复查坐标、深度与单位
+.venv/bin/python -m unittest discover -s tests -p test_frames.py -v
+# T05 直孔静态预检
+.venv/bin/python -m experiments.peg_debug
+# T06 空场跟随
+.venv/bin/python -m experiments.approach
+# T07 直孔扫描
+.venv/bin/python -m experiments.fixture_scan
+# T08 同轴推进与空场对照
+.venv/bin/python -m experiments.approach --bore
+# T09 倒角静态扫描与连续推进
+.venv/bin/python -m experiments.chamfer_scan
+```
+
+### 在 outputs 下查找
+
+| 任务 | 子目录 | 最常用文件 |
+| --- | --- | --- |
+| T02 | geometry | report.json |
+| T03、T04 | frames | 已归档的 depth.csv、validation.json |
+| T05 | peg_debug | samples.csv、summary.json |
+| T06 | approach_free | samples.csv、figures/tracking.png |
+| T07 | fixture_scan | fixture_scan.csv、figures/fixture.png |
+| T08 | approach_bore | tracking.csv、figures/comparison.png |
+| T09 | chamfer_scan | fixture_scan.csv、approach.csv、figures/ |
+
+### 用原配置复跑 T08
+
+T05 至 T09 可加 --config 指定配置副本。复跑使用当前代码并新建目录。T08 保留 --bore。
+
+```bash
+old=outputs/approach_bore/20261221T081552_581987Z_8a41f95ce1d4
+out=$(.venv/bin/python -m experiments.approach --bore --config "$old/config.json")
+cat "$out/summary.json"
+./run_viewer.sh --run "$out"
+```
+
+## 常见问题与版本维护
+
+### 找不到脚本，或提示缺少 Python 模块
+
+确认工作目录。下面的命令可以从任意目录执行，到达项目后列出全部启动参数。若直接执行脚本提示权限不足，可以使用 bash 启动。
+
+```bash
+cd /home/hzy/Code/Doosan/doosan_contact_learning
+bash run_viewer.sh --help
+.venv/bin/python -m pip check
+```
+
+### 下拉框缺少新模式，或按 F1 没有反应
+
+升级前打开的旧窗口仍在运行旧代码。关闭旧窗口并重新执行 ./run_viewer.sh。若桌面未关联 PDF 阅读器，直接用编辑器打开 docs/operation_manual.pdf 或同名 Markdown 文件。
+
+### 界面停在起点，或没有播放条
+
+T06、T08 打开时默认暂停，点「播放」或按空格。T07、T09 直接拖动滑块改变位置。--snapshot 会在保存图片后退出。视图移出画面时按 R。
+
+### 记录打不开，或运行失败
+
+只选 T06、T08 的单次运行目录。查看 manifest.json，确认 status 为 completed。若为 failed，查看 stop_reason 和 error.txt。遇到文件校验失败时，保留原记录，使用配置副本重新执行相应实验。
+
+### 远程环境没有图形桌面
+
+交互操作需要可用的桌面显示。若本机 EGL 可用，可以用离屏模式保存截图。第二行在有桌面时执行，包含 Qt 和 OpenGL 交互测试。
+
+```bash
+QT_QPA_PLATFORM=offscreen MUJOCO_GL=egl ./run_viewer.sh --probe --snapshot
+VIEWER_GUI_TEST=1 .venv/bin/python -m unittest discover -s tests -v
+```
+
+### 后续更新
+
+手册固定保存在 docs/operation_manual.md。每个任务完成时核对新增入口、按键、配置、输出、预期现象和问题处理，更新对应章节及首页进度。涉及界面变化时刷新 docs/assets 中的截图。重新生成 PDF 并核对分页。
+
+```bash
+.venv/bin/python docs/build_manual.py
+```
