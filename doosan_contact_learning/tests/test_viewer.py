@@ -67,16 +67,20 @@ class GuiTests(unittest.TestCase):
         try:
             app.processEvents()
             self.assertIsNotNone(w.scene.renderer)
-            with patch("viewer.window.QDesktopServices.openUrl", return_value=True) as open_url:
-                help_button = next(b for b in w.findChildren(QPushButton) if "F1" in b.text())
-                QTest.mouseClick(help_button, Qt.LeftButton)
-                shortcut = next(k for k in w.findChildren(QShortcut) if k.key().toString() == "F1")
-                app.sendEvent(shortcut, QShortcutEvent(shortcut.key(), shortcut.id()))
-                self.assertEqual(open_url.call_count, 2)
-                for call in open_url.call_args_list:
-                    manual = Path(call.args[0].toLocalFile())
-                    self.assertEqual(manual.name, "operation_manual.pdf")
-                    self.assertTrue(manual.is_file())
+            help_button = next(b for b in w.findChildren(QPushButton) if "F1" in b.text())
+            QTest.mouseClick(help_button, Qt.LeftButton)
+            self.assertTrue(w.handbook.isVisible())
+            self.assertIn("T06", w.handbook.sections.currentText())
+            w.handbook.close()
+            shortcut = next(k for k in w.findChildren(QShortcut) if k.key().toString() == "F1")
+            app.sendEvent(shortcut, QShortcutEvent(shortcut.key(), shortcut.id()))
+            self.assertTrue(w.handbook.isVisible())
+            with patch("viewer.manual.QApplication.clipboard") as clipboard:
+                w.handbook.copy.click()
+                command = clipboard.return_value.setText.call_args.args[0]
+                self.assertTrue(command.startswith("cd "))
+                self.assertIn("./run_viewer.sh --time 1.04", command)
+            w.handbook.close()
             QTest.mouseClick(w.play, Qt.LeftButton)
             QTest.qWait(140)
             QTest.mouseClick(w.play, Qt.LeftButton)

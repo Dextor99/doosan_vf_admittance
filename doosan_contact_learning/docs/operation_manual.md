@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T09 · 2026-12-21
+**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T12 · 2026-12-21
 
 ### 第一次打开
 
@@ -28,7 +28,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 
 ### 下次在哪里查
 
-在新启动的工作台点「手册 F1」或按 F1 可打开本手册。也可以在项目目录运行下面的命令，或在编辑器中打开 docs/operation_manual.md 复制指令。
+在工作台按 F1 或点「手册 F1」直达当前模式。用左上角目录切换章节，点「复制启动命令」可连同项目路径一起复制。按 Esc 关闭手册。也可以用下方命令打开 PDF。
 
 ```bash
 xdg-open docs/operation_manual.pdf
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。
+第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷与四向对照。
 
 ## 通用操作与读数
 
@@ -270,7 +270,7 @@ bash run_viewer.sh --help
 
 ### 下拉框缺少新模式，或按 F1 没有反应
 
-升级前打开的旧窗口仍在运行旧代码。关闭旧窗口并重新执行 ./run_viewer.sh。若桌面未关联 PDF 阅读器，直接用编辑器打开 docs/operation_manual.pdf 或同名 Markdown 文件。
+升级前打开的旧窗口仍在运行旧代码。关闭旧窗口并重新执行 ./run_viewer.sh。若「打开 PDF」无响应，仍可在内置手册中查阅，或用编辑器打开 docs/operation_manual.md。
 
 ### 界面停在起点，或没有播放条
 
@@ -296,3 +296,34 @@ VIEWER_GUI_TEST=1 .venv/bin/python -m unittest discover -s tests -v
 ```bash
 .venv/bin/python docs/build_manual.py
 ```
+
+## T10–T12　六维载荷与四向对照
+
+### 查看静态读数
+
+运行 ./run_viewer.sh --chamfer，在右下角查看世界系 X、Y、Z 三个分量。依次点「+0.6 mm」和「−0.6 mm」，比较横向力符号。力用 mN，上端和销尖两行是力矩，单位 μN·m。T07 也有此面板。
+
+### 复核计算并生成动态数据
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_wrench.py -v
+out=$(.venv/bin/python -m experiments.wrench)
+cat "$out/summary.json"
+xdg-open "$out/figures/mirror.png"
+```
+
+![T12 四向镜像对照](assets/t12.png)
+
+上排对比世界系横向力，下排为轴向阻力。绿色实线为正偏移，橙色虚线为负偏移。检查 summary.json 中的 direction_passed。默认配置下应为 true。静态面板与动态实验分别求解，读数不宜直接互比。
+
+### 查找记录
+
+在 outputs/wrench 下选择一次运行。wrench_points.csv 记录接触点，wrench_sum.csv 每步一行，按 case 和 step 关联。w 表示世界系，t 表示任务系。S 取上端面中心，P 取销尖中心，间距 24 mm。CSV 使用 m、N、N·m。模型尚无实体腕部传感器。
+
+### 对照原碰撞容差
+
+```bash
+.venv/bin/python -m experiments.wrench --config configs/wrench_original_ccd.json
+```
+
+原容差 1e-6 下曾出现横向反力异常，查看 mirror.x.same_sign_steps。默认力觉实验使用 1e-12。运行完成只表示文件写出，方向判定另查摘要。

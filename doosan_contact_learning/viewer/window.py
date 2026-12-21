@@ -5,19 +5,21 @@ import time
 
 import mujoco as mj
 import numpy as np
-from PyQt5.QtCore import Qt, QTimer, QUrl
-from PyQt5.QtGui import QDesktopServices, QKeySequence
+from PyQt5.QtCore import Qt, QTimer
+from PyQt5.QtGui import QKeySequence
 from PyQt5.QtWidgets import (
     QCheckBox, QComboBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel,
     QMessageBox, QPushButton, QShortcut, QSlider, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from contact_sim.frames import measure_insertion
+from contact_sim.wrench import peg_loads
 from contact_sim.fixture import ChamferBore, StraightBore
-from experiments.records import OUTPUTS, ROOT
+from experiments.records import OUTPUTS
 from .charts import Charts, OffsetPad
 from .replay import Replay
 from .scene import Scene
+from .manual import Handbook
 
 
 STYLE = """
@@ -238,6 +240,8 @@ class Workbench(QWidget):
         note = label("调节滑块后按指定位置求解接触。箭头只表示各接触点对圆销的施力方向。静态穿入值不用于估计真实工件载荷。", "muted")
         note.setWordWrap(True)
         report.addWidget(note)
+        self.loads = label("", "muted")
+        report.addWidget(self.loads)
         base.addStretch()
 
     def _make_controls(self, layout):
@@ -334,6 +338,13 @@ class Workbench(QWidget):
         d.qpos[:] = x, y, self.probe_spec().center_z(depth)
         d.qacc_warmstart[:] = 0
         mj.mj_forward(m, d)
+        _, _, _, wrist, tip = peg_loads(m, d)
+        def components(v):
+            return "   ".join(f"{x:+.4f}" for x in v)
+        self.loads.setText("世界系 W    ·    X / Y / Z    ·    静态等效载荷\n"
+                           f"力  mN           {components(wrist.force*1e3)}\n"
+                           f"上端 μN·m    {components(wrist.moment*1e6)}\n"
+                           f"销尖 μN·m    {components(tip.moment*1e6)}")
         self.pad.set_offset(x*1000, y*1000, d.ncon > 0)
         overlap = max([0.] + [-c.dist for c in d.contact])
         self.probe_state.setText(f"接触点    {d.ncon}" if d.ncon else "无接触")
@@ -406,9 +417,12 @@ class Workbench(QWidget):
         self.scene.update()
 
     def open_manual(self):
-        manual = ROOT / "docs" / "operation_manual.pdf"
-        if not manual.is_file() or not QDesktopServices.openUrl(QUrl.fromLocalFile(str(manual))):
-            QMessageBox.information(self, "操作手册", f"请用编辑器打开 {manual.with_suffix('.md')}")
+        if not hasattr(self, "handbook"):
+            self.handbook = Handbook(self)
+        try:
+            self.handbook.show_mode(self.mode.currentText().split()[0])
+        except OSError as exc:
+            QMessageBox.warning(self, "无法读取操作手册", str(exc))
 
     def open_run(self):
         self.pause()

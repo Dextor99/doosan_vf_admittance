@@ -32,7 +32,7 @@ def free_model_xml(cfg):
 """
 
 
-def tracking_samples(model, cfg, *, contact_details=False):
+def tracking_samples(model, cfg, *, contact_details=False, observe_solve=None):
     """Yield the initial state, every physics step and the terminal state.
 
     The reference is continuous. Only the sampled position goes to the servo.
@@ -91,6 +91,9 @@ def tracking_samples(model, cfg, *, contact_details=False):
             row["geom_pairs"] = " ".join(f"{a}/{b}" for a,b in data.contact.geom)
             for axis, force in zip("xyz", data.qfrc_constraint):
                 row[f"constraint_{axis}_n"] = float(force)
+        if observe_solve is not None:
+            # qpos has advanced. Contact, geom pose and constraint data belong to t.
+            observe_solve(model, data, row)
         yield row
 
 

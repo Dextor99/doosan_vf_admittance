@@ -9,6 +9,7 @@ from PyQt5.QtGui import QColor, QImage, QPainter, QPen, QPolygonF, QPainterPath
 from PyQt5.QtWidgets import QWidget
 
 from contact_sim.frames import insertion_frame
+from contact_sim.wrench import peg_contacts
 from contact_sim.geometry import BORE_RADIUS, PLATE_HALF_THICKNESS_M
 
 
@@ -59,15 +60,8 @@ def draw_arrow(painter, a, b, color, label=""):
 
 
 def forces_on_peg(model, data):
-    """Force on the peg in W. MuJoCo reports the force on the second geom."""
-    peg = model.geom("peg").id
-    for i, contact in enumerate(data.contact):
-        if peg not in contact.geom:
-            continue
-        wrench = np.zeros(6)
-        mj.mj_contactForce(model, data, i, wrench)
-        force = contact.frame.reshape(3, 3).T @ wrench[:3]
-        yield contact.pos, -force if contact.geom[0] == peg else force
+    for p in peg_contacts(model, data):
+        yield p.position, p.load.force
 
 
 class Scene(QWidget):

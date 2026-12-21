@@ -1,6 +1,6 @@
 # Doosan 视觉力觉接触操作研究
 
-**[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 打开手册。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
+**[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 直达当前模式的操作说明，可复制启动命令。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
 
 当前从 Python 和 MuJoCo 的三维销孔仿真开始，先检验视觉几何和力觉历史在动作选择中各自的贡献。保留简单几何对中作为后续对照。只有需要接入现有硬件接口或实测性能要求时，再评估 C++。
 
@@ -266,3 +266,24 @@ out=$(.venv/bin/python -m experiments.chamfer_scan)
 验收范围是几何衔接与首次接触。力峰仍受分段影响，T13 需复查步长、接触点数量、峰值与冲量。约束力来自三平移轴模型，不能代替腕部六维载荷。实验没有运行主动纠偏策略。
 
 [截面与俯视图](outputs/chamfer_scan/20261221T082112_769676Z_8a02244bbbd4/figures/chamfer.png) · [力曲线](outputs/chamfer_scan/20261221T082112_769676Z_8a02244bbbd4/figures/forces.png) · [静态表](outputs/chamfer_scan/20261221T082112_769676Z_8a02244bbbd4/fixture_scan.csv) · [连续推进](outputs/chamfer_scan/20261221T082112_769676Z_8a02244bbbd4/approach.csv) · [摘要](outputs/chamfer_scan/20261221T082112_769676Z_8a02244bbbd4/summary.json) · [复跑](outputs/chamfer_scan/20261221T082122_188211Z_5528336cedae/manifest.json) · [测试](outputs/viewer/t09_tests.log)
+
+## T10–T12　逐点接触载荷与镜像验证
+
+[操作手册第 10 页](docs/operation_manual.pdf) · [力矩计算](contact_sim/wrench.py) · [实验入口](experiments/wrench.py) · [测试日志](outputs/viewer/t12_tests.log)
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_wrench.py -v
+out=$(.venv/bin/python -m experiments.wrench)
+cat "$out/summary.json"
+./run_viewer.sh --chamfer
+```
+
+**T10**　10 mm 正 X 力臂施加 2 N 正 Y 力，原点处 Mz = +0.02 N·m，移至作用点后归零。对称两点反向力构成纯力偶，合力为零，Mz = +0.04 N·m，与参考点无关。
+
+**T11**　仅取 peg 与 wall_* 的接触。用接触基矩阵的转置旋转力和局部力矩，按几何顺序统一为环境施于圆销。以圆销上端面中心 S 代替未标定腕部参考点，工具点 P 取下端面中心。两点均取本次求解对应的几何位姿。M_S = Σ[M_i + (p_i − S) × F_i]，M_P = M_S − (P − S) × ΣF_i。逐点直接对 P 求矩独立核对。三平移关节只用于核对力，不能验证旋转动力学。
+
+[逐点表](outputs/wrench/20261221T111907_001832Z_1f8da024db42/wrench_points.csv) 的 normal_01 是 geom0 指向 geom1 的接触法向，w_local_m 是世界轴表示的接触点自身力矩。默认 condim 为 3，接触点自身没有独立扭矩，等效力矩来自力臂。[逐步表](outputs/wrench/20261221T111907_001832Z_1f8da024db42/wrench_sum.csv) 对应 5 条轨迹共 11,005 个状态，包含无接触行。w 和 t 分别对应世界系和任务系，resistance_n = −t_fz_n。最大合力误差 5.73 × 10⁻¹⁷ N 以内，销尖换点误差 4.35 × 10⁻¹⁹ N·m 以内。
+
+**T12**　直孔同轴对照零接触。32 段倒角孔沿世界系 ±X、±Y 分别偏移 0.6 mm，四条轨迹均在 1.043 s 首触。每组 786 对共同接触样本，横向力反号、轴向阻力同向。[镜像叠图](outputs/wrench/20261221T111907_001832Z_1f8da024db42/figures/mirror.png) · [默认摘要](outputs/wrench/20261221T111907_001832Z_1f8da024db42/summary.json) · [复跑](outputs/wrench/20261221T111916_979801Z_269ab5baf4f7/manifest.json)
+
+[原碰撞容差对照](outputs/wrench/20261221T111911_918285Z_3fd03b7da2aa/summary.json) 使用 1e-6。第 1937 步两个 X 方向均短暂向外，第 2022 步仅 +X 向外，镜像对同号。合力仍与求解器约束力一致。仅将本次动态实验的 ccd_tolerance 收紧至 1e-12 后这些反转消失。T06–T09 及静态界面沿用原设置。该对照提示结果对碰撞容差敏感，T13 需继续比较步长、分段和冲量。方向检查以 direction_passed 为准。
