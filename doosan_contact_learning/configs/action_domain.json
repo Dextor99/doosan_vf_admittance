@@ -1,0 +1,12 @@
+{
+  "split_id": "peg_r2_v1",
+  "seed": 52062,
+  "counts": {"model_fit": 21, "residual_cal": 21, "validation": 14},
+  "diagnostic_per_mode": 21,
+  "clearance_m": 0.0005,
+  "advance_ratios": [0.2, 0.4],
+  "correction_ratio": 0.25,
+  "retreat_ratio": 0.2,
+  "t25_sha256": "9331666618b03af3fad0516dd57d3753b4282af2f790ede5055d9197cc63e37c",
+  "action_release": false
+}

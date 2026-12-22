@@ -1,0 +1,19 @@
+{
+  "version": "peg_gate_v1",
+  "matching_run": "20261222T074058_219456Z_6015a8ac95cb",
+  "matching_sha256": "be61c9f964cd4f798eb6e200709515cbec57d8c849a3afcc36ab62aa9c7c7e72",
+  "branch_sha256": "56546bd363a0196db32d65231aa10e98a0046f4e3871ebb65e9cfefd1bb57a7d",
+  "labels_sha256": "a847f5c87dd38c098ccbd59ababfff98292b1cc1b7df5773af8828345e7b520f",
+  "lookahead_sha256": "27a263e68ee656e84eae9c8740ecf0a58e140a13f038eb4df358b63e66dc17fe",
+  "minimum_gain": 0.02,
+  "max_empty_rate": 0.20,
+  "selection_trials": [0, 1, 2, 3],
+  "check_trials": [4],
+  "reserved_trials": [5, 6, 7, 8],
+  "seed": 93201,
+  "bootstrap_draws": 5000,
+  "extra_families": 0,
+  "heterogeneous_task": "surface",
+  "training": false,
+  "action_release": false
+}

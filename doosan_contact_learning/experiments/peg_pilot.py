@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
 
+from policy.load_model import classify
 from contact_sim.fixture import ChamferBore, PEG_HALF_LENGTH_M, PLATE_HALF_THICKNESS_M
 from contact_sim.frames import insertion_frame, validate_units
 from contact_sim.plant import bore_model_xml
@@ -100,23 +101,8 @@ def freeze(rec, plan):
     return groups
 
 
-def classify(view, cfg):
-    """Use only the delayed vision and filtered wrist values, never scheduled stage."""
-    z = view["vision"]["values"][-1]["tip_m"][2]
-    force = np.linalg.norm(np.mean([v["wrench"][:3] for v in view["wrist"]["values"]], axis=0))
-    band = cfg["depth_band_m"]
-    modes = []
-    if z <= band:
-        modes.append("approach")
-    if z >= -band and z <= .001+band and force >= cfg["contact_n"]:
-        modes.append("mouth")
-    if z >= .001-band:
-        modes.append("inside")
-    return modes, float(force)
-
-
-def build_run(cfg, r, folder):
-    fixture = ChamferBore(peg_radius_m=r["peg_radius_m"], bore_radius_m=r["bore_radius_m"],
+def build_run(cfg, r, folder, *, segments=32):
+    fixture = ChamferBore(segments=segments, peg_radius_m=r["peg_radius_m"], bore_radius_m=r["bore_radius_m"],
                           rotation_rad=r["clamp_rad"], axial_m=r["chamfer_m"], radial_m=r["chamfer_m"])
     motion = dict(cfg["motion"], initial_center_world_m=r["initial"],
                   target_center_world_m=r["target"], seed=r["seed"])

@@ -1,0 +1,10 @@
+{
+  "version": "peg_recheck_v1",
+  "source": "20261222T074750_267636Z_730d3b01e75e",
+  "source_hash": "f3b262747af308e5a9e978bdd044a8a67dae031ec84fb018d115a61438b77362",
+  "pairs": "20261222T065341_816633Z_27c29853a191",
+  "pairs_hash": "4c9ab6a23ad40c7e7e89856ecc483d31255889e32e7218f1bd3b92c86b7568a4",
+  "trials": [5, 6, 7, 8],
+  "training": false,
+  "action_release": false
+}

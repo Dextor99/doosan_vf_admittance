@@ -47,3 +47,18 @@ def geometry_half_width(model, mode, ms, half_width_m):
         raise ValueError("invalid box or model")
     return np.concatenate([abs(vector(model["modes"][mode][block]["horizons"][str(ms)]["C"],
                                       (3, 3))) @ width for block in BLOCKS])
+
+
+def classify(view, cfg):
+    """Use only the delayed vision and filtered wrist values, never scheduled stage."""
+    z = view["vision"]["values"][-1]["tip_m"][2]
+    force = np.linalg.norm(np.mean([v["wrench"][:3] for v in view["wrist"]["values"]], axis=0))
+    band = cfg["depth_band_m"]
+    modes = []
+    if z <= band:
+        modes.append("approach")
+    if z >= -band and z <= .001+band and force >= cfg["contact_n"]:
+        modes.append("mouth")
+    if z >= .001-band:
+        modes.append("inside")
+    return modes, float(force)

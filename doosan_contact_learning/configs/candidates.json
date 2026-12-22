@@ -1,0 +1,13 @@
+{
+  "version": "offline_candidates_v1",
+  "action_release": false,
+  "diagnostic_run": "20261222T064155_816791Z_bf8cba7b082e",
+  "diagnostic_manifest_sha256": "b65907f1d2d54d493b3c8cc071ecd113f2cd8d72545d40e673b6c61b56b19a6d",
+  "peg": {
+    "clearance_m": 0.0005, "advance_ratios": [0.2, 0.4],
+    "correction_ratio": 0.25, "retreat_ratio": 0.2,
+    "reference_box_m": [0.02, 0.02, 0.02]
+  },
+  "surface": {"slow_m": 0.0001, "regular_m": 0.0002, "adjust_m": 0.00005},
+  "placement": {"advance_m": 0.00008, "correct_m": 0.00004}
+}

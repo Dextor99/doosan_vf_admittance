@@ -2,13 +2,13 @@
 
 **[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 直达当前模式的操作说明，可复制启动命令。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
 
-## 当前路线 B · V5.0
+## 当前路线 B · v5.1
 
-[执行方案原文](docs/implementation_plan_route_b.md) · [执行调整及 T21 交接](docs/route_b_execution.md) · [任务表](docs/tasks.csv) · [T32 评审模板](docs/decision_t32.md) · [操作手册第 20 页](docs/operation_manual.pdf#page=20)
+[执行方案原文](docs/implementation_plan_route_b.md) · [执行调整及 T21 交接](docs/route_b_execution.md) · [任务表](docs/tasks.csv) · [T32 评审记录](docs/decision_t32.md) · [操作手册第 20 页](docs/operation_manual.pdf#page=20)
 
 2026-12-22 起采用路线 B。研究圆销插入、曲面恒力跟踪和异形件受约束就位，重点检验同一允许集内腕力历史能否改善动作选择，以及同一组排序器权重能否服务三项任务。训练、跨任务泛化和实机效果均待验证。V4 的 Markdown、PDF、DOCX 供早期实验查阅。
 
-原编号完成 25/53，新增子项完成 5/15。[T21 三任务数据契约](docs/data_contract.md)和 [T21a 七个接口](docs/task_interfaces.md)已通过小样例校验。[T21b 局部动作与坐标](docs/local_actions.md)已完成。[T22 插销先导采集](docs/peg_pilot.md)已完成。[T23 载荷辨识](docs/load_model.md)已完成，孔内误差高于保持基线。[T23a 物理尺度审查](docs/scale_audit.md)已完成。[T22a 双标签采集](docs/peg_dual.md)已完成。[T23b 扩展辨识](docs/identify_dual.md)已完成，[T24 独立家族残差校准](docs/calibration.md)已完成，存在欠覆盖与漏峰。[T25 载荷包络与容限下界](docs/envelope.md)已完成，动作放行保持关闭。下一项 T25a 检验解析界与适用条件。T32 评审决定是否投入训练。项目根目录运行 `.venv/bin/python docs/check_route.py` 可只读检查任务表。下方保留既有操作与历史结果。
+原编号完成 32/53，新增子项完成 16/22。[T21 三任务数据契约](docs/data_contract.md)和 [T21a 七个接口](docs/task_interfaces.md)已通过小样例校验。[T21b 局部动作与坐标](docs/local_actions.md)已完成。[T22 插销先导采集](docs/peg_pilot.md)已完成。[T23 载荷辨识](docs/load_model.md)已完成，孔内误差高于保持基线。[T23a 物理尺度审查](docs/scale_audit.md)已完成。[T22a 双标签采集](docs/peg_dual.md)已完成。[T23b 扩展辨识](docs/identify_dual.md)已完成，[T24 独立家族残差校准](docs/calibration.md)已完成，存在欠覆盖与漏峰。[T25 载荷包络与容限下界](docs/envelope.md)已完成，动作放行保持关闭。已采纳 [v5.1 评审](docs/route_b_v5_1_review.md)，[T25a 复盘](docs/reviews/20261222_R1_v1.md)完成。[T25c 动作适用域](docs/action_domain.md)已完成。[T24a 峰值校准](docs/peak_audit.md)已完成，孔内仍有欠覆盖。[T24b 误差分解](docs/error_budget.md)完成。[T25b 与 R2 复盘](docs/reviews/20261222_R2_v1.md)完成。[T26 离线候选筛选](docs/candidates.md)完成。[T27 基线对照](docs/baselines.md)完成。[T28 常规法、前瞻与外部方法方案](docs/baseline_card.md)完成。[T29 同状态分支](docs/branch.md)完成。[T30 收益与事件标签](docs/labels.md)完成。[T30a 三任务独立终点](docs/endpoints.md)和 [R3 复盘](docs/reviews/20261222_R3_v1.md)完成。[T31 动作前匹配](docs/matching.md)完成。[T32 筛选混淆与学习空间初评](docs/reviews/20261222_T32_v1.md)完成，复算见[手册第 43 页](docs/operation_manual.pdf#page=43)。[T32a 独立复核](docs/reviews/20261222_T32a_v1.md)完成，见[手册第 44 页](docs/operation_manual.pdf#page=44)。[T32c 曲面最小环境](docs/surface.md)和 [R5 曲面复盘](docs/reviews/20261222_T32c_v1.md)完成，见[手册第 45 页](docs/operation_manual.pdf#page=45)。[R4 曲面独立诊断](docs/reviews/20261222_R4_surface_v1.md)完成，见[手册第 46 页](docs/operation_manual.pdf#page=46)。[T32e 实机可测性核对](docs/reviews/20261222_T32e_v1.md)完成，见[手册第 47 页](docs/operation_manual.pdf#page=47)。[T32b 固定小倾角与力矩增量诊断](docs/reviews/20261222_T32b_v1.md)完成，见[手册第 48 页](docs/operation_manual.pdf#page=48)。[T32d 受约束就位](docs/reviews/20261222_T32d_v1.md)完成，见[手册第 49 页](docs/operation_manual.pdf#page=49)。T32 子项全部完成。排序训练暂停，接续前移的 T43 历史日志核查。项目根目录运行 `.venv/bin/python docs/check_route.py` 可只读检查任务表。下方保留既有操作与历史结果。
 
 ## 启动三维仿真界面
 
@@ -526,3 +526,67 @@ data=$(.venv/bin/python -m experiments.calibration_data)
 ## T25　误差盒、方向锥与容限下界
 
 在项目根目录运行 `.venv/bin/python -m experiments.envelope`。按[手册第 30 页](docs/operation_manual.pdf#page=30)复现并定位首个超限时点。[离线报告](docs/envelope.md)列出六项约束和证据范围。[候选表](outputs/envelope/20261222T025818_220527Z_7e9d34d3ccac/candidates.csv)与[逐时点包络](outputs/envelope/20261222T025818_220527Z_7e9d34d3ccac/bounds.csv)覆盖 105 个已有家族。示例限值下孔内 183/245 个候选通过倍率 1 的数学检查，全部动作仍禁止放行。
+
+## T25a　解析包络与适用条件复核
+
+运行 `.venv/bin/python -m experiments.envelope_check`，按[手册第 31 页](docs/operation_manual.pdf#page=31)检查三张表和[摘要](outputs/envelope_check/20261222T062330_544827Z_b5c7c9b6500a/summary.json)。V3 无量纲回归通过，采样没有发现超容差越界。四个假设外反例和 071 漏峰案例均保留，动作放行关闭。
+
+## T25c　插销组合动作适用域
+
+运行 `.venv/bin/python -m experiments.action_domain --plan-only` 预检，按[手册第 32 页](docs/operation_manual.pdf#page=32)运行新验证分支。[逐动作表](outputs/action_domain/20261222T063738_424316Z_9d2cce75d83d/action_domain.csv)列出历史支持、域外原因与配对误差。仅两项匹配原单轴动作，全部保持离线诊断。
+
+## T24a　分段均值与物理步峰值校准
+
+按[手册第 33 页](docs/operation_manual.pdf#page=33)复核已有归档或完整复跑。[采样协议](docs/peak_protocol.md)及[独立诊断](docs/peak_audit.md)分开列出六项单侧覆盖、联合覆盖与筛选代价。孔内全菜单联合覆盖提高至 13/21，示例限值下误拒增至 86/307。动作放行保持关闭。
+
+## T24b　几何误差与残差分解
+
+在项目根目录运行 `.venv/bin/python -m experiments.error_budget`，按[手册第 34 页](docs/operation_manual.pdf#page=34)查看[五项对照](outputs/error_budget/20261222T064852_893406Z_62cce32ff1b3/error_budget.csv)。孔内条件残差方案增加 20 次误拒，动作放行保持关闭。
+
+## T25b · 同状态动作差校准
+
+[手册第 35 页](docs/operation_manual.pdf#page=35) · [R2 复盘及校准图](docs/reviews/20261222_R2_v1.md) · [分模式结果](outputs/pair_resolution/20261222T065341_816633Z_27c29853a191/by_mode.csv)
+
+运行 `.venv/bin/python -m experiments.pair_resolution` 复算 42 个家族的 2310 对弯矩峰值差。配对界孔口判定 230 对，孔内判定 88 对、错序 2 对。原域内 42 对全部未判。[T32a 复测](docs/reviews/20261222_T32a_v1.md)记录 757/9240 次弯矩反转，动作放行保持关闭。
+
+## T26 · 三任务候选生成与离线筛选
+
+[手册第 36 页](docs/operation_manual.pdf#page=36) · [筛选报告](docs/candidates.md) · [逐项拒绝明细](outputs/candidates/20261222T070250_501919Z_c877691e695f/candidates.csv)
+
+运行 `.venv/bin/python -m experiments.candidates`。插销 42 个状态中 34 个保留推进与回退，8 个空集。曲面与就位缺少模型，均退出。仅生成离线记录，动作放行关闭。
+
+## T27 · B1、B2 与几何基线 G
+
+[手册第 37 页](docs/operation_manual.pdf#page=37) · [实验报告](docs/baselines.md) · [逐状态对照](outputs/baselines/20261222T070915_443252Z_010a43463083/states.csv)
+
+运行 `.venv/bin/python -m experiments.baselines`。冻结 analytic_v1 评分。B2 比 B1 多 8 个孔内空集，B2 与 G 在其余 34 个状态同序。仅作离线机制对照。
+
+## T28 · 常规法与短时前瞻
+
+[手册第 38 页](docs/operation_manual.pdf#page=38) · [方法卡与外部对照](docs/baseline_card.md) · [运行摘要](outputs/lookahead/20261222T071455_103965Z_2e65d44bad61/summary.json)
+
+运行 `.venv/bin/python -m experiments.lookahead`。两段前瞻在 34 个双项状态与 B2 同选，另 8 个空集。B0 单独记录参考增量。仅做离线预测，动作放行关闭。
+
+## T29 · 同状态仿真分支与 B2 续行
+
+[手册第 39 页](docs/operation_manual.pdf#page=39) · [实验报告](docs/branch.md) · [逐分支差值](outputs/branch/20261222T072050_408189Z_5cc1c95a128a/branches.csv)
+
+运行 `.venv/bin/python -m experiments.branch --pilot` 试跑。全量 42 个家族、340 条分支，复测出现一次第三段弯矩超限。仅仿真，禁止放行。
+
+## T30 · 插销进度、收益和事件标签
+
+[手册第 40 页](docs/operation_manual.pdf#page=40) · [计分协议与结果](docs/labels.md) · [逐分支标签](outputs/labels/20261222T072734_473542Z_aa2ede3745a8/labels.csv)
+
+运行 `.venv/bin/python -m experiments.labels`。340 条诊断标签中，首动作回退相对 B2 的收益均为负。共同扰动与复测分列，未进行训练或实际放行。
+
+## T30a · 三任务有效进度与独立终点
+
+[手册第 41 页](docs/operation_manual.pdf#page=41) · [评分契约](docs/endpoints.md) · [R3 复盘](docs/reviews/20261222_R3_v1.md)
+
+运行 `.venv/bin/python -m experiments.endpoints`。340 条插销分支的进度与完成位复核一致。10 条新增异常标记来自同一分叉前家族。曲面和就位目前只验证构造样例。
+
+## T31 · 三类动作前信息匹配
+
+[手册第 42 页](docs/operation_manual.pdf#page=42) · [匹配报告](docs/matching.md) · [成功配对](outputs/matching/20261222T074058_219456Z_6015a8ac95cb/matched_pairs.csv) · [未匹配原因](outputs/matching/20261222T074058_219456Z_6015a8ac95cb/unmatched.csv)
+
+运行 `.venv/bin/python -m experiments.matching`。先冻结开发容差，再采集 60 个诊断快照。通过 12/30 对，历史仅 1 对，不能据此判断学习价值。

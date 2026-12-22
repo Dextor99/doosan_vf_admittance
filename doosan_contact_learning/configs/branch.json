@@ -1,0 +1,20 @@
+{
+  "version": "peg_branch_v1",
+  "action_release": false,
+  "training": false,
+  "analytic_sha256": "8df5ad9d35cb1b0be63c2f8b22584d4ea9050d61fd9f1b36638bf21521a75e6a",
+  "policy_sha256": {
+    "baselines": "592c49c56610a20814b1fbe2376f356ab77b8e41c15e5338c4c8dfce11630f65",
+    "candidates": "88ab7b7ce7dcf09a79a350368d8e6d1ce421f574ace00c036fe66993ae004760",
+    "load_model": "f40debaf80f6228ee47d2831e4ee54eb4d53b0c6e4b282a2fea7b12ca5e57aae",
+    "envelope": "8190743ec134bd997a143f24bd19ffe415df5626c86051b33e3e09d412c6ab40"
+  },
+  "pilot_episode": "peg_r2_v1_133",
+  "seed": 29001,
+  "common": [0, 1, 2, 3],
+  "recheck": [4],
+  "lateral_force_n": 0.004,
+  "segment_ms": 100,
+  "max_segments": 4,
+  "fit_tolerance_m": 0.000055
+}

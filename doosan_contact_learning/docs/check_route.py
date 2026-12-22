@@ -6,7 +6,7 @@ import re
 
 DOCS = Path(__file__).resolve().parent
 MAIN = {f"T{i:02d}" for i in range(1, 54)}
-EXTRA = set("T21a T21b T23a T22a T23b T25a T30a T32a T32b T32c T32d T38a T38b T50a T50b".split())
+EXTRA = set("T21a T21b T23a T22a T23b T25a T24a T24b T25b T25c T26a T32e T38c T30a T32a T32b T32c T32d T38a T38b T50a T50b".split())
 
 
 def check(rows):
@@ -26,7 +26,10 @@ def check(rows):
             raise ValueError(f"{key} 缺日期或证据")
     tuple(TopologicalSorter(graph).static_order())
     for key, required in {"T22": "T21 T21a T21b", "T23a": "T23", "T22a": "T22 T23a",
-                          "T23b": "T23 T22a", "T24": "T23 T23a T23b", "T33": "T32a", "T38a": "T32c T32d",
+                          "T23b": "T23 T22a", "T24": "T23 T23a T23b", "T25a": "T25", "T24a": "T25a T25c",
+                          "T24b": "T25a T24a", "T25c": "T25a", "T25b": "T24a T24b T25c",
+                          "T26": "T24a T24b T25b T25c", "T26a": "T25b", "T32a": "T25b",
+                          "T32e": "T32a", "T33": "T32a T32e", "T38c": "T28", "T38b": "T38c", "T38a": "T32c T32d",
                           "T39": "T28 T30", "T41": "T40", "T42": "T41", "T46": "T45",
                           "T47": "T42 T46", "T48": "T47", "T49": "T48", "T50": "T48",
                           "T50a": "T48"}.items():

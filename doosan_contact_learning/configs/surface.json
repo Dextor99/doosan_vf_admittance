@@ -1,0 +1,13 @@
+{
+  "version": "surface_development_v1",
+  "training": false, "action_release": false, "diagnostic": false,
+  "endpoints_sha256": "6e31ac156b15c2f979ba5050bb7e13a0dee967927bdac3201a871a10709d3a77",
+  "dt_s": 0.00025, "seed": 320300, "families_per_role": 12,
+  "tool_radius_m": 0.002, "wrist_offset_m": 0.012,
+  "max_normal_n": 0.48, "max_moment_nm": 0.0005,
+  "sensors": {
+    "vision":{"period_s":0.004,"max_age_s":0.009,"delay_s":0.004},
+    "pose":{"period_s":0.001,"max_age_s":0.003,"delay_s":0.001},
+    "wrist":{"period_s":0.002,"max_age_s":0.005,"delay_s":0.002,"history":8}
+  }
+}

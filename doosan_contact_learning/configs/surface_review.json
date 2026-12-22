@@ -1,0 +1,7 @@
+{
+  "version":"surface_review_v1",
+  "source":"20261222T113834_930127Z_c9be8676404c",
+  "source_hash":"f044a8e82b781dc533ffecf333c6352cbc64435fc0995fa9b4490c11efebe6b3",
+  "training":false, "action_release":false, "diagnostic":false,
+  "target":0.9, "cost_weight":0.02, "failure_weight":2.0
+}
