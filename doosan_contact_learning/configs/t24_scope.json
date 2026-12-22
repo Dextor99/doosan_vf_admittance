@@ -1,0 +1,18 @@
+{
+  "scope": "peg_v2_offline_diagnostic_only",
+  "identification_run": "20261222T023623_797327Z_f33c400c5b8d",
+  "frozen_sha256": "9f2f6e347ca1595723f04a885515b34110cbdf0581f62a1cba724398b5095340",
+  "primary": "base_250_mean.json",
+  "controls": ["base_250_point.json", "base_500_mean.json", "base_500_point.json"],
+  "calibration_role": "residual_cal",
+  "unit": "group_id",
+  "modes": ["mouth", "inside"],
+  "negative_control": "approach",
+  "horizons_ms": [20, 40, 60, 80, 100],
+  "actions": ["zero", "+x", "-x", "+y", "-y", "+z", "-z"],
+  "step_m": 0.0001,
+  "peak_audit_required": true,
+  "validation_reused_for_scope": true,
+  "independent_diagnostic_groups_available": false,
+  "action_release": false
+}

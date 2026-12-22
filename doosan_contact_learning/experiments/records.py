@@ -78,14 +78,16 @@ def record_run(stage: str, config_path: Path):
         (out / "figures").mkdir()
         (out / "notes.md").write_text(f"# {stage} · {run_id}\n", encoding="utf-8")
         sources = [ROOT / "requirements.txt"]
-        for package in ("contact_sim", "experiments"):
+        for package in ("contact_sim", "experiments", "policy", "tasks"):
             sources.extend(sorted((ROOT / package).rglob("*.py")))
+        sources.extend(sorted((ROOT / "configs").glob("split*.json")))
         manifest["source_sha256"] = {str(p.relative_to(ROOT)): _sha256(p) for p in sources}
         manifest["dependencies"] = {
             name: version(name) for name in ("mujoco", "numpy", "matplotlib")
         }
 
         raw = config_path.read_bytes()
+        manifest["config_sha256"] = hashlib.sha256(raw).hexdigest()
         (out / "config.json").write_bytes(raw)
         params = json.loads(raw, object_pairs_hook=_unique_keys)
         if not isinstance(params, dict):

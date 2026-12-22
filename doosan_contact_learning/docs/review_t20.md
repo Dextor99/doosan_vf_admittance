@@ -1,5 +1,7 @@
 # T20 审查复核与后续实验判据
 
+> 2026-12-22 更新　本页保留历史记录。从 T21 起按[路线 B · V5.0](implementation_plan_route_b.md)执行，参见[最新交接与适用范围](route_b_execution.md)。
+
 2026-12-21 · Linux。依据 [审查意见](gpt意见.txt) 和[原实施方案](implementation_plan.md)第 5、10、17、21 节。审查副本截至 T16，本地已有 T17～T19。复现命令见[手册第 18、19 页](operation_manual.pdf#page=18)。这里只读历史数据，未连接设备。
 
 ## 分支可以复现到什么程度

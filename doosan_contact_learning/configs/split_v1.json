@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "split_id": "route_b_debug_v1",
+  "seed": 37,
+  "isolation": {"parent_id":"global","part_id":"global","fixture_family":"task","initial_family":"task"},
+  "test_ood": [],
+  "test_id": [],
+  "leave_task_out": null,
+  "previous_run": null,
+  "roles": ["model_fit","residual_cal","policy_train","validation"],
+  "episodes": [
+    {
+      "episode_id":"peg_debug_01","task_id":"peg","source_kind":"sensors",
+      "source_run_id":"20261221T120423_693619Z_c8bb96ec264d","decision_step":2120,
+      "parent_id":"sensors/20261221T120423_693619Z_c8bb96ec264d",
+      "part_id":"sim/peg_r5_l24_v1","fixture_family":"chamfer_1x1_bore5.5",
+      "initial_family":"x_pos_0.6mm","locked_role":"debug"
+    },
+    {
+      "episode_id":"surface_example","task_id":"surface","source_kind":"synthetic_fixture",
+      "parent_id":"example/surface/1","part_id":"example/round_tool","fixture_family":"plane_example",
+      "initial_family":"surface_start","decision_step":100,
+      "fixture":{"point":[0.001,0,0],"center":[0.001,0,0.002],"reference":[0.001,0,0.0021],
+                 "wrench":[0.01,0,-0.25,0,0,0]}
+    },
+    {
+      "episode_id":"placement_example","task_id":"placement","source_kind":"synthetic_fixture",
+      "parent_id":"example/placement/1","part_id":"example/d_part","fixture_family":"d_slot_example",
+      "initial_family":"slot_start","decision_step":100,
+      "fixture":{"point":[0.0001,-0.0002,0.001],"center":[0.0001,-0.0002,0.006],
+                 "reference":[0,0,0.006],"wrench":[0,0.03,-0.12,0.0001,0,0]}
+    }
+  ]
+}

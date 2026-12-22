@@ -1,5 +1,7 @@
 # 视觉力觉接触操作研究实施方案
 
+> 2026-12-22 更新　本页保留历史记录。从 T21 起按[路线 B · V5.0](implementation_plan_route_b.md)执行，参见[最新交接与适用范围](route_b_execution.md)。
+
 Doosan M0609　｜　圆销插入与沿面恒力跟踪
 
 V4　·　Python / MuJoCo　·　Ubuntu 20.04　·　2026 年 12 月 21 日

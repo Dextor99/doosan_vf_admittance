@@ -1,0 +1,15 @@
+{
+  "source": "20261222T015748_978028Z_fd5f5c00837b",
+  "source_sha256": "cb525dcef03598f84eccda1ac9585852aec459e62eb0cb3d8e4633cca4b0715b",
+  "model": "20261222T020544_893240Z_de02716932aa",
+  "model_sha256": "d0f691f9e41a7ce3ffca2b0205b1534516ffd01652d0ebf4f1062bacc3aa128d",
+  "history": "20261221T124735_291390Z_07f0eb033810",
+  "seed": 23041,
+  "profiles": {"base":[0.1,160], "scaled":[1,1600], "stiff":[1,10000], "heavy":[5,10000]},
+  "damping_ratio": 1.0,
+  "time_steps_s": [0.0005,0.00025],
+  "steps_mm": [0.05,0.1,0.5],
+  "noise_n": [0.001,0.005,0.02,0.1],
+  "quantum_n": 0.01,
+  "repeats": 256
+}

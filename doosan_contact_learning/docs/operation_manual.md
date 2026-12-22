@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**适用范围**　Ubuntu 桌面 · Python + MuJoCo · 已更新至 T20 · 2026-12-21
+**适用范围**　Ubuntu 桌面 · Python + MuJoCo · T25 已完成 · 路线 B · 2026-12-22
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷，第 11 页查数值敏感性，第 12 页查固定导纳，第 13 页查闭环对照，第 14 页查快照恢复，第 15 页查动作分支，第 16 页查三路观测，第 17 页查时序验证，第 18 页查 T20，第 19 页查终深和历史测量。
+第 2 页查鼠标、快捷键和读数。第 3 至 6 页分别演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷，第 11 页查数值敏感性，第 12 页查固定导纳，第 13 页查闭环对照，第 14 页查快照恢复，第 15 页查动作分支，第 16 页查三路观测，第 17 页查时序验证，第 18 页查 T20，第 19 页查终深和历史测量，第 20 页查路线 B，第 21 页查分组与校验，第 22 页查三任务接口，第 23 页查坐标和动作，第 24 页查插销采集，第 25 页查载荷辨识，第 26 页查物理尺度，第 27 页查双标签，第 28 页查扩展辨识，第 29 页查残差校准，第 30 页查载荷包络与容限。
 
 ## 通用操作与读数
 
@@ -611,3 +611,368 @@ xdg-open "$out/figures/tracking.png"
 跟踪图左右分别对应 153058、154440。由上到下看距起点位移、位置误差、主机采样差与反馈更新间隔、控制输入力矩。阴影表示保持。第一份缺反馈序号与控制器目标。第二份更新间隔中位数约 100 ms。停止文件与末行分开读，空白字段表示缺失。
 
 缺少文件或摘要不符时，核对源目录及 manifest.json，勿改写原始记录。旧日志仅用于排查，停止根因和动态测量能力仍待核验。
+
+## 路线 B　从 T20 接续到 T21
+
+在项目根目录执行。工作台按 F1，从目录选择本页。路线 B 的原文与执行记录都保存在 docs 下。下列命令只读文件，不启动仿真、训练或设备连接。
+
+```bash
+.venv/bin/python docs/check_route.py
+less docs/route_b_execution.md
+less docs/implementation_plan_route_b.md
+```
+
+按 q 退出 less。首次采用路线 B 时应显示原编号已完成 20/53，字母子项已完成 0/12。检查器读取 docs/tasks.csv 和 V5 章节，结果只在终端显示。若报错，按编号查重复、缺项、前置循环或缺少的证据路径。
+
+### 研究方向与检查节点
+
+| 阶段 | 工作重点 | 继续条件 |
+| --- | --- | --- |
+| T21、T21a/b | 六表、分组、三任务接口 | 拟合与校准来源独立 |
+| T22～T30a | 辨识、校准、动作与计分 | 同一允许集并保留强对照 |
+| T31～T32b | 独立复测和姿态诊断 | 书面决定继续、补证或转向 |
+| T32c/d、T39 基础 | 曲面和异形件原型 | 重做时序、回放和物理检查 |
+| T33～T38b | 条件训练、共享与负迁移 | 三任务通过检查才联合训练 |
+| T39～T42 | 完整回合、先导和留出 | 冻结后才能开最终留出 |
+| T43～T53 | 现场条件、独立测量与统计 | 按工装核验，先导单列 |
+
+圆销看有效孔腔内插深、终深与保持。曲面看首次合格覆盖弧长，往返不重复计算。异形件看有序进入与稳定就位，释放后稳定性另验。三任务分别报告结果和最差任务。
+
+### 下一项的范围
+
+T21 已完成小样例验证，命令见第 21 页。第 22 页的 T21a 统一任务描述、观测、候选、筛选、排序、执行与评价的接口。T21b 核对局部坐标、动作尺度和自由度掩码。T22 用新清单分开拟合和校准。
+
+T32 评审模板见 docs/decision_t32.md。腕力历史增量与三任务共享权重是主问题。辅助监督可删减，严格留一任务只作探索。T43、T44 可并行做资料准备，历史初审仍有未核实项。
+
+## T21　三任务数据契约与分组检查
+
+在 Linux 项目根目录运行。工作台按 F1 从目录选择本页。先用默认小清单复核，再考虑增量登记。命令只读原始归档，每次在 outputs/split 下建立新目录。
+
+```bash
+out=$(.venv/bin/python -m experiments.split --config configs/split_v1.json)
+echo "$out"
+.venv/bin/python -m experiments.validate_data --run "$out"
+cat "$out/group_report.csv"
+cat "$out/conflicts.csv"
+```
+
+### 默认结果与追溯
+
+应看到 valid 为 true，三条样本、三个 debug 组，跨用途共享实体数为零。插销取自仿真，曲面和异形件是手写测试样例。开发组为零，peg_fit_cal_available 为 false，仅适用于原始排错清单。快照、候选、分支和策略决策表只有表头。
+
+| 文件 | 查看内容 |
+| --- | --- |
+| split.json | 用途、组号、实体、输入摘要和冻结时刻 |
+| group_report.csv | 每任务各用途组数及回合数，missing 表示待补 |
+| episodes.csv | 来源、父轨迹、工装与原始行号 |
+| samples.csv | 帧序号和时间、值、策略可见字段 |
+| sources.json | 原档摘要、时效与历史长度 |
+| validation.json | 校验结果、隔离清单、缺失用途 |
+
+插销第 2120 步对应源观测文件第 54 行。视觉 25 号，腕力 521 至 528 号，位姿 264 号。最新帧龄为 60、4、4 ms，腕力历史跨度 14 ms。详细字段见 docs/data_contract.md。
+
+### 反例与故障排查
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_split.py -v
+.venv/bin/python -m unittest discover -s tests -p test_data_contract.py -v
+```
+
+输入摘要不符时核对原运行目录，不能用手写值补齐。用途冲突时查看终端打印的失败目录，在 conflicts.csv 沿 chain 查共享实体。缺关键编号会隔离关联组。修正清单副本后重新运行，保留原记录。追加时在副本填 previous_run 为上次成功目录，保留全部原行。
+
+## T21a　三任务决策接口
+
+从项目根目录运行。工作台按 F1，从目录选择本页。演示使用第 21 页的插销仿真片段及两条手写样例。全程离线，只输出参考值，不启动控制器或连接设备。
+
+```bash
+out=$(.venv/bin/python -m experiments.task_interfaces)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/offline_fixtures.json"
+.venv/bin/python -m unittest discover -s tests -p test_task_interfaces.py -v
+```
+
+### 如何读结果
+
+每次在 outputs/task_interfaces 下创建独立目录。先看 summary.json。默认三条均为 invalid_model，执行次数为零。另用测试替身检查正例，8 个候选中 6 个通过示例步长筛选，三条均选择 advance。替身只检查接口，不能用于放行动作。
+
+| 接口 | 在 examples.json 或独立评价文件中核对 |
+| --- | --- |
+| describe | task 中的局部目标、推进轴、接触带、尺度和掩码 |
+| observe | observation 中的估计、腕力历史、反馈与帧龄 |
+| propose | checks 中各 action 的编号和六维增量 |
+| screen | allowed、margin_m 和 reason。默认退出见 default_exit |
+| rank | scores 仅含允许项。特征顺序见顶层 features |
+| execute | execution 含四步参考序列及 dry_run 状态 |
+| evaluate | offline_fixtures.json 中的独立手写轨迹及结果 |
+
+### 排查方法
+
+- 观测过期时检查三路到达时间。坐标或参考点不符时核对第 21 页源记录。禁止直接改名绕过检查。
+- step_limit 表示示例步长超限。not_allowed 表示选中编号未通过筛选。两者都不能用排序分数覆盖。
+- 人工评价样例中，达标与过载同时发生时 completed 必须为 false。不可用这两条轨迹给三条观测补标签。
+
+接口白名单及适用范围见 docs/task_interfaces.md。第 23 页的 T21b 核验坐标、换点、动作尺度和掩码。新开发数据见第 24 页。
+
+## T21b　局部动作、坐标与换点
+
+从 Linux 项目根目录执行。工作台按 F1 后在目录选本页。程序读取第 22 页三条排错样例，检查全部候选，包含被拒项。曲面和槽位使用示例世界坐标，无实际动作。
+
+```bash
+out=$(.venv/bin/python -m experiments.local_actions)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/probes.json"
+.venv/bin/python -m unittest discover -s tests -p test_local_actions.py -v
+```
+
+### 读取结果
+
+输出位于 outputs/local_actions 的新目录。summary.json 应有三类任务、八个候选、四个预期拒绝。平移还原误差 max_error_m 应不超过 1e-12 m。
+
+| 文件与字段 | 核查方法 |
+| --- | --- |
+| actions.json 的 axes_world | 三列分别为局部 X、Y、Z 轴在世界中的方向 |
+| description | 查 scale_m、scale_rad、dof_mask 和腕力参考点 |
+| actions | delta 是局部增量，normalized 是无量纲值，world 是世界增量 |
+| recovered、inverse | 分别从尺度和世界增量还原，与 delta 逐维比较 |
+| probes.json 的 local_moments_nm | 世界 +X 力臂 10 mm，沿 Y 施加 ±2 N，插销局部 Z 力矩应为 ∓0.02 N·m |
+| half_turn_rad | 半圈偏差，D 形件为 π，二重对称示例为零 |
+
+### 异常时先检查
+
+- normal_flip、zero_tangent 和 jump 分别检查法向符号、路径切向及相邻帧转角。示例跳变阈值为 30°。禁止用上一帧强行覆盖异常。
+- rotation 表示 V1 屏蔽的转动非零。三平移掩码为 111000，转动只做数学测试。力矩换点前先统一坐标，再确认旧点减新点的顺序。
+- 反例只在预期拒绝时通过。若运行失败，查看失败目录的 error.txt。字段表见 docs/local_actions.md。
+
+第 24 页另行核查独立拟合和校准来源。上述样例全部用于排错。
+
+## T22　插销轨迹采集与覆盖检查
+
+Linux 项目根目录执行，工作台按 F1 选择本页。第一段只检查来源，第二段运行 MuJoCo 三平移仿真。每次在 outputs/peg_pilot 下生成新目录。无需连接设备。
+
+```bash
+plan=$(.venv/bin/python -m experiments.peg_pilot --plan-only)
+cat "$plan/validation.json"
+.venv/bin/python -m unittest discover -s tests -p test_peg_pilot.py -v
+```
+
+默认预检应为 102 组，valid 为 true。正式采集入口也会先冻结用途，发生冲突时停止。整轮约占 38 MB。
+
+```bash
+out=$(.venv/bin/python -m experiments.peg_pilot)
+echo "$out"
+cmp "$plan/plan.json" "$out/plan.json"
+cat "$out/summary.json"
+head -n 2 "$out/trajectory_manifest.csv"
+grep missing "$out/coverage.csv" | head
+```
+
+### 查看结果
+
+| 文件 | 核查方法 |
+| --- | --- |
+| split.json、group_report.csv | 拟合 60、校准 21、验证 21。重复运行不可重复计数 |
+| trajectory_manifest.csv | 每条一行。planned_stage 是设计阶段，modes 来自到达观测 |
+| coverage.csv | 按模式、用途和因素列独立组数。missing 包括未覆盖和不适用项 |
+| horizons.csv、peaks.csv | 五个时点共 510 行。另查每条轨迹逐步峰值及步号 |
+| 回合子目录 | visible.json 供在线输入，trace.npy 与原始消息供离线审计 |
+
+本版 102 条有效。一条同时属于接近和孔口，不能把模式数相加。22 条沿卸载方向，21 条终步合力下降。无模型拟合或正式测试。
+
+### 遇到异常
+
+预检失败查 conflicts.csv。初态穿透或观测无效时查 status.json，不补写标签。更改配置后重新核对分组和覆盖。详见 docs/peg_pilot.md。
+
+## T23　分模式载荷辨识
+
+在 Linux 项目根目录执行。工作台按 F1 选择本页。默认读取 configs/load_model.json 固定的 T22 归档，不必重新采集。全程离线，无设备动作。
+
+```bash
+out=$(.venv/bin/python -m experiments.identify)
+echo "$out"
+cat "$out/rank_report.csv"
+cat "$out/summary.json"
+.venv/bin/python -m unittest discover -s tests -p test_load_model.py -v
+```
+
+### 查看结果
+
+在 outputs/identify 对应目录查表。拟合 60 个家族，冻结模型后验证 21 个家族。五个时点共 105 条验证记录。六个设计矩阵均为 13 列满秩，条件数约 7.9～71.0。
+
+| 文件 | 查看内容 |
+| --- | --- |
+| model.json | 版本、拟合组、标准化参数、分模式和时点的系数 |
+| rank_report.csv | 力与力矩各自的有效秩、条件数和动作计数 |
+| metrics.csv | 各时点模型与沿用腕力均值的误差、各轴动作预测差 |
+| directions.csv | 各方向的误差。每个方向仅一个验证家族 |
+| residuals.csv | 六通道真值、名义预测与残差，单位 N 和 N·m |
+| figures 目录 | force.png、moment.png 分别用 mN 和 µN·m 绘图 |
+
+### 判断与排查
+
+- summary.json 中 rmse 越小越好。hold_rmse 为基线。孔口模型优于基线，孔内两项都较差。接近验证样例的真实载荷均为零。
+- steps_above_rmse 按三轴、五时点统计 0.1 mm 动作相对零动作的预测差超过误差的次数。该数值不能证明动作可安全执行。
+- 摘要不符时先核对输入归档。秩不足时查重复组和缺失方向。过期或不完整历史须先复核第 17 页时序检查。
+
+本版 calibrated 为 false。此版暂停校准，后续见第 26 至 29 页。适用域和失效案例见 docs/load_model.md。
+
+## T23a　物理尺度与动作可分辨性
+
+从 Linux 项目根目录执行，工作台按 F1 选择本页。只做离线诊断，读取 T22 拟合来源、T23 冻结参数及可用的历史记录。四组仿真参数均不得直接用于设备。
+
+```bash
+a=$(.venv/bin/python -m experiments.scale_audit)
+b=$(.venv/bin/python -m experiments.scale_audit --reverse)
+c=$(.venv/bin/python -m experiments.scale_check "$a" "$b")
+echo "$a" "$b" "$c"
+cat "$a/summary.json"
+cat "$c/grid_rms.csv"
+.venv/bin/python -m unittest discover -s tests -p test_scale_audit.py -v
+```
+
+### 读数和文件
+
+前两次在 outputs/scale_audit 下分别生成正序、反序结果。每次 12 个父轨迹、96 个快照、1824 个分支。第三次在 outputs/scale_check 下核对两次归档，并用 0.125 ms 复查。全部重跑需数分钟。
+
+| 文件 | 重点 |
+| --- | --- |
+| scales.csv、paired.csv | 分组中位数与配对明细，实际位移相对同初态零动作 |
+| prediction.csv | 原参数下的动作载荷差与 T23 预测差的误差 |
+| hardware_log_audit.csv | 旧停止日志。legacy 缺失时只报告仿真 |
+| grid_rms.csv、refined.csv | 对照 0.5、0.25 ms 和选定案例的更细步长 |
+| windows.csv | 原参数下五个时点的单点与前 20 ms 均值比较 |
+| ordering.csv | 加噪后动作与零动作的合力大小关系保留率 |
+
+### 异常与限制
+
+位置指令 0.1 mm 时，原参数孔内终点力差的步长敏感性超过动作效应。查 end_diff_n 和 end_effect_n，再看 mean_diff_n。均值不能替代逐步峰值。
+
+若出现摘要不符或分支顺序影响结果，保留失败目录并核查源版本。静态读数档差不能推定实机带宽或动态分辨率。此阶段暂停校准，后续见第 29 页。完整结论见 docs/scale_audit.md。
+
+## T22a　插销扩展采集与双标签
+
+从 Linux 项目根目录运行，工作台按 F1 选择本页。仅用 MuJoCo 离线运行。第一段预检及复核现有归档，第二段重新采集，约需数分钟和 700 MB 空间。
+
+```bash
+plan=$(.venv/bin/python -m experiments.peg_dual --plan-only)
+cat "$plan/validation.json"
+src=outputs/peg_dual/20261222T022728_358746Z_160ee1353a85
+check=$(.venv/bin/python -m experiments.dual_check "$src")
+cat "$check/summary.json"
+.venv/bin/python -m unittest discover -s tests -p test_peg_dual.py -v
+```
+
+```bash
+out=$(.venv/bin/python -m experiments.peg_dual)
+echo "$out"
+cmp "$plan/plan.json" "$out/plan.json"
+cat "$out/summary.json"
+```
+
+复查新采集时，将第一段 src 改为新目录。采集中断可在 peg_dual 命令后加 --resume 和中断目录，写入新目录。预检发现与旧版实体或种子重叠时查 overlap.csv，用途冲突查 conflicts.csv。
+
+### 查看结果
+
+189 个独立家族分为 84 个拟合、63 个校准、42 个验证。每个家族在四套动力学和两个步长下复用。不得把 1512 条轨迹当作 1512 个独立样本。
+
+| 文件 | 查看内容 |
+| --- | --- |
+| trajectory_manifest.csv | 用途、组号、实际模式、步长、求解与接触切换 |
+| targets.csv | 每条有效轨迹五个时点，含单点、均值、峰值、冲量及零动作对照 |
+| coverage.csv | 各参数、模式和用途的独立家族数与空区间 |
+| dual_check 下的 grid_rms.csv | 仅用拟合组比较步长，ms 为 0 表示合并五时点 |
+
+20 ms 均值计入右端点，欧拉冲量计入左端点。均值不能替代峰值。摘要不符、时序或回放错误时先查失败目录 error.txt。字段与适用范围见 docs/peg_dual.md。扩展辨识见第 28 页。
+
+## T23b　双标签扩展辨识与验证
+
+在 Linux 项目根目录执行，工作台按 F1 选择本页。读取第 27 页的固定归档，先用 84 个家族拟合，冻结全部参数后使用 42 个家族验证。63 个校准家族保留。无需重新采集。
+
+```bash
+out=$(.venv/bin/python -m experiments.identify_dual)
+echo "$out"
+cat "$out/summary.json"
+head -n 7 "$out/rank_report.csv"
+grep '^base_250,mean,inside,' "$out/overall.csv"
+.venv/bin/python -m unittest discover -s tests -p test_identify_dual.py -v
+```
+
+### 查看输出
+
+outputs/identify_dual 下的 16 个模型文件对应四种动力学、两种步长和两种目标。250、500 表示微秒。point 为单点，mean 为 20 ms 均值。力用 N，力矩用 N·m。
+
+| 文件 | 核查内容 |
+| --- | --- |
+| models 目录、frozen.json | SI 系数和版本摘要。calibrated 为 false |
+| rank_report.csv | 每个模式的力与矩分开记录有效秩、条件数和动作计数 |
+| overall.csv、ms.csv | 总体与各时点误差 err，保持当前腕力均值的误差 hold |
+| action.csv、families.csv | 按动作和家族查误差、峰值缺口和变化方向 |
+| residuals.csv | 逐条残差，按用途分组后的验证记录 |
+| figures 目录 | horizon.png 比较保持基线，direction.png 比较动作效应 |
+
+### 避免误读
+
+- 图中红色表示误差比大于 1。孔内前 40 ms 和轴向动作的力矩应单独复查。均值预测不能替代实际峰值。
+- stiff 接近阶段载荷全零，设计秩为 12/13。unidentified_zero_control 只供空载对照。非零目标秩不足时检查初态和方向，禁止把重复窗口当独立来源。
+- 摘要不符先核对 T22a 来源。不要修改旧归档或用校准样本调整模型。适用范围及 T24 决定见 docs/identify_dual.md。
+
+## T24　独立家族残差校准
+
+### 在项目根目录复现
+
+先确认 T22、T22a 和 T23b 原始归档仍在。Linux 终端按顺序执行，保留同一个窗口。第一行会用六个进程重建诊断组。固定种子重跑只用于核对结果，家族数不会增加。
+
+```bash
+data=$(.venv/bin/python -m experiments.calibration_data)
+out=$(.venv/bin/python -m experiments.calibrate "$data")
+echo "$data" "$out"
+cat "$out/summary.json"
+head -n 4 "$out/coverage_by_mode.csv"
+.venv/bin/python -m unittest discover -s tests -p test_calibrate.py -v
+```
+
+### 查结果
+
+outputs/calibration_data/ 下保存诊断计划、分组和 210 条轨迹。两个步长共用 105 个家族。outputs/calibrate/ 下的 summary.json 应显示 63 个校准家族、105 个诊断家族和 action_release 为 false。摘要或来源校验失败时查运行目录的 error.txt，保持原归档不变。
+
+calibration.json 存各模式半径，scores.csv 存家族残差。打开 coverage_by_mode.csv，筛选 base_250_mean.json 和 residual。joint_hits 统计五个时点力与力矩都覆盖的家族数，peak_joint_hits 统计所有区间都没漏峰的家族数。
+
+### 读数与限制
+
+孔口五点联合覆盖 28/35，逐步峰值通过 34/35。孔内分别为 30/35 和 17/35。两项判据不同，孔内有 14 个五点通过的家族仍然漏峰。在 missed_peaks.csv 查 peg_diagnostic_v1_071 的 -x 动作，98.5 ms 的力矩峰值超过残差上界约 342 µN·m。
+
+diagnostics.csv 保留逐项结果。力用 N，力矩用 N·m。几何与残差相加会扩大包络。仅作仿真诊断，禁止用于动作放行或实机外推。详见 docs/calibration.md。
+
+## T25　误差盒、方向锥与容限下界
+
+### 从项目根目录复现
+
+在 Linux 终端执行。工作台按 F1 后从目录选择本页。沿用第 29 页的归档，只读决策前观测和冻结参数，无需重新采集。每次在 outputs/envelope 下新建目录。
+
+```bash
+out=$(.venv/bin/python -m experiments.envelope)
+echo "$out"
+cat "$out/summary.json"
+grep 'peg_diagnostic_v1_071,' "$out/candidates.csv"
+.venv/bin/python -m unittest discover -s tests -p test_envelope.py -v
+```
+
+### 读数和定位
+
+summary.json 应有 105 个家族、735 个候选、3675 条预测行。candidates.csv 每行一个候选，passed_at_one 是直接验算倍率 1 的结果。按示例限值，孔口通过 245/245，孔内通过 183/245。接近仅作空载对照。
+
+| status | 含义 | 查看字段 |
+| --- | --- | --- |
+| nominal_failure | 倍率 0 已超限，保留残差 | lower 与 upper 留空 |
+| finite | 二分区间宽度至多 0.000001 | lower 通过，upper 失败 |
+| capped | 到上限 4 仍通过 | lower 为 4，upper 留空 |
+| invalid | 输入或计算无效 | 接口返回原因，批处理查 error.txt |
+
+查 071 家族的 -x，首次超限在 60 ms。用相同 episode_id、action 和 mode 在 bounds.csv 查该时点。弯矩上界约 0.002044 N·m，超过示例值 0.002 N·m。余量为负表示超限。力用 N，力矩用 N·m。
+
+### 参数和限制
+
+configs/envelope_v1.json 只给离线示例限值。位置半宽与方向半角随倍率扩大，固定角为零。模型、模式和残差不变。摘要不符时核对原始归档，缺行或非有限数值不能按通过处理。
+
+action_release 始终为 false。T24 存在欠覆盖与漏峰，五段均值无法保证逐步峰值。计算方法、适用范围与诊断结果见 docs/envelope.md。

@@ -1,0 +1,7 @@
+{
+  "version": "peg_affine_v1",
+  "source_run": "20261222T015748_978028Z_fd5f5c00837b",
+  "source_manifest_sha256": "cb525dcef03598f84eccda1ac9585852aec459e62eb0cb3d8e4633cca4b0715b",
+  "ridge": 1.0,
+  "relative_rank_cutoff": 1e-8
+}

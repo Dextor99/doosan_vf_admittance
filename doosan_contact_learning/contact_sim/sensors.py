@@ -87,8 +87,9 @@ def select(messages, step, max_age, count=1, *, period=None):
 class Sensors:
     """Attach to TrackingRun via observe_solve. Records survive Snapshot.restore."""
 
-    def __init__(self, run, config=None, *, on_receive=None):
+    def __init__(self, run, config=None, *, on_receive=None, on_raw_wrist=None):
         self.on_receive = on_receive
+        self.on_raw_wrist = on_raw_wrist
         self.dt = run.model.opt.timestep
         self.frame = insertion_frame()
         self.seed = run.cfg["seed"]
@@ -155,6 +156,8 @@ class Sensors:
         load = peg_loads(model, data)[3].task(self.frame)
         rng = np.random.default_rng([self.seed, 1, seq])
         measured = np.r_[load.force, load.moment] + cfg["bias"] + rng.normal(0, cfg["noise_std"])
+        if self.on_raw_wrist is not None:
+            self.on_raw_wrist(seq, measured.tolist())
         prev = self.state["filtered"]
         if prev is not None:
             measured = cfg["alpha"]*measured + (1-cfg["alpha"])*np.array(prev)

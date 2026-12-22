@@ -2,7 +2,13 @@
 
 **[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 直达当前模式的操作说明，可复制启动命令。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
 
-当前从 Python 和 MuJoCo 的三维销孔仿真开始，先检验视觉几何和力觉历史在动作选择中各自的贡献。保留简单几何对中作为后续对照。只有需要接入现有硬件接口或实测性能要求时，再评估 C++。
+## 当前路线 B · V5.0
+
+[执行方案原文](docs/implementation_plan_route_b.md) · [执行调整及 T21 交接](docs/route_b_execution.md) · [任务表](docs/tasks.csv) · [T32 评审模板](docs/decision_t32.md) · [操作手册第 20 页](docs/operation_manual.pdf#page=20)
+
+2026-12-22 起采用路线 B。研究圆销插入、曲面恒力跟踪和异形件受约束就位，重点检验同一允许集内腕力历史能否改善动作选择，以及同一组排序器权重能否服务三项任务。训练、跨任务泛化和实机效果均待验证。V4 的 Markdown、PDF、DOCX 供早期实验查阅。
+
+原编号完成 25/53，新增子项完成 5/15。[T21 三任务数据契约](docs/data_contract.md)和 [T21a 七个接口](docs/task_interfaces.md)已通过小样例校验。[T21b 局部动作与坐标](docs/local_actions.md)已完成。[T22 插销先导采集](docs/peg_pilot.md)已完成。[T23 载荷辨识](docs/load_model.md)已完成，孔内误差高于保持基线。[T23a 物理尺度审查](docs/scale_audit.md)已完成。[T22a 双标签采集](docs/peg_dual.md)已完成。[T23b 扩展辨识](docs/identify_dual.md)已完成，[T24 独立家族残差校准](docs/calibration.md)已完成，存在欠覆盖与漏峰。[T25 载荷包络与容限下界](docs/envelope.md)已完成，动作放行保持关闭。下一项 T25a 检验解析界与适用条件。T32 评审决定是否投入训练。项目根目录运行 `.venv/bin/python docs/check_route.py` 可只读检查任务表。下方保留既有操作与历史结果。
 
 ## 启动三维仿真界面
 
@@ -465,3 +471,58 @@ cat "$audit/depth_counts.csv"
 在 Linux 项目根目录执行。没有旧工程时可省去 --legacy 及其路径。10 个快照分别执行 ABA、BAB，60 条恢复分支与从初态出发的对应参照完全一致。共比较 127440 行、3144 次决策，积分状态最大差和合力峰差均为零。32 段面中心基准另与 64 段、接缝和步长减半作单因素对照。当前 B 使用预设偏心方向，仅用于动作分支排错。
 
 [操作手册第 18、19 页](docs/operation_manual.pdf#page=18) · [审查复核和 T32 判据](docs/review_t20.md) · [配置](configs/replay_suite.json) · [回放差异](outputs/replay_suite/20261221T124740_327654Z_bcd79803ade2/replay_diff.csv) · [敏感性](outputs/replay_suite/20261221T124740_327654Z_bcd79803ade2/sensitivity.csv) · [历史日志复核](outputs/review/20261221T124735_291390Z_07f0eb033810/hardware_log_audit.csv) · [测试日志](outputs/viewer/t20_tests.log)
+
+## T21　三任务数据契约与分组隔离
+
+在 Linux 项目根目录复核，命令及排错见[手册第 21 页](docs/operation_manual.pdf#page=21)。每次生成独立的 outputs/split 子目录。
+
+```bash
+out=$(.venv/bin/python -m experiments.split --config configs/split_v1.json)
+.venv/bin/python -m experiments.validate_data --run "$out"
+cat "$out/group_report.csv"
+```
+
+[校验报告](outputs/split/20261222T012321_809358Z_d4eec8c9dbc3/validation.json)覆盖一条旧插销仿真记录与两条手写样例。三个组均为 debug，跨用途共享实体为零。旧档缺少正式候选、分支收益与完整终点。T22 另行建立独立的拟合和校准来源。
+
+## T21a　三任务决策接口
+
+运行 `.venv/bin/python -m experiments.task_interfaces`，按[手册第 22 页](docs/operation_manual.pdf#page=22)查看结果。默认三条观测都因缺少模型退出。[离线测试替身](outputs/task_interfaces/20261222T014246_629381Z_decac6d14285/summary.json)演示候选筛选、排序和四步参考生成，独立评分样例单独保存。未执行物理动作。
+
+## T21b　局部动作、坐标与换点
+
+运行 `.venv/bin/python -m experiments.local_actions`，按[手册第 23 页](docs/operation_manual.pdf#page=23)复核。[离线报告](outputs/local_actions/20261222T015235_116773Z_bd84f53126a6/summary.json)覆盖三类任务的八个候选和四个预期拒绝。V1 只允许三平移，转动仅作数学核验。
+
+## T22　插销先导轨迹与覆盖
+
+运行 `.venv/bin/python -m experiments.peg_pilot --plan-only` 检查分组，再运行 `.venv/bin/python -m experiments.peg_pilot` 采集。详见[手册第 24 页](docs/operation_manual.pdf#page=24)。[轨迹清单](outputs/peg_pilot/20261222T015748_978028Z_fd5f5c00837b/trajectory_manifest.csv)包含 60 个拟合、21 个校准及 21 个验证仿真家族。[覆盖表](outputs/peg_pilot/20261222T015748_978028Z_fd5f5c00837b/coverage.csv)保留空区间。重复运行不增加独立样本数。
+
+## T23　插销局部载荷辨识
+
+运行 `.venv/bin/python -m experiments.identify`，按[手册第 25 页](docs/operation_manual.pdf#page=25)核验。[冻结模型与验证摘要](outputs/identify/20261222T020544_893240Z_de02716932aa/summary.json)覆盖三种模式、五个时点。孔口优于保持当前腕力均值，孔内弱于该基线。未校准，不用于动作放行。
+
+## T23a　物理尺度与实机可观测性
+
+按[手册第 26 页](docs/operation_manual.pdf#page=26)运行 `.venv/bin/python -m experiments.scale_audit` 及反序与细步长复查。原参数孔内终点力对步长敏感。[诊断图](docs/assets/t23a_grid.png)比较单点和 20 ms 均值。[执行记录](docs/route_b_execution.md)列出扩展采集和独立验证条件。全部参数仅供仿真诊断。
+
+## T22a　插销扩展采集与双标签
+
+运行 `.venv/bin/python -m experiments.peg_dual --plan-only` 复核独立来源。[手册第 27 页](docs/operation_manual.pdf#page=27)提供采集、续采和归档复核命令。[新归档](outputs/peg_dual/20261222T022728_358746Z_160ee1353a85/summary.json)含 189 个独立家族，四套参数和两种步长产生 1512 条轨迹。后续保留瞬时和窗口标签，同时检查峰值及冲量。
+
+## T23b　多尺度载荷辨识与窗口对照
+
+运行 `.venv/bin/python -m experiments.identify_dual`，按[手册第 28 页](docs/operation_manual.pdf#page=28)核验。原参数孔内前 40 ms 和轴向力矩仍有失效。[适用范围](configs/t24_scope.json)仅用于离线诊断。
+
+## T24　独立家族残差校准
+
+在项目根目录运行，需保留 T22、T22a、T23b 归档。复现同一批家族不增加样本数。
+
+```bash
+data=$(.venv/bin/python -m experiments.calibration_data)
+.venv/bin/python -m experiments.calibrate "$data"
+```
+
+[诊断报告](docs/calibration.md) · [操作手册第 29 页](docs/operation_manual.pdf#page=29)。孔内仅残差时五点联合覆盖 30/35，逐步峰值通过 17/35。结果限仿真诊断，未开放动作。
+
+## T25　误差盒、方向锥与容限下界
+
+在项目根目录运行 `.venv/bin/python -m experiments.envelope`。按[手册第 30 页](docs/operation_manual.pdf#page=30)复现并定位首个超限时点。[离线报告](docs/envelope.md)列出六项约束和证据范围。[候选表](outputs/envelope/20261222T025818_220527Z_7e9d34d3ccac/candidates.csv)与[逐时点包络](outputs/envelope/20261222T025818_220527Z_7e9d34d3ccac/bounds.csv)覆盖 105 个已有家族。示例限值下孔内 183/245 个候选通过倍率 1 的数学检查，全部动作仍禁止放行。

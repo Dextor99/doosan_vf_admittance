@@ -1,0 +1,9 @@
+{
+  "version": "peg_affine_v1",
+  "experiment": "peg_dual_identification_v2",
+  "source_run": "20261222T022728_358746Z_160ee1353a85",
+  "source_manifest_sha256": "3d852f194141b1ca74d0cda89ca715a3d815f6a405664a88dceaa4380417c86b",
+  "ridge": 1.0,
+  "relative_rank_cutoff": 1e-8,
+  "direction_epsilon": 1e-12
+}
