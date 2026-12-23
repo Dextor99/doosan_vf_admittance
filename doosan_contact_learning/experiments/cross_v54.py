@@ -28,7 +28,42 @@ def visual_action(frames,now):
     return 0 if abs(angle)<3 else int(-6*np.sign(angle))
 
 
-def yaw_trial(job):
+VIEWS = ('hidden','visible','recovered')
+
+
+def observations(seed,block,angle,tr):
+    rng = np.random.default_rng([seed,block,88])
+    bias = rng.choice([-1.,1.])*2
+    rng.normal(0,2)  # Original hidden frame at t=0.
+    return {f'angle_{i}':angle+tr[i,3]*180/pi+bias+rng.normal(0,2) for i in (1120,1130)}
+
+
+def decision(row,view,now=1200):
+    if view not in VIEWS:
+        raise ValueError(view)
+    frames = [dict(arrival_ms=i+60,visible=view==condition,angle=float(row[f'angle_{i}']))
+              for i,condition in [(1120,'visible'),(1130,'recovered')]
+              if view==condition and i+60<=now]
+    return visual_action(frames,now)
+
+
+def yaw_step(m,d,ctl,spec,cmd,free):
+    q = d.qpos.copy()
+    d.qfrc_applied[:3] = ctl["stiffness_n_m"]*(cmd[:3]*.001-q[:3])-ctl["damping_ns_m"]*d.qvel[:3]
+    d.qfrc_applied[2] += spec["mass_kg"]*9.81
+    d.qfrc_applied[3] = .22*(cmd[3]-q[3])-.006*d.qvel[3]
+    if free:
+        d.qfrc_applied[:] = 0
+    mj.mj_step(m,d)
+    if d.warning.number.any():
+        raise ValueError("integrator")
+    w,pen = wrench(m,d,q[:3])
+    w[:3] *= SIGN
+    w[3:] *= SIGN
+    return q,w,pen
+
+
+def yaw_trial(job, *, joint=False, recovery=None):
     cfg,b,angle,mu,folder = job
     key = f"I_{b}_{angle}_{mu}"
     case = dict(task="I",camera_mm=3,block=b,profile="base",yaw=angle*pi/180,mu=mu,
@@ -45,18 +80,7 @@ def yaw_trial(job):
 
     def advance(cmd,free=False):
         nonlocal i,stopped
-        q = d.qpos.copy()
-        d.qfrc_applied[:3] = ctl["stiffness_n_m"]*(cmd[:3]*.001-q[:3])-ctl["damping_ns_m"]*d.qvel[:3]
-        d.qfrc_applied[2] += spec["mass_kg"]*9.81
-        d.qfrc_applied[3] = .22*(cmd[3]-q[3])-.006*d.qvel[3]
-        if free:
-            d.qfrc_applied[:] = 0
-        mj.mj_step(m,d)
-        if d.warning.number.any():
-            raise ValueError("integrator")
-        w,pen = wrench(m,d,q[:3])
-        w[:3] *= SIGN
-        w[3:] *= SIGN
+        q,w,pen = yaw_step(m,d,ctl,spec,cmd,free)
         t[i,:4],t[i,4:8],t[i,8:14] = q,cmd,w
         t[i,14:] = pen,free,*d.qfrc_applied[:3]
         i += 1
@@ -71,7 +95,7 @@ def yaw_trial(job):
             raise ValueError("early load")
     frames = t[:610:5,8:14]+random[:122]
     frames -= frames[:20].mean(axis=0)
-    xy = 2*direction(frames,"history")
+    axis = direction(frames,"history")
     mz = frames[-4:,5].mean()
     for cmd in np.linspace(cmd,start,401)[1:]:
         advance(cmd)
@@ -89,10 +113,17 @@ def yaw_trial(job):
     poly = outline(dict(spec,arc_segments=24,radius_m=spec["radius_mm"]*.001))*1000
     bound = (poly@normals.T).max(axis=0)+spec["clearance_mm"]
     rows = []
-    for turn in (0,-6,6):
+    if joint or recovery:
+        views = observations(cfg["seed"],b,angle,t)
+    if recovery:
+        menu = recovery(cfg,case,axis,views,t,center)
+    else:
+        menu = [(mm,turn,mm*axis,0,None) for mm in ((0,2,4) if joint else (2,)) for turn in (0,-6,6)]
+    for mm,turn,xy,shift,metadata in menu:
         d = restore(m,snap)
         i,stopped = 1200,False
         target = np.array([*xy,6.,turn*pi/180])
+        target[0] += shift
         seat = target.copy()
         seat[2] = -11.
         for cmd in np.vstack((np.linspace(start,target,201)[1:],np.linspace(target,seat,851)[1:],np.tile(seat,(150,1)))):
@@ -106,7 +137,10 @@ def yaw_trial(job):
                 if stopped:
                     break
         tr = t[:i].copy()
-        np.savez_compressed(folder/f"{key}_{turn}.npz",trace=tr)
+        file = f"{key}_{mm}_{turn}.npz" if joint else f"{key}_{turn}.npz"
+        if recovery:
+            file = f"{key}_{shift}_{metadata['policy']}.npz"
+        np.savez_compressed(folder/file,trace=tr)
         rot = case["yaw"]+tr[:,3]
         co,si = np.cos(rot),np.sin(rot)
         matrices = np.stack([co,si,-si,co],axis=1).reshape(-1,2,2)
@@ -125,6 +159,10 @@ def yaw_trial(job):
                          legal=legal,held=held,stable=stable,load=stopped,time_s=i*.001,
                          peak_n=f.max(),impulse_ns=f.sum()*.001,
                          completed=bool(not stopped and legal and held and stable)))
+        if joint or recovery:
+            rows[-1].update(mm=mm,seed=cfg['seed'],digest=sha256(tr.tobytes()).hexdigest(),**views)
+        if recovery:
+            rows[-1].update(shift=shift,**metadata)
     return rows
 
 

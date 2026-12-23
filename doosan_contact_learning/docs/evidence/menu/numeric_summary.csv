@@ -1,0 +1,11 @@
+role,variant,n,completed,load,flips,over12,smooth_over12,max_peak_change
+stop,original,14,0,14,0,14,0,0.0
+stop,half,14,0,14,0,14,0,0.011984149517472176
+stop,mesh,14,0,14,0,14,0,0.020458876455828445
+stop,stiff,14,0,14,0,14,0,0.013969672763607832
+stop,soft,14,1,13,1,13,0,4.004018326348838
+control,original,14,14,0,0,0,0,0.0
+control,half,14,14,0,0,0,0,0.2064370778320237
+control,mesh,14,14,0,0,0,0,0.07992829299077364
+control,stiff,14,14,0,0,0,0,1.007761501354448
+control,soft,14,14,0,0,0,0,0.3534642446776848

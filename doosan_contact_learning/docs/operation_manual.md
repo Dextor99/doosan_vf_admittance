@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.4**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 纠偏触发消融 · 2026-12-23
+**路线 B v5.4**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 异形件连续恢复 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 73 页查消融和变量复验，第 74 至 78 页查导纳、首步、方向与触发。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，62–78 页查消融、导纳与纠偏，79–82 页查反事实、现场表与连续恢复。
 
 ## 通用操作与读数
 
@@ -2434,3 +2434,131 @@ summary.csv 中筛选 factor 为 all。original 和 fresh 是方向消融的两�
 added、removed 为相对 last 新增和取消的纠偏。win、loss 为新增和丢失完成。delta_ns 和 delta_s 只在双方完成时计算本方法减 last，单位 N·s 和秒。没有共同完成时留空。subset 下的 small 为视觉误差 0 或 1 mm，miss 为 last 未纠偏且失败。用 pairs.csv 的 parent 和 method 追溯 episodes.csv 和 NPZ 轨迹。
 
 预期 confirm 的 mean 完成 1600/1600，win 为 5，loss 为 0。前两批 mean 仍有 14 次截断。仅限开发仿真，详见 docs/reviews/20261223_trigger_v1.md。
+
+## V5.4 圆销四动作与数值复核
+
+### 从项目根目录复核
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.menu_review
+.venv/bin/python -m experiments.menu_review --raw
+```
+
+均应显示 5500 个父状态、64 个基线失败和 140 次数值复核。第一条读取 docs/evidence/menu、direction、trigger 和 docs/f76c03a_peg_failures.csv。第二条还查原轨迹，耗时较长。缺少轨迹时按 menu/index.json 中的 run 查 outputs/peg_menu 和 outputs/menu_numeric。
+
+### 看原 14 个失败
+
+打开 docs/evidence/menu/reviewed14.csv，每个 parent 四行。vision 继续下插，mean2 和 mean4 取四帧方向，forced4 取末帧方向。peak_n 为峰值合力，impulse_ns 为冲量，time_s 为时间，progress_mm 和 depth_mm 为最深与最终深度。8 例存在完成动作，6 例全失败。success 空白表示四项均失败。
+
+coverage.csv 的 history 是三批合计。main 不含末帧方向，full 包含。oracle 是事后可完成数，gated_oracle 限制在线可选动作。summary.csv 的 wins 和 losses 相对 baseline。numeric_summary.csv 检查结局翻转，strict_numeric.csv 为同动作 13 对。详见 docs/reviews/20261223_menu_v1.md。
+
+### 重跑
+
+先核对第 77、78 页的原始批次。下面两条命令各打印一个独立目录。
+
+```bash
+.venv/bin/python -m experiments.peg_menu
+.venv/bin/python -m experiments.menu_numeric
+```
+
+核对两份 manifest.json 和 summary.json。只在替换精选表时用下行，将 MAIN_ID 和 NUM_ID 依次改为上述两次目录末段。全量重跑需要额外磁盘空间，旧数据保留。
+
+```bash
+.venv/bin/python -m experiments.menu_review --export MAIN_ID NUM_ID
+```
+
+## V5.4 异形件平移、转角与遮挡恢复
+
+### 复核
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.joint_review --raw
+.venv/bin/python -m experiments.recovery_review --raw
+```
+
+预期各有 96 个父状态，分别 864、1152 条记录。去掉 --raw 可只核对精选表。按 docs/evidence/joint 和 recovery 中的 index.json 查 outputs/joint_yaw、outputs/yaw_recovery。先核对九动作，再核对恢复实验。若旧分支不一致，先检查 peg_factorial/yaw.csv 与第 73 页旧批次。
+
+### 读表
+
+joint/parents.csv 的 triple 与 nine 表示 2 mm 三转角和全部九项中能完成的数量。feasible 每项用横移毫米数和偏航角度表示。方向编号 0 每组 6 个起点均无成功动作。joint/summary.csv 筛选 block 为 all、mm 为 2。hidden 保持偏航，visible 第一复看帧可见，recovered 第二帧恢复可见，legacy 沿用旧遮挡。各自分母均为 48。
+
+recovery/summary.csv 筛选 block 为 all，shift 是复看后 X 轴夹持参考偏移。yaw 沿力觉方向并按复看角度转动，xy 同时按复看位置估向，fallback 在方向夹角至少 60° 时改用位置。win 和 loss 相对 yaw。无偏移时 xy 两组完成 48 和 36 次。夹持漂移为仿真假设。详见 docs/reviews/20261223_joint_v1.md。
+
+### 重跑与替换
+
+```bash
+.venv/bin/python -m experiments.joint_yaw
+.venv/bin/python -m experiments.yaw_recovery
+```
+
+仅需替换精选表时，将两个 ID 换成对应新目录末段，按顺序执行。
+
+```bash
+.venv/bin/python -m experiments.joint_review --export JOINT_ID
+.venv/bin/python -m experiments.recovery_review --export RECOVERY_ID
+```
+
+## f76c03a 现场资料与同步表
+
+### 只读核验和生成空表
+
+```bash
+.venv/bin/python -m experiments.hardware_log_audit
+.venv/bin/python -m experiments.field_f76
+.venv/bin/python -m unittest discover -s tests -p test_f76_actions.py
+```
+
+首条核对本地历史文件，结果在 outputs/hardware_log_audit。原资料缺失或摘要不符时保留报错，不改历史文件。当前 13 份来源、691 行，仍缺两份停止触发原帧。第二条创建 outputs/field_f76 新批次，template.csv 为空表，summary.json 显示 15 个通道，已核实分辨率 0 个。第三条运行专项测试。上述入口不向设备发送指令。
+
+### 检查已有的同步记录
+
+复制 docs/field_f76c03a.csv 表头到独立工作文件，字段说明见 docs/field_f76c03a.md。仅在已有同步测量记录时，将 INPUT.csv 换为实际路径。
+
+```bash
+.venv/bin/python -m experiments.field_f76 --source INPUT.csv
+```
+
+按输出目录查 residuals.csv 和 summary.json。camera_error_mm 为可见帧的相机横向误差，grasp_offset_mm 为相对夹持变化。sensor_lag_ms、feedback_lag_ms 只代表配对时间差。tip_mx_nm 等为按登记力臂换点后的矩。时间用秒，力用 N，矩用 N·m，力臂用 mm。
+
+### 排查
+
+单次重装只能属于 fit 或 check 之一。按 mount_id、run_id、frame_id 排查重复，按 sample_s 检查顺序，确保到达不晚于采用。遮挡用 visible=0，位置观测留空。缺测保留标识和 missing_reason。空表不能作为测量证据。
+
+T43 触发原帧和 T45 审批材料仍待补。现场结论与仿真分开记录。此表不能用于设备动作放行。
+
+## V5.4 异形件连续恢复与时间预算
+
+### 复核现有结果
+
+在项目根目录执行。第一条按精选分支重算配对表和汇总。第二条加查快照前缀、轨迹摘要、观测时序、指令、截断和终点。第三条运行本步专项测试。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.sequence_review
+.venv/bin/python -m experiments.sequence_review --raw
+.venv/bin/python -m unittest discover -s tests -p test_yaw_sequence.py
+```
+
+前两条应各显示 288 parents, 9216 branches verified。记录共享相同轨迹。若缺少原轨迹，按 docs/evidence/sequence/index.json 中的 run 查 outputs/yaw_sequence 下同名批次。按 parent 找 NPZ 文件，digest 是数组键。
+
+### 读表
+
+在 docs/evidence/sequence/summary.csv 中筛选 seed、shift、view 为 all，reference 为 once。cost 取 60 或 240 ms，每档每策略 1152 个条件。once 只复看一次，look 在高位再看，retry 受阻退让后再看，exit 退让后信息不全则退出。view 为 none、xy、yaw、both，依次表示二次观测均遮挡、仅位置、仅偏航、均可见。
+
+retry 在两档分别完成 944 和 825 次。win 与 loss 表示相对参照挽回和丢失完成，delta_ms、delta_ns 仅在共同完成时比较耗时和冲量，win_ms 是挽回回合的平均总时长。按 pairs.csv 找反例，再用 episodes.csv 核对 sample、arrival、end_ms 与 reason。timeout 表示 3800 ms 时限耗尽，held 为 True 仍需通过释放稳定检查。
+
+### 重跑开发仿真
+
+```bash
+.venv/bin/python -m experiments.yaw_sequence
+```
+
+核对新目录的 manifest.json、protocol.md、episodes.csv 和 summary.json。只在替换精选表时，将 RUN_ID 换成新目录末段执行下行。
+
+```bash
+.venv/bin/python -m experiments.sequence_review --export RUN_ID
+```
+
+仅限仿真。详见 docs/reviews/20261223_sequence_v1.md。

@@ -1,0 +1,11 @@
+role,variant,n,completed,load,flips
+stop,original,13,0,13,0
+stop,half,13,0,13,0
+stop,mesh,13,0,13,0
+stop,stiff,13,0,13,0
+stop,soft,13,1,12,1
+control,original,13,13,0,0
+control,half,13,13,0,0
+control,mesh,13,13,0,0
+control,stiff,13,13,0,0
+control,soft,13,13,0,0

@@ -145,7 +145,7 @@ class World:
                 return
             self.step(phase)
 
-    def run(self,method):
+    def run(self,method,*,fixed_axis=None):
         self.d = restore(self.m,self.snap)
         self.i,self.ref,self.stop = self.k,self.ref0.copy(),""
         self.baseline = self.tr[self.delay:self.delay+20*self.period:self.period,12:18].mean(axis=0)
@@ -154,7 +154,12 @@ class World:
         probe = False
         distance = 2
         lateral = {"probe_left":-1,"probe_right":1}.get(method,0)
-        if lateral:
+        if fixed_axis is not None:
+            axis = np.asarray(fixed_axis,dtype=float)
+            if method!="mean4" or axis.shape!=(2,) or not np.isclose(np.linalg.norm(axis),1):
+                raise ValueError("only a frozen 4 mm simulation direction is supported")
+            distance = 4
+        elif lateral:
             probe = True
         elif method in ("forced2", "forced4", "mean2", "mean4"):
             axis = forced_axis(frames[-4:].mean(axis=0) if method.startswith("mean") else frames[-1])

@@ -21,11 +21,11 @@ def update(offset, force, loop, period=.005):
 
 
 class Outer(World):
-    def run_loop(self, method, loop):
+    def run_loop(self, method, loop, *, fixed_axis=None):
         self.loop = loop
         self.offset = np.zeros(2)
         self.continuations.clear()
-        return self.run(method)
+        return self.run(method, fixed_axis=fixed_axis)
 
     def step(self, phase):
         if phase!=5 or self.loop=='off':

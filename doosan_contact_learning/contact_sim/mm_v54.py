@@ -34,7 +34,14 @@ def noise(cfg,c):
     scale = np.array([p["force_sd_n"]]*3+[p["moment_sd_nm"]]*3)
     bias = rng.choice([-1,1],6)*np.array([p["bias_n"]]*3+[.006]*3)
     drift = np.arange(size)[:,None]*cfg["sampling_ms"]*.001*p["drift_n_s"]
-    return rng.normal(size=(size,6))*scale+bias+drift*rng.choice([-1,1],6)*[1,1,1,.01,.01,.01]
+    z = rng.normal(size=(size,6))
+    if cfg.get("noise_ar",0):
+        rho = cfg["noise_ar"]
+        if not 0 < rho < 1:
+            raise ValueError("noise correlation")
+        for i in range(1,size):
+            z[i] = rho*z[i-1]+np.sqrt(1-rho*rho)*z[i]
+    return z*scale+bias+drift*rng.choice([-1,1],6)*[1,1,1,.01,.01,.01]
 
 
 def correction(w,attempt,blind=False):

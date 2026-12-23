@@ -1,0 +1,15 @@
+﻿parent,batch,geometry,seed,camera_mm,chamfer_mm,mu,mount_mm,delay_ms,noise,method,reason,prefix,vision,mean2,mean4,forced4,successful_alternative
+54061300_56_0_10_stress,original,3_5_0_0,54061356,3,1,0.18,0,10,stress,mean4,load,f9a7ace62a48ae4c778924302ffb4fac410be57ea276ce115f4820232cc4d168,ok,unobserved,load,load,vision
+54061500_44_0_10_stress,fresh,3_2_0_0,54061544,3,1,0.18,0,10,stress,mean4,load,7edc547f671d6b5d9abac61429863491a6a6dba02d40825f63be37198bdd2a42,unobserved,unobserved,load,load,unknown
+54061500_66_0_30_stress,fresh,3_7_1_0,54061566,3,2,0.18,0,30,stress,mean4,load,d951ed136ce446c8477c7589faa8ed8e7b77e9f6689e10c07c301b412ec23a12,unobserved,unobserved,load,load,unknown
+54061600_45_0_30_stress,fresh,3_2_0_1,54061645,3,1,0.3,0,30,stress,mean4,load,92e6a0f60184e6dcb545e1fffafacc2fb746832f9415a6a6322d587916697d3a,unobserved,unobserved,load,ok,forced4
+54061300_77_1_30_stress,original,5_2_0_1,54061377,5,1,0.3,1,30,stress,vision,load,85f0d5f4b0783b25a4e0b6746351afde369fa1c791c79199ff9cfa2d067460f7,load,unobserved,load,load,unknown
+54061300_80_0_30_stress,original,5_3_0_0,54061380,5,1,0.18,0,30,stress,mean4,load,1d19e878ed72b5433a9b25afbe7f87c1fcfe1150a028b9430008eeb32a9bc4c2,unobserved,unobserved,load,ok,forced4
+54061300_80_1_30_stress,original,5_3_0_0,54061380,5,1,0.18,1,30,stress,mean4,load,5da6dffaa5d3868995b132b04dac2bec7cb04806648b60aa6d101e66640b667f,unobserved,unobserved,load,ok,forced4
+54061300_84_1_30_stress,original,5_4_0_0,54061384,5,1,0.18,1,30,stress,mean4,load,406c645bbe1b16de605b3a49c6a2f2fc740dea82242468e8dd0455f752d18019,unobserved,unobserved,load,load,unknown
+54061400_85_1_10_stress,original,5_4_0_1,54061485,5,1,0.3,1,10,stress,mean4,load,4e23335f44138c471d584fdb6f842709af212b780bbcc7de2b96c2c4e5037efe,unobserved,unobserved,load,load,unknown
+54061400_88_0_30_stress,original,5_5_0_0,54061488,5,1,0.18,0,30,stress,mean4,load,fcd44d69cbb7f5867c342b8ce35943f5535f36634657e7be496dfe451f16e442,unobserved,unobserved,load,load,unknown
+54061400_88_1_30_stress,original,5_5_0_0,54061488,5,1,0.18,1,30,stress,mean4,load,dab0677ea1df65ca7af4cd6130fa6d2693ea9fa65440d654b449f2dd6a38bb4e,unobserved,unobserved,load,load,unknown
+54061600_69_1_30_stress,fresh,5_0_0_1,54061669,5,1,0.3,1,30,stress,mean4,load,a6a4a5a72e42005a5999331159ae19b744c2acfe1ce2b8bdece33a0f6a572968,load,unobserved,load,unobserved,unknown
+54061600_73_0_10_stress,fresh,5_1_0_1,54061673,5,1,0.3,0,10,stress,mean4,load,b08202df6e3687bf8e7ee5ad38b96a6f429469e488cdb40252abd45986394ccd,unobserved,unobserved,load,ok,forced4
+54061600_73_1_10_stress,fresh,5_1_0_1,54061673,5,1,0.3,1,10,stress,mean4,load,f367a058b969bf0d4de3baed2b3d844c5054b5384b635ed37b482bf63e24d7fb,unobserved,unobserved,load,ok,forced4

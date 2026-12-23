@@ -1,0 +1,118 @@
+{
+  "version": "v54_peg_factorial_1",
+  "seed": 540610,
+  "training": false,
+  "formal": false,
+  "action_release": false,
+  "camera_mm": [
+    0,
+    1,
+    3,
+    5
+  ],
+  "blocks": 8,
+  "dt_ms": 1,
+  "sampling_ms": 5,
+  "P": {
+    "radius_mm": 10,
+    "height_mm": 32,
+    "mass_kg": 0.12,
+    "clearance_mm": 2,
+    "depth_mm": 15,
+    "chamfer_mm": 2,
+    "plate_mm": 20,
+    "engage_mm": 12
+  },
+  "I": {
+    "radius_mm": 25,
+    "height_mm": 20,
+    "mass_kg": 0.24,
+    "clearance_mm": 2,
+    "depth_mm": 10,
+    "tolerance_mm": 2
+  },
+  "S": {
+    "radius_mm": 10,
+    "stroke_mm": 100,
+    "wave_mm": 3,
+    "mass_kg": 0.15,
+    "target_n": 3,
+    "lateral_mm": 2
+  },
+  "profiles": {
+    "base": {
+      "delay_ms": 10,
+      "force_sd_n": 0.1,
+      "moment_sd_nm": 0.003,
+      "bias_n": 0.4,
+      "drift_n_s": 0.02,
+      "mount_mm": 0,
+      "tracking_mm": 0,
+      "yaw_deg": 2
+    },
+    "stress": {
+      "delay_ms": 30,
+      "force_sd_n": 0.3,
+      "moment_sd_nm": 0.008,
+      "bias_n": 1,
+      "drift_n_s": 0.08,
+      "mount_mm": 1,
+      "tracking_mm": 1,
+      "yaw_deg": 5
+    },
+    "lag": {
+      "delay_ms": 30,
+      "force_sd_n": 0.1,
+      "moment_sd_nm": 0.003,
+      "bias_n": 0.4,
+      "drift_n_s": 0.02,
+      "mount_mm": 0,
+      "tracking_mm": 0,
+      "yaw_deg": 2
+    },
+    "drift": {
+      "delay_ms": 10,
+      "force_sd_n": 0.1,
+      "moment_sd_nm": 0.003,
+      "bias_n": 0.4,
+      "drift_n_s": 0.4,
+      "mount_mm": 0,
+      "tracking_mm": 0,
+      "yaw_deg": 2
+    }
+  },
+  "controller": {
+    "stiffness_n_m": 1200,
+    "damping_ns_m": 26,
+    "trigger_n": 1.5,
+    "max_n": 12,
+    "max_nm": 0.5,
+    "start_mm": 6,
+    "speed_mm_s": 20,
+    "retreat_mm": 6,
+    "step_mm": 2,
+    "search_mm": 8,
+    "deadline_ms": 6000,
+    "attempts": 5,
+    "actions_mm": [
+      1,
+      2,
+      4
+    ],
+    "decision_ms": 620,
+    "hold_ms": 150
+  },
+  "vision_ms": 40,
+  "vision_delay_ms": 40,
+  "replicate_seed": 540611,
+  "check_seed": 540612,
+  "friction": [
+    0.18,
+    0.3
+  ],
+  "chamfers_mm": [
+    1,
+    2
+  ],
+  "directions": 8
+}

@@ -2,11 +2,19 @@
 
 *Learning Visuo-Force Policies for Contact-Rich Manipulation via Predictive Action Feasibility*
 
+**V5.4 异形件连续恢复 · 2026-12-23**　[研究报告](reviews/20261223_sequence_v1.md) · [分层统计](evidence/sequence/summary.csv) · [手册第 82 页](operation_manual.pdf#page=82)
+
+异形件在 3800 ms 预算下，退让重试在 60 ms 观测档完成 944/1152，挽回 116 次、丢失 0 次。在 240 ms 档完成 825/1152，挽回 0 次、丢失 3 次、超时 124 次。高位再看两档各完成 887/1152。仅限开发仿真。
+
+**下一项**　先登记按剩余时间选择恢复动作的对照。决策只用已知耗时上界和已到达信息，实际时延和能见度另行采样。换方向与噪声种子，比较固定高位复看、固定退让重试和可见规则，记录避免的超时、新增错误与放弃的完成。T43 原帧、T45 现场资料待补，R4 封存，排序训练、正式留出和设备动作继续关闭。
+
+**V5.4 圆销反事实与异形件恢复 · 2026-12-23**　[评审](f76c03a_route_b_progress_review.md) · [圆销复核](reviews/20261223_menu_v1.md) · [异形件复验](reviews/20261223_joint_v1.md) · [现场准备](field_f76c03a.md) · [手册第 79–81 页](operation_manual.pdf#page=79)
+
+圆销原 14 次失败中，四动作可挽回 8 次，6 次全部截断。可见规则未在新增种子和新组合上同时净增完成。异形件固定力觉方向的九动作仍有 6/48 全败。无夹持偏移时复看位置比仅复看角度分别多完成 6、2 次，引入夹持偏移后出现反转。
+
 **V5.4 纠偏触发消融 · 2026-12-23**　[研究报告](reviews/20261223_trigger_v1.md) · [配对统计](evidence/trigger/summary.csv) · [手册第 78 页](operation_manual.pdf#page=78)
 
 四帧均值触发配合四帧方向和 4 mm 纠偏，三批各完成 1592、1594、1600 次，每批 1600 次。相对末帧触发共挽回 21 次，无新增丢失。前两批 17 次未纠偏失败挽回 16 次。仅作开发仿真对照。复核用 `.venv/bin/python -m experiments.trigger_review`。
-
-**下一项**　先登记剩余失败的动作后果复核。固定四帧观测与方向，比较保持、2 mm 和 4 mm，检查 14 次剩余失败中哪些仍有可完成动作。保留全体对照和新种子，区分可见规则与事后上限。T43 原帧、T45 现场资料待补，R4 封存，排序训练、正式留出和设备动作继续关闭。
 
 **V5.4 方向估计消融 · 2026-12-23**　[研究报告](reviews/20261223_direction_v1.md) · [配对统计](evidence/direction/summary.csv) · [手册第 77 页](operation_manual.pdf#page=77)
 
