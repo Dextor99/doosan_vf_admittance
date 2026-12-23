@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.4**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 毫米配对 · 2026-12-23
+**路线 B v5.4**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 纠偏触发消融 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 71 页查消融和毫米配对。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 73 页查消融和变量复验，第 74 至 78 页查导纳、首步、方向与触发。
 
 ## 通用操作与读数
 
@@ -2187,3 +2187,250 @@ export OPENBLAS_NUM_THREADS=1
 ```
 
 以上仅复跑尺寸修订前的临时先导，分别查 outputs/scale_v54 和 outputs/surface_v54。不可与第 70 页的实验合并。
+
+## V5.4　圆销变量隔离与时延补查
+
+### 先查表，再按需重跑
+
+```bash
+python3 -m experiments.factorial_review
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.peg_factorial main
+.venv/bin/python -m experiments.peg_factorial stress
+.venv/bin/python -m experiments.peg_factorial numeric
+```
+
+首行只需标准库，核对 docs/evidence/peg_factorial 下的 3728 行计分。main 生成 100 个几何的两轮传感器条件。stress 分开检查重装方向、指令滞后、测量延迟和漂移。numeric 检查时间步、网格和接触时间常数。新批次在 outputs/peg_factorial_ 加批次名的目录下看 episodes.csv。
+
+### 固定登记批次
+
+```bash
+.venv/bin/python -m experiments.factorial_lag
+.venv/bin/python -m experiments.factorial_review --export
+.venv/bin/python -m unittest discover -s tests -p test_peg_factorial.py
+.venv/bin/python docs/check_route.py
+```
+
+lag 复算原 40 ms 指令滞后组，查 outputs/factorial_lag。导出命令核对原始摘要和物理轨迹，并重建登记表。缺原归档时只用离线核对或另跑三批。
+
+rates.csv 选 main、first、5。moment4 完成 32/32，moment 完成 30/32。contrasts.csv 比较同行程及同信息，menus.csv 查同一起点是否有完成差异。不得将两轮噪声计为两套独立几何。
+
+## V5.4　异形件转动与曲面横坡
+
+### 查看计分或重新仿真
+
+```bash
+python3 -m experiments.cross_check
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.cross_v54
+.venv/bin/python -m experiments.cross_surface
+```
+
+首行离线核对 144 条偏航分支、256 次曲面跟踪及 496 行配对选择。重跑后分别在 outputs/cross_yaw 和 outputs/cross_surface 看 yaw.csv 与 surface.csv。曲面回合含接近、退让、再接近和跟踪。
+
+### 核对原始数据
+
+```bash
+.venv/bin/python -m experiments.cross_check --export
+.venv/bin/python -m experiments.hardware_log_audit
+```
+
+第一行仅用于从登记原批次重建 docs/evidence/peg_factorial 下的跨任务表。第二行只读核对历史日志。cross_pairs.csv 按 parent 配对，gain 和 loss 对应同父状态的改善与损失。
+
+I 在 yaw.csv 查 0、±6° 和夹持到座、释放后稳定。新视觉帧在 1180 ms 到达，遮挡时角度为空。S 在 surface.csv 比较 uniform 和 guide。4 mm 为单次横移指令，dy_mm 为零代表保持。横坡为合成几何，当前模型没有测量真实工件表面。
+
+### 现场资料
+
+docs/field_6600fc0.md 列出待校准量、独立验收设计和失配处置。项目仍为离线仿真，指令、载荷和时限不得用于真实设备。
+
+## V5.4　峰值重放与横向导纳
+
+### 复核已有表格
+
+在 doosan_contact_learning 根目录运行。前两行仅用 Python 标准库，不启动仿真。最后一行测试时钟、指令重放、饱和和复位。
+
+```bash
+python3 -m experiments.response_review
+python3 -m experiments.response_robustness
+.venv/bin/python -m unittest discover -s tests -p test_peg_response.py
+```
+
+预期核对 256 对重放、640 条导纳分支和 1280 条参数敏感性分支。docs/evidence/response 中 numeric_summary.csv 的 full 是完整回合最大峰值差，fixed 和 online 各取共同时间窗内的最大绝对差。三者不能直接相加。
+
+### 读取原轨迹
+
+```bash
+.venv/bin/python -m experiments.response_review --raw
+.venv/bin/python -m experiments.response_robustness --raw
+```
+
+原轨迹保存在 outputs 下的 response_numeric、response_stress、response_sensitivity。缺文件时按 index.json 和 sensitivity.json 找相应批次。没有原轨迹时可以复核汇总，但无法复核逐帧力。
+
+### 重新仿真
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.peg_response numeric
+.venv/bin/python -m experiments.peg_response stress
+.venv/bin/python -m experiments.response_sensitivity
+```
+
+每条命令新建独立目录。先核对 episodes.csv 和 summary.json。只有要替换精选表时，才向 response_review 传 --export 及前两次目录名，向 response_robustness 传 --export 及第三次目录名。使用目录末段，按上述次序操作。
+
+### 新对话恢复
+
+在项目根目录输入「继续项目开发V2」。按 docs/继续项目开发V2.md 核对阶段与下一项。
+
+### 判读范围
+
+stress_summary.csv 中 moment 与 moment4 表示当前六轴 2 和 4 mm。off 保留原内环。robustness.csv 的 minus50 为各方法平均冲量减固定阻尼 50 的平均冲量，单位 N·s。oracle 为事后选取每组完成分支最低冲量的平均值。核对完成和截断后再比较。仅供仿真，禁止用作设备参数。
+
+## V5.4 圆销首步选择
+
+### 从项目根目录复核
+
+```bash
+.venv/bin/python -m experiments.first_step_review
+.venv/bin/python -m experiments.first_step_review --raw
+.venv/bin/python -m unittest discover -s tests -p test_first_step.py
+```
+
+第一条按 docs/evidence/first_step/episodes.csv 重算 choices.csv 和 summary.csv 并逐行比对。预期 600 个父状态，238 行汇总。第二条还核对 1800 条原轨迹、共同前缀、可见帧、时间和冲量。缺轨迹时按 index.json 查看 outputs/peg_first_step 下对应批次。
+
+### 重跑仿真
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.peg_first_step
+```
+
+新目录含 config.json、protocol.md、episodes.csv、manifest.json 和各父状态的 0.npz、2.npz、4.npz。核对 summary.json 和运行状态。仅在替换精选数据时执行下行，将 RUN_ID 换成新目录末段。
+
+```bash
+.venv/bin/python -m experiments.first_step_review --export RUN_ID
+```
+
+### 读表
+
+first 和 repeat 是同一批几何的两个噪声种子。camera_mm 为视觉误差，shift_mm 为沿误差方向的装夹偏移，all 为合计。hold 直接下插，step2 和 step4 强制退让并按当前六轴方向平移。gate4 和 gate2 在信号弱时保持。adaptive 通过门槛后按横向力选幅。oracle 使用未来结果，只作上限。
+
+wins 和 losses 相对 gate4 统计新增完成和丢失完成。truncated 统计载荷或超时截断。impulse_ns 和 time_s 为含失败的均值。delta 列仅在双方完成时计算本方法减 gate4，单位 N·s 和秒，空白表示没有共同完成回合。
+
+预期 gate4 两轮各完成 300/300。posthoc.csv 单列事后探索 weak2，在 0.5 至不足 1 N 时选 2 mm。平均冲量降低约 4%，平均多用 52 ms，尚待独立复验。
+
+详见 docs/reviews/20261223_first_step_v1.md。仅限开发仿真。
+
+## V5.4 圆销弱接触规则复验
+
+### 核对已发布结果
+
+在项目根目录执行。第一行只需精选表，第二行需要原始轨迹，第三行检查规则边界和统计分母。
+
+```bash
+.venv/bin/python -m experiments.weak_review
+.venv/bin/python -m experiments.weak_review --raw
+.venv/bin/python -m unittest discover -s tests -p test_weak.py
+```
+
+前两行应各显示 1600 pairs 105 summary rows verified。docs/evidence/weak 下的 index.json 标记批次，episodes.csv 每个实际动作一行，pairs.csv 每个父状态一行。若轨迹缺失，按批次检查 outputs/peg_weak 下的父状态同名 NPZ 文件。a0、a2、a4 为动作幅值，单位 mm。同一动作共用轨迹。
+
+### 复跑开发仿真
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.peg_weak
+```
+
+命令打印新目录，检查 manifest.json 中的 completed、protocol.md 和 summary.json。仅需替换精选结果时，将 RUN_ID 换成新目录末段并执行下行。
+
+```bash
+.venv/bin/python -m experiments.weak_review --export RUN_ID
+```
+
+### 读表
+
+打开 summary.csv，前五列全为 all 的行是总计。按 seed_group、mount_mm、delay_ms、noise、camera_mm 查子组。stress 仅增加力与力矩噪声。分层合计不能再次求和。
+
+gate4 按六轴信号保持或纠偏 4 mm。weak2 在轴向读数达到 0.5 且低于 1 N 时改为 2 mm。false_trigger 是该读数对应的真实轴向力落在区间外的次数。no_contact 是其中真实合力为零的次数。
+
+win、loss 表示相对 gate4 新增、丢失完成。both 是共同完成数，均值与差值只在双方完成时计算。delta 为 weak2 减 gate4，单位 N·s 和秒。changed_delta 另限动作发生变化，分母为零时留空。
+
+预期 gate4 完成 1533 次、weak2 完成 1518 次。筛选 pairs.csv 中 loss 为 True 的 15 行。worse 表示首步后名义误差增加，away 表示指令指向远离目标的一侧，均为事后几何诊断。
+
+仅限开发仿真。详见 docs/reviews/20261223_weak_v1.md。
+
+## V5.4 圆销纠偏方向估计
+
+### 核对结果
+
+在项目根目录执行。第一条比较精选表，第二条加查轨迹与独立终点计分，第三条运行本步测试。
+
+```bash
+.venv/bin/python -m experiments.direction_review
+.venv/bin/python -m experiments.direction_review --raw
+.venv/bin/python -m unittest discover -s tests -p test_direction.py
+```
+
+前两条应各核对 19200 行策略记录。docs/evidence/direction 下有 index.json、episodes.csv、pairs.csv 与 summary.csv。复核还需 docs/evidence/weak 的索引和分支表。缺少原轨迹时，按对应索引中的批次名检查 outputs/peg_direction 或 outputs/peg_weak。
+
+### 重跑开发仿真
+
+先核对第 76 页的弱接触批次。仿真复用其单帧轨迹，对新增分支检查决策前缀。每次运行创建新目录，内有配置、方案、上批索引、分支表和按父状态命名的 NPZ 文件。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.peg_direction
+```
+
+核对 manifest.json 与 summary.json。仅替换精选结果时，将 RUN_ID 换成新目录末段执行下行。
+
+```bash
+.venv/bin/python -m experiments.direction_review --export RUN_ID
+```
+
+### 读表与追溯
+
+在 summary.csv 筛选 factor 为 all。original 与 fresh 各 1600 个父状态，每个状态比较 gate4、weak2 两种触发和三种方向处理。single 用末帧，mean4 用四帧均值，guard 在两个方向夹角至少 90° 时保持，其余沿用末帧。相同动作共用轨迹。
+
+win、loss 相对各自 single，gate_win、gate_loss 统一相对 gate4 单帧。delta_ns 与 delta_s 只在双方完成时计算本方法减各自单帧，单位 N·s 和秒。空白表示没有共同完成回合。
+
+在 pairs.csv 以 subset 查 weak_loss 或 both_failed，再按 parent 和 method 找 episodes.csv 与同名轨迹键。worse 表示名义误差增大。angle_deg 是末帧和四帧方向夹角，source 记录方向依据的变化，force 是横向力，moment 是腕矩。保持时这些方向没有执行。
+
+预期 gate4 的 mean4 新批完成 1587/1600，win 为 39，loss 为 3。仅限开发仿真，详见 docs/reviews/20261223_direction_v1.md。
+
+## V5.4 圆销纠偏触发消融
+
+### 结果复核
+
+在项目根目录执行。第一行复核精选表，第二行逐轨迹检查四帧时序、采样真值、指令和终点。第三行运行专项测试。
+
+```bash
+.venv/bin/python -m experiments.trigger_review
+.venv/bin/python -m experiments.trigger_review --raw
+.venv/bin/python -m unittest discover -s tests -p test_trigger.py
+```
+
+前两条各核对 14400 行策略记录。精选表在 docs/evidence/trigger 下。复核还需 docs/evidence/direction 的索引和分支表。若缺少轨迹，按对应 index.json 的 run 查 outputs/peg_trigger 或 outputs/peg_direction 下的同名批次。
+
+### 重跑
+
+先复核第 77 页的方向消融批次。程序从该批次复用相同动作的轨迹，补跑缺少的分支和两组新开发种子。输出新批次目录，检查 manifest.json、previous.json、protocol.md 和 summary.json。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.peg_trigger
+```
+
+仅需替换精选结果时，将 RUN_ID 换成新目录末段，执行下行。
+
+```bash
+.venv/bin/python -m experiments.trigger_review --export RUN_ID
+```
+
+### 读表
+
+summary.csv 中筛选 factor 为 all。original 和 fresh 是方向消融的两批，confirm 为新开发种子。每批 1600 组。last 按末帧触发，mean 按四帧均值触发，rescue 仅在末帧轴向达标但方向不足时用均值补判方向。触发后统一沿四帧方向纠偏 4 mm。
+
+added、removed 为相对 last 新增和取消的纠偏。win、loss 为新增和丢失完成。delta_ns 和 delta_s 只在双方完成时计算本方法减 last，单位 N·s 和秒。没有共同完成时留空。subset 下的 small 为视觉误差 0 或 1 mm，miss 为 last 未纠偏且失败。用 pairs.csv 的 parent 和 method 追溯 episodes.csv 和 NPZ 轨迹。
+
+预期 confirm 的 mean 完成 1600/1600，win 为 5，loss 为 0。前两批 mean 仍有 14 次截断。仅限开发仿真，详见 docs/reviews/20261223_trigger_v1.md。

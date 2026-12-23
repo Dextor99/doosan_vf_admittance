@@ -10,7 +10,8 @@ from .mm_v54 import noise
 def build(spec,c,dt):
     peg = c["task"]=="P"
     radius,h,gap,depth = [spec[k+"_mm"]*.001 for k in ("radius","height","clearance","depth")]
-    a = np.arange(32)*pi/16 if peg else np.linspace(pi/3,5*pi/3,25)
+    segments = spec.get("segments",32)
+    a = np.arange(segments)*2*pi/segments if peg else np.linspace(pi/3,5*pi/3,25)
     polygon = radius*np.column_stack((np.cos(a),np.sin(a)))
     normals,lengths,limit = walls(polygon)
     # World units are metres. Only the fixture moves when the camera error changes.
@@ -36,7 +37,7 @@ def build(spec,c,dt):
     verts = " ".join(f"{x} {y} {z}" for z in (0,h) for x,y in polygon)
     source = f"""<mujoco><compiler angle="radian"/>
     <option timestep="{dt}" cone="elliptic" gravity="0 0 -9.81"/>
-    <default><geom solref=".005 1" solimp=".95 .95 .001" friction="{c['mu']} 0 0"/></default>
+    <default><geom solref="{spec.get('solref_s',.005)} 1" solimp=".95 .95 .001" friction="{c['mu']} 0 0"/></default>
     <asset>{''.join(meshes)}<mesh name="piece" vertex="{verts}"/></asset>
     <worldbody>{''.join(geoms)}
     <body name="part"><joint type="slide" axis="1 0 0"/><joint type="slide" axis="0 1 0"/>
@@ -44,6 +45,8 @@ def build(spec,c,dt):
     mass="{spec['mass_kg']}" euler="0 0 {c['yaw']}"/></body></worldbody></mujoco>"""
     rot = np.array([[cos(c["yaw"]),sin(c["yaw"])],[-sin(c["yaw"]),cos(c["yaw"])]])
     clearance = (radius if peg else limit)+gap-(polygon@rot@normals.T).max(axis=0)
+    if spec.get("yaw_joint"):
+        source = source.replace('<geom name="tool"','<joint name="yaw" type="hinge" axis="0 0 1"/><geom name="tool"')
     return mj.MjModel.from_xml_string(source),center*1000,normals,clearance*1000
 
 
@@ -59,6 +62,13 @@ def direction(frames,mode):
     else:
         xy = np.array([v[4],-v[3]])
     return xy/np.linalg.norm(xy)
+
+
+def forced_axis(v):
+    """Ungated moment direction for counterfactual first-step simulations."""
+    xy = np.array([v[4], -v[3]]) if np.linalg.norm(v[3:5]) >= .006 else v[:2]
+    norm = np.linalg.norm(xy)
+    return xy / norm if norm else np.array([1., 0.])
 
 
 class World:
@@ -93,7 +103,9 @@ class World:
     def step(self,phase):
         i,d = self.i,self.d
         q = d.qpos.copy()
-        u = self.ctl["stiffness_n_m"]*(self.ref*.001-q)-self.ctl["damping_ns_m"]*d.qvel
+        lag = round(self.cfg.get("control_lag_ms",0)/self.cfg["dt_ms"])
+        command = self.tr[max(0,i-lag),3:6] if lag and i else self.ref
+        u = self.ctl["stiffness_n_m"]*(command*.001-q)-self.ctl["damping_ns_m"]*d.qvel
         u[2] += self.spec["mass_kg"]*9.81
         d.qfrc_applied[:] = 0 if phase==6 else u
         mj.mj_step(self.m,d)
@@ -144,6 +156,12 @@ class World:
         lateral = {"probe_left":-1,"probe_right":1}.get(method,0)
         if lateral:
             probe = True
+        elif method in ("forced2", "forced4", "mean2", "mean4"):
+            axis = forced_axis(frames[-4:].mean(axis=0) if method.startswith("mean") else frames[-1])
+            distance = int(method[-1])
+        elif method in ("current4","filtered4","moment4"):
+            axis = direction(frames,method[:-1])
+            distance = 4
         elif method in ("short","long"):
             axis = direction(frames,"history")
             distance = 1 if method=="short" else 4

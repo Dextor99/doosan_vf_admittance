@@ -1,0 +1,3 @@
+utc,event,detail
+2026-12-23T08:54:15.211859+00:00,started,peg_factorial_stress
+2026-12-23T08:54:47.010887+00:00,completed,finished
