@@ -1,0 +1,35 @@
+{
+  "parents": 60,
+  "development": 28,
+  "blocks": 30,
+  "matched": 12,
+  "match_rate": 0.4,
+  "training": false,
+  "action_release": false,
+  "wrist": {
+    "attempted": 10,
+    "matched": 5,
+    "match_rate": 0.5,
+    "reasons": {
+      "tip_m": 5
+    }
+  },
+  "vision": {
+    "attempted": 10,
+    "matched": 6,
+    "match_rate": 0.6,
+    "reasons": {
+      "moment_nm": 4
+    }
+  },
+  "history": {
+    "attempted": 10,
+    "matched": 1,
+    "match_rate": 0.1,
+    "reasons": {
+      "force_n": 4,
+      "moment_nm": 9,
+      "same_trend": 1
+    }
+  }
+}

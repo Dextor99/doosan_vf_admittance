@@ -1,0 +1,10 @@
+group_id,task,shared_prefixes,changed_sets,first_disagreement,b1_exit,b2_exit
+peg_r2_v1_133,peg,4,0,,timeout,timeout
+peg_r2_v1_134,peg,0,0,,outside_or_penetration,outside_or_penetration
+peg_r2_v1_210,peg,1,1,0,timeout,empty
+slot_dev_320424,placement,4,1,,constrained,constrained
+slot_dev_320425,placement,4,1,,constrained,constrained
+slot_dev_320426,placement,4,1,,constrained,constrained
+surface_dev_320324,surface,3,0,,completed,completed
+surface_dev_320325,surface,3,0,,completed,completed
+surface_dev_320326,surface,3,0,,completed,completed

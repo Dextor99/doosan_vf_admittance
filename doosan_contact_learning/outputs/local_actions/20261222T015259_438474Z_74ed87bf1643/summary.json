@@ -1,0 +1,8 @@
+{
+  "debug_only": true,
+  "physical_executions": 0,
+  "tasks": 3,
+  "candidates": 8,
+  "max_error_m": 6.776263578034403e-21,
+  "expected_rejections": 4
+}

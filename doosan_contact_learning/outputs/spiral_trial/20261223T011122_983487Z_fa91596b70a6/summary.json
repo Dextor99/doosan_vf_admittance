@@ -1,0 +1,10 @@
+{
+  "version": "spiral_adapter_v1",
+  "training": false,
+  "action_release": false,
+  "exits": [
+    "timeout",
+    "outside_or_penetration",
+    "timeout"
+  ]
+}

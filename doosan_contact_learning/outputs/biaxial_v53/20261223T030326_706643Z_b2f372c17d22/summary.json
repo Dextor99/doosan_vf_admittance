@@ -1,0 +1,9 @@
+{
+  "prediction_sha256": "e268e1bdc0d1be913236c65e81719f2deba8fcfee8787f9ae286ae2654dbc100",
+  "starts": 92,
+  "qualified": 92,
+  "decisions": 5592,
+  "training": false,
+  "formal": false,
+  "action_release": false
+}

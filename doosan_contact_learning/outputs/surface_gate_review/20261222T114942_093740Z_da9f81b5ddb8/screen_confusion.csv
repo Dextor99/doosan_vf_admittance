@@ -1,0 +1,13 @@
+phase,group,n,passed,rejected,actual_ok,false_pass,false_pass_rate,false_reject,false_reject_rate,good_in_rejected,between_samples,between_passed
+selection,all,1440,1108,332,1440,0,0.0,332,0.23055555555555557,1.0,0,0
+selection,regular,720,652,68,720,0,0.0,68,0.09444444444444444,1.0,0,0
+selection,edge,720,456,264,720,0,0.0,264,0.36666666666666664,1.0,0,0
+selection,flat,480,336,144,480,0,0.0,144,0.3,1.0,0,0
+selection,slope,480,384,96,480,0,0.0,96,0.2,1.0,0,0
+selection,arc,480,388,92,480,0,0.0,92,0.19166666666666668,1.0,0,0
+check,all,1108,1108,0,1108,0,0.0,0,0.0,,0,0
+check,regular,652,652,0,652,0,0.0,0,0.0,,0,0
+check,edge,456,456,0,456,0,0.0,0,0.0,,0,0
+check,flat,336,336,0,336,0,0.0,0,0.0,,0,0
+check,slope,384,384,0,384,0,0.0,0,0.0,,0,0
+check,arc,388,388,0,388,0,0.0,0,0.0,,0,0

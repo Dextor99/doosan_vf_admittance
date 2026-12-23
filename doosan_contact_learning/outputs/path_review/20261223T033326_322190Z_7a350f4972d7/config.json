@@ -1,0 +1,21 @@
+{
+  "version": "D2_E_dev1",
+  "training": false,
+  "action_release": false,
+  "formal": false,
+  "mass_kg": 0.1,
+  "kp_n_m": 160,
+  "kd_ns_m": 8,
+  "kp_nm_rad": 0.04,
+  "budget_ms": 50,
+  "segments": 80,
+  "gap_m": 0.00045,
+  "friction": 0.3,
+  "endpoint_sha256": "6e31ac156b15c2f979ba5050bb7e13a0dee967927bdac3201a871a10709d3a77",
+  "goal_m": 0.0052,
+  "engage_m": 0.0039,
+  "margin_m": 3e-06,
+  "xy_error_m": 3e-05,
+  "angle_error_deg": 0.12,
+  "wrist_m": 0.00125
+}

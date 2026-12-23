@@ -1,0 +1,7 @@
+branch,rows,exit_reason,first_step,first_time_s,fields,max_state_abs,peak_delta_n,equal
+ABA_1_A,2268,finished,,,,0.0,0.0,True
+ABA_2_B,2268,finished,,,,0.0,0.0,True
+ABA_3_A,2268,finished,,,,0.0,0.0,True
+BAB_1_B,2268,finished,,,,0.0,0.0,True
+BAB_2_A,2268,finished,,,,0.0,0.0,True
+BAB_3_B,2268,finished,,,,0.0,0.0,True

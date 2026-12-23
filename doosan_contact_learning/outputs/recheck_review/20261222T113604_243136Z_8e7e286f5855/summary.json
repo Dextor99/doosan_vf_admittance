@@ -1,0 +1,41 @@
+{
+  "states": 60,
+  "branches": 368,
+  "gains": {
+    "G": {
+      "n": 47,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "B2": {
+      "n": 47,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "lookahead": {
+      "n": 47,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "eligible": 0,
+  "exit": {
+    "horizon": 337,
+    "empty": 24,
+    "load_violation": 7
+  },
+  "first_violations": 5,
+  "grid_misses": 5,
+  "pairs": {
+    "unmatched": 18,
+    "same": 9,
+    "insufficient": 3
+  },
+  "both_ok": 177,
+  "diverged": 12,
+  "training": false,
+  "action_release": false
+}

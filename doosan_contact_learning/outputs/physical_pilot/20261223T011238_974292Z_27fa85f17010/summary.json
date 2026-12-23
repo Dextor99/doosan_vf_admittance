@@ -1,0 +1,12 @@
+{
+  "episodes": 88,
+  "decisions": 326,
+  "exits": {
+    "timeout": 40,
+    "completed": 24,
+    "constrained": 24
+  },
+  "training": false,
+  "action_release": false,
+  "formal": false
+}

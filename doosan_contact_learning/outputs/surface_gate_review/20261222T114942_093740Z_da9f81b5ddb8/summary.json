@@ -1,0 +1,15 @@
+{
+  "parents": 60,
+  "missing": 0,
+  "empty": 0,
+  "single": 9,
+  "multiple": 51,
+  "empty_above_limit": false,
+  "eligible": 0,
+  "reversals": 48,
+  "pairs": 575,
+  "ties": 0,
+  "switch": 19,
+  "training": false,
+  "action_release": false
+}

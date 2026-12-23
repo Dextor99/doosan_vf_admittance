@@ -1,0 +1,102 @@
+{
+  "split_id": "peg_pilot_v1",
+  "seed": 22037,
+  "counts": {
+    "model_fit": 20,
+    "residual_cal": 7,
+    "validation": 7
+  },
+  "physics_dt_s": 0.0005,
+  "control_dt_s": 0.02,
+  "move_duration_s": 0.2,
+  "hold_duration_s": 0.2,
+  "decision_s": 0.3,
+  "step_m": 0.0001,
+  "contact_n": 0.008,
+  "depth_band_m": 0.00015,
+  "peg_radius_range_m": [
+    0.00497,
+    0.00503
+  ],
+  "bore_radius_range_m": [
+    0.00545,
+    0.00555
+  ],
+  "chamfer_range_m": [
+    0.00092,
+    0.00108
+  ],
+  "friction": [
+    0.3,
+    0.7
+  ],
+  "overtravel_m": [
+    0.0002,
+    0.00045
+  ],
+  "motion": {
+    "schema_version": 1,
+    "units": {
+      "length": "m",
+      "time": "s",
+      "angle": "rad",
+      "force": "N",
+      "torque": "N·m"
+    },
+    "mass_kg": 0.1,
+    "kp_n_m": 160.0,
+    "kd_ns_m": 8.0
+  },
+  "sensors": {
+    "vision": {
+      "period_s": 0.04,
+      "delay_s": 0.03,
+      "max_age_s": 0.08,
+      "registration_m": [
+        5e-05,
+        -3e-05,
+        2e-05
+      ],
+      "noise_std_m": 2e-05,
+      "axis_noise_std_rad": 0.002,
+      "half_width_m": [
+        0.00012,
+        0.00012,
+        0.0001
+      ],
+      "half_angle_rad": 0.01,
+      "occluded_seq": [
+        27,
+        28
+      ]
+    },
+    "wrist": {
+      "period_s": 0.002,
+      "delay_s": 0.004,
+      "max_age_s": 0.01,
+      "bias": [
+        0.001,
+        -0.001,
+        0.002,
+        1e-05,
+        0,
+        0
+      ],
+      "noise_std": [
+        0.001,
+        0.001,
+        0.001,
+        1e-05,
+        1e-05,
+        1e-05
+      ],
+      "alpha": 0.4,
+      "history": 8
+    },
+    "pose": {
+      "period_s": 0.004,
+      "delay_s": 0.002,
+      "max_age_s": 0.012
+    }
+  }
+}

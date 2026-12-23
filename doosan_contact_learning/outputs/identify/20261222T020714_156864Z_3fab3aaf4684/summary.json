@@ -1,0 +1,40 @@
+{
+  "version": "peg_affine_v1",
+  "model_sha256": "d0f691f9e41a7ce3ffca2b0205b1534516ffd01652d0ebf4f1062bacc3aa128d",
+  "fit_groups": 60,
+  "validation_groups": 21,
+  "calibrated": false,
+  "validation_rows": 105,
+  "results": {
+    "approach/force": {
+      "rmse": 0.00039735249234750577,
+      "hold_rmse": 0.0024007645439128654,
+      "steps_above_rmse": 0
+    },
+    "approach/moment": {
+      "rmse": 2.8996580574320653e-06,
+      "hold_rmse": 1.033788001636876e-05,
+      "steps_above_rmse": 0
+    },
+    "mouth/force": {
+      "rmse": 0.005989941160399879,
+      "hold_rmse": 0.009687691049414976,
+      "steps_above_rmse": 13
+    },
+    "mouth/moment": {
+      "rmse": 7.998759938754297e-05,
+      "hold_rmse": 0.00017935267765267275,
+      "steps_above_rmse": 10
+    },
+    "inside/force": {
+      "rmse": 0.016447630593434077,
+      "hold_rmse": 0.009538047802754782,
+      "steps_above_rmse": 3
+    },
+    "inside/moment": {
+      "rmse": 0.00031614695336491143,
+      "hold_rmse": 0.00019658153812901206,
+      "steps_above_rmse": 5
+    }
+  }
+}

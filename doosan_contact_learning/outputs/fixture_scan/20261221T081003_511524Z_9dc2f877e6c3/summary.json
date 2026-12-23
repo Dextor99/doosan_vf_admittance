@@ -1,0 +1,54 @@
+{
+  "baseline_passed": 49,
+  "clearance_m": 0.0004999999999999996,
+  "variants": {
+    "bore_32_face": {
+      "samples": 1325,
+      "failed": 0,
+      "tangent": 16,
+      "hits": 640,
+      "first_hits": 16,
+      "max_penetration_m": 0.000499999129483042,
+      "first_sample_depth_range_m": [
+        0.00025,
+        0.00025
+      ]
+    },
+    "bore_32_seam": {
+      "samples": 1325,
+      "failed": 0,
+      "tangent": 16,
+      "hits": 640,
+      "first_hits": 16,
+      "max_penetration_m": 0.0004951708130187675,
+      "first_sample_depth_range_m": [
+        0.00025,
+        0.00025
+      ]
+    },
+    "bore_64_face": {
+      "samples": 1325,
+      "failed": 0,
+      "tangent": 16,
+      "hits": 640,
+      "first_hits": 16,
+      "max_penetration_m": 0.0004999954079649634,
+      "first_sample_depth_range_m": [
+        0.00025,
+        0.00025
+      ]
+    },
+    "bore_64_seam": {
+      "samples": 1325,
+      "failed": 0,
+      "tangent": 16,
+      "hits": 640,
+      "first_hits": 16,
+      "max_penetration_m": 0.0004987899984515747,
+      "first_sample_depth_range_m": [
+        0.00025,
+        0.00025
+      ]
+    }
+  }
+}

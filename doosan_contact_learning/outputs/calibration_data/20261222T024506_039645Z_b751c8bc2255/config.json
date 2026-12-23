@@ -1,0 +1,12 @@
+{
+  "version": "peg_residual_v1",
+  "scope_sha256": "c6df8448237b1ee96cba3b516d0cfe323e1764bb3425d3708bd1618f4ff80021",
+  "target": 0.9,
+  "quantile": "ceil((n+1)*target)",
+  "diagnostic_seed": 42043,
+  "diagnostic_per_action": 5,
+  "split_id": "peg_diagnostic_v1",
+  "radius": "max_euclidean_residual_over_five_horizons",
+  "geometry": "maximum_vertex_norm",
+  "estimators": ["nominal", "geometry", "residual", "combined"]
+}

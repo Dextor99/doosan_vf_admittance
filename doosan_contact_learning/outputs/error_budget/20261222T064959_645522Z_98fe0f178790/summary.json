@@ -1,0 +1,16 @@
+{
+  "calibration_sha256": "2fc656dbadcf302ae794dcbdae3fbf34d3a4ae1cbcb0dac77e2a9df37df8e57d",
+  "diagnostic": "20261222T064155_816791Z_bf8cba7b082e",
+  "families": 42,
+  "branches": 672,
+  "methods": [
+    "nominal",
+    "geometry",
+    "nominal_residual",
+    "geometry_nominal_residual",
+    "geometry_conditional_residual"
+  ],
+  "box_hits": 42,
+  "cone_hits": 42,
+  "action_release": false
+}

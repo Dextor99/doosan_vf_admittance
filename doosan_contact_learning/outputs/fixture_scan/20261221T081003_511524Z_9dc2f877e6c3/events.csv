@@ -1,0 +1,7 @@
+utc,event,detail
+2026-12-21T08:10:03.512738+00:00,started,fixture_scan
+2026-12-21T08:10:03.763623+00:00,scanned,bore_32_face
+2026-12-21T08:10:04.403752+00:00,scanned,bore_32_seam
+2026-12-21T08:10:04.642639+00:00,scanned,bore_64_face
+2026-12-21T08:10:04.881223+00:00,scanned,bore_64_seam
+2026-12-21T08:10:04.881544+00:00,completed,finished

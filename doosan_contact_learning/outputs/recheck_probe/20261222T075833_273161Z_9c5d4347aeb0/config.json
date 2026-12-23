@@ -1,0 +1,10 @@
+{
+  "version":"peg_probe_v1",
+  "source":"20261222T075617_836235Z_539291bcdad5",
+  "source_hash":"8dd895d6e31cafe172968e09bcef1ea076d071ccbdb0358ce10af941cf7e45f0",
+  "cases":[0,7,20,46,47],
+  "trial":5,
+  "factors":["original","segments64","half_pitch","half_dt","noise_seed","G"],
+  "training":false,
+  "action_release":false
+}

@@ -1,0 +1,5 @@
+utc,event,detail
+2026-12-22T06:44:30.228472+00:00,started,peak_diagnostic
+2026-12-22T06:44:30.357554+00:00,calibration_verified,2fc656dbadcf302ae794dcbdae3fbf34d3a4ae1cbcb0dac77e2a9df37df8e57d
+2026-12-22T06:44:30.360346+00:00,frozen,d0c94a04d9440e4579e9c3806c01abed2c1e50815fb039e35f6eb21454e5dcc0
+2026-12-22T06:45:00.378457+00:00,completed,finished

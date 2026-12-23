@@ -1,0 +1,16 @@
+{
+  "shared_prefixes": 26,
+  "changed_sets": 4,
+  "divergent_pairs": 1,
+  "episodes": 18,
+  "decisions": 55,
+  "exits": {
+    "timeout": 3,
+    "outside_or_penetration": 2,
+    "empty": 1,
+    "completed": 6,
+    "constrained": 6
+  },
+  "training": false,
+  "action_release": false
+}

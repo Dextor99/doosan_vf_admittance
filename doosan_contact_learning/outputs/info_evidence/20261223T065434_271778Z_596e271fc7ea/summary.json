@@ -1,0 +1,8 @@
+{
+  "checked": 404,
+  "static_frames": 40,
+  "static_norm_above_3mN": 40,
+  "static_mx_levels": 1,
+  "training": false,
+  "formal": false
+}

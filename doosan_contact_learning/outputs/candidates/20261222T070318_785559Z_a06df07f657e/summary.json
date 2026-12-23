@@ -1,0 +1,42 @@
+{
+  "action_release": false,
+  "calibration_sha256": "2fc656dbadcf302ae794dcbdae3fbf34d3a4ae1cbcb0dac77e2a9df37df8e57d",
+  "scoring": "debug_advance_m",
+  "physical_executions": 0,
+  "peg": {
+    "states": 42,
+    "candidates": 462,
+    "allowed": 68,
+    "status": {
+      "ranked": 34,
+      "empty": 8
+    },
+    "reasons": {
+      "combination": 336,
+      "unsupported_step": 42,
+      "bending_max_nm": 16
+    }
+  },
+  "surface": {
+    "states": 1,
+    "candidates": 12,
+    "allowed": 0,
+    "status": {
+      "empty": 1
+    },
+    "reasons": {
+      "invalid_model": 12
+    }
+  },
+  "placement": {
+    "states": 1,
+    "candidates": 6,
+    "allowed": 0,
+    "status": {
+      "empty": 1
+    },
+    "reasons": {
+      "invalid_model": 6
+    }
+  }
+}

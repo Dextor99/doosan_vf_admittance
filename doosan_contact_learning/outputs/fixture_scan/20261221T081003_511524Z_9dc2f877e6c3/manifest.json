@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T081003_511524Z_9dc2f877e6c3",
+  "stage": "fixture_scan",
+  "started_utc": "2026-12-21T08:10:03.511524+00:00",
+  "status": "completed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": "outputs/fixture_scan/20261221T080758_681705Z_2adf26bd708d/config.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/fixture.py": "979cad44c1c0522159c7f080ce63d455b762f359411ba22648da548ab087beec",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "47e774a6621dfe95332488d1256ed8574e251c004e703f8e5bd12127398731bb",
+    "contact_sim/plant.py": "d32c68393435df0bfd1aa4db4f00a8c9a752d1799084ba83eeece671a529a2b8",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/approach.py": "3c98810ced3f678fdb006e2a39fae0f7b9e345d1288f1bec77570842d529ec1b",
+    "experiments/fixture_plot.py": "65cdc8c0578dec856428b8001cf2fc8e81a095250fbfac5d9f4624f8f6938c8f",
+    "experiments/fixture_scan.py": "434adb21aed23371c1b25c3d959d7e8aae37645d13c23163ca15009c8b489c75",
+    "experiments/parameters.py": "49484597e503739064f7b56d80d76dd251b7d039a4db316250d461ffcfa0453e",
+    "experiments/peg_debug.py": "13bed601826c85942d45873e4006ae437356c4e38d3477235d3dd4808fc57480",
+    "experiments/records.py": "09157bce09d1fba40739e029578a9faa9f6bc6118040808920a7899c6d2fb3b7",
+    "experiments/tracking_plot.py": "44ad9d4c67bc61e58b733d46dfb21b6f646f86c34a68b94954066fd30cde14a4"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "parameters": {
+    "schema_version": 1,
+    "fixture_id": "straight_bore_v1",
+    "units": {
+      "length": "m",
+      "time": "s",
+      "angle": "rad",
+      "force": "N",
+      "torque": "N·m"
+    },
+    "dimensions": {
+      "peg_radius_m": 0.005,
+      "peg_length_m": 0.024,
+      "bore_radius_m": 0.0055,
+      "plate_thickness_m": 0.01,
+      "wall_m": 0.002
+    },
+    "segment_counts": [
+      32,
+      64
+    ],
+    "depth_step_m": 0.00025
+  },
+  "stop_reason": "finished",
+  "ended_utc": "2026-12-21T08:10:04.881561+00:00",
+  "elapsed_s": 1.370037735000551,
+  "artifact_sha256": {
+    "baseline.csv": "2635b91ffbdcbe6a4e45d949b905ea00db7c1a8b17859d0d2b43a3e4a902eca7",
+    "bore_32_face.xml": "cbfc69ef00e0ff67571e7dff2645e23a33697c8f12e6eb04dd8b92fccdd5f9d9",
+    "bore_32_seam.xml": "fe6e7123162d85b944fe5c2b771fb4d1a25e4160278259a0130b8d39aa950ff4",
+    "bore_64_face.xml": "5eb9539e94abeec6e17882297dd7b4708b8e13b0b7b73f0a2eca8e431fd4bf3f",
+    "bore_64_seam.xml": "59e73342c98560c2812f530c6902f2f214ce618a261c497a2e308a16211620ce",
+    "config.json": "9f7271f46b140b93f7e9a38a16e78ef13377a63962aa2ddd94808e8d8147ced5",
+    "events.csv": "55e479e44d2304a4d6188d53f4afcf5e7e8a20585a7080defad2776f92dacfaf",
+    "figures/fixture.png": "e7bc841d9d527a317c672a0d3520fec22eb2539b6e9baacf88d183f9c512ea5f",
+    "fixture_scan.csv": "929cbe3755fb8b3f2ac61688f4a33a2e3b726cf49f4216d4f048152a80d4b5d0",
+    "summary.json": "fc089a532ec5e4aa3c72720bdf62160446e7aa24327b31aa4ba6bee2c1a29483"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "exits": {
+    "free_dev_531000_B2": "empty",
+    "free_dev_531000_A1": "completed",
+    "free_dev_531001_A1": "completed",
+    "free_dev_531001_B2": "empty",
+    "free_dev_531002_B2": "empty",
+    "free_dev_531002_A1": "completed",
+    "free_dev_531003_A1": "invalid_observation",
+    "free_dev_531003_B2": "empty"
+  },
+  "decisions": 160,
+  "training": false,
+  "action_release": false,
+  "formal": false
+}

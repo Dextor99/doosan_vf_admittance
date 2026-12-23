@@ -1,0 +1,8 @@
+{
+  "models": 16,
+  "fit_groups": 84,
+  "validation_groups": 42,
+  "calibrated": false,
+  "frozen_sha256": "9f2f6e347ca1595723f04a885515b34110cbdf0581f62a1cba724398b5095340",
+  "rows": 6720
+}

@@ -1,0 +1,3 @@
+source,rows,duration_s,last_mm,max_mm,max_host_skew_ms,repeated_seq,median_update_s,hold_rows,sensor_to_tcp_m,stop_record,root_cause
+sdu_6d_20261112_153058_64855.csv,327,6.540121298,14.986587738031302,14.986587738031302,86.634687,,,,0 0 -0.01,mode=free-6d Robot TCP tracking error exceeded 15 mm,unknown
+sdu_6d_20261112_154440_66032.csv,364,7.280117037,2.6561845100718413,5.118029748342338,88.713749,291,0.09999961099999988,143,0 0 -0.01,"mode=free-6d 6D controller did not catch held target within 2 s: position error=2.480601 mm, rotation error=0.333792 deg. Check controller setpoints/joints in CSV.",unknown

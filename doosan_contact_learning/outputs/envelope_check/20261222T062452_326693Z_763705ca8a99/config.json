@@ -1,0 +1,16 @@
+{
+  "version": "r1_v1",
+  "frozen": {
+    "policy/envelope.py": "8190743ec134bd997a143f24bd19ffe415df5626c86051b33e3e09d412c6ab40",
+    "policy/load_model.py": "7ef510c0316171d05b03c57cb839236a297ba529a69f8b25384322ac9a7873f8",
+    "configs/envelope_v1.json": "9331666618b03af3fad0516dd57d3753b4282af2f790ede5055d9197cc63e37c"
+  },
+  "box_points_per_axis": 9,
+  "polar_intervals": 16,
+  "azimuth_count": 48,
+  "absolute_n": 1e-13,
+  "absolute_nm": 1e-15,
+  "relative": 1e-12,
+  "v3_s0_sha256": "e0a37905be0dd8df6646398668753c53fb5194a2641fffb980a018e35a480ab6",
+  "action_release": false
+}

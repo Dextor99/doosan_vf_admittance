@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T081554_555829Z_43bb4c4340d0",
+  "stage": "approach_bore",
+  "started_utc": "2026-12-21T08:15:54.555829+00:00",
+  "status": "completed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": "configs/approach_bore_half_dt.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/fixture.py": "979cad44c1c0522159c7f080ce63d455b762f359411ba22648da548ab087beec",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "47e774a6621dfe95332488d1256ed8574e251c004e703f8e5bd12127398731bb",
+    "contact_sim/plant.py": "64b21da144846391be496a1bd3e013c5a284defdf3db210a3e1f87916d0bfa65",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/approach.py": "2046b04c39dd64eaa0296e0a6eb6bc72b74059a2233dd5463aee36d3c51a97f2",
+    "experiments/coaxial.py": "d513251d9e80a33ad5c99871ef0575ac51b2df5644785bc7e5940f6b4bc5b171",
+    "experiments/fixture_plot.py": "65cdc8c0578dec856428b8001cf2fc8e81a095250fbfac5d9f4624f8f6938c8f",
+    "experiments/fixture_scan.py": "434adb21aed23371c1b25c3d959d7e8aae37645d13c23163ca15009c8b489c75",
+    "experiments/parameters.py": "49484597e503739064f7b56d80d76dd251b7d039a4db316250d461ffcfa0453e",
+    "experiments/peg_debug.py": "13bed601826c85942d45873e4006ae437356c4e38d3477235d3dd4808fc57480",
+    "experiments/records.py": "09157bce09d1fba40739e029578a9faa9f6bc6118040808920a7899c6d2fb3b7",
+    "experiments/tracking_plot.py": "44ad9d4c67bc61e58b733d46dfb21b6f646f86c34a68b94954066fd30cde14a4"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "parameters": {
+    "schema_version": 1,
+    "fixture_id": "straight_bore_v1",
+    "units": {
+      "length": "m",
+      "time": "s",
+      "angle": "rad",
+      "force": "N",
+      "torque": "N·m"
+    },
+    "seed": 37,
+    "initial_center_world_m": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "target_center_world_m": [
+      0.0,
+      0.0,
+      0.012
+    ],
+    "physics_dt_s": 0.0005,
+    "control_dt_s": 0.02,
+    "move_duration_s": 2.0,
+    "hold_duration_s": 0.2,
+    "mass_kg": 0.1,
+    "kp_n_m": 160.0,
+    "kd_ns_m": 8.0
+  },
+  "stop_reason": "finished",
+  "ended_utc": "2026-12-21T08:15:55.586542+00:00",
+  "elapsed_s": 1.0307133460000841,
+  "artifact_sha256": {
+    "config.json": "cebf38494507d1da8fc5e215a35d0fb745ee6f50f5ea16741bfcfbbb02c5209b",
+    "events.csv": "ab2ae555221ee32f512cb560c3007d10e733a61251e81eeac216d371ad2993d0",
+    "figures/comparison.png": "f1eda32148e732d7d14652be1e10795875e85d5210a086135e0819015caff348",
+    "free.xml": "d6eaab6ef829dbf7607fb8ba0fbc3e4a7607b14a683b10afc6e85ed36e0b878f",
+    "model.xml": "969b65f7f133f56097184403fc707d36089182ad8cab68ae0f9543542e418c65",
+    "physics.json": "bb0cf2492077a13465764e67baf753d4a5dadf0233898a7dee01c7052b0b0d0b",
+    "summary.json": "72739aac0b9ce30ef1b60e4de3bbd120a661e5032203858cca688a8cfd3e8584",
+    "tracking.csv": "fe6da95f4f311ade5a292f3c287d3c1203ef1473d98d65e41f74c54039069b5e"
+  }
+}

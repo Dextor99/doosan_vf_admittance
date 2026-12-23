@@ -1,0 +1,21 @@
+{
+  "scope": "free_space_tracking",
+  "steps": 2200,
+  "samples": 2201,
+  "duration_s": 2.2,
+  "command_updates": 220,
+  "initial_center_z_m": 0.02,
+  "final_center_z_m": 0.012000046246638295,
+  "initial_depth_m": -0.002999999999999999,
+  "final_depth_m": 0.004999953753361706,
+  "peak_error_m": 0.0003266637355994126,
+  "peak_error_time_s": 1.04,
+  "rms_error_m": 0.00020890288549879038,
+  "peak_path_error_m": 0.00032669489995391585,
+  "hold_start_error_m": 2.477908378173757e-05,
+  "final_error_m": 4.6246638294930587e-08,
+  "peak_speed_m_s": 0.006033947384656847,
+  "final_speed_m_s": 1.5571350330402673e-06,
+  "contact_samples": 0,
+  "peak_constraint_n": 0.0
+}

@@ -1,0 +1,6 @@
+case,first_pass,second_pass,ok,predicted_n,actual_n,error_m,angle_rad,example_limit_n,mean_n,pulse_mean_n,flat_peak_n,pulse_peak_n,peak_nm,peak_ms,norm_upper_nm,bending_first_ms,bending_upper_nm
+mode_switch,False,True,True,,,,,,,,,,,,,,
+outside_box,,,True,0.1,0.2,0.0002,0,0.15,,,,,,,,,
+response_change,,,True,0.0,0.30000000000000004,0,0.1,0.15,,,,,,,,,
+same_mean,,,True,,,,,,0.125,0.125,0.125,10.0,,,,,
+peg_diagnostic_v1_071,,,True,,,,,,,,,,0.0023237273532683463,98.5,0.0019818341296103316,60,0.002044330450590972

@@ -1,0 +1,16 @@
+case,visible_mm,force_n,expected_check,modes,allowed,choice,exit,reason,retreat_reject,hold_available
+coaxial,0,0,check_clearance,approach,,,empty,unsupported_mode,unsupported_mode,False
+before_band,0.149,0.003,free_check,approach,,,empty,unsupported_mode,unsupported_mode,False
+boundary,0.15,0.003,free_check,approach,,,empty,unsupported_mode,unsupported_mode,False
+past_band,0.151,0.003,free_check,,,,empty,unsupported_mode,unsupported_mode,False
+low_load,0.5,0.003,free_check,,,,empty,unsupported_mode,unsupported_mode,False
+contact,0.5,0.012,contact_check,mouth,advance_1_zero|retreat,advance_1_zero,continue,,,False
+lost,0.5,0,reassess,,,,empty,unsupported_mode,unsupported_mode,False
+overlap,0.9,0.012,both_modes,mouth|inside,,,empty,resistance_max_n,resistance_max_n,False
+overlap_low,0.9,0.003,check_support,inside,,,empty,resistance_max_n,resistance_max_n,False
+retreat,0.7,0.003,reassess,,,,empty,unsupported_mode,unsupported_mode,False
+reentry,0.8,0.012,contact_check,mouth,advance_1_zero|retreat,advance_1_zero,continue,,,False
+deep,3,0,check_support,inside,,,empty,resistance_min_n,resistance_min_n,False
+goal,5,0,hold_100ms,inside,,,empty,resistance_min_n,resistance_min_n,False
+missing,0.5,0,invalid_observation,,,,invalid_observation,invalid_observation,,False
+stale,0.5,0,invalid_observation,,,,empty,invalid_observation,invalid_observation,False

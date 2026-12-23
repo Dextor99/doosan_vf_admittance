@@ -1,0 +1,20 @@
+{
+  "version": "offline_lookahead_v1",
+  "action_release": false,
+  "analytic_sha256": "8df5ad9d35cb1b0be63c2f8b22584d4ea9050d61fd9f1b36638bf21521a75e6a",
+  "admittance_sha256": "f5a3d0e9807b31e2f8a597fe74ee7622d5bb4553ccdc387c3709759383b51d73",
+  "segment_ms": 100,
+  "segments": 2,
+  "budget_ms": 50,
+  "timeout": "B2_or_exit",
+  "discount": 0.9,
+  "empty_value": -0.4,
+  "b0": {
+    "peg_advance_m": 0.00002,
+    "peg_align_cap_m": 0.00002,
+    "surface_gain_m_n": 0.0002,
+    "surface_cap_m": 0.00005,
+    "placement_step_m": 0.00004,
+    "search_xy": [[1,0],[0,1],[-1,0],[0,-1]]
+  }
+}

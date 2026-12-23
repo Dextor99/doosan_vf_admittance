@@ -1,0 +1,11 @@
+{
+  "version": "peg_r2_peak_v1",
+  "domain_run": "20261222T063738_424316Z_9d2cce75d83d",
+  "domain_manifest_sha256": "119ce6d8e610ebd1ad7456a4f25f105f82953e3bc38445b4d44e33b6e2b23d03",
+  "target": 0.9,
+  "peak_scope": "all_16_actions_closed_intervals",
+  "error_budget": ["nominal", "geometry", "nominal_residual", "geometry_nominal_residual", "geometry_conditional_residual"],
+  "pair_target": "max_bending_nm_over_100ms",
+  "pair_tie_nm": 1e-12,
+  "action_release": false
+}

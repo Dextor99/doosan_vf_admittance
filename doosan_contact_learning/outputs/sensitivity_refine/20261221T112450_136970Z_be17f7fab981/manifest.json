@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T112450_136970Z_be17f7fab981",
+  "stage": "sensitivity_refine",
+  "started_utc": "2026-12-21T11:24:50.136970+00:00",
+  "status": "completed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": "/home/hzy/Code/Doosan/doosan_contact_learning/configs/sensitivity.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/fixture.py": "a1ff342b4cda80f52c3b8de20c5d51f5854e2511db85bae99bb96aea3bbbb108",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "47e774a6621dfe95332488d1256ed8574e251c004e703f8e5bd12127398731bb",
+    "contact_sim/plant.py": "68494cbaeb8f4de0c7554c29cc0e87e2731f0b9e68c7a7c47d2b936404d3f240",
+    "contact_sim/wrench.py": "b4c3db2af943000bafb5b56ebb1ecebf0f60e1b2c0ff08eb0a721a6cd9e88a63",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/approach.py": "2046b04c39dd64eaa0296e0a6eb6bc72b74059a2233dd5463aee36d3c51a97f2",
+    "experiments/chamfer_plot.py": "e6e00bb93e7145a768d9a17f6a21809a3fa28a9a6c3dc299976bfb1cd9d6cb9b",
+    "experiments/chamfer_scan.py": "21693b6534500e6209bbad590d41cf535f1cf2aeaca6d21a23ba3d5ea35627b9",
+    "experiments/coaxial.py": "d513251d9e80a33ad5c99871ef0575ac51b2df5644785bc7e5940f6b4bc5b171",
+    "experiments/fixture_plot.py": "65cdc8c0578dec856428b8001cf2fc8e81a095250fbfac5d9f4624f8f6938c8f",
+    "experiments/fixture_scan.py": "434adb21aed23371c1b25c3d959d7e8aae37645d13c23163ca15009c8b489c75",
+    "experiments/parameters.py": "49484597e503739064f7b56d80d76dd251b7d039a4db316250d461ffcfa0453e",
+    "experiments/peg_debug.py": "13bed601826c85942d45873e4006ae437356c4e38d3477235d3dd4808fc57480",
+    "experiments/records.py": "09157bce09d1fba40739e029578a9faa9f6bc6118040808920a7899c6d2fb3b7",
+    "experiments/sensitivity.py": "560b87a4618f01f71ee183d96e99a892235d65d25372e7502750770491816971",
+    "experiments/sensitivity_plot.py": "aebdf33078fb09867cedba23a18cc0a4050a8e39b5fd857190ad54e4ac0def09",
+    "experiments/tracking_plot.py": "44ad9d4c67bc61e58b733d46dfb21b6f646f86c34a68b94954066fd30cde14a4",
+    "experiments/wrench.py": "b120155fcc0892572fae1bfad4560e4294e55e7f4d936f57f8a8a439c9d5bbcb"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "parameters": {
+    "schema_version": 1,
+    "motion": {
+      "schema_version": 1,
+      "fixture_id": "straight_bore_v1",
+      "units": {
+        "length": "m",
+        "time": "s",
+        "angle": "rad",
+        "force": "N",
+        "torque": "N·m"
+      },
+      "seed": 37,
+      "initial_center_world_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "target_center_world_m": [
+        0.0,
+        0.0,
+        0.012
+      ],
+      "physics_dt_s": 0.001,
+      "control_dt_s": 0.02,
+      "move_duration_s": 2.0,
+      "hold_duration_s": 0.2,
+      "mass_kg": 0.1,
+      "kp_n_m": 160.0,
+      "kd_ns_m": 8.0
+    },
+    "offset_m": 0.0006,
+    "axial_m": 0.001,
+    "radial_m": 0.001,
+    "steps_s": [
+      0.001,
+      0.0005,
+      0.00025,
+      0.000125,
+      6.25e-05
+    ],
+    "segments": [
+      32,
+      64
+    ],
+    "tolerances": [
+      1e-06,
+      1e-12
+    ]
+  },
+  "stop_reason": "finished",
+  "ended_utc": "2026-12-21T11:25:07.951424+00:00",
+  "elapsed_s": 17.814455856001587,
+  "artifact_sha256": {
+    "config.json": "b54e246e7b67a1732e6e5c56283e62ccb6dd7e0c3846e51b3332048ba4c799cb",
+    "events.csv": "c74e0a575086b868a71aa0895ebe4a678774853a78f1c7c76fa15a55f9f1dc78",
+    "refine.csv": "a6b474708b793b8f1e5e6d8739ee228295c0a6a7c990c3c343a98ba8b9689f70",
+    "refine13.py": "a292ba4211b88502a8c13a59cfe6fdf49dca5d3846e785b5d166a3eaf244baa4",
+    "summary.json": "7483da0f88f221e648d8137f6f5c7be38b87d38db9f22898ef680e698751db26"
+  }
+}

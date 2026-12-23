@@ -1,0 +1,13 @@
+group_id,allowed,elapsed_ms,G,B1,B2,P,force_cover,moment_cover
+slot_dev_320424,3,0.186322,align,align,align,align,True,True
+slot_dev_320425,2,0.180454,align,align,align,align,True,False
+slot_dev_320426,5,0.147943,align,align,align,align,True,True
+slot_dev_320427,5,0.183203,align,align,align,align,True,True
+slot_dev_320428,6,0.184479,align,align,align,align,True,True
+slot_dev_320429,5,0.18162999999999999,align,align,align,align,True,True
+slot_dev_320430,5,0.1354,align,align,align,align,True,True
+slot_dev_320431,5,0.183306,align,align,align,align,True,True
+slot_dev_320432,4,0.136511,align,align,align,align,True,True
+slot_dev_320433,6,0.128446,align,align,align,align,True,True
+slot_dev_320434,4,0.124799,align,align,align,align,True,True
+slot_dev_320435,5,0.192381,align,align,align,align,True,True

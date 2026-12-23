@@ -1,0 +1,15 @@
+{
+  "selection": {
+    "first_segments": 2640,
+    "allowed": 368,
+    "segments": 1397
+  },
+  "check": {
+    "first_segments": 92,
+    "allowed": 92,
+    "segments": 348
+  },
+  "action_release": false,
+  "training": false,
+  "states": 60
+}

@@ -1,0 +1,1 @@
+schema_version,run_id,task_id,episode_id,group_id,split_role,snapshot_id,action_id,action_json,mask_json,progress,tolerance,margins_json,allowed,first_rejection

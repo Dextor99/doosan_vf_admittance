@@ -1,0 +1,18 @@
+{
+  "version": "peg_labels_v1",
+  "branch_run": "20261222T072050_408189Z_5cc1c95a128a",
+  "manifest_sha256": "b11928dfc61c6662ec9964ccc37c1403a70809b1180613b867c5e2c683e1c9a3",
+  "action_release": false,
+  "training": false,
+  "target_m": 0.005,
+  "min_gain_m": 0.0001,
+  "hold_s": 0.1,
+  "horizon_s": 0.4,
+  "first_s": 0.1,
+  "dt_s": 0.00025,
+  "lateral_n": 0.1,
+  "bending_nm": 0.002,
+  "retreat_m_s": 0.001,
+  "cost_weight": 0.02,
+  "failure_weight": 2.0
+}

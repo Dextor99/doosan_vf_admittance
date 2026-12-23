@@ -1,0 +1,13 @@
+group_id,shape,allowed,elapsed_ms,G,B1,B2,P,force_cover,moment_cover
+surface_dev_320324,flat,5,0.439316,right,right,right,right,True,True
+surface_dev_320325,slope,6,0.401501,nominal,nominal,nominal,nominal,True,True
+surface_dev_320326,arc,5,0.37904099999999996,left,left,left,left,True,True
+surface_dev_320327,flat,6,0.301079,nominal,nominal,nominal,nominal,True,True
+surface_dev_320328,slope,5,0.378571,left,left,left,left,True,True
+surface_dev_320329,arc,5,0.37906,left,left,left,left,True,True
+surface_dev_320330,flat,6,0.216001,nominal,nominal,nominal,nominal,True,True
+surface_dev_320331,slope,6,0.265267,nominal,nominal,nominal,nominal,True,True
+surface_dev_320332,arc,5,0.19825399999999999,right,right,right,right,True,True
+surface_dev_320333,flat,5,0.19766299999999998,left,left,left,left,True,True
+surface_dev_320334,slope,5,0.34643999999999997,right,right,right,right,True,True
+surface_dev_320335,arc,5,0.204731,right,right,right,right,True,True

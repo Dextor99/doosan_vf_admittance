@@ -1,0 +1,9 @@
+{
+  "traces": 288,
+  "pairs": 288,
+  "matched": 288,
+  "replay": 288,
+  "rotation_dof": 0,
+  "action_release": false,
+  "training": false
+}

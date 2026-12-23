@@ -1,0 +1,11 @@
+mode,subset,n,tie,wrong,reversal
+mouth,all,4620,0,0,260
+mouth,supported,84,0,0,22
+mouth,wrong,0,0,0,0
+mouth,undecided,3700,0,0,260
+mouth,correct,920,0,0,0
+inside,all,4620,0,2,497
+inside,supported,84,0,0,18
+inside,wrong,8,0,0,8
+inside,undecided,4268,0,0,487
+inside,correct,344,0,2,2

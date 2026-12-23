@@ -1,0 +1,4 @@
+utc,event,detail
+2026-12-21T08:15:54.557053+00:00,started,approach_bore
+2026-12-21T08:15:55.142842+00:00,paired_trajectory_complete,4401
+2026-12-21T08:15:55.586519+00:00,completed,finished

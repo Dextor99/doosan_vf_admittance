@@ -1,0 +1,46 @@
+{
+  "valid": true,
+  "counts": {
+    "episodes": 3,
+    "samples": 3,
+    "snapshots": 0,
+    "candidates": 0,
+    "branches": 0,
+    "decisions": 0
+  },
+  "cross_role_entities": 0,
+  "groups": 3,
+  "quarantine": [],
+  "synthetic_samples": 2,
+  "development_groups": 0,
+  "missing_roles": {
+    "peg": [
+      "diagnostic",
+      "test_ood",
+      "test_id",
+      "model_fit",
+      "residual_cal",
+      "policy_train",
+      "validation"
+    ],
+    "surface": [
+      "diagnostic",
+      "test_ood",
+      "test_id",
+      "model_fit",
+      "residual_cal",
+      "policy_train",
+      "validation"
+    ],
+    "placement": [
+      "diagnostic",
+      "test_ood",
+      "test_id",
+      "model_fit",
+      "residual_cal",
+      "policy_train",
+      "validation"
+    ]
+  },
+  "peg_fit_cal_available": false
+}

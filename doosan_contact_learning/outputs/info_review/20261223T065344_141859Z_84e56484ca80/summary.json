@@ -1,0 +1,11 @@
+{
+  "verified": 16,
+  "sources": 16,
+  "free_logs": 5,
+  "static_frames": 40,
+  "parents": 32,
+  "matched": 48,
+  "training": false,
+  "formal": false,
+  "action_release": false
+}

@@ -1,0 +1,8 @@
+case,status,lower,upper,expected_lower,passed_at_one,first_ms,ok
+empty,invalid,,,,,,True
+cap,capped,3.0,,,True,,True
+nominal,nominal_failure,,,,False,20,True
+equality,finite,0.9999999999990905,1.000000000001819,1.0,True,,True
+middle_second_mode,nominal_failure,,,,False,60,True
+insertion,finite,0.8953027276138528,0.8953027276165813,0.89530273,False,20,True
+surface,finite,1.1097285261175784,1.109728526120307,1.10972853,True,,True

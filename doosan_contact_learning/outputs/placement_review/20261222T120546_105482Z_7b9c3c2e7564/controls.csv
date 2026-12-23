@@ -1,0 +1,5 @@
+case,current,ph,phase,elapsed_s,final_depth_m,first_reach_s,final_hold_s,final_position_error_m,final_yaw_error_rad,released,release_hold_s,slip_m,failure,constrained,completed
+aligned,1.0,1.0,held,0.51975,0.003000298210735589,0.31275000000000003,0.20700000000000002,2.9821073558884e-07,0.0,False,0.0,0.0,,True,False
+reversed,0.0,0.0,failed,0.10025,4.208818318134152e-06,,0.0,0.002995791181681866,3.141592653589793,False,0.0,0.0,overload,False,False
+bridged,0.0,0.0,failed,0.10025,4.208818318134152e-06,,0.0,0.003010774784709549,0.0,False,0.0,0.0,overload,False,False
+short_hold,0.9855555247119101,0.9855555247119101,seated,0.31975000000000003,0.0029566665741357304,0.31275000000000003,0.007,4.333342586426963e-05,0.0,False,0.0,0.0,,False,False

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T124740_327654Z_bcd79803ade2",
+  "stage": "replay_suite",
+  "started_utc": "2026-12-21T12:47:40.327654+00:00",
+  "status": "completed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": "/home/hzy/Code/Doosan/doosan_contact_learning/configs/replay_suite.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/admittance.py": "31e475f34623ac003d73eb4c309ad1effaf5da8ba76636ce21caf9ff34dd50ac",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/fixture.py": "a1ff342b4cda80f52c3b8de20c5d51f5854e2511db85bae99bb96aea3bbbb108",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "47e774a6621dfe95332488d1256ed8574e251c004e703f8e5bd12127398731bb",
+    "contact_sim/plant.py": "cbad624b4e8a83f2f7f02bbbd53d957a03025f8913145621ffcf89a88726becd",
+    "contact_sim/sensors.py": "73d0133f8425d824462595a0490971764a4ac420b10bee589e733aceac211b7e",
+    "contact_sim/snapshot.py": "912f02aa715743327be4455b8ab0f44020232a73fb02c55495c247d9855d1fac",
+    "contact_sim/wrench.py": "b4c3db2af943000bafb5b56ebb1ecebf0f60e1b2c0ff08eb0a721a6cd9e88a63",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/admittance.py": "0fb736c399ff40fe8e353efc29700a11a4fd9e5c61a5cfa6d09ea38389da1d7b",
+    "experiments/approach.py": "2046b04c39dd64eaa0296e0a6eb6bc72b74059a2233dd5463aee36d3c51a97f2",
+    "experiments/chamfer_plot.py": "e6e00bb93e7145a768d9a17f6a21809a3fa28a9a6c3dc299976bfb1cd9d6cb9b",
+    "experiments/chamfer_scan.py": "21693b6534500e6209bbad590d41cf535f1cf2aeaca6d21a23ba3d5ea35627b9",
+    "experiments/closed_loop.py": "2042dbca6792f081cf6386716c61ee60b221f66dc2da9c966fb143524b65c513",
+    "experiments/closed_loop_plot.py": "35c03452d73224a0a25fe450f1d62f190a0e44c94565bde48700a51d6452dc26",
+    "experiments/coaxial.py": "d513251d9e80a33ad5c99871ef0575ac51b2df5644785bc7e5940f6b4bc5b171",
+    "experiments/fixture_plot.py": "65cdc8c0578dec856428b8001cf2fc8e81a095250fbfac5d9f4624f8f6938c8f",
+    "experiments/fixture_scan.py": "434adb21aed23371c1b25c3d959d7e8aae37645d13c23163ca15009c8b489c75",
+    "experiments/parameters.py": "49484597e503739064f7b56d80d76dd251b7d039a4db316250d461ffcfa0453e",
+    "experiments/peg_debug.py": "13bed601826c85942d45873e4006ae437356c4e38d3477235d3dd4808fc57480",
+    "experiments/records.py": "09157bce09d1fba40739e029578a9faa9f6bc6118040808920a7899c6d2fb3b7",
+    "experiments/replay.py": "e50c5731df8aaace2a8e280b9fb447fceaa5307f26f8b6503071f58e10b9203c",
+    "experiments/replay_plot.py": "582d792c66cd2feaad5d7e20bf323e892946ef81e7d6c91757bbfc25ed44e2c6",
+    "experiments/replay_suite.py": "8066406665b92fc84d915ca92f8c01c4ea0843ca7bf25aa49a5c47e066dc4803",
+    "experiments/review.py": "ad176bbf9b270ad1241e6f4c83f331a6231aae815dc08369966c76ecd6940834",
+    "experiments/sensitivity.py": "f247562f9af06716e982703c3db8c286c42d3459ff3aedf94c41e79a2be43c7c",
+    "experiments/sensitivity_plot.py": "aebdf33078fb09867cedba23a18cc0a4050a8e39b5fd857190ad54e4ac0def09",
+    "experiments/sensors.py": "cb7fdcf4d2a9d87adfbac66ca1911a874de44e7f844d40d866ff19c382bae8e3",
+    "experiments/sensors_plot.py": "42073b8fd9a8254dbaa956a108231d4d83ce7dac3e0a8d487930a009c5c82806",
+    "experiments/snapshot_check.py": "bf0a47e210c2510e8266ca8191818b694b576fb84197ce6bb0b30b596baf2197",
+    "experiments/timing.py": "0276811f8908585d25a23ed1a9a201b3c30176f7749d9f85748dc8364b2fd2cc",
+    "experiments/tracking_plot.py": "44ad9d4c67bc61e58b733d46dfb21b6f646f86c34a68b94954066fd30cde14a4",
+    "experiments/wrench.py": "b120155fcc0892572fae1bfad4560e4294e55e7f4d936f57f8a8a439c9d5bbcb"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "parameters": {
+    "plant": {
+      "schema_version": 1,
+      "motion": {
+        "schema_version": 1,
+        "fixture_id": "straight_bore_v1",
+        "units": {
+          "length": "m",
+          "time": "s",
+          "angle": "rad",
+          "force": "N",
+          "torque": "N·m"
+        },
+        "seed": 37,
+        "initial_center_world_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "target_center_world_m": [
+          0.0,
+          0.0,
+          0.012
+        ],
+        "physics_dt_s": 0.0005,
+        "control_dt_s": 0.02,
+        "move_duration_s": 2.0,
+        "hold_duration_s": 0.2,
+        "mass_kg": 0.1,
+        "kp_n_m": 160.0,
+        "kd_ns_m": 8.0
+      },
+      "offset_m": 0.0006,
+      "axial_m": 0.001,
+      "radial_m": 0.001,
+      "steps_s": [
+        0.0005,
+        0.00025
+      ],
+      "segments": [
+        32,
+        64
+      ],
+      "ccd_tolerance": 1e-12,
+      "controller": {
+        "period_s": 0.02,
+        "mass_kg": [
+          0.5,
+          0.5
+        ],
+        "damping_ns_m": [
+          10.0,
+          10.0
+        ],
+        "stiffness_n_m": [
+          50.0,
+          50.0
+        ],
+        "max_speed_m_s": [
+          0.005,
+          0.005
+        ],
+        "max_offset_m": [
+          0.001,
+          0.001
+        ]
+      }
+    },
+    "sensors": {
+      "vision": {
+        "period_s": 0.04,
+        "delay_s": 0.03,
+        "max_age_s": 0.08,
+        "registration_m": [
+          5e-05,
+          -3e-05,
+          2e-05
+        ],
+        "noise_std_m": 2e-05,
+        "axis_noise_std_rad": 0.002,
+        "half_width_m": [
+          0.00012,
+          0.00012,
+          0.0001
+        ],
+        "half_angle_rad": 0.01,
+        "occluded_seq": [
+          27,
+          28
+        ]
+      },
+      "wrist": {
+        "period_s": 0.002,
+        "delay_s": 0.004,
+        "max_age_s": 0.01,
+        "bias": [
+          0.001,
+          -0.001,
+          0.002,
+          1e-05,
+          0,
+          0
+        ],
+        "noise_std": [
+          0.001,
+          0.001,
+          0.001,
+          1e-05,
+          1e-05,
+          1e-05
+        ],
+        "alpha": 0.4,
+        "history": 8
+      },
+      "pose": {
+        "period_s": 0.004,
+        "delay_s": 0.002,
+        "max_age_s": 0.012
+      }
+    },
+    "correction_m": 0.000125,
+    "axial_disturbance_n": 0.0002,
+    "cases": [
+      {
+        "name": "center",
+        "stage": "free",
+        "xy_m": [
+          0,
+          0
+        ],
+        "cut_s": 0.8065
+      },
+      {
+        "name": "clear",
+        "stage": "free",
+        "xy_m": [
+          0,
+          0.0002
+        ],
+        "cut_s": 1.3265
+      },
+      {
+        "name": "x_pos",
+        "stage": "axis",
+        "xy_m": [
+          0.0006,
+          0
+        ],
+        "cut_s": 1.0665
+      },
+      {
+        "name": "x_neg",
+        "stage": "axis",
+        "xy_m": [
+          -0.0006,
+          0
+        ],
+        "cut_s": 1.0665
+      },
+      {
+        "name": "y_pos",
+        "stage": "axis",
+        "xy_m": [
+          0,
+          0.0006
+        ],
+        "cut_s": 1.0665
+      },
+      {
+        "name": "y_neg",
+        "stage": "axis",
+        "xy_m": [
+          0,
+          -0.0006
+        ],
+        "cut_s": 1.0665
+      },
+      {
+        "name": "xy_pos",
+        "stage": "diagonal",
+        "xy_m": [
+          0.00042426406871192844,
+          0.00042426406871192844
+        ],
+        "cut_s": 1.0665
+      },
+      {
+        "name": "xy_neg",
+        "stage": "diagonal",
+        "xy_m": [
+          0.00042426406871192844,
+          -0.00042426406871192844
+        ],
+        "cut_s": 1.0665
+      },
+      {
+        "name": "loaded",
+        "stage": "load",
+        "xy_m": [
+          0.0006,
+          0
+        ],
+        "cut_s": 1.3665,
+        "force_world_n": [
+          0.008,
+          0,
+          0
+        ],
+        "pulse_s": [
+          1.18,
+          1.6
+        ]
+      },
+      {
+        "name": "released",
+        "stage": "unload",
+        "xy_m": [
+          0,
+          -0.0006
+        ],
+        "cut_s": 1.4865,
+        "force_world_n": [
+          0,
+          -0.008,
+          0
+        ],
+        "pulse_s": [
+          1.18,
+          1.48
+        ]
+      }
+    ]
+  },
+  "stop_reason": "finished",
+  "ended_utc": "2026-12-21T12:48:21.108453+00:00",
+  "elapsed_s": 40.78079983399948,
+  "artifact_sha256": {
+    "config.json": "6caac6ce9d4e8b1bf66bfa539b3e3a2b36113e1279458e1963fed3ede5b9040e",
+    "events.csv": "64be77f7cd9cc1b4e6ec4ef440e541810cc279a350968da32ea119bc7e853d25",
+    "pairs.csv": "9885d1a2385e988fe5f0875b515b699e184b24252c7341ef0751972bf9241e31",
+    "replay_diff.csv": "fcbbb8fc2142589c828d9b8582b13eedbc73ce8a5bdb082ab960fe17c7e69bf9",
+    "sensitivity.csv": "9c6aa64b9ccb5f66bfbe72ec04a49fd6827221254de664506230589d64da2028",
+    "snapshots/center.csv": "5f05d90649ee26a4a3af2d46217f34c80b67f80d54c22fbb6800fd9cee075ba3",
+    "snapshots/center.jsonl": "a4872dc66401fe21f82fc8d51a7f68f9d45d28858929caee6c702de0df28e93d",
+    "snapshots/center.npz": "af602628d2026a6380afaecd66d205e466cb5d617db7c756a47060f8e32071c0",
+    "snapshots/clear.csv": "440f2b9d52a9177d35aa86d15ed863c955e34e49ad35610dac8d60929da69e0e",
+    "snapshots/clear.jsonl": "0d9d379be17ce7556c490947e2de346f9c83615ca7c0ed60b4580e49eb0e14b5",
+    "snapshots/clear.npz": "1ace379aef6fa7d7fdb93e7a5e9198b27a94f8ee5600bec226fa3e323c48fb4a",
+    "snapshots/loaded.csv": "523ba9bf330c0e288137cd399eef0ad62effc1258405652092d6a34fd517a468",
+    "snapshots/loaded.jsonl": "90f48217248ca45a478b302acd910ecb0ad0989ae516590061b2dea8dfc75e94",
+    "snapshots/loaded.npz": "a3df2c475407ff1ca72942fe70afcc935cefb70838a1d7394e6ee39fd3085149",
+    "snapshots/released.csv": "c003da12d7e131bdd097e7ea26bfc8f0aa3230976697fbe045420adabfe5c6b4",
+    "snapshots/released.jsonl": "1fe5b37fb9eb60a4fefff2ea236f7cb7ba154a322ad2273b6b0688cb7efbb578",
+    "snapshots/released.npz": "5d1ca467dac182c72172e460a92579a347b974adfd572d9e064ccf5329a5ff3a",
+    "snapshots/x_neg.csv": "d23f101337c2a586e4eb39dab8d56a1cbdb89c443b454c1dd118534bb255b895",
+    "snapshots/x_neg.jsonl": "bfcf952551eb0844ee56f31522dc4d86e0bfd29bc89a36a27780f480e64ed3f1",
+    "snapshots/x_neg.npz": "b63b756cffe325b5c3003a2162f6f425ab6b772ba4c1baf929709fc30b227431",
+    "snapshots/x_pos.csv": "7c34ccc1fa8c004da13c41b73ae00c6de6b4d49fa3d62da628352615a61779b3",
+    "snapshots/x_pos.jsonl": "32fa8faf6e6b27820b1809796489a873a92950cd3823116d2dcb950dd53b428b",
+    "snapshots/x_pos.npz": "0de9f43def5eabda09e9dec04128fe674e3653e73f21c840d87304af2d68a521",
+    "snapshots/xy_neg.csv": "e102cfdc7b18002e83c1fa6451f80ab686e342539e402e32067f2763cfd87483",
+    "snapshots/xy_neg.jsonl": "a442447326e6b611869cf1654909c4b4c1521af9bfc4b7f980a6de37a7745e48",
+    "snapshots/xy_neg.npz": "4cfa26d40a84dc1086f0589e28b3d2aef4b7464cad051ffba3dbbc9df78c3284",
+    "snapshots/xy_pos.csv": "2cba07ab251cf3318ceee3582f9ba7e50f62e5f22b7ae66d753133d9413ecf7f",
+    "snapshots/xy_pos.jsonl": "d474c1aa8964491b628f0e1bbc9aeadefc84c5158bd86813459bb1590fc7b1bd",
+    "snapshots/xy_pos.npz": "5573895681d5db54374ab20ff1b3f49be335cf02d70473ca19bb5a38095ee75b",
+    "snapshots/y_neg.csv": "745c94521f94b56f0a4ad1230cb5837c8b07bac513a2f53a5860c3cf7479c3f1",
+    "snapshots/y_neg.jsonl": "4d67884f033e97ae602adc3b2a08c8ceb00d41ea090c6ac2010a7062bdf101ba",
+    "snapshots/y_neg.npz": "cf66b3906829bbd7a9390d29886ee08c517fe003ffdcd919ad6065dcf4b9e357",
+    "snapshots/y_pos.csv": "a98b5125453d3887b6247443cae02b78ddf4aa6d15ce5ca4ed82864d5a66d450",
+    "snapshots/y_pos.jsonl": "da74ff737573baad84cac9cb91b15d90122664325657a2437dc0b415a6bb86b8",
+    "snapshots/y_pos.npz": "dd767c0cae9ae22a4787945497dff593839de7131460334bdbbbdda281c19c16",
+    "snapshots.csv": "3fe49cac23ae4e0b45036bfdd164eedf2734508a12bf1577fd0a9543c8e96ae8",
+    "summary.json": "ac5c37af15b7416a568641520dc59692a35f24f0fb9f2316e1b690e7ea4ab4ba"
+  }
+}

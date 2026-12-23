@@ -1,0 +1,8 @@
+{
+  "training":false,"formal":false,"action_release":false,
+  "sources":{
+    "P":["gate/20261222T074750_267636Z_730d3b01e75e","f3b262747af308e5a9e978bdd044a8a67dae031ec84fb018d115a61438b77362"],
+    "S":["surface_review/20261222T114123_104548Z_e01506768fd2","0ecdcbf73323e4dd7fe3f98a8d136e6cc62b9ec49ce0dbac85773766c2dac076"],
+    "I":["placement_review/20261222T120546_105482Z_7b9c3c2e7564","ec0b04dc7b35046fc9e269a2f1a25184784f224a1b02d142623cf7bd4b6cc159"]
+  }
+}

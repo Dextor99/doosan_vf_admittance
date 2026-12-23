@@ -1,0 +1,276 @@
+{
+  "variants": {
+    "chamfer_32_face": {
+      "samples": 2625,
+      "tangent": 16,
+      "failed": 0,
+      "first_hits": 16,
+      "offsets": {
+        "0.0": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0
+        },
+        "0.8": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0003999999999999997
+        },
+        "1.2": {
+          "predicted_face_or_seam_m": 0.0009000000000000001,
+          "first_force_xz_n": [
+            -0.0078043786516823425,
+            0.05821721629018748
+          ],
+          "first_geom_pairs": "32/0",
+          "static_first_range_m": [
+            0.0009000000000000001,
+            0.0009000000000000001
+          ],
+          "dynamic_first_depth_m": 0.0009006113830933513,
+          "dynamic_first_s": 1.043,
+          "dynamic_peak_n": 0.16464570295246198,
+          "dynamic_peak_penetration_m": 2.9382018736323065e-05,
+          "final_depth_m": 0.004947192790967336,
+          "final_x_m": 0.0005063270210604988
+        },
+        "2.0": {
+          "predicted_face_or_seam_m": 0.0005000000000000004,
+          "first_force_xz_n": [
+            -0.006369627040709829,
+            0.04727655036332779
+          ],
+          "first_geom_pairs": "32/0",
+          "static_first_range_m": [
+            0.00051,
+            0.00051
+          ],
+          "dynamic_first_depth_m": 0.0005015081355431508,
+          "dynamic_first_s": 0.976,
+          "dynamic_peak_n": 0.4104705030371428,
+          "dynamic_peak_penetration_m": 3.576030975010144e-05,
+          "final_depth_m": 0.004677934865754707,
+          "final_x_m": 0.0005150258883322747
+        }
+      }
+    },
+    "chamfer_32_seam": {
+      "samples": 2625,
+      "tangent": 0,
+      "failed": 0,
+      "first_hits": 16,
+      "offsets": {
+        "0.0": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0
+        },
+        "0.8": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0003999999999999997
+        },
+        "1.2": {
+          "predicted_face_or_seam_m": 0.0009028891639966819,
+          "first_force_xz_n": [
+            -0.005503372712079047,
+            0.06266453563049018
+          ],
+          "first_geom_pairs": "32/0 32/31",
+          "static_first_range_m": [
+            0.0009100000000000001,
+            0.0009100000000000001
+          ],
+          "dynamic_first_depth_m": 0.000906643389604115,
+          "dynamic_first_s": 1.044,
+          "dynamic_peak_n": 0.14487841219289416,
+          "dynamic_peak_penetration_m": 3.0471870200475734e-05,
+          "final_depth_m": 0.0049299767945283745,
+          "final_x_m": 0.0005045984048377309
+        },
+        "2.0": {
+          "predicted_face_or_seam_m": 0.0005048152733278036,
+          "first_force_xz_n": [
+            -0.004374009508191228,
+            0.05037297021354943
+          ],
+          "first_geom_pairs": "32/0 32/31",
+          "static_first_range_m": [
+            0.00051,
+            0.00051
+          ],
+          "dynamic_first_depth_m": 0.0005073390896804912,
+          "dynamic_first_s": 0.977,
+          "dynamic_peak_n": 0.4091123775513277,
+          "dynamic_peak_penetration_m": 3.3163361698195863e-05,
+          "final_depth_m": 0.004696009737011198,
+          "final_x_m": 0.0005160952990404526
+        }
+      }
+    },
+    "chamfer_64_face": {
+      "samples": 2625,
+      "tangent": 16,
+      "failed": 0,
+      "first_hits": 16,
+      "offsets": {
+        "0.0": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0
+        },
+        "0.8": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0003999999999999997
+        },
+        "1.2": {
+          "predicted_face_or_seam_m": 0.0009000000000000001,
+          "first_force_xz_n": [
+            -0.007782503203044677,
+            0.05819231225603458
+          ],
+          "first_geom_pairs": "64/0",
+          "static_first_range_m": [
+            0.0009000000000000001,
+            0.0009000000000000001
+          ],
+          "dynamic_first_depth_m": 0.0009006113830933513,
+          "dynamic_first_s": 1.043,
+          "dynamic_peak_n": 0.18653934170424877,
+          "dynamic_peak_penetration_m": 2.833236131389455e-05,
+          "final_depth_m": 0.004929436050008541,
+          "final_x_m": 0.0005030244016520662
+        },
+        "2.0": {
+          "predicted_face_or_seam_m": 0.0005000000000000004,
+          "first_force_xz_n": [
+            -0.006409450718818229,
+            0.04732718391511668
+          ],
+          "first_geom_pairs": "64/0",
+          "static_first_range_m": [
+            0.00051,
+            0.00051
+          ],
+          "dynamic_first_depth_m": 0.0005015081355431508,
+          "dynamic_first_s": 0.976,
+          "dynamic_peak_n": 0.4819881143256502,
+          "dynamic_peak_penetration_m": 2.8782323011055898e-05,
+          "final_depth_m": 0.004648857041994765,
+          "final_x_m": 0.0005089258314865093
+        }
+      }
+    },
+    "chamfer_64_seam": {
+      "samples": 2625,
+      "tangent": 0,
+      "failed": 0,
+      "first_hits": 16,
+      "offsets": {
+        "0.0": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0
+        },
+        "0.8": {
+          "predicted_face_or_seam_m": null,
+          "first_force_xz_n": [],
+          "first_geom_pairs": "",
+          "static_first_range_m": [],
+          "dynamic_first_depth_m": null,
+          "dynamic_first_s": null,
+          "dynamic_peak_n": 0.0,
+          "dynamic_peak_penetration_m": 0.0,
+          "final_depth_m": 0.004999944721251134,
+          "final_x_m": 0.0003999999999999997
+        },
+        "1.2": {
+          "predicted_face_or_seam_m": 0.0009007227262768967,
+          "first_force_xz_n": [
+            -0.0035741363421449316,
+            0.06548197063961883
+          ],
+          "first_geom_pairs": "64/0 64/1 64/62 64/63",
+          "static_first_range_m": [
+            0.0009100000000000001,
+            0.0009100000000000001
+          ],
+          "dynamic_first_depth_m": 0.000906643389604115,
+          "dynamic_first_s": 1.044,
+          "dynamic_peak_n": 0.1847138536237375,
+          "dynamic_peak_penetration_m": 3.121151696238907e-05,
+          "final_depth_m": 0.004929486295501804,
+          "final_x_m": 0.0005030524811317495
+        },
+        "2.0": {
+          "predicted_face_or_seam_m": 0.0005012045437948281,
+          "first_force_xz_n": [
+            -0.004256044837078051,
+            0.05107116828530876
+          ],
+          "first_geom_pairs": "64/0 64/63",
+          "static_first_range_m": [
+            0.00051,
+            0.00051
+          ],
+          "dynamic_first_depth_m": 0.0005015081355431508,
+          "dynamic_first_s": 0.976,
+          "dynamic_peak_n": 0.4824699016785257,
+          "dynamic_peak_penetration_m": 2.7849357449156788e-05,
+          "final_depth_m": 0.004645191829518412,
+          "final_x_m": 0.0005085089572908032
+        }
+      }
+    }
+  }
+}

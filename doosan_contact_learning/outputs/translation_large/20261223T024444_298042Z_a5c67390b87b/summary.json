@@ -1,0 +1,13 @@
+{
+  "groups": 20,
+  "decisions": 3400,
+  "formal": false,
+  "training": false,
+  "action_release": false,
+  "qualified": {
+    "axial": 0,
+    "vision": 20,
+    "admittance": 14,
+    "recover": 20
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "action_release": false,
+  "physical_executions": 0,
+  "version": "analytic_v1",
+  "states": 42,
+  "debug_exits": 2,
+  "set_changed": 8,
+  "choice_changed": 8,
+  "ranking_changed": 0,
+  "B1": {
+    "status": {
+      "ranked": 42
+    },
+    "allowed": 84,
+    "actual_ok": 84,
+    "false_pass": 0,
+    "false_reject": 0
+  },
+  "B2": {
+    "status": {
+      "ranked": 34,
+      "empty": 8
+    },
+    "allowed": 68,
+    "actual_ok": 84,
+    "false_pass": 0,
+    "false_reject": 16
+  },
+  "G": {
+    "status": {
+      "ranked": 34,
+      "empty": 8
+    },
+    "allowed": 68,
+    "actual_ok": 84,
+    "false_pass": 0,
+    "false_reject": 16
+  }
+}

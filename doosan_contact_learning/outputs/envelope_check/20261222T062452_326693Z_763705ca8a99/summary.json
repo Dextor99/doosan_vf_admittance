@@ -1,0 +1,8 @@
+{
+  "rows": 120,
+  "pairs": 8412660,
+  "violations": 0,
+  "limit_cases": 7,
+  "counterexamples": 5,
+  "action_release": false
+}

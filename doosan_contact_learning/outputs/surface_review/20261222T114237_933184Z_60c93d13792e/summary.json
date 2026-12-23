@@ -1,0 +1,8 @@
+{
+  "groups": 12,
+  "allowed": 64,
+  "covered": 12,
+  "training": false,
+  "action_release": false,
+  "diagnostic": false
+}

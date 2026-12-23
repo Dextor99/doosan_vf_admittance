@@ -1,0 +1,15 @@
+{
+  "version":"active_probe_v1","seed": 942617,
+  "training":false,"action_release":false,"formal":false,
+  "families":["aligned","shear","skew","weak_contact"],
+  "blocks":6,"sensor_repeats":64,
+  "profiles":{
+    "reference":[2,0,1,1,0,0],
+    "filter":[2,4,1,1,0,0],
+    "delay":[10,4,1,1,0,0],
+    "noise":[2,0,1,15,0,0],
+    "bias":[2,0,1,1,25,0],
+    "quantized":[2,0,1,1,0,100],
+    "combined":[6,4,5,10,15,10]
+  }
+}

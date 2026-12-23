@@ -1,0 +1,38 @@
+{
+  "snapshot_step": 2133,
+  "first_command_step": 2160,
+  "correction_m": -0.0001249999999999999,
+  "increments": 5,
+  "matched": 6,
+  "rows": 2268,
+  "first_changes": {
+    "cmd_x_m": {
+      "step": 2160,
+      "time_s": 1.08
+    },
+    "x_m": {
+      "step": 2161,
+      "time_s": 1.0805
+    },
+    "constraint_x_n": {
+      "step": 2160,
+      "time_s": 1.08
+    },
+    "depth_m": {
+      "step": 2161,
+      "time_s": 1.0805
+    }
+  },
+  "A": {
+    "final_depth_mm": 4.984768005182343,
+    "final_radius_mm": 0.5012033243090229,
+    "peak_n": 0.14682294836946866,
+    "lateral_impulse_mns": 4.774719721901957
+  },
+  "B": {
+    "final_depth_mm": 4.999952688804703,
+    "final_radius_mm": 0.4748752731913832,
+    "peak_n": 0.12943899628915573,
+    "lateral_impulse_mns": 0.5351479314204581
+  }
+}

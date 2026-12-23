@@ -1,0 +1,131 @@
+{
+  "cases": {
+    "linear_pos_x": {
+      "theoretical_loaded_equilibrium_m": 0.0006,
+      "loaded_offset_m": 0.0005997658107428818,
+      "final_offset_m": 2.3412757768197263e-07,
+      "final_velocity_m_s": -1.7237339338258002e-06,
+      "peak_abs_offset_m": 0.0005997658107428818,
+      "peak_abs_velocity_m_s": 0.0023092992,
+      "speed_limited_samples": 0,
+      "offset_limited_samples": 0,
+      "first_offset_limit_s": null,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": -0.0011984971086612276
+    },
+    "linear_neg_x": {
+      "theoretical_loaded_equilibrium_m": -0.0006,
+      "loaded_offset_m": -0.0005997658107428818,
+      "final_offset_m": -2.3412757768197263e-07,
+      "final_velocity_m_s": 1.7237339338258002e-06,
+      "peak_abs_offset_m": 0.0005997658107428818,
+      "peak_abs_velocity_m_s": 0.0023092992,
+      "speed_limited_samples": 0,
+      "offset_limited_samples": 0,
+      "first_offset_limit_s": null,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": 0.0011984971086612276
+    },
+    "linear_pos_y": {
+      "theoretical_loaded_equilibrium_m": 0.0006,
+      "loaded_offset_m": 0.0005997658107428818,
+      "final_offset_m": 2.3412757768197263e-07,
+      "final_velocity_m_s": -1.7237339338258002e-06,
+      "peak_abs_offset_m": 0.0005997658107428818,
+      "peak_abs_velocity_m_s": 0.0023092992,
+      "speed_limited_samples": 0,
+      "offset_limited_samples": 0,
+      "first_offset_limit_s": null,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": -0.0011984971086612276
+    },
+    "linear_neg_y": {
+      "theoretical_loaded_equilibrium_m": -0.0006,
+      "loaded_offset_m": -0.0005997658107428818,
+      "final_offset_m": -2.3412757768197263e-07,
+      "final_velocity_m_s": 1.7237339338258002e-06,
+      "peak_abs_offset_m": 0.0005997658107428818,
+      "peak_abs_velocity_m_s": 0.0023092992,
+      "speed_limited_samples": 0,
+      "offset_limited_samples": 0,
+      "first_offset_limit_s": null,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": 0.0011984971086612276
+    },
+    "saturated_pos_x": {
+      "theoretical_loaded_equilibrium_m": 0.005,
+      "loaded_offset_m": 0.001,
+      "final_offset_m": 3.90315428530364e-07,
+      "final_velocity_m_s": -2.873646734822982e-06,
+      "peak_abs_offset_m": 0.001,
+      "peak_abs_velocity_m_s": 0.005,
+      "speed_limited_samples": 60,
+      "offset_limited_samples": 51,
+      "first_offset_limit_s": 0.2,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": -0.002
+    },
+    "saturated_neg_x": {
+      "theoretical_loaded_equilibrium_m": -0.005,
+      "loaded_offset_m": -0.001,
+      "final_offset_m": -3.90315428530364e-07,
+      "final_velocity_m_s": 2.873646734822982e-06,
+      "peak_abs_offset_m": 0.001,
+      "peak_abs_velocity_m_s": 0.005,
+      "speed_limited_samples": 60,
+      "offset_limited_samples": 51,
+      "first_offset_limit_s": 0.2,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": 0.002
+    },
+    "saturated_pos_y": {
+      "theoretical_loaded_equilibrium_m": 0.005,
+      "loaded_offset_m": 0.001,
+      "final_offset_m": 3.90315428530364e-07,
+      "final_velocity_m_s": -2.873646734822982e-06,
+      "peak_abs_offset_m": 0.001,
+      "peak_abs_velocity_m_s": 0.005,
+      "speed_limited_samples": 60,
+      "offset_limited_samples": 51,
+      "first_offset_limit_s": 0.2,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": -0.002
+    },
+    "saturated_neg_y": {
+      "theoretical_loaded_equilibrium_m": -0.005,
+      "loaded_offset_m": -0.001,
+      "final_offset_m": -3.90315428530364e-07,
+      "final_velocity_m_s": 2.873646734822982e-06,
+      "peak_abs_offset_m": 0.001,
+      "peak_abs_velocity_m_s": 0.005,
+      "speed_limited_samples": 60,
+      "offset_limited_samples": 51,
+      "first_offset_limit_s": 0.2,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": 0.002
+    },
+    "damping_only": {
+      "theoretical_loaded_equilibrium_m": null,
+      "loaded_offset_m": 0.0004387500000000006,
+      "final_offset_m": 0.00044999999999999945,
+      "final_velocity_m_s": 1.832762924275754e-17,
+      "peak_abs_offset_m": 0.00044999999999999945,
+      "peak_abs_velocity_m_s": 0.00037499999999998163,
+      "speed_limited_samples": 0,
+      "offset_limited_samples": 0,
+      "first_offset_limit_s": null,
+      "peak_outward_speed_at_offset_limit_m_s": 0.0,
+      "first_release_velocity_m_s": 0.00022499999999998896
+    }
+  },
+  "max_symmetry_error_m": {
+    "linear_x": 0.0,
+    "saturated_x": 0.0,
+    "linear_y": 0.0,
+    "saturated_y": 0.0
+  },
+  "max_axial_offset_m": 0.0,
+  "period_s": 0.02,
+  "load_duration_s": 1.2,
+  "release_duration_s": 1.2
+}

@@ -1,0 +1,18 @@
+{
+  "reverse": true,
+  "historical_inputs": {
+    "results/offset_baseline_20261112.csv": "8defbffe7ed7e70a28e7687429b3cf19ffda876f221d55b7e5edd2fabdfceccb",
+    "logs/sdu_6d_20261112_153058_64855.csv": "2e679f274415236fe05a413465ffbbfe1f4cf5f80ad0016ec3ff15bdfe2125e1",
+    "logs/sdu_6d_20261112_153058_64855.csv.config.txt": "fba4dc6d7291aa167fc4e33eac75a4bbe125ff7ab9fa112809641bccdebc975c",
+    "logs/sdu_6d_20261112_153058_64855.csv.stop.txt": "3a407d28b580e4a67e2f64178e7b224ed32936601adcaae0ecf23b2439eedd11",
+    "logs/sdu_6d_20261112_154440_66032.csv": "e56fd5a8a9aaf02c538a6e6a5890fdcd6396d5475b093d6fa1144ac1aab659b3",
+    "logs/sdu_6d_20261112_154440_66032.csv.config.txt": "179939f927fd4a15ee6ae4ba2a7d272da6fc2fc84b1739179d1c25c7c59b9f26",
+    "logs/sdu_6d_20261112_154440_66032.csv.stop.txt": "f03b4f6c03c81dcfce45c76368a3fef4e4e172f8f3b53e773383a69425e4e6b6"
+  },
+  "legacy": "verified",
+  "parents": 12,
+  "snapshots": 96,
+  "branches": 1824,
+  "solver_max": 5.0,
+  "scope": "diagnostic_only"
+}

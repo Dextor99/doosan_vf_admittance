@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222T015259_438474Z_74ed87bf1643",
+  "stage": "local_actions",
+  "started_utc": "2026-12-22T01:52:59.438474+00:00",
+  "status": "completed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": "/home/hzy/Code/Doosan/doosan_contact_learning/configs/split_v1.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/admittance.py": "31e475f34623ac003d73eb4c309ad1effaf5da8ba76636ce21caf9ff34dd50ac",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/fixture.py": "a1ff342b4cda80f52c3b8de20c5d51f5854e2511db85bae99bb96aea3bbbb108",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "47e774a6621dfe95332488d1256ed8574e251c004e703f8e5bd12127398731bb",
+    "contact_sim/plant.py": "cbad624b4e8a83f2f7f02bbbd53d957a03025f8913145621ffcf89a88726becd",
+    "contact_sim/sensors.py": "73d0133f8425d824462595a0490971764a4ac420b10bee589e733aceac211b7e",
+    "contact_sim/snapshot.py": "912f02aa715743327be4455b8ab0f44020232a73fb02c55495c247d9855d1fac",
+    "contact_sim/wrench.py": "b4c3db2af943000bafb5b56ebb1ecebf0f60e1b2c0ff08eb0a721a6cd9e88a63",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/admittance.py": "0fb736c399ff40fe8e353efc29700a11a4fd9e5c61a5cfa6d09ea38389da1d7b",
+    "experiments/approach.py": "2046b04c39dd64eaa0296e0a6eb6bc72b74059a2233dd5463aee36d3c51a97f2",
+    "experiments/chamfer_plot.py": "e6e00bb93e7145a768d9a17f6a21809a3fa28a9a6c3dc299976bfb1cd9d6cb9b",
+    "experiments/chamfer_scan.py": "21693b6534500e6209bbad590d41cf535f1cf2aeaca6d21a23ba3d5ea35627b9",
+    "experiments/closed_loop.py": "2042dbca6792f081cf6386716c61ee60b221f66dc2da9c966fb143524b65c513",
+    "experiments/closed_loop_plot.py": "35c03452d73224a0a25fe450f1d62f190a0e44c94565bde48700a51d6452dc26",
+    "experiments/coaxial.py": "d513251d9e80a33ad5c99871ef0575ac51b2df5644785bc7e5940f6b4bc5b171",
+    "experiments/decision_data.py": "9527f598a9b6d799ef3b1444427f0c8ffe5e202dd5e46a9fde84714e77b71179",
+    "experiments/fixture_plot.py": "65cdc8c0578dec856428b8001cf2fc8e81a095250fbfac5d9f4624f8f6938c8f",
+    "experiments/fixture_scan.py": "434adb21aed23371c1b25c3d959d7e8aae37645d13c23163ca15009c8b489c75",
+    "experiments/local_actions.py": "ee4f31f3a1573b5f74978826505d2180402890eaee7762f5e71d1481ecdc8243",
+    "experiments/parameters.py": "49484597e503739064f7b56d80d76dd251b7d039a4db316250d461ffcfa0453e",
+    "experiments/peg_debug.py": "13bed601826c85942d45873e4006ae437356c4e38d3477235d3dd4808fc57480",
+    "experiments/records.py": "c31cd9d00c97a9c33556bb755ff5f99427d21cf81124a6a6920e81b2008b1410",
+    "experiments/replay.py": "e50c5731df8aaace2a8e280b9fb447fceaa5307f26f8b6503071f58e10b9203c",
+    "experiments/replay_plot.py": "582d792c66cd2feaad5d7e20bf323e892946ef81e7d6c91757bbfc25ed44e2c6",
+    "experiments/replay_suite.py": "8066406665b92fc84d915ca92f8c01c4ea0843ca7bf25aa49a5c47e066dc4803",
+    "experiments/review.py": "ad176bbf9b270ad1241e6f4c83f331a6231aae815dc08369966c76ecd6940834",
+    "experiments/sensitivity.py": "f247562f9af06716e982703c3db8c286c42d3459ff3aedf94c41e79a2be43c7c",
+    "experiments/sensitivity_plot.py": "aebdf33078fb09867cedba23a18cc0a4050a8e39b5fd857190ad54e4ac0def09",
+    "experiments/sensors.py": "cb7fdcf4d2a9d87adfbac66ca1911a874de44e7f844d40d866ff19c382bae8e3",
+    "experiments/sensors_plot.py": "42073b8fd9a8254dbaa956a108231d4d83ce7dac3e0a8d487930a009c5c82806",
+    "experiments/snapshot_check.py": "bf0a47e210c2510e8266ca8191818b694b576fb84197ce6bb0b30b596baf2197",
+    "experiments/split.py": "5950c6da0cb14ad80c4a8619af4254538a688f1374f4074f90c68786a3f23e51",
+    "experiments/task_interfaces.py": "e0be708d9d9a80414eb3faaa4d2231da0ca10fd3104d0866232f7844fb1e789d",
+    "experiments/timing.py": "0276811f8908585d25a23ed1a9a201b3c30176f7749d9f85748dc8364b2fd2cc",
+    "experiments/tracking_plot.py": "44ad9d4c67bc61e58b733d46dfb21b6f646f86c34a68b94954066fd30cde14a4",
+    "experiments/validate_data.py": "3ff0ba55583cd213adb43fdb761184de7cc18e09f4428a68eccb1cfeef3de91b",
+    "experiments/wrench.py": "b120155fcc0892572fae1bfad4560e4294e55e7f4d936f57f8a8a439c9d5bbcb",
+    "tasks/__init__.py": "9ecb36134717e1b8e5b52d4a6d0c6193e742ea314c56ed24c2497213b7b3eac8",
+    "tasks/evaluation.py": "e77541ed0e1983724832aac31c6a9bec81624897fa5cc4fec79a6ecfbe2101b9",
+    "tasks/interfaces.py": "d2850328a62f21f9fd2f06928fb5984a5ef95bb809e83499aedd40f299ad531d",
+    "tasks/local.py": "0e8583918c3032d4440a8a936071cc9d7f2baa93ec7fd91bf171c5c68b7b4782",
+    "tasks/task.py": "8d86b8d40492af29870b5ffc0bfd5ebd701059512133d46fca4c5fecc060480d",
+    "configs/split_v1.json": "cb720c94cdb2f826a31736f32512c7c66a9184e7c22bef35b07f21e519b83dca"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "config_sha256": "cb720c94cdb2f826a31736f32512c7c66a9184e7c22bef35b07f21e519b83dca",
+  "parameters": {
+    "schema_version": 1,
+    "split_id": "route_b_debug_v1",
+    "seed": 37,
+    "isolation": {
+      "parent_id": "global",
+      "part_id": "global",
+      "fixture_family": "task",
+      "initial_family": "task"
+    },
+    "test_ood": [],
+    "test_id": [],
+    "leave_task_out": null,
+    "previous_run": null,
+    "roles": [
+      "model_fit",
+      "residual_cal",
+      "policy_train",
+      "validation"
+    ],
+    "episodes": [
+      {
+        "episode_id": "peg_debug_01",
+        "task_id": "peg",
+        "source_kind": "sensors",
+        "source_run_id": "20261221T120423_693619Z_c8bb96ec264d",
+        "decision_step": 2120,
+        "parent_id": "sensors/20261221T120423_693619Z_c8bb96ec264d",
+        "part_id": "sim/peg_r5_l24_v1",
+        "fixture_family": "chamfer_1x1_bore5.5",
+        "initial_family": "x_pos_0.6mm",
+        "locked_role": "debug"
+      },
+      {
+        "episode_id": "surface_example",
+        "task_id": "surface",
+        "source_kind": "synthetic_fixture",
+        "parent_id": "example/surface/1",
+        "part_id": "example/round_tool",
+        "fixture_family": "plane_example",
+        "initial_family": "surface_start",
+        "decision_step": 100,
+        "fixture": {
+          "point": [
+            0.001,
+            0,
+            0
+          ],
+          "center": [
+            0.001,
+            0,
+            0.002
+          ],
+          "reference": [
+            0.001,
+            0,
+            0.0021
+          ],
+          "wrench": [
+            0.01,
+            0,
+            -0.25,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "episode_id": "placement_example",
+        "task_id": "placement",
+        "source_kind": "synthetic_fixture",
+        "parent_id": "example/placement/1",
+        "part_id": "example/d_part",
+        "fixture_family": "d_slot_example",
+        "initial_family": "slot_start",
+        "decision_step": 100,
+        "fixture": {
+          "point": [
+            0.0001,
+            -0.0002,
+            0.001
+          ],
+          "center": [
+            0.0001,
+            -0.0002,
+            0.006
+          ],
+          "reference": [
+            0,
+            0,
+            0.006
+          ],
+          "wrench": [
+            0,
+            0.03,
+            -0.12,
+            0.0001,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "stop_reason": "finished",
+  "ended_utc": "2026-12-22T01:52:59.496457+00:00",
+  "elapsed_s": 0.057984448998468,
+  "artifact_sha256": {
+    "actions.json": "4908f8ad71ca63436d1eba1e8aeccf63c1492570693f919b0ba2a51e3c7de526",
+    "config.json": "cb720c94cdb2f826a31736f32512c7c66a9184e7c22bef35b07f21e519b83dca",
+    "events.csv": "94e657820ca90fe0128fad9c9ecbb7e8543eec2ec4cc37d535c4e445acaa21c8",
+    "probes.json": "d9171041d223c483a4776c33d00c60bd6c91a73891076f7d2349e7ff4f59dccd",
+    "summary.json": "e8fa332e650a0260c0100948ce822bdae466098ac19f43436e5af9cd45fde501"
+  }
+}

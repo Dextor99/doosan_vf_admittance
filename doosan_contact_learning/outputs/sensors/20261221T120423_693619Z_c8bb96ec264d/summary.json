@@ -1,0 +1,13 @@
+{
+  "physics_dt_s": 0.0005,
+  "decisions": 110,
+  "all_ready": 105,
+  "expired_vision_s": [
+    1.1400000000000001,
+    1.16,
+    1.18
+  ],
+  "history": 8,
+  "snapshot_step": 2088,
+  "identical_after_restore": 57
+}

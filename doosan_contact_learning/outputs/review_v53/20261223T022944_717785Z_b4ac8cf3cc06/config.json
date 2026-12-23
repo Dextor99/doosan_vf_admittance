@@ -1,0 +1,8 @@
+{
+  "version": "v53_peg_support_v1",
+  "training": false,
+  "action_release": false,
+  "formal": false,
+  "horizon_sha256": "95c4669c732c61a6f179f8932787e9633f7bcf7db51216d307112239162fdecc",
+  "primary": "base_250_mean.json"
+}

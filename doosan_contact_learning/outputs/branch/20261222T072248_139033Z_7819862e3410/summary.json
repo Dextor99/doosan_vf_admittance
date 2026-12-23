@@ -1,0 +1,34 @@
+{
+  "pilot": true,
+  "families": 1,
+  "status": {
+    "ranked": 1
+  },
+  "branches": 10,
+  "segments": 34,
+  "columns": [
+    "step",
+    "contacts",
+    "depth_m",
+    "penetration_m",
+    "x_m",
+    "y_m",
+    "z_m",
+    "cmd_x_m",
+    "cmd_y_m",
+    "cmd_z_m",
+    "fx_n",
+    "fy_n",
+    "fz_n",
+    "mx_nm",
+    "my_nm",
+    "mz_nm"
+  ],
+  "exits": {
+    "horizon": 8,
+    "empty": 2
+  },
+  "first_violations": 0,
+  "action_release": false,
+  "training": false
+}

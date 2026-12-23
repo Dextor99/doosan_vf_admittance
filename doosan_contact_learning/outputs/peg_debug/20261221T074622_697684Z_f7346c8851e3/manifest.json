@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T074622_697684Z_f7346c8851e3",
+  "stage": "peg_debug",
+  "started_utc": "2026-12-21T07:46:22.697684+00:00",
+  "status": "failed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": ".tmp/tmp_rlqgfum/invalid_units_demo.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "234fb016a8abf637efaaba9a99dee0aa1b8651f9581d52a4fc5c2c7a1ab2c3ab",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "f7523686fb196bf645259dc6b37bf5fd0aa268f56a316a0bd5765ac7542e5c3b",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/peg_debug.py": "d50595065e46c91c0649970b69bc800c2c385e8c825836e383e59cee370279e4",
+    "experiments/records.py": "16ec117b3420bd3a68502112b9504debc1a1dbae7edfab429732ceef0e1b5426"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4"
+  },
+  "parameters": {
+    "schema_version": 1,
+    "fixture_id": "straight_bore_v1",
+    "units": {
+      "length": "mm",
+      "time": "s",
+      "angle": "rad",
+      "force": "N",
+      "torque": "N·m"
+    },
+    "seed": 37,
+    "initial_center_world_m": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "target_center_world_m": [
+      0.0,
+      0.0,
+      0.012
+    ],
+    "scan_points": 9,
+    "physics_dt_s": 0.001,
+    "control_dt_s": 0.02,
+    "move_duration_s": 2.0,
+    "hold_duration_s": 0.2
+  },
+  "stop_reason": "ValueError: Expected length in m, got 'mm'",
+  "ended_utc": "2026-12-21T07:46:22.705373+00:00",
+  "elapsed_s": 0.007705716999225842,
+  "artifact_sha256": {
+    "config.json": "8fb80c89198c8719bc75d63c6fca43b56cc92c0ef7f88e0108f1964eb58deea8",
+    "error.txt": "f1b160086bd32d21d06ea00bfdf8fd97726b56e9a327b2a02df4c8dfe9ce934d",
+    "events.csv": "72050c6d5c09b9e8bab1b04e751fbb51886e3767fdf427da27c8047318dcfed2",
+    "summary.json": "ceed3ddffec4f5e1dec9c4d0b05d7fc6c5d98231c719be400bc947de84eebc9d"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "units": {"length": "m", "time": "s", "angle": "rad", "force": "N", "torque": "N·m"},
+  "controller": {
+    "period_s": 0.02,
+    "mass_kg": [0.5, 0.5],
+    "damping_ns_m": [10.0, 10.0],
+    "stiffness_n_m": [50.0, 50.0],
+    "max_speed_m_s": [0.005, 0.005],
+    "max_offset_m": [0.001, 0.001]
+  },
+  "load_duration_s": 1.2,
+  "release_duration_s": 1.2,
+  "linear_force_n": 0.03,
+  "saturating_force_n": 0.25
+}

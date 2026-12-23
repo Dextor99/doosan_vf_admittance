@@ -1,0 +1,8 @@
+{
+  "decision_step": 2120,
+  "time_s": 1.06,
+  "selector": "T19 test only",
+  "reference_choice": "test_A",
+  "isolated_unchanged": 8,
+  "visible_controls_flipped": 3
+}

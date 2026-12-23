@@ -1,0 +1,13 @@
+{
+  "selection": {
+    "physical": 1440,
+    "outcomes": 1108
+  },
+  "check": {
+    "physical": 1108,
+    "outcomes": 1108
+  },
+  "groups": 60,
+  "training": false,
+  "action_release": false
+}

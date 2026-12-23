@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221T114710_029098Z_baa8c52f7b57",
+  "stage": "replay",
+  "started_utc": "2026-12-21T11:47:10.029098+00:00",
+  "status": "completed",
+  "python": "3.10.15",
+  "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
+  "config_source": "/home/hzy/Code/Doosan/doosan_contact_learning/configs/closed_loop.json",
+  "config_snapshot": "config.json",
+  "source_sha256": {
+    "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
+    "contact_sim/__init__.py": "3334abad84b8e5f629e6667143f9810c75ec83b1752ab8cb6a01318e829d8a6f",
+    "contact_sim/admittance.py": "31e475f34623ac003d73eb4c309ad1effaf5da8ba76636ce21caf9ff34dd50ac",
+    "contact_sim/check.py": "e3d234e52015ae5796587349d7bd9f97609e987d82eeb86cd871fa5ba144ecd2",
+    "contact_sim/fixture.py": "a1ff342b4cda80f52c3b8de20c5d51f5854e2511db85bae99bb96aea3bbbb108",
+    "contact_sim/frames.py": "8031d0bf0c32cb5e1e165df940ce782f4d0d9a026d696e8bc915e6f497771ec5",
+    "contact_sim/geometry.py": "47e774a6621dfe95332488d1256ed8574e251c004e703f8e5bd12127398731bb",
+    "contact_sim/plant.py": "cbad624b4e8a83f2f7f02bbbd53d957a03025f8913145621ffcf89a88726becd",
+    "contact_sim/snapshot.py": "912f02aa715743327be4455b8ab0f44020232a73fb02c55495c247d9855d1fac",
+    "contact_sim/wrench.py": "b4c3db2af943000bafb5b56ebb1ecebf0f60e1b2c0ff08eb0a721a6cd9e88a63",
+    "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
+    "experiments/admittance.py": "0fb736c399ff40fe8e353efc29700a11a4fd9e5c61a5cfa6d09ea38389da1d7b",
+    "experiments/approach.py": "2046b04c39dd64eaa0296e0a6eb6bc72b74059a2233dd5463aee36d3c51a97f2",
+    "experiments/chamfer_plot.py": "e6e00bb93e7145a768d9a17f6a21809a3fa28a9a6c3dc299976bfb1cd9d6cb9b",
+    "experiments/chamfer_scan.py": "21693b6534500e6209bbad590d41cf535f1cf2aeaca6d21a23ba3d5ea35627b9",
+    "experiments/closed_loop.py": "2042dbca6792f081cf6386716c61ee60b221f66dc2da9c966fb143524b65c513",
+    "experiments/closed_loop_plot.py": "35c03452d73224a0a25fe450f1d62f190a0e44c94565bde48700a51d6452dc26",
+    "experiments/coaxial.py": "d513251d9e80a33ad5c99871ef0575ac51b2df5644785bc7e5940f6b4bc5b171",
+    "experiments/fixture_plot.py": "65cdc8c0578dec856428b8001cf2fc8e81a095250fbfac5d9f4624f8f6938c8f",
+    "experiments/fixture_scan.py": "434adb21aed23371c1b25c3d959d7e8aae37645d13c23163ca15009c8b489c75",
+    "experiments/parameters.py": "49484597e503739064f7b56d80d76dd251b7d039a4db316250d461ffcfa0453e",
+    "experiments/peg_debug.py": "13bed601826c85942d45873e4006ae437356c4e38d3477235d3dd4808fc57480",
+    "experiments/records.py": "09157bce09d1fba40739e029578a9faa9f6bc6118040808920a7899c6d2fb3b7",
+    "experiments/replay.py": "a55025a095fd8aeb1298863ea5a4112a9fb8be7a7d6fc3e3a8dc325eb6b6b95d",
+    "experiments/replay_plot.py": "582d792c66cd2feaad5d7e20bf323e892946ef81e7d6c91757bbfc25ed44e2c6",
+    "experiments/sensitivity.py": "7b739e690d75f338dea691ef4ddf7baf31e7422ddc6d1bf64619432c90256ed1",
+    "experiments/sensitivity_plot.py": "aebdf33078fb09867cedba23a18cc0a4050a8e39b5fd857190ad54e4ac0def09",
+    "experiments/snapshot_check.py": "bf0a47e210c2510e8266ca8191818b694b576fb84197ce6bb0b30b596baf2197",
+    "experiments/tracking_plot.py": "44ad9d4c67bc61e58b733d46dfb21b6f646f86c34a68b94954066fd30cde14a4",
+    "experiments/wrench.py": "b120155fcc0892572fae1bfad4560e4294e55e7f4d936f57f8a8a439c9d5bbcb"
+  },
+  "dependencies": {
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.4"
+  },
+  "parameters": {
+    "schema_version": 1,
+    "motion": {
+      "schema_version": 1,
+      "fixture_id": "straight_bore_v1",
+      "units": {
+        "length": "m",
+        "time": "s",
+        "angle": "rad",
+        "force": "N",
+        "torque": "N·m"
+      },
+      "seed": 37,
+      "initial_center_world_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "target_center_world_m": [
+        0.0,
+        0.0,
+        0.012
+      ],
+      "physics_dt_s": 0.0005,
+      "control_dt_s": 0.02,
+      "move_duration_s": 2.0,
+      "hold_duration_s": 0.2,
+      "mass_kg": 0.1,
+      "kp_n_m": 160.0,
+      "kd_ns_m": 8.0
+    },
+    "offset_m": 0.0006,
+    "axial_m": 0.001,
+    "radial_m": 0.001,
+    "steps_s": [
+      0.0005,
+      0.00025
+    ],
+    "segments": [
+      32,
+      64
+    ],
+    "ccd_tolerance": 1e-12,
+    "controller": {
+      "period_s": 0.02,
+      "mass_kg": [
+        0.5,
+        0.5
+      ],
+      "damping_ns_m": [
+        10.0,
+        10.0
+      ],
+      "stiffness_n_m": [
+        50.0,
+        50.0
+      ],
+      "max_speed_m_s": [
+        0.005,
+        0.005
+      ],
+      "max_offset_m": [
+        0.001,
+        0.001
+      ]
+    }
+  },
+  "stop_reason": "finished",
+  "ended_utc": "2026-12-21T11:47:14.643864+00:00",
+  "elapsed_s": 4.614766116999817,
+  "artifact_sha256": {
+    "config.json": "2a6408ee91e37b66fd5b7e443f4f0a2a6883abd4872b5524c10a3e8d072d3510",
+    "contact.npz": "785f4c943cbe541e5b568710b64aa7d8b66a256ad425f6659978d21084d984c9",
+    "events.csv": "a00ff18a07c2a7d33234c871ddb16cc45bdb2327054f37d4e8a48e03a7821a5e",
+    "figures/branches.png": "ed9d9767d59b5bd742697a2b91fa795c7f9047264a188b87b6aa6e65fa861e50",
+    "replay_diff.csv": "f2e9d4f6467f82dca0b5896e1c67194c611686d9c67a5963e03c9827e1533db6",
+    "summary.json": "03a518b4eae7f70bb467d70417711b7cf8da0ed5315018dca22b5451a31b5614",
+    "trace_A.csv": "b72a89670bf8a5caee7c55093b43ecf1eac8494adac9e6e3fb1319bb06c7db93",
+    "trace_B.csv": "26a62195a0178fc6562bb45c6b668d214520467f3181ddd809159c7ec2b0c816"
+  }
+}

@@ -1,0 +1,2 @@
+schema_version,run_id,task_id,episode_id,group_id,split_role,action_release,source_run_id,frame,reference_point,b2,modes,status,allowed,count
+1,20261222T072248_139033Z_7819862e3410,peg,peg_r2_v1_133,g_f5d18e629a67a103,diagnostic,False,20261222T064155_816791Z_bf8cba7b082e,peg_task,peg_upper_end,advance_1_zero,mouth,ranked,advance_1_zero|retreat,2

@@ -1,0 +1,12 @@
+{
+  "verified": 13,
+  "rows": 691,
+  "stops": [
+    "position_exceeded",
+    "hold_timeout"
+  ],
+  "visible_trigger_frames": 0,
+  "unknown_causes": 2,
+  "training": false,
+  "action_release": false
+}

@@ -1,0 +1,8 @@
+{
+  "calibration": "20261222T064428_303665Z_482fc0aa6e84",
+  "calibration_sha256": "2fc656dbadcf302ae794dcbdae3fbf34d3a4ae1cbcb0dac77e2a9df37df8e57d",
+  "role": "diagnostic",
+  "families": 42,
+  "branches": 672,
+  "action_release": false
+}

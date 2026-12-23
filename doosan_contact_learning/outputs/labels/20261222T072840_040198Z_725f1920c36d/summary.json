@@ -1,0 +1,44 @@
+{
+  "states": 42,
+  "empty": 8,
+  "labels": 340,
+  "completed": 0,
+  "failures": {
+    "empty": 8,
+    "load_violation": 1
+  },
+  "action_release": false,
+  "training": false,
+  "common": {
+    "advance_1_zero": {
+      "n": 136,
+      "events": 99,
+      "failures": 0,
+      "positive_A": 0,
+      "mean_A": 0.0
+    },
+    "retreat": {
+      "n": 136,
+      "events": 50,
+      "failures": 7,
+      "positive_A": 0,
+      "mean_A": -0.12638132338835192
+    }
+  },
+  "recheck": {
+    "advance_1_zero": {
+      "n": 34,
+      "events": 26,
+      "failures": 0,
+      "positive_A": 0,
+      "mean_A": 0.0
+    },
+    "retreat": {
+      "n": 34,
+      "events": 12,
+      "failures": 2,
+      "positive_A": 0,
+      "mean_A": -0.141201964293921
+    }
+  }
+}

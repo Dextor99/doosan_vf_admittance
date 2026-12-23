@@ -1,0 +1,23 @@
+{
+  "plan_only": false,
+  "plan_digest": "8ad1a649361914065c11d60096adb67dc8e3f82dfec25cf71b79ac664d645326",
+  "trajectories": 102,
+  "valid": 102,
+  "horizon_rows": 510,
+  "groups": 102,
+  "missing_bins": 179,
+  "ambiguous": 1,
+  "observed_counts": {
+    "approach/model_fit": 21,
+    "approach/residual_cal": 7,
+    "approach/validation": 7,
+    "mouth/model_fit": 20,
+    "mouth/residual_cal": 7,
+    "mouth/validation": 7,
+    "inside/model_fit": 20,
+    "inside/residual_cal": 7,
+    "inside/validation": 7
+  },
+  "unloads": 22,
+  "decreased": 21
+}

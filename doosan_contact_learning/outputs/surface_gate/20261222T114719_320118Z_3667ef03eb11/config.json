@@ -1,0 +1,14 @@
+{
+  "version":"surface_gate_v1",
+  "source":"20261222T114123_104548Z_e01506768fd2",
+  "source_hash":"0ecdcbf73323e4dd7fe3f98a8d136e6cc62b9ec49ce0dbac85773766c2dac076",
+  "environment_hash":"44372e78320c81485cabfd1352817831829af10be50ee8fc171e035d27a96217",
+  "seed": 421600,
+  "selection_trials":[0,1,2,3],
+  "check_trials":[4,5,6,7],
+  "external_force_n":0.004,
+  "minimum_gain":0.02,
+  "max_empty_rate":0.2,
+  "bootstrap_draws":5000,
+  "training":false, "action_release":false
+}

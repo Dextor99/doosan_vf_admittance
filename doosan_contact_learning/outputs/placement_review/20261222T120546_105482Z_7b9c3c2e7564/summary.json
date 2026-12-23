@@ -1,0 +1,9 @@
+{
+  "validation": 12,
+  "allowed": 55,
+  "covered": 11,
+  "constrained": 55,
+  "released": false,
+  "training": false,
+  "action_release": false
+}

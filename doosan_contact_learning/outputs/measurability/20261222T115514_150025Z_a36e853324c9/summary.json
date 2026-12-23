@@ -1,0 +1,11 @@
+{
+  "verified": 16,
+  "sources": 16,
+  "free_logs": 5,
+  "static_frames": 40,
+  "channels": 64,
+  "matched_blocks": 0,
+  "unknown": 64,
+  "training": false,
+  "action_release": false
+}

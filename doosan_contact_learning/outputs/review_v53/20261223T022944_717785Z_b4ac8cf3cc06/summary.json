@@ -1,0 +1,14 @@
+{
+  "horizon": "20261223T012000_867850Z_62255894c4b4",
+  "calibration": "20261222T024238_980998Z_a16d2630eb0c",
+  "primary": "base_250_mean.json",
+  "families": 294,
+  "frames": 555,
+  "reversals": 391,
+  "unaligned": 190,
+  "empty": 15,
+  "actions": 30,
+  "training": false,
+  "action_release": false,
+  "formal": false
+}

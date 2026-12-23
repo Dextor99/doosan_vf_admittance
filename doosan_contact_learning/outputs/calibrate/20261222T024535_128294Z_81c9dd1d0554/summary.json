@@ -1,0 +1,9 @@
+{
+  "diagnostic_run": "20261222T024506_039645Z_b751c8bc2255",
+  "diagnostic_families": 105,
+  "diagnostic_manifest_sha256": "38eea5218b09b30a5f9fceb5254323e3657701e02dbe48f87f8a20f456ee0390",
+  "calibration_families": 63,
+  "calibration_sha256": "e30911be6968d0a5f2e5aab1ec977956a7b5e1ddcb86bfb9f77894778eb53011",
+  "primary": "base_250_mean.json",
+  "action_release": false
+}

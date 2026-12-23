@@ -1,0 +1,13 @@
+{
+  "pairs": 9240,
+  "reversals": 757,
+  "ties": 0,
+  "wrong": 2,
+  "prior": {
+    "undecided": 7968,
+    "correct": 1264,
+    "wrong": 8
+  },
+  "training": false,
+  "action_release": false
+}

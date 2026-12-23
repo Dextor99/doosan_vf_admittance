@@ -1,0 +1,45 @@
+{
+  "action_release": false,
+  "physical_executions": 0,
+  "budget_ms": 50,
+  "projected_paths": 68,
+  "debug_states": 2,
+  "G": {
+    "status": {
+      "ranked": 34,
+      "empty": 8
+    },
+    "median_ms": 5.7846765,
+    "p95_ms": 6.2598014,
+    "max_ms": 6.370048,
+    "differs_from_B2": 0
+  },
+  "B2": {
+    "status": {
+      "ranked": 34,
+      "empty": 8
+    },
+    "median_ms": 5.8236895,
+    "p95_ms": 6.289133649999999,
+    "max_ms": 6.369825,
+    "differs_from_B2": 0
+  },
+  "lookahead": {
+    "status": {
+      "ranked": 34,
+      "empty": 8
+    },
+    "median_ms": 17.820729999999998,
+    "p95_ms": 18.7137226,
+    "max_ms": 21.663532,
+    "differs_from_B2": 0
+  },
+  "B0": {
+    "status": {
+      "reference": 42
+    },
+    "median_ms": 0.1844845,
+    "p95_ms": 0.24325275,
+    "max_ms": 0.263986
+  }
+}

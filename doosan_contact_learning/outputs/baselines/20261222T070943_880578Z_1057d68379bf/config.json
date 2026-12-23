@@ -1,0 +1,10 @@
+{
+  "version": "analytic_v1",
+  "action_release": false,
+  "candidates_sha256": "d42b30c11f5e5022b1d0a3d7439c73b0316d63bc819c7075ea41d2afc3a601d0",
+  "margin_weight": 0.2,
+  "correction_weight": 0.28,
+  "scale_m": {"peg": 0.0005, "surface": 0.0002, "placement": 0.00008},
+  "audit_run": "20261222T064243_370417Z_e325df13624a",
+  "audit_decisions_sha256": "ecfa9588d64156b28eb15c0ff8cdbbf4bfb2c79b63c14f27e78a44c9b6558eef"
+}

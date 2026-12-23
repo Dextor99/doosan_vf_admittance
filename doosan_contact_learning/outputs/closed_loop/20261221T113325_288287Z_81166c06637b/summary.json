@@ -1,0 +1,63 @@
+{
+  "pairs": 32,
+  "trajectories": 64,
+  "delta_lateral_peak_n": {
+    "min": -0.02206147237410537,
+    "max": -0.010534817771992055
+  },
+  "delta_lateral_abs_impulse_ns": {
+    "min": -0.013001593653097904,
+    "max": -0.012796407117622588
+  },
+  "delta_axial_impulse_ns": {
+    "min": -0.01645940754625167,
+    "max": -0.012501968282497482
+  },
+  "delta_peak_n": {
+    "min": -0.034192031563210074,
+    "max": -0.0020686083195409766
+  },
+  "delta_max_penetration_m": {
+    "min": -8.795487524563335e-09,
+    "max": -2.535073181730114e-09
+  },
+  "delta_final_depth_m": {
+    "min": 3.891032901866265e-05,
+    "max": 5.274137887061395e-05
+  },
+  "delta_final_radius_m": {
+    "min": -4.683408391468547e-06,
+    "max": -1.5942073016538688e-06
+  },
+  "reduction_lateral_peak_n": {
+    "min": 0.12161509739343436,
+    "max": 0.24921447970071345
+  },
+  "reduction_lateral_abs_impulse_ns": {
+    "min": 0.7244779384645297,
+    "max": 0.7268600354019864
+  },
+  "reduction_axial_impulse_ns": {
+    "min": 0.3754195306152136,
+    "max": 0.46960876370124505
+  },
+  "step_check_off": {
+    "pairs": 16,
+    "peak_flags": 0,
+    "max_depth_change_m": 2.8783869333165457e-07,
+    "max_lateral_impulse_change_ns": 1.1425735718519764e-05
+  },
+  "step_check_on": {
+    "pairs": 16,
+    "peak_flags": 0,
+    "max_depth_change_m": 9.087072067384683e-08,
+    "max_lateral_impulse_change_ns": 5.769607093115449e-06
+  },
+  "example": {
+    "dt_s": 0.0005,
+    "segments": 32,
+    "orientation": "face",
+    "ccd_tolerance": 1e-12,
+    "case": "+x"
+  }
+}

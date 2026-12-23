@@ -1,0 +1,15 @@
+{
+  "snapshots": 10,
+  "matched": 60,
+  "pairs": 40,
+  "rows": 127440,
+  "decisions": 3144,
+  "max_state_abs": 0.0,
+  "max_peak_abs_n": 0.0,
+  "sign_reversals": {
+    "peak_n": 0,
+    "lateral_impulse_mns": 0,
+    "final_depth_mm": 0,
+    "max_fitted_depth_mm": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "version": "t39_h1_dev_v1",
+  "training": false, "action_release": false, "diagnostic": false,
+  "budget_ms": 50,
+  "peg_ids": ["peg_r2_v1_133", "peg_r2_v1_134", "peg_r2_v1_210"],
+  "trial": 0,
+  "validation_per_task": 3,
+  "endpoints_sha256": "6e31ac156b15c2f979ba5050bb7e13a0dee967927bdac3201a871a10709d3a77",
+  "runs": {
+    "branch": ["20261222T072050_408189Z_5cc1c95a128a","b11928dfc61c6662ec9964ccc37c1403a70809b1180613b867c5e2c683e1c9a3"],
+    "surface_review": ["20261222T114123_104548Z_e01506768fd2","0ecdcbf73323e4dd7fe3f98a8d136e6cc62b9ec49ce0dbac85773766c2dac076"],
+    "placement_review": ["20261222T120546_105482Z_7b9c3c2e7564","ec0b04dc7b35046fc9e269a2f1a25184784f224a1b02d142623cf7bd4b6cc159"]
+  }
+}

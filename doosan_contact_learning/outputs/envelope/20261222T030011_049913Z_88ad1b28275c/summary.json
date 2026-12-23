@@ -1,0 +1,54 @@
+{
+  "model": "base_250_mean.json",
+  "calibration_sha256": "e30911be6968d0a5f2e5aab1ec977956a7b5e1ddcb86bfb9f77894778eb53011",
+  "diagnostic_run": "20261222T024128_210681Z_1360e6a99c24",
+  "families": 105,
+  "candidates": 735,
+  "rows_at_one": 3675,
+  "by_modes": {
+    "approach": {
+      "control": true,
+      "families": 35,
+      "candidates": 245,
+      "passed_at_one": 245,
+      "first_violations": {},
+      "statuses": {
+        "capped": 245
+      },
+      "nonzero_rows": 1050,
+      "median_gap_force_n": 0.00028110135954769177,
+      "median_gap_moment_nm": 2.518540084788006e-08
+    },
+    "inside": {
+      "control": false,
+      "families": 35,
+      "candidates": 245,
+      "passed_at_one": 183,
+      "first_violations": {
+        "bending_max_nm": 62
+      },
+      "statuses": {
+        "finite": 240,
+        "nominal_failure": 5
+      },
+      "nonzero_rows": 1050,
+      "median_gap_force_n": 0.008761546862829362,
+      "median_gap_moment_nm": 0.00015290949023152352
+    },
+    "mouth": {
+      "control": false,
+      "families": 35,
+      "candidates": 245,
+      "passed_at_one": 245,
+      "first_violations": {},
+      "statuses": {
+        "capped": 245
+      },
+      "nonzero_rows": 1050,
+      "median_gap_force_n": 0.0067370272879741155,
+      "median_gap_moment_nm": 9.839086516842992e-05
+    }
+  },
+  "monotonicity_and_brackets_checked": 735,
+  "action_release": false
+}

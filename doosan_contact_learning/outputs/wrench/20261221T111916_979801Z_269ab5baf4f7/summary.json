@@ -1,0 +1,89 @@
+{
+  "wrist": "peg upper face centre",
+  "tool": "peg lower face centre",
+  "separation_m": 0.024,
+  "cases": {
+    "center": {
+      "samples": 2201,
+      "contact_samples": 0,
+      "points": 0,
+      "max_force_error_n": 0.0,
+      "max_moment_error_nm": 0.0
+    },
+    "+x": {
+      "samples": 2201,
+      "contact_samples": 786,
+      "points": 1064,
+      "max_force_error_n": 5.64851643068858e-17,
+      "max_moment_error_nm": 4.340222797145676e-19,
+      "first_s": 1.043,
+      "first_depth_m": 0.0009006113830933513,
+      "first_lateral_n": -0.0078093547633819975,
+      "first_axial_n": 0.05822723686018397,
+      "mean_lateral_n": -0.02275663627593146,
+      "mean_axial_n": 0.03736776205798792,
+      "lateral_reversals": 0,
+      "axial_reversals": 0
+    },
+    "-x": {
+      "samples": 2201,
+      "contact_samples": 786,
+      "points": 1064,
+      "max_force_error_n": 2.975695523045684e-17,
+      "max_moment_error_nm": 4.33680868994202e-19,
+      "first_s": 1.043,
+      "first_depth_m": 0.0009006113830933513,
+      "first_lateral_n": 0.007809354763404205,
+      "first_axial_n": 0.058227236860162054,
+      "mean_lateral_n": 0.02275663627664294,
+      "mean_axial_n": 0.037367762058990374,
+      "lateral_reversals": 0,
+      "axial_reversals": 0
+    },
+    "+y": {
+      "samples": 2201,
+      "contact_samples": 786,
+      "points": 1062,
+      "max_force_error_n": 5.722122844324851e-17,
+      "max_moment_error_nm": 3.265129227235219e-19,
+      "first_s": 1.043,
+      "first_depth_m": 0.0009006113830933513,
+      "first_lateral_n": -0.007809354763426313,
+      "first_axial_n": 0.05822723686013994,
+      "mean_lateral_n": -0.022782053819933666,
+      "mean_axial_n": 0.03717251934454421,
+      "lateral_reversals": 0,
+      "axial_reversals": 0
+    },
+    "-y": {
+      "samples": 2201,
+      "contact_samples": 786,
+      "points": 1062,
+      "max_force_error_n": 2.8662335771926895e-17,
+      "max_moment_error_nm": 3.794707603699268e-19,
+      "first_s": 1.043,
+      "first_depth_m": 0.0009006113830933513,
+      "first_lateral_n": 0.007809354763426313,
+      "first_axial_n": 0.05822723686013994,
+      "mean_lateral_n": 0.022782053818801246,
+      "mean_axial_n": 0.03717251934568931,
+      "lateral_reversals": 0,
+      "axial_reversals": 0
+    }
+  },
+  "mirror": {
+    "x": {
+      "paired_contacts": 786,
+      "same_sign_steps": [],
+      "peak_lateral_sum_n": 4.661266962691091e-10,
+      "peak_axial_difference_n": 7.812032964960025e-10
+    },
+    "y": {
+      "paired_contacts": 786,
+      "same_sign_steps": [],
+      "peak_lateral_sum_n": 6.612629402380499e-10,
+      "peak_axial_difference_n": 1.7711676014720013e-09
+    }
+  },
+  "direction_passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "version": "offline_endpoints_v1",
+  "training": false,
+  "action_release": false,
+  "labels_run": "20261222T072734_473542Z_aa2ede3745a8",
+  "manifest_sha256": "4dc1ae478b95dd69fec4a6e4fd17a7c90925fe74a30ec32a0f12e3e4c4dc26be",
+  "peg": {"target_m": 0.005, "hold_s": 0.1, "tolerance_m": 0.000055, "faces": 32},
+  "surface": {"length_m": 0.01, "max_step_m": 0.001, "path_band_m": 0.0001,
+              "force_n": 0.3, "force_band_n": 0.1, "coverage": 0.95, "deadline_s": 0.25},
+  "placement": {"entry_m": 0.001, "seat_m": 0.003, "position_m": 0.0001,
+                "yaw_rad": 0.02, "hold_s": 0.1, "release_hold_s": 0.1, "symmetry": 1}
+}

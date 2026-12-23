@@ -1,0 +1,233 @@
+{
+  "plant": {
+    "schema_version": 1,
+    "motion": {
+      "schema_version": 1,
+      "fixture_id": "straight_bore_v1",
+      "units": {
+        "length": "m",
+        "time": "s",
+        "angle": "rad",
+        "force": "N",
+        "torque": "N·m"
+      },
+      "seed": 37,
+      "initial_center_world_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "target_center_world_m": [
+        0.0,
+        0.0,
+        0.012
+      ],
+      "physics_dt_s": 0.0005,
+      "control_dt_s": 0.02,
+      "move_duration_s": 2.0,
+      "hold_duration_s": 0.2,
+      "mass_kg": 0.1,
+      "kp_n_m": 160.0,
+      "kd_ns_m": 8.0
+    },
+    "offset_m": 0.0006,
+    "axial_m": 0.001,
+    "radial_m": 0.001,
+    "steps_s": [
+      0.0005,
+      0.00025
+    ],
+    "segments": [
+      32,
+      64
+    ],
+    "ccd_tolerance": 1e-12,
+    "controller": {
+      "period_s": 0.02,
+      "mass_kg": [
+        0.5,
+        0.5
+      ],
+      "damping_ns_m": [
+        10.0,
+        10.0
+      ],
+      "stiffness_n_m": [
+        50.0,
+        50.0
+      ],
+      "max_speed_m_s": [
+        0.005,
+        0.005
+      ],
+      "max_offset_m": [
+        0.001,
+        0.001
+      ]
+    }
+  },
+  "sensors": {
+    "vision": {
+      "period_s": 0.04,
+      "delay_s": 0.03,
+      "max_age_s": 0.08,
+      "registration_m": [
+        5e-05,
+        -3e-05,
+        2e-05
+      ],
+      "noise_std_m": 2e-05,
+      "axis_noise_std_rad": 0.002,
+      "half_width_m": [
+        0.00012,
+        0.00012,
+        0.0001
+      ],
+      "half_angle_rad": 0.01,
+      "occluded_seq": [
+        27,
+        28
+      ]
+    },
+    "wrist": {
+      "period_s": 0.002,
+      "delay_s": 0.004,
+      "max_age_s": 0.01,
+      "bias": [
+        0.001,
+        -0.001,
+        0.002,
+        1e-05,
+        0,
+        0
+      ],
+      "noise_std": [
+        0.001,
+        0.001,
+        0.001,
+        1e-05,
+        1e-05,
+        1e-05
+      ],
+      "alpha": 0.4,
+      "history": 8
+    },
+    "pose": {
+      "period_s": 0.004,
+      "delay_s": 0.002,
+      "max_age_s": 0.012
+    }
+  },
+  "correction_m": 0.000125,
+  "axial_disturbance_n": 0.0002,
+  "cases": [
+    {
+      "name": "center",
+      "stage": "free",
+      "xy_m": [
+        0,
+        0
+      ],
+      "cut_s": 0.8065
+    },
+    {
+      "name": "clear",
+      "stage": "free",
+      "xy_m": [
+        0,
+        0.0002
+      ],
+      "cut_s": 1.3265
+    },
+    {
+      "name": "x_pos",
+      "stage": "axis",
+      "xy_m": [
+        0.0006,
+        0
+      ],
+      "cut_s": 1.0665
+    },
+    {
+      "name": "x_neg",
+      "stage": "axis",
+      "xy_m": [
+        -0.0006,
+        0
+      ],
+      "cut_s": 1.0665
+    },
+    {
+      "name": "y_pos",
+      "stage": "axis",
+      "xy_m": [
+        0,
+        0.0006
+      ],
+      "cut_s": 1.0665
+    },
+    {
+      "name": "y_neg",
+      "stage": "axis",
+      "xy_m": [
+        0,
+        -0.0006
+      ],
+      "cut_s": 1.0665
+    },
+    {
+      "name": "xy_pos",
+      "stage": "diagonal",
+      "xy_m": [
+        0.00042426406871192844,
+        0.00042426406871192844
+      ],
+      "cut_s": 1.0665
+    },
+    {
+      "name": "xy_neg",
+      "stage": "diagonal",
+      "xy_m": [
+        0.00042426406871192844,
+        -0.00042426406871192844
+      ],
+      "cut_s": 1.0665
+    },
+    {
+      "name": "loaded",
+      "stage": "load",
+      "xy_m": [
+        0.0006,
+        0
+      ],
+      "cut_s": 1.3665,
+      "force_world_n": [
+        0.008,
+        0,
+        0
+      ],
+      "pulse_s": [
+        1.18,
+        1.6
+      ]
+    },
+    {
+      "name": "released",
+      "stage": "unload",
+      "xy_m": [
+        0,
+        -0.0006
+      ],
+      "cut_s": 1.4865,
+      "force_world_n": [
+        0,
+        -0.008,
+        0
+      ],
+      "pulse_s": [
+        1.18,
+        1.48
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "straight_bore_v1",
+  "units": {
+    "length": "m",
+    "time": "s",
+    "angle": "rad",
+    "force": "N",
+    "torque": "N·m"
+  },
+  "dimensions": {
+    "peg_radius_m": 0.005,
+    "peg_length_m": 0.024,
+    "bore_radius_m": 0.0055,
+    "plate_thickness_m": 0.010,
+    "wall_m": 0.002
+  },
+  "segment_counts": [32, 64],
+  "depth_step_m": 0.00025
+}

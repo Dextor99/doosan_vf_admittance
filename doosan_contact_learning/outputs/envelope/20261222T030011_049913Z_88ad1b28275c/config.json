@@ -1,0 +1,16 @@
+{
+  "version": "t25_peg_offline_example_v1",
+  "calibration_run": "20261222T024238_980998Z_a16d2630eb0c",
+  "calibration_manifest_sha256": "6fd8d884c8de71cd644665a893b2bdf60a86bdefe4bf83ca579cd188b4dbcf94",
+  "fixed_angle_rad": 0.0,
+  "cap": 4.0,
+  "precision": 0.000001,
+  "example_limits": {
+    "resistance_min_n": -0.1,
+    "resistance_max_n": 0.1,
+    "lateral_max_n": 0.1,
+    "torsion_min_nm": -0.001,
+    "torsion_max_nm": 0.001,
+    "bending_max_nm": 0.002
+  }
+}

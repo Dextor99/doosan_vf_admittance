@@ -1,0 +1,66 @@
+{
+  "diagnostic": "20261222T064155_816791Z_bf8cba7b082e",
+  "diagnostic_manifest_sha256": "b65907f1d2d54d493b3c8cc071ecd113f2cd8d72545d40e673b6c61b56b19a6d",
+  "calibration_sha256": "2fc656dbadcf302ae794dcbdae3fbf34d3a4ae1cbcb0dac77e2a9df37df8e57d",
+  "families": 42,
+  "branches": 672,
+  "joint_all16": [
+    {
+      "mode": "mouth",
+      "method": "M0",
+      "subset": "all16",
+      "stratum": "full",
+      "channel": "joint",
+      "hits": 1,
+      "families": 21,
+      "coverage": 0.047619047619047616,
+      "lo": 0.008455987809826399,
+      "hi": 0.22669360074122563,
+      "worst": null,
+      "unit": ""
+    },
+    {
+      "mode": "mouth",
+      "method": "M1",
+      "subset": "all16",
+      "stratum": "full",
+      "channel": "joint",
+      "hits": 19,
+      "families": 21,
+      "coverage": 0.9047619047619048,
+      "lo": 0.7108586092608176,
+      "hi": 0.9734812325619255,
+      "worst": null,
+      "unit": ""
+    },
+    {
+      "mode": "inside",
+      "method": "M0",
+      "subset": "all16",
+      "stratum": "full",
+      "channel": "joint",
+      "hits": 0,
+      "families": 21,
+      "coverage": 0.0,
+      "lo": 0.0,
+      "hi": 0.154639018924847,
+      "worst": null,
+      "unit": ""
+    },
+    {
+      "mode": "inside",
+      "method": "M1",
+      "subset": "all16",
+      "stratum": "full",
+      "channel": "joint",
+      "hits": 13,
+      "families": 21,
+      "coverage": 0.6190476190476191,
+      "lo": 0.4087865377511576,
+      "hi": 0.7924898863143551,
+      "worst": null,
+      "unit": ""
+    }
+  ],
+  "action_release": false
+}

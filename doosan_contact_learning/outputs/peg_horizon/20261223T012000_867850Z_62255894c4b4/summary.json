@@ -1,0 +1,13 @@
+{
+  "parent": "20261223T011238_974292Z_27fa85f17010",
+  "plan_sha256": "1833a96bebfcb415c208c29f9967548808ebe8df8757dc34766cf828bb6b6847",
+  "segments_limit": 52,
+  "exits": {
+    "empty": 15,
+    "timeout": 5
+  },
+  "decisions": 555,
+  "training": false,
+  "action_release": false,
+  "formal": false
+}

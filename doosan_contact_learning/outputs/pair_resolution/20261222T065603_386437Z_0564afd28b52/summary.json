@@ -1,0 +1,11 @@
+{
+  "families": 42,
+  "candidates": 11,
+  "pairs": 2310,
+  "diagnostic": "20261222T064155_816791Z_bf8cba7b082e",
+  "calibration_sha256": "2fc656dbadcf302ae794dcbdae3fbf34d3a4ae1cbcb0dac77e2a9df37df8e57d",
+  "tie_nm": 1e-12,
+  "reversal_trials": 0,
+  "reversal_rate": null,
+  "action_release": false
+}

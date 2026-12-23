@@ -1,0 +1,16 @@
+{
+  "version": "peg_match_v1",
+  "seed": 73101,
+  "pairs_per_kind": 10,
+  "kinds": ["wrist", "vision", "history"],
+  "quantile": 0.95,
+  "decision_step": 1200,
+  "dt_s": 0.00025,
+  "history_pulse_n": 0.012,
+  "pulse_steps": [1104, 1152],
+  "registration_x_m": 0.00008,
+  "geometry_jitter_m": 0.000001,
+  "peak_sha256": "424e95d09fb075f8d43376429e19bbc06620d6a820659f0acf13dce0921d5824",
+  "training": false,
+  "action_release": false
+}

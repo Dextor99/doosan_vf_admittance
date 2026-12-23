@@ -1,0 +1,7 @@
+utc,event,detail
+2026-12-21T08:21:22.189488+00:00,started,chamfer_scan
+2026-12-21T08:21:24.673395+00:00,scanned,chamfer_32_face
+2026-12-21T08:21:26.702354+00:00,scanned,chamfer_32_seam
+2026-12-21T08:21:28.853701+00:00,scanned,chamfer_64_face
+2026-12-21T08:21:30.983027+00:00,scanned,chamfer_64_seam
+2026-12-21T08:21:31.137693+00:00,completed,finished

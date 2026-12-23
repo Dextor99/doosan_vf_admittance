@@ -1,0 +1,5 @@
+{
+  "version": "v53_translation_dev_v1", "training": false, "action_release": false, "formal": false,
+  "segments": 80, "budget_ms": 50, "methods": ["axial","vision","admittance","recover"],
+  "seed": 532000
+}

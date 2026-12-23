@@ -1,0 +1,10 @@
+{
+  "plan_only": false,
+  "families_reserved": 154,
+  "actions": 16,
+  "candidates": 11,
+  "supported": 2,
+  "validation_families": 28,
+  "branches": 448,
+  "action_release": false
+}

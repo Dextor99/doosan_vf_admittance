@@ -1,0 +1,4 @@
+task,priority,fixed_gap,parents,multi,empty,actions,trials,split,reversal,same,mean_gap_B2,max_gap_best
+P,advance_1_zero|retreat,0.0,60,45,13,92,368,0,0,47,0.0,0.0
+S,nominal|ease|left|press|right|slow,5.1554118233691305e-08,12,12,0,64,64,12,0,12,9.825046630903185e-08,6.759634415542948e-07
+I,slow|align|straight|x_minus|x_plus|y_minus|y_plus,0.0,12,12,0,55,55,0,0,12,0.003605527746704399,0.004344301542310247

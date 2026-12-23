@@ -1,0 +1,18 @@
+{
+  "branches": 340,
+  "families": 34,
+  "completed": 0,
+  "failures": {
+    "empty": 8,
+    "outside_or_penetration": 10,
+    "load_violation": 1
+  },
+  "prefix_invalid_families": 1,
+  "branch_invalid": 0,
+  "progress_changed": 0,
+  "completion_changed": 0,
+  "failure_changed": 10,
+  "debug_examples": 13,
+  "training": false,
+  "action_release": false
+}

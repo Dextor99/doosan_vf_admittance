@@ -1,0 +1,43 @@
+{
+  "source": "20261222T074750_267636Z_730d3b01e75e",
+  "source_sha256": "f3b262747af308e5a9e978bdd044a8a67dae031ec84fb018d115a61438b77362",
+  "states": 60,
+  "empty": 13,
+  "single": 2,
+  "multiple": 45,
+  "missing": 0,
+  "empty_above_limit": true,
+  "gain": {
+    "G": {
+      "n": 47,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "B2": {
+      "n": 47,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "lookahead": {
+      "n": 47,
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "eligible": 0,
+  "pair_selection": {
+    "unmatched": 18,
+    "same": 9,
+    "insufficient": 3
+  },
+  "pair_check": {
+    "unmatched": 18,
+    "same": 9,
+    "insufficient": 3
+  },
+  "training": false,
+  "action_release": false
+}
