@@ -97,7 +97,7 @@ def slot(c,folder,ep):
     return view,rows
 
 
-def peg(c,folder,ep):
+def peg(c,folder,ep,*,trigger="force",feedback=False,actions=None):
     cfg = config("path_v53")
     m,f,_ = model_for(dict(cfg,friction=.30+.05*c["rep"]))
     limits = Bounds(**config("envelope_v1")["example_limits"])
@@ -108,8 +108,11 @@ def peg(c,folder,ep):
     while len(prefix)<120:
         ref[2] -= .00002
         prefix.append(segment(m,d,ref[None],updates=1)[:-1])
-        if len(prefix)>=3 and np.linalg.norm(prefix[-2][0,15:18])>=.003:
-            break
+        if len(prefix)>=3:
+            sample = prefix[-2][0]
+            depth = .005-sample[2]+H*direction(sample[3:5])[2]
+            if (trigger=="force" and np.linalg.norm(sample[15:18])>=.003) or (trigger=="depth" and depth>=.00055):
+                break
     else:
         raise ValueError("no trigger")
     state = yr.snapshot(m,d)
@@ -120,7 +123,7 @@ def peg(c,folder,ep):
     view = dict(xy=(q[:2]-H*direction(q[3:])[:2]).tolist(),vision_step=k-160,
                 wrench=history[idx,15:21].tolist(),sample_steps=idx.tolist())
     rows = []
-    for action in ("minus","maintain","plus","unload","admittance"):
+    for action in actions or ("minus","maintain","plus","unload","admittance"):
         d = yr.restore(m,state)
         ctrl = ref.copy()
         chunks = prefix.copy()
@@ -128,10 +131,12 @@ def peg(c,folder,ep):
         stop = "timeout"
         held = 0
         for i in range(400-len(prefix)):
-            if action=="admittance":
+            if action=="admittance" or (feedback and i>=8):
+                if i==8 and feedback:
+                    anchor = ctrl[:2].copy()
                 offset = ctl.step(chunks[-2][0,15:18]).offset_task_m
-                ctrl[:2] = ref[:2]+offset[:2]
-            if i<8 and action!="admittance":
+                ctrl[:2] = (anchor if feedback and i>=8 else ref[:2])+offset[:2]
+            if i<8 and action not in ("admittance","advance"):
                 ctrl[0] += {"minus":-.00002,"plus":.00002}.get(action,0.)
                 if action=="unload":
                     ctrl[2] += .00002

@@ -56,7 +56,7 @@ def choose(xy,a,U,f,cfg,method,equal=False):
     if method in ("select","robust"):
         allowed = candidates
     else:
-        fixed = float(method=="always" or (method=="fixed" and np.linalg.norm(a)>np.radians(1.5)))
+        fixed = float(method=="always" or (method=="fixed" and np.linalg.norm(a)>np.radians(cfg.get("fixed_threshold_deg",1.5))))
         allowed = [v for v in candidates if v["frac"]==fixed]
     if not allowed:
         return None,candidates

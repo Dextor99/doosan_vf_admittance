@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 分支复核 · 2026-12-23
+**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 主动探触 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 页查排序空间，第 63 页查分支。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 67 页查排序、消融和探触。
 
 ## 通用操作与读数
 
@@ -1968,3 +1968,118 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.surface_pulse
 ### 结果边界
 
 P 检查插深、最浅啮合与保持，导纳另作全程对照。S 同切向请求，按力合格弧长计分，短时扰动另列。I 在 620 ms 撤去伺服与重力补偿，竖直导向仍在，释放后继续检查 120 ms。失败分支的空白滑移不表示零。全部为离线仿真，未训练。详见 docs/reviews/20261223_route_b_fork_v1.md。
+
+## 路线 B　可见信息与动作选择复核
+
+### 没有 outputs 也可运行
+
+在项目根目录使用 Python 3。第一条仅用标准库，读取 docs/evidence/9371af3 内的小表，核对摘要、轨迹编号及规则选择结果。第二条需要项目仿真环境。
+
+```bash
+python3 -m experiments.info_export
+.venv/bin/python -m unittest discover -s tests -p test_info_v53.py
+```
+
+应显示 404 条轨迹和 460 条规则选择。后者包括同一动作的重复查表。index.json 对 CSV 换行归一化后校验，traces.csv 保存原始 npz 摘要。表格不能重建动力学。无原始文件时不能声称重放过仿真。
+
+### 如何查逐组结果
+
+- parents.csv 和 old_branches.csv 查主批与补查的 32 个旧父状态。按 parent 和 action 联查，空白表示不适用或未发生。
+- checks.csv 查重算终点。P 记录硬约束首次越界，S 记录在实际后续路径下已无法回补的时刻，I 记录旧计分器首次吸收失败。三个时间并非统一的在线预测值。
+- candidates.csv 是相同 58 个执行候选的两种判定，closed.csv 是原来两法各自执行。未判并入拒绝时要同时读 missed 和 rejected。
+- ablation.csv 与 choices.csv 查同菜单改选、改对、改错。separation.csv 的识别率假设已知两类均值与仿真噪声，不能当作实机分类准确率。
+- matched.csv 比较曲面相同首段后的前行和回扫。peg_methods.csv 区分只停、纠偏、触发及整段导纳。
+
+理论、计分和开发边界见 docs/reviews/20261223_info_v1.md。表格摘要不符时先检查版本与文件完整性。
+
+## 路线 B　复跑分层消融与现场资料核对
+
+### Linux 仿真开发环境
+
+在项目根目录逐条运行。每条在 outputs 下的同名目录生成独立批次，保留失败和历史结果。info_geometry 还需 D2 原轨迹，info_surface 需原短时偏载补查。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.info_geometry
+.venv/bin/python -m experiments.info_peg
+.venv/bin/python -m experiments.info_surface
+.venv/bin/python -m experiments.info_slot
+.venv/bin/python -m experiments.info_offset
+```
+
+依次检查 24 次连续几何对照、64 条插销分支、96 条曲面续行、48 条异形件二次决定和 60 条装夹偏差补查。各批独立看 branches.csv 或 episodes.csv。首段通过不能替代完整终点。I 的遮挡输入单独保存为 occluded.json。
+
+### 复核登记原始数据
+
+```bash
+.venv/bin/python -m experiments.hardware_log_audit
+.venv/bin/python -m experiments.info_review
+.venv/bin/python -m experiments.info_evidence
+.venv/bin/python docs/check_route.py
+```
+
+以上三个实验固定读取登记归档及旧资料，不自动选择最新批次。日志核对只读文件。outputs/info_review 查规则和时序，outputs/info_evidence 查终点与测量量级。生成小表的维护命令会重写本版小表，仅用于从完整登记批次重建。
+
+```bash
+.venv/bin/python -m experiments.info_export --export
+```
+
+没有动态测量时，触发误报率和漏报率保持未知。项目未接入设备，T45 资料仍待补证。全量测试入口见第 61 页。
+
+## 遮挡下的腕矩复核
+
+### 先查小表
+
+```bash
+python3 -m experiments.wrist_export
+```
+
+从项目根目录运行。只需标准库。docs/evidence/wrist_replication 下检查 144 条分支、5376 行决策汇总和 560 项完成率。rates.csv 选 reference、all，moment 应约 56.1%，plus 为 50%。小表可核计分，原始轨迹另存。
+
+### 重新仿真与复算
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+RUN=$(.venv/bin/python -m experiments.wrist_replication)
+.venv/bin/python -m experiments.wrist_review --source "$RUN"
+```
+
+RUN 自动保存新批次路径。每个父组有保持、正转和负转三个文件。outputs/wrist_review 查 parents.csv 的接触时刻和空成功集，contrasts.csv 查配对差。省略参数时读取登记原批次。以下导出仅用于用原批次重建小表。
+
+```bash
+python3 -m experiments.wrist_export --export
+.venv/bin/python -m experiments.hardware_log_audit
+.venv/bin/python -m unittest discover -s tests -p test_wrist_replication.py
+.venv/bin/python docs/check_route.py
+```
+
+如缺原批次，使用新仿真路径复算，保留登记小表。测量档仅为仿真假设。日志核对只读，动作放行关闭。
+
+## 遮挡时主动探触的等预算对照
+
+### 离线查表
+
+```bash
+python3 -m experiments.probe_export
+```
+
+在项目根目录运行，核对 288 条分支、4368 行决策和 455 行汇总。docs/evidence/active_probe 的 rates.csv 选 reference 和 all。fixed 完成率 0.875，active 约 0.99967，probe 列是探触比例。每父状态 64 次测量重放。
+
+### 从头生成一批并复算
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+RUN=$(.venv/bin/python -m experiments.active_probe)
+.venv/bin/python -m experiments.probe_review --source "$RUN"
+```
+
+outputs/active_probe 每个父状态有等待与探触各三条分支。145 ms 选路径，205 ms 纠偏，925 ms 结束。outputs/probe_review 下 decisions.csv 查各路径次数，contrasts.csv 查主动组减对照组。省略参数时只读登记批次。缺原始轨迹时用新批次路径。以下导出会用登记批次重建小表。
+
+```bash
+python3 -m experiments.probe_export --export
+.venv/bin/python -m unittest discover -s tests -p test_active_probe.py
+.venv/bin/python -m experiments.hardware_log_audit
+.venv/bin/python docs/check_route.py
+```
+
+sense_bad 只覆盖 60 ms 准备期。全程另查 overload 和 violation。测量档未实机标定。无设备控制。
