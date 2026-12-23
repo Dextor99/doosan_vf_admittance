@@ -41,14 +41,14 @@ def drive(m,d,cfg,target,free=False):
     return np.r_[q,v,effort,load,pen,float(free)]
 
 
-def evaluate(raw,cfg,ep):
+def evaluate(raw,cfg,ep,*,clearance_m=.00015):
     poly = outline(cfg)
     n,_,limits = walls(poly)
     a = raw[:,3]
     c,s = np.cos(a),np.sin(a)
     rot = np.stack([c,-s,s,c],axis=1).reshape(-1,2,2)
     world = poly@rot.transpose(0,2,1)+raw[:,None,:2]
-    over = (world@n.T-limits-.00015).max(axis=(1,2))
+    over = (world@n.T-limits-clearance_m).max(axis=(1,2))
     legal = (raw[:,18]<=cfg["penetration_m"])&((raw[:,2]>=0)|(over<=cfg["penetration_m"]))
     bad = ((np.linalg.norm(raw[:,12:15],axis=1)>cfg["max_force_n"])|
            (np.linalg.norm(raw[:,15:18],axis=1)>cfg["max_moment_nm"])|

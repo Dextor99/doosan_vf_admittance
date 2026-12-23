@@ -15,7 +15,7 @@ G = np.array([0.,0.,9.81,0.])
 
 def plant(cfg,case):
     mu = case["mu"]
-    root = ET.fromstring(xml(cfg,dict(yaw_rad=0.,friction=mu,clearance_m=.00015)))
+    root = ET.fromstring(xml(cfg,dict(yaw_rad=0.,friction=mu,clearance_m=case.get("clearance_m",.00015))))
     root.find("option").set("gravity","0 0 -9.81")
     world = root.find("worldbody")
     part = world.find("body")

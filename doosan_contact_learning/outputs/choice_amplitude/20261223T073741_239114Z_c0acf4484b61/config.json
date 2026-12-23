@@ -1,0 +1,52 @@
+{
+  "version": "probe_choice_v1",
+  "seed": 952618,
+  "training": false,
+  "action_release": false,
+  "formal": false,
+  "blocks": 12,
+  "sensor_repeats": 64,
+  "profiles": {
+    "reference": [
+      2,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "bias": [
+      2,
+      0,
+      1,
+      1,
+      25,
+      0
+    ],
+    "quantized": [
+      2,
+      0,
+      1,
+      1,
+      0,
+      100
+    ],
+    "combined": [
+      6,
+      4,
+      5,
+      10,
+      15,
+      10
+    ],
+    "drift": [
+      2,
+      0,
+      1,
+      1,
+      25,
+      0
+    ]
+  },
+  "peg_blocks": 8
+}

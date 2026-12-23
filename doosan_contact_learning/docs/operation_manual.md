@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 主动探触 · 2026-12-23
+**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 探触选幅 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 67 页查排序、消融和探触。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 69 页查排序、消融和探触。
 
 ## 通用操作与读数
 
@@ -2083,3 +2083,54 @@ python3 -m experiments.probe_export --export
 ```
 
 sense_bad 只覆盖 60 ms 准备期。全程另查 overload 和 violation。测量档未实机标定。无设备控制。
+
+## 探触选择、零偏和插销减载
+
+### 离线复核与新批次
+
+```bash
+python3 -m experiments.choice_export
+export OPENBLAS_NUM_THREADS=1
+RUN=$(.venv/bin/python -m experiments.probe_choice)
+.venv/bin/python -m experiments.choice_review --source "$RUN"
+```
+
+首行仅需标准库，读取 docs/evidence/probe_choice，核对 624 个轨迹索引、20160 行决策和 420 行汇总。其余三行生成新批次。在 outputs/probe_choice 查 432 条放置与 48 条插销分支。outputs/choice_review 下 rates.csv 选 hidden、bias，active 为 55.21%，calibrated 为 87.47%。time_ms 是计划用时，until_ns 为截至首次违规的冲量，单位 N·s。
+
+### 登记批次的补查
+
+```bash
+.venv/bin/python -m experiments.choice_amplitude
+.venv/bin/python -m experiments.choice_check
+python3 -m experiments.choice_export --export
+.venv/bin/python -m experiments.hardware_log_audit
+.venv/bin/python -m unittest discover -s tests -p test_probe_choice.py
+.venv/bin/python docs/check_route.py
+```
+
+以上前两行固定读取原归档，不自动选新批次。第一行重跑 28 μm 探触。第二行还需原补查轨迹、相邻工程的历史日志和标定表。查 outputs/choice_check 下 peg_pairs.csv、smaller_rates.csv 和 summary.json。第三行用登记批次重建小表。缺原始资料时只执行离线复核。未控制设备。
+
+## 探触前预测几何可行性与选幅
+
+### 离线验证和重新仿真
+
+```bash
+python3 -m experiments.size_export
+export OPENBLAS_NUM_THREADS=1
+RUN=$(.venv/bin/python -m experiments.probe_size)
+.venv/bin/python -m experiments.size_review --source "$RUN"
+```
+
+第一行只需标准库，核对 docs/evidence/probe_size 的 576 条物理分支、10080 行决策和 210 行汇总。后三行生成独立目录，outputs/probe_size 查原始轨迹，outputs/size_review 查复算。省略路径时只读原登记批次。
+
+### 比较选幅
+
+rates.csv 筛选 combined、fine。predicted 为轴向力触发后预测选幅，position 为同一触发下位置补偿，force_40 为固定 40 μm。对比完成率约 77.70%、78.35%、74.45%。geometry 取消轴向力触发。geometry.csv 查几何评分与实际接触，contrasts.csv 查配对差，rate 用比例，time_ms 用毫秒。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p test_probe_size.py
+.venv/bin/python docs/check_route.py
+python3 -m experiments.size_export --export
+```
+
+末行仅用于从完整登记批次重建小表。缺原档时直接核对小表或生成新批次。首次违规冲量 until_ns 单位为 N·s。网格评分没有实机标定，触发和动作均为仿真。

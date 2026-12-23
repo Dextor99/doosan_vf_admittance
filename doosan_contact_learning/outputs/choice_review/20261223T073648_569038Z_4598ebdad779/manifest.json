@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "run_id": "20261223T070858_214961Z_1612e839d421",
-  "stage": "hardware_log_audit",
-  "started_utc": "2026-12-23T07:08:58.214961+00:00",
+  "run_id": "20261223T073648_569038Z_4598ebdad779",
+  "stage": "choice_review",
+  "started_utc": "2026-12-23T07:36:48.569038+00:00",
   "status": "completed",
   "python": "3.10.15",
   "platform": "Linux-5.15.0-67-generic-x86_64-with-glibc2.31",
-  "config_source": "/home/hzy/Code/Doosan/doosan_contact_learning/configs/hardware_log_audit.json",
+  "config_source": "/home/hzy/Code/Doosan/doosan_contact_learning/configs/probe_choice.json",
   "config_snapshot": "config.json",
   "source_sha256": {
     "requirements.txt": "03e1e483921856b5645622355ee09ffed0c7fba4439d8cb2d5e66d3d0352c331",
@@ -24,11 +24,11 @@
     "contact_sim/snapshot.py": "912f02aa715743327be4455b8ab0f44020232a73fb02c55495c247d9855d1fac",
     "contact_sim/surface.py": "537445394ccfc1e667aef9a23d25d2048e0efc2b21683b08f8a1bbdc042ec8d2",
     "contact_sim/wrench.py": "b4c3db2af943000bafb5b56ebb1ecebf0f60e1b2c0ff08eb0a721a6cd9e88a63",
-    "contact_sim/wrist_pair.py": "b43d890412e7d8ae11c659dd1766a9f54b35f55c52732c49e14c011ab9a99242",
-    "contact_sim/yaw_release.py": "f9f582b13387226dc8806a74ae6be7b2423dc16066a3586c033a42891368b553",
+    "contact_sim/wrist_pair.py": "605e3135814a805209e97f44270973333535991bfc2aef3fa7bb38402bb21bdd",
+    "contact_sim/yaw_release.py": "653bae8406fcb831e2a3c1d8449c8e57ac02acf29588f2a164c71837a38f86b1",
     "experiments/__init__.py": "07d86a79f1480b92f8a52856cffb72285ae2dd65f140df8fa6c2177667a1e7f5",
     "experiments/action_domain.py": "c028db79165d223ce5fa632f1a8549a40a5eaf436a9a44d2ed811d8afe90e418",
-    "experiments/active_probe.py": "d1e06493a09f9ee1b5a5b1211f48de52338b3c78e0de0264af20d515aea78451",
+    "experiments/active_probe.py": "618e5cc1c9c1b61f5d2ceb6108c5880b4777864f62749bf4206afeacc02e35aa",
     "experiments/admittance.py": "0fb736c399ff40fe8e353efc29700a11a4fd9e5c61a5cfa6d09ea38389da1d7b",
     "experiments/approach.py": "2046b04c39dd64eaa0296e0a6eb6bc72b74059a2233dd5463aee36d3c51a97f2",
     "experiments/baselines.py": "3f58f70686d4d798efe30dac4b54e866540236b4ff564756b7362434d93e3698",
@@ -44,6 +44,7 @@
     "experiments/chamfer_scan.py": "21693b6534500e6209bbad590d41cf535f1cf2aeaca6d21a23ba3d5ea35627b9",
     "experiments/check_translation.py": "92c1b9b78de65e67e28015dd42576b7a523f3cc0b3e3f06ccda03d4f29501016",
     "experiments/check_v53.py": "9af165c876b86bf88484cf41fcda1e7743356002178595b6aade8d55b273df3d",
+    "experiments/choice_review.py": "89baa6e55d562155fbc6bf65005c7d714e26799920c123658b63eec84dbbfe96",
     "experiments/closed_loop.py": "2042dbca6792f081cf6386716c61ee60b221f66dc2da9c966fb143524b65c513",
     "experiments/closed_loop_plot.py": "35c03452d73224a0a25fe450f1d62f190a0e44c94565bde48700a51d6452dc26",
     "experiments/coaxial.py": "d513251d9e80a33ad5c99871ef0575ac51b2df5644785bc7e5940f6b4bc5b171",
@@ -103,6 +104,9 @@
     "experiments/placement.py": "5f54f554e308ecff02b1bf301082a08f4d24ea84af78ceca9add5cf9427e9533",
     "experiments/placement_audit.py": "d90ab795b917099d55b8bb3ca948c44b5eb62edc8c7a926733d61d422c886340",
     "experiments/placement_review.py": "79e06ffd512c4f9149f68ff86ca5d11542a2c035e283a7347a7117d899527d13",
+    "experiments/probe_choice.py": "0d3d60c0a0eb07a01e24b00ecf84f58bf6b87225743c1d5f01ef3020b886f8d3",
+    "experiments/probe_export.py": "9377f33550a9946392e5943a2b5ddaa423cd88245c29d3e49ccc6978fcbd63ca",
+    "experiments/probe_review.py": "a6866243bf73b62c8c3d9c214de4d2d9b788daec0bc35144dda75e68e20d9907",
     "experiments/recheck.py": "c82a39397b3248f8e58e08697f76b3183c14da27c163b3c636d3b4db209f8cef",
     "experiments/recheck_pairs.py": "71b85b6a77849adcb79eca6c6b1635449c4c71ff002268b1aaa4a6a274416037",
     "experiments/recheck_probe.py": "4608b424ceb0527f4a259a3c7402ecfdfc1f8b6f009534f17f948935b14eb903",
@@ -144,7 +148,7 @@
     "experiments/wrench.py": "b120155fcc0892572fae1bfad4560e4294e55e7f4d936f57f8a8a439c9d5bbcb",
     "experiments/wrist_export.py": "5d99440b465ab29b50e7e55f2f9d90f633b6c908adfdecda8481130e34865612",
     "experiments/wrist_replication.py": "ee9cca4c3f87fccc12b4ea54465b12c9ee1cb0d1579ebccd9ac2c1fce4d04eb0",
-    "experiments/wrist_review.py": "dec126901a675a54a2d7e112eb38072d26d01f9e1e3fbd337f11f2207cd80614",
+    "experiments/wrist_review.py": "7c7a15cb34774b64ca0171bcdf5b95ac703714f15011a4691a8e0bb6d8ce5eae",
     "policy/__init__.py": "92c7dfdc799f84c25525f7a2dc30b51509a947c3c3ecdce94e6623bfcfc9ad58",
     "policy/action_domain.py": "171c9a438f143bd114cc8f8845936706cfcc015d0d90bda8bccce5740291f813",
     "policy/baselines.py": "592c49c56610a20814b1fbe2376f356ab77b8e41c15e5338c4c8dfce11630f65",
@@ -172,36 +176,69 @@
     "numpy": "1.26.4",
     "matplotlib": "3.9.4"
   },
-  "config_sha256": "4ac5230eb22d0e46f3ba1131d9b03bf195c35704c74135333aced65806e2cc2e",
+  "config_sha256": "d4e6c360680896a856aac645b9eea5e8636bb5acb27eb5aee99ff23cbe059bcc",
   "parameters": {
-    "version": "t43_stop_review_v1",
+    "version": "probe_choice_v1",
+    "seed": 952618,
     "training": false,
     "action_release": false,
-    "runs": {
-      "measurability": [
-        "20261222T115439_889718Z_c66c3683efc9",
-        "3bcd353cac596926f89644e33cc3d85ace3da518af5a3c1a54d87b37c8fe9ac4"
+    "formal": false,
+    "blocks": 12,
+    "sensor_repeats": 64,
+    "profiles": {
+      "reference": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "bias": [
+        2,
+        0,
+        1,
+        1,
+        25,
+        0
+      ],
+      "quantized": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        100
+      ],
+      "combined": [
+        6,
+        4,
+        5,
+        10,
+        15,
+        10
+      ],
+      "drift": [
+        2,
+        0,
+        1,
+        1,
+        25,
+        0
       ]
     },
-    "additional_sources": {
-      "src/vf_sdu_hardware.cpp": "b677478efa11412a706eb888a55f0ea82feaaad7a2a1f4a2b65292d6268637be",
-      "include/vf_control/hardware_compat/ft_acquisition.hpp": "553b7f4d634e9bb3dd56e464f576a0300963df4c42633b039c8bc735c448ad61",
-      "include/vf_control/control/pose_math.hpp": "61d124286b632a95bc55f198ce2ab21112fa003201ae792bc4d28d7bfef0e9c5",
-      "include/vf_control/control/target_guard.hpp": "6acb1b1b1b709db7bc0e7dbc1c08a07e59066088d9105425109b5ff48742f0ae",
-      "include/vf_control/control/tracking_governor.hpp": "a9b3c1f1c3394fb1623924d30a72926d8462150bc5719c7b1562c0dcb2abd755"
-    }
+    "peg_blocks": 8
   },
   "stop_reason": "finished",
-  "ended_utc": "2026-12-23T07:08:58.334777+00:00",
-  "elapsed_s": 0.11981843199464492,
+  "ended_utc": "2026-12-23T07:37:04.976681+00:00",
+  "elapsed_s": 16.40764226600004,
   "artifact_sha256": {
-    "config.json": "4ac5230eb22d0e46f3ba1131d9b03bf195c35704c74135333aced65806e2cc2e",
-    "events.csv": "465b5511ef2a29d9fdaa9085cedff63816f7cea425dfef3c8b12ade01903e6db",
-    "hardware_log_audit.csv": "4efc96733a94164f415f5a12b2ad79027ce0ae56c7b6317c44771c6fe521dfa3",
-    "inventory.csv": "a5da0bb110dd256d7db0bfcc0bed91ee2189653e2c40967cc07cd61e8f345f26",
-    "milestones.csv": "a06b63a38b72b396e1bce40185305b60d99fcc3541c33cbce660f98ba8b33aca",
-    "summary.json": "940c1e9db3cdb3208af8746ba4ffa164045e08499791ecd72639db9da7daf492",
-    "timeline_153058.csv": "5eccc14672634c26fd542ad3dd8940a78fffd6d391473462a4afe22e062b8f82",
-    "timeline_154440.csv": "2ebea35761ca2d566d3c2083d669aa2882c8962d02e29adbeffb98e4543bba25"
+    "config.json": "d4e6c360680896a856aac645b9eea5e8636bb5acb27eb5aee99ff23cbe059bcc",
+    "contrasts.csv": "6b5bb384e9591afdcac1c6339e359357853d94e58040a058bf4808d67b9d3ea8",
+    "decisions.csv": "d0af9975f573269123d378d04133ca35f770efc22810c31639ca0c9bb271d0d4",
+    "events.csv": "4502c61a0c5cf5d767539049fc2478cbe69136a0b3dc547e920b2f16788cd052",
+    "parents.csv": "d8429418fc32bb135a1dc6cdda8fe21f400c87779b1a9be72afd85d89086c5d6",
+    "rates.csv": "177793bec19d168a921b732f0be83a8172b25e36770e8cdaa6a8b4428af4a71e",
+    "summary.json": "96da53d6197626e7eba200ffec30f4207d78d4c7617980b51068cae826f1fd9f"
   }
 }

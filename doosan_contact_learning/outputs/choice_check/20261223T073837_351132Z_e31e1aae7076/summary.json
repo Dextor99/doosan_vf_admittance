@@ -1,0 +1,13 @@
+{
+  "previous": {
+    "wait": 336,
+    "probe": 23
+  },
+  "measurement": {
+    "static": 40,
+    "levels": 1,
+    "valid": 5,
+    "validation_mx_rms_uNm": 2918.625928143281,
+    "verified": 0
+  }
+}

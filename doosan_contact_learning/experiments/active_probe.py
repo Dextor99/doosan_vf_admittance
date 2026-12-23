@@ -13,41 +13,49 @@ RELEASE = DECIDE+2400
 PATHS = ("wait","probe")
 
 
-def motion(target, path):
+def motion(target, path, *, probe_x=40e-6):
     if path=="wait":
         return [(target,240)]
     if path!="probe":
         raise ValueError(path)
     up = target.copy()
     up[2] = 40e-6
-    across = np.array([40e-6,0,40e-6,target[3]])
+    across = np.array([probe_x,0,40e-6,target[3]])
     down = across.copy()
     down[2] = -15e-6
     return [(up,48),(across,48),(down,80),(down,64)]
 
 
-def metrics(t,cfg,ep):
-    if t.shape!=(RELEASE+481,38) or not np.isfinite(t).all():
+def metrics(t,cfg,ep,*,decision=DECIDE,clearance_m=.00015,extra=False):
+    release = decision+2400
+    if t.shape!=(release+481,38) or not np.isfinite(t).all():
         raise ValueError("trace")
-    np.testing.assert_array_equal(t[:,19],np.arange(len(t))>=RELEASE)
-    if t[RELEASE:,8:12].any():
+    np.testing.assert_array_equal(t[:,19],np.arange(len(t))>=release)
+    if t[release:,8:12].any():
         raise ValueError("late drive")
-    _,end,bad = yr.evaluate(t,cfg,ep)
+    _,end,bad = yr.evaluate(t,cfg,ep,clearance_m=clearance_m)
     force = np.linalg.norm(t[:,12:15],axis=1)
     moment = np.linalg.norm(t[:,15:18],axis=1)
-    return dict(completed=bool(end["completed"]),reason=end["failure"],
-                prefix_bad=bool(bad[:FORK].any()),sense_bad=bool(bad[FORK:DECIDE].any()),
+    result = dict(completed=bool(end["completed"]),reason=end["failure"],
+                prefix_bad=bool(bad[:FORK].any()),sense_bad=bool(bad[FORK:decision].any()),
                 violation=bool(bad.any()),overload=bool((force>cfg["max_force_n"]).any()
                     or (moment>cfg["max_moment_nm"]).any()),
-                contact=bool((force[FORK:DECIDE]>.003).any()),
+                contact=bool((force[FORK:decision]>.003).any()),
                 peak_n=force.max(),peak_nm=moment.max(),
                 impulse_ns=force[:-1].sum()*cfg["dt_s"],
-                sense_ns=force[FORK:DECIDE].sum()*cfg["dt_s"],
+                sense_ns=force[FORK:decision].sum()*cfg["dt_s"],
                 prefix=sha256(t[:FORK].tobytes()).hexdigest(),
-                decision=sha256(t[:DECIDE].tobytes()).hexdigest())
+                decision=sha256(t[:decision].tobytes()).hexdigest())
 
 
-def trial(args):
+    if extra:
+        stop = int(np.argmax(bad)) if bad.any() else len(t)-1
+        result.update(time_ms=(len(t)-1)*.25,first_bad=stop if bad.any() else -1,
+                      until_ns=force[:min(stop+1,len(t)-1)].sum()*cfg["dt_s"])
+    return result
+
+
+def trial(args,*,paths=PATHS,extended=False,probe_x=40e-6):
     root,c = args
     folder = root/c["parent"]
     folder.mkdir()
@@ -56,7 +64,8 @@ def trial(args):
     (folder/"plant.xml").write_text(source)
     d = mj.MjData(m)
     mount = np.array([0.,0.,0.,c["offset"]])
-    target = np.array([c["x"],c["y"],.00025,c["tool_yaw"]])
+    dx = c.get("slot_error",0.)
+    target = np.array([c["x"]+dx,c["y"],.00025,c["tool_yaw"]])
     d.qpos[:] = np.r_[target+mount,target]
     prefix = []
     for i in range(FORK):
@@ -73,25 +82,32 @@ def trial(args):
 
     snap = yr.snapshot(m,d)
     rows = []
-    for path in PATHS:
+    for label in paths:
+        path = "probe" if isinstance(label,int) else label
+        amplitude = label*1e-6 if isinstance(label,int) else probe_x
         state = yr.restore(m,snap)
         history = prefix.copy()
-        last = advance(state,history,target,motion(target,path))
+        segments = [] if path=="early" else motion(target,path,probe_x=amplitude)
+        if path=="probe" and dx:
+            # Last three targets are specified in the estimated slot frame.
+            segments = segments[:1]+[(q+np.array([dx,0,0,0]),n) for q,n in segments[1:]]
+        last = advance(state,history,target,segments)
         branch = yr.snapshot(m,state)
         for action,delta in zip(MENU,(0.,.03,-.03)):
             state = yr.restore(m,branch)
             trace = history.copy()
             up = last.copy()
             up[2] = .00015
-            rotate = np.array([0.,0.,.00015,c["tool_yaw"]+delta])
+            rotate = np.array([dx,0.,.00015,c["tool_yaw"]+delta])
             seat = rotate.copy()
             seat[2] = -.003
             advance(state,trace,last,[(up,80),(rotate,320),(seat,1400),(seat,600)])
             for _ in range(481):
                 trace.append(step(m,state,seat,mount,True))
             t = np.asarray(trace)
-            rows.append(dict(**c,path=path,action=action,**metrics(t,cfg,ep)))
-            np.savez_compressed(folder/f"{path}_{action}.npz",trace=t)
+            rows.append(dict(**c,path=str(label),action=action,**metrics(
+                t,cfg,ep,decision=len(history),clearance_m=c.get("clearance_m",.00015),extra=extended)))
+            np.savez_compressed(folder/f"{label}_{action}.npz",trace=t)
     return rows
 
 
