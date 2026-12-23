@@ -6,13 +6,23 @@
 
 ## 当前路线 B · v5.3
 
+**《基于动作可行性预测的接触丰富操作视觉力觉策略学习》**
+
+*Learning Visuo-Force Policies for Contact-Rich Manipulation via Predictive Action Feasibility*
+
+[路线 B 主线与三任务复核](docs/route_b_research.md) · [操作手册第 62 页](docs/operation_manual.pdf#page=62)。P 插销、S 曲面恒力跟踪、I 异形件放置共同验证视觉力觉历史、动作后果预测和共享策略。D2 归入 P 的物理依据与强基线。已复核 84 个开发父组，当前允许集上的固定优先序几乎覆盖全部样本内排序收益。
+
+[三任务同状态分支结果](docs/reviews/20261223_route_b_fork_v1.md) · [手册第 63 页](docs/operation_manual.pdf#page=63)。主批 24 个父状态中 20 个存在首段均合格、后续完成结果分化的动作对。曲面短时扰动补查中，当前力与八帧均值都完成 8/8。简单规则仍可解释选择。**下一项为可见信息分层消融。** 在完整位姿与控制历史相近时检查当前力、力历史及腕矩的独立价值。保留 P 调参导纳、S 当前力调节和 I 偏航纠偏对照。R4 继续封存，训练与设备动作未开启。
+
+[D2 路径决策与 E 恢复对照](docs/reviews/20261223_V53_D2_v1.md) · [理论与反例](docs/path_decision_theory.md) · [现场测量](docs/field_D2.md) · [手册第 60–61 页](docs/operation_manual.pdf#page=60)。运行 `.venv/bin/python -m experiments.path_review` 复核 228 次启动。条件选择兼顾接触和节拍，腕矩未改变本批恢复动作。
+
 [建议原稿](docs/route_b_v5_3_analysis_and_recommendations.md) · [执行安排](docs/route_b_v53_execution.md) · [模型覆盖与空集](docs/reviews/20261223_V53_v1.md) · [自由推进 A1](docs/reviews/20261223_V53_A_v1.md) · [手册第 56 页](docs/operation_manual.pdf#page=56)
 
 运行 `.venv/bin/python -m experiments.check_v53` 核查归档。[三平移开发复盘](docs/reviews/20261223_V53_B_v1.md)已完成。两批复核和制图命令见[手册第 57 页](docs/operation_manual.pdf#page=57)。
 
 [单轴调姿复盘](docs/reviews/20261223_V53_C_v1.md) · [手册第 58 页](docs/operation_manual.pdf#page=58)。运行 `.venv/bin/python -m experiments.pitch_review` 核对同初态对照与刚性回放。
 
-[D 阶段双向倾角复盘](docs/reviews/20261223_V53_D_v1.md) · [手册第 59 页](docs/operation_manual.pdf#page=59)。运行 `.venv/bin/python -m experiments.biaxial_review` 复核 46 对。下一项为 E 阶段腕矩信息路径审查。
+[D 阶段双向倾角复盘](docs/reviews/20261223_V53_D_v1.md) · [手册第 59 页](docs/operation_manual.pdf#page=59)。运行 `.venv/bin/python -m experiments.biaxial_review` 复核 46 对。
 
 ### V5.2 及前期依据
 

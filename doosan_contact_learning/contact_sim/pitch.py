@@ -69,13 +69,13 @@ class PitchCheckpoint:
         return data,history,np.array(self.reference),self.insert,self.index
 
 
-def segment(model,data,targets):
+def segment(model,data,targets,*,updates=5):
     """Rows are pre-integration samples. Never advance the warm start at the terminal probe."""
     dt = model.opt.timestep
     stride = round(.02/dt)
-    n = stride*5
+    n = stride*updates
     d = model.nq
-    if targets.shape!=(5,d) or not np.isfinite(targets).all():
+    if updates not in (1,5) or targets.shape!=(updates,d) or not np.isfinite(targets).all():
         raise ValueError("invalid commands")
     rows = np.zeros((n+1,3*d+7))
     live = data

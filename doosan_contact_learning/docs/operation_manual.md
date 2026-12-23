@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 双向倾角 · 2026-12-23
+**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 分支复核 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 页查排序空间，第 63 页查分支。
 
 ## 通用操作与读数
 
@@ -1857,3 +1857,114 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.biaxial_v53
 lock 保持两角参考，active 用 0.4 s 回正。U 只限制尖端横向指令累计路程。shift_mm 是实际尖端净横移，center_mm 是销中心净横移。受力时两者都可超过 U。以非零接触力判断接触，另查 5 mm 插深、100 ms 保持与载荷。
 
 24 个主对照中保持初角有 6 次接触，回正为零，两法全完成。其余 14 对为边界，8 对为敏感性检查。仅限仿真开发。详见 docs/reviews/20261223_V53_D_v1.md。
+
+## V5.3 D2 与 E　路径决策和接触后恢复
+
+### 复核已登记的 228 次启动
+
+在项目根目录执行。输出位于 outputs/path_review 的新目录。程序会核对主批与导纳归档的校验值，重读主批历史，核对起点、横移预算、首次接触、啮合和恢复分支。
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.path_review
+.venv/bin/python -m unittest discover -s tests -p test_path_v53.py
+```
+
+summary.csv 分开列 A 等时和实际节拍、B 三类误差和 C 恢复。audit.csv 查 first_error_um、effective_over_um、same_trace。region.png 和 region.csv 比较同向偏心下名义与误差传播的策略。横轴偏心，纵轴预算。深红色表示无法确认无接触，仿真仍可尝试柔顺通过。
+
+### 生成新开发批次
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.path_v53
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.path_supplement
+```
+
+outputs/path_v53 含 120 次动作对照、72 次误差对照、36 次接触后对照。outputs/path_supplement 另存 30 次低倾角和接触时间常数补查。复核入口固定原批次，复跑结果另看新目录。先查 protocol.md、design.json 与 plans.csv，再查 episodes.csv 和 events_branch.csv。C 的计划仅描述首次接触前。
+
+### 读轨迹
+
+npz 内 trace 每行依次为中心和双角、速度、控制目标各五列，上端世界系力和矩各三列，最后为穿透，均用 SI。phase 每 20 ms 一项。hold_s 若为空表示未进入指令保持段，合格仍需真实连续保持 100 ms。按 depth_m 和 engage_m 区分中心与最浅端缘。全程冲量包含首触。12 组腕矩对照逐步相同，量化复算仅作敏感性检查。详见 docs/reviews/20261223_V53_D2_v1.md。
+
+## V5.3 D2　导纳、标定与现场测量准备
+
+### 独立复算
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.refresh_v53
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.path_calibration
+.venv/bin/python -m experiments.path_field
+```
+
+第一条在 outputs/refresh_v53 写入 fit.csv、selected.json 和 eval.csv。12 次调参与 64 次验证分开。检查 period_ms、gain、mu 和 stop。原参数两种刷新均完成 12/16，调参后均完成 16/16。该三平移补查另建静止起点。
+
+第二条从 D1 归档拟合平移和单轴响应。在 outputs/path_calibration 看 summary.json、validation.csv 和 resolution.csv。力平衡残差为仿真内部核对。静态档差只描述相应历史记录。
+
+### 独立测量表
+
+第三条在 outputs/path_field 生成 template.csv 和 order_example.csv。方法顺序是均衡排程演示，行数无样本量含义。按 docs/field_D2.md 填表，用下列命令把路径换为真实 CSV 文件再执行。
+
+```bash
+.venv/bin/python -m experiments.path_field --source field_samples.csv
+```
+
+读取已有离线表，另存 residuals.csv。检查校准与验证是否重复使用日期、装夹和工件组合。逐条核对主机指令、内部目标与反馈之差，核查到达和生效时间。missing 保留缺测，禁止补零。resolve_40 和 resolve_80 仅比较 D1 的两处差额。没有实测时只生成空模板。
+
+### 全量检查
+
+```bash
+VIEWER_GUI_TEST=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests
+.venv/bin/python docs/check_route.py
+```
+
+GUI 测试需桌面显示。各入口只读本地数据或运行仿真，均不下发设备命令。T45 现场批准与测量版本仍待核实。
+
+## 路线 B　三任务动作后果与排序空间
+
+### 项目根目录复核
+
+```bash
+.venv/bin/python -m experiments.route_b_opportunity
+.venv/bin/python -m unittest discover -s tests -p test_route_b_opportunity.py
+.venv/bin/python docs/check_route.py
+```
+
+按 configs/route_b_opportunity.json 读取 T32 初评、T32c 曲面开发和 T32d 异形件开发。每次在 outputs/route_b_opportunity 新目录生成四张表。源清单缺失或校验错误时先核对原归档，不能以另一批替换。运行不读取 R4，不训练、不连接设备。
+
+### 查四张表
+
+- comparison.csv 按任务列父组、空集、后续分化与固定优先序差距。P、S、I 分别有 60、12、12 个父组。
+- parents.csv 查 allowed、split、reversal 和 gap_B2。空集没有排序差值。
+- actions.csv 按父组和动作列试次数、首段合格数和达到终点数。P 每项 4 次，S、I 各 1 次。
+- pairs.csv 比较同父组同扰动的动作。先查 both_first_ok，再看 endpoint_split 和 early_reversal。多对动作不能增加独立父组数。
+
+### 如何解读
+
+P 的 368 条允许分支均未在短窗口完成。S 有 12 组首段合格且后续结果分化，失败均为慢速超时。I 的 55 条允许分支均达到夹持就位，未验证释放。三任务均未观察到首段进度更高却未到达、另一动作到达的严格反转。
+
+fixed_gap 是在原允许集内，事后观察每组最优分数相对最佳统一优先序的均差。不同任务分数不可直接相加。详见 docs/route_b_research.md 的适用范围与独立消融设计。
+
+## 路线 B　三任务同状态分支与实际终点
+
+### 复核登记批次
+
+项目根目录运行。第一条核对 24 个共同前缀和 88 条分支，第二条再纳入 24 条短时扰动分支，重算全部终点并制图。
+
+```bash
+.venv/bin/python -m experiments.fork_review
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.fork_endpoints
+.venv/bin/python -m unittest discover -s tests -p test_route_b_fork.py
+```
+
+在 outputs/fork_review 新目录查 summary_table.csv、parents.csv、pairs.csv 和 conflicts.csv。split 是同组两个首段合格动作的完成结果分化，reversal 要求进度严格反转。replicated 表示同一对动作在正负工况互换胜负且第二次保持方向。outputs/fork_endpoints 下的 endpoints.csv 列出首段末和首次越界时刻，examples.png 展示三任务样例。
+
+### 新建仿真开发批次
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.route_b_fork
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.surface_pulse
+```
+
+分别写入 outputs/route_b_fork 和 outputs/surface_pulse。查 protocol.md、branches.csv、分组目录的 visible.json 与动作 npz。第一条复核命令可追加 --source 和新主批目录。终点复算固定登记批次。出现前缀或时序错误先检查批次、配置和传感延迟。
+
+### 结果边界
+
+P 检查插深、最浅啮合与保持，导纳另作全程对照。S 同切向请求，按力合格弧长计分，短时扰动另列。I 在 620 ms 撤去伺服与重力补偿，竖直导向仍在，释放后继续检查 120 ms。失败分支的空白滑移不表示零。全部为离线仿真，未训练。详见 docs/reviews/20261223_route_b_fork_v1.md。
