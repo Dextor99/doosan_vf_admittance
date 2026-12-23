@@ -4,7 +4,17 @@
 
 新对话接续见[项目交接摘要](docs/继续项目进行.md)。在本项目目录输入「继续项目进行」。
 
-## 当前路线 B · v5.2
+## 当前路线 B · v5.3
+
+[建议原稿](docs/route_b_v5_3_analysis_and_recommendations.md) · [执行安排](docs/route_b_v53_execution.md) · [模型覆盖与空集](docs/reviews/20261223_V53_v1.md) · [自由推进 A1](docs/reviews/20261223_V53_A_v1.md) · [手册第 56 页](docs/operation_manual.pdf#page=56)
+
+运行 `.venv/bin/python -m experiments.check_v53` 核查归档。[三平移开发复盘](docs/reviews/20261223_V53_B_v1.md)已完成。两批复核和制图命令见[手册第 57 页](docs/operation_manual.pdf#page=57)。
+
+[单轴调姿复盘](docs/reviews/20261223_V53_C_v1.md) · [手册第 58 页](docs/operation_manual.pdf#page=58)。运行 `.venv/bin/python -m experiments.pitch_review` 核对同初态对照与刚性回放。
+
+[D 阶段双向倾角复盘](docs/reviews/20261223_V53_D_v1.md) · [手册第 59 页](docs/operation_manual.pdf#page=59)。运行 `.venv/bin/python -m experiments.biaxial_review` 复核 46 对。下一项为 E 阶段腕矩信息路径审查。
+
+### V5.2 及前期依据
 
 [研究修订稿](docs/route_b_v5_2_research_plan.md) · [阶段复盘与执行修订](docs/reviews/20261222_V52_v1.md) · [理论与反例](docs/theory_note.md) · [证据台账](docs/claim_evidence.csv) · [手册第 52 页](docs/operation_manual.pdf#page=52)
 

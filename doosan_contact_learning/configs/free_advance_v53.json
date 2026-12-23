@@ -1,0 +1,7 @@
+{
+  "version": "v53_free_A1",
+  "training": false, "action_release": false, "formal": false,
+  "offset_mm": [0,0.1,-0.1,0],
+  "seed": 531000,
+  "segments": 52, "budget_ms": 50
+}

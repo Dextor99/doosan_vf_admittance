@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.2**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 时域复核 · 2026-12-23
+**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 双向倾角 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角。
 
 ## 通用操作与读数
 
@@ -1739,3 +1739,121 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.peg_horizon
 ### 现场资料
 
 T45 缺项见 docs/reviews/20261223_T45_v1.md。工装表 15 项均为设计值。现场授权未核实，未连接设备。原编号 36/53，子项 17/22。
+
+## V5.3　模型支持与自由推进
+
+### 先核对归档，不启动新回合
+
+```bash
+.venv/bin/python -m experiments.check_v53
+.venv/bin/python docs/check_route.py
+cat docs/reviews/20261223_V53_A_v1.md
+```
+
+预期 294 个家族、555 个决定、15 个空集、30 个拒绝动作。A1 与 B2 合计 8 回合、160 个决定。若摘要或组数不符，查清单与版本，不用别批替换。
+
+### 复核支持范围
+
+```bash
+.venv/bin/python -m experiments.review_v53
+.venv/bin/python -m unittest discover -s tests -p test_review_v53.py
+```
+
+在 outputs/review_v53 新建目录。support.csv 按可见深度、模式和来源分层。constraints.csv 查 30 个拒绝的六项裕量，负值超界。flow.csv 是合成探针。families.csv 与 frames.csv 可追到家族和决定，figures 存覆盖图和指令曲线。
+
+孔内拟合仅见 1.880 至 2.058 mm。0.85 至 1.15 mm 重叠区四类资料均无家族。跟随差用反馈减上次实发，原路径与累计命令分开。详见 docs/reviews/20261223_V53_v1.md。
+
+### 复跑 A1 开发流程
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.free_advance_v53
+.venv/bin/python -m unittest discover -s tests -p test_free_advance_v53.py
+```
+
+终端打印 outputs/free_advance_v53 下的新路径。查 episodes.csv、decisions.csv 和同名轨迹。check_v53 默认读取原归档，改查新批次时用 --review 和 --trial 分别传入两类运行目录。
+
+A1 正常三组均通过 5 mm、连续保持 100 ms 的独立计分。遮挡组缺观测停止。旧 B2 四组首步空集。未测接触恢复、主动转动或实机效果。T41、T42 仍暂停。下一项见 docs/route_b_v53_execution.md。
+
+## V5.3 B　插销三平移与受阻恢复
+
+### 只读复核与重新制表
+
+```bash
+.venv/bin/python -m experiments.check_translation
+.venv/bin/python -m experiments.translation_report
+.venv/bin/python -m unittest discover -s tests -p test_translation_v53.py
+```
+
+第一条只查归档轻偏心批次。第二条核对两批轨迹，在 outputs/translation_report 新建汇总目录，不启动物理回合。strata.csv 按工况统计，paired.csv 给出同组相对纯轴向的差值，loads.csv 列出载荷超限通道。figures 中实线为实际值，虚线为实发目标，点线为分叉后的原路径。
+
+### 复跑开发仿真
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.translation_v53
+```
+
+新目录在 outputs/translation_light。用 check_translation 的 --light 参数传入终端打印的完整目录，核对同轴、正负 X 和正负 Y 的实发方向、几何与保持。若轻偏心核查失败，不启动下一批。
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.translation_v53 --large
+```
+
+大偏心在 outputs/translation_large。用 check_translation 同时传入 --light 与 --large 两个目录核对新结果。默认汇总始终读取原归档。查 episodes.csv 的 exit、loaded_s 和 final_hold_s，按 episode 查同名观测、轨迹与 decisions.csv。
+
+### 读数边界
+
+各法独立复位。轴向、视觉、XY 导纳和退回重对中分开报告。每段 100 ms，最多 80 段，连续保持至少 100 ms。提前超限不代表节省时间。载荷只用仿真示例界，未测实机或旋转，未使用正式留出。详见 docs/reviews/20261223_V53_B_v1.md。
+
+## V5.3 C　单轴调姿与有限孔计分
+
+### 复核已有结果
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.pitch_review
+.venv/bin/python -m unittest discover -s tests -p test_pitch_v53.py
+.venv/bin/python docs/check_route.py
+```
+
+第一条核对归档、重算指令与有限几何，另在固定倾角三滑动轴模型回放平移指令。输出在 outputs/pitch_review 新目录。pairs.csv 查同组退出、峰值、刚性回放和理想间隙，mirror.csv 查镜像残差，figures/pitch.png 同列内比较。
+
+### 复跑独立开发实验
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.pitch_v53
+```
+
+终端打印 outputs/pitch_v53 下的新目录。重查新批次时给 pitch_review 增加 --source 参数和该目录。查 episodes.csv、decisions.csv、模型 XML 和回合 npz。程序不连接机械臂。汇总见 docs/reviews/20261223_V53_C_v1.md。
+
+### 方向和边界
+
+世界 Y 轴正转时，固定中心的下端向负 X 偏。lock 保持初始角目标，active 在前 400 ms 回正。两法都从同一位姿复位。插深按下端中心计，另查倒角、直孔和有限销侧面。先过线的边缘不能替代达到 5 mm 和连续保持 100 ms。
+
+9 个主对照两法都完成。受限 4 组仅同号两组在保持初角时接触。16 个敏感性变体是重复条件。58 回合、116 次快照重放。出现恢复错误先核对步长、时间、延迟队列及模型版本。已知角、理想观测和接触力不能替代现场测量。
+
+## V5.3 D　双向倾角与横移预算
+
+### 复核登记批次
+
+在项目根目录运行。复核读取已登记的预测和仿真批次，写入 outputs/biaxial_review 新目录。保留原批次。
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.biaxial_review
+.venv/bin/python -m unittest discover -s tests -p test_biaxial_v53.py
+```
+
+检查 comparison.csv 的 match、sensitive、travel_error_mm 及 reach_ 开头的首次到深载荷。pairs.csv 按同初态列出接触持续时间和回正减保持的时间差。登记批次 46 对、92 次启动、184 次快照重放。接触判断全部相符，14 次在敏感带，4 次对中路程比静态预计多 0.10 mm。
+
+### 重新计算与仿真
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.biaxial_plan
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.biaxial_v53
+```
+
+第一条在 outputs/biaxial_plan 生成 cases.json、predictions.csv、minimum.png。第二条固定读取原登记预测，在 outputs/biaxial_v53 另存模型、episodes.csv、decisions.csv 与逐步 npz。复核新仿真时给第一段第一条命令追加 --source 和仿真目录。校验失败先查原始清单、模型和配置，变更设计需另行登记。
+
+### 如何判断
+
+lock 保持两角参考，active 用 0.4 s 回正。U 只限制尖端横向指令累计路程。shift_mm 是实际尖端净横移，center_mm 是销中心净横移。受力时两者都可超过 U。以非零接触力判断接触，另查 5 mm 插深、100 ms 保持与载荷。
+
+24 个主对照中保持初角有 6 次接触，回正为零，两法全完成。其余 14 对为边界，8 对为敏感性检查。仅限仿真开发。详见 docs/reviews/20261223_V53_D_v1.md。
