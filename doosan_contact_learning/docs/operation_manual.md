@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.3**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 探触选幅 · 2026-12-23
+**路线 B v5.4**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 毫米配对 · 2026-12-23
 
 ### 第一次打开
 
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 69 页查排序、消融和探触。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45，第 56 页查自由推进，第 57 页查三平移，第 58 页查单轴调姿，第 59 页查双向倾角，第 60 页查路径决策，第 61 页查导纳与量测，第 62 至 71 页查消融和毫米配对。
 
 ## 通用操作与读数
 
@@ -2134,3 +2134,56 @@ python3 -m experiments.size_export --export
 ```
 
 末行仅用于从完整登记批次重建小表。缺原档时直接核对小表或生成新批次。首次违规冲量 until_ns 单位为 N·s。网格评分没有实机标定，触发和动作均为仿真。
+
+## V5.4　毫米级三任务复核
+
+### 从项目根目录核对
+
+```bash
+python3 -m experiments.mm_evidence
+.venv/bin/python docs/check_route.py
+```
+
+第一行只需标准库。docs/evidence/mm_v54 的 rates.csv 按 task、group、profile、camera_mm、method 查。P 选 aligned、all、3。vision 完成 8/16，current 为 9/16，moment 为 16/16。rescued 和 lost 以同起点 vision 配对。all 已合并两种工况，不再加总。
+
+### 重新仿真
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.mm_paired
+.venv/bin/python -m experiments.mm_surface
+```
+
+新目录 outputs/mm_paired 与 outputs/mm_surface 下看 episodes.csv。P 和 I 的同一父状态先复制快照，相同轨迹共用一份文件。S 的 height 与 lateral 分别模拟高度和横向误差。所有任务按 0、1、3、5 mm 分层。偏航组禁止主动调姿。模拟参数见 configs/mm_paired_v54.json。没有设备动作。
+
+### 检查限制
+
+位置、动作、容差按毫米设计，积分仍连续。力和力矩分别用 N 与 N·m。真实槽位、几何合法性和计分表只供离线核对。实验只建模视觉残差，尚无实测相机标定。工作台旧演示保持原尺度。
+
+## V5.4　配对证据与复测
+
+### 在有登记轨迹的机器上运行
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.mm_control
+.venv/bin/python -m experiments.mm_lateral
+.venv/bin/python -m experiments.mm_evidence --export
+.venv/bin/python -m experiments.hardware_log_audit
+.venv/bin/python -m unittest discover -s tests -p test_mm_v54.py
+```
+
+前两项读取登记配对批次。outputs/mm_control 查同幅度和步长复验，outputs/mm_lateral 查左右探触。导出命令检查原始摘要、时序、前缀和峰值，重建登记小表与旧批 144 条几何核算。不会自动选择新批次。缺原轨迹只执行第 70 页的离线核对。日志审计只读相邻工程资料。
+
+### 查一组镜像
+
+在 docs/evidence/mm_v54 的 episodes.csv 选 P_base_3_0_0 与 P_base_3_4_0。看 left、right、vision、reobserve。前两个动作方向相反，单次平移 2 mm。pairs.csv 检查接触前输入差，sensitivity.csv 查步长差异。I 的 held、stable 分列夹持到座与释放稳定。S 的 coverage 为满足力带与横向带的弧长并集比例。
+
+### 历史先导
+
+```bash
+.venv/bin/python -m experiments.scale_v54
+.venv/bin/python -m experiments.surface_v54
+```
+
+以上仅复跑尺寸修订前的临时先导，分别查 outputs/scale_v54 和 outputs/surface_v54。不可与第 70 页的实验合并。

@@ -4,11 +4,17 @@
 
 新对话接续见[项目交接摘要](docs/继续项目进行.md)。在本项目目录输入「继续项目进行」。
 
-## 当前路线 B · v5.3
+## 当前路线 B · v5.4
 
 **《基于动作可行性预测的接触丰富操作视觉力觉策略学习》**
 
 *Learning Visuo-Force Policies for Contact-Rich Manipulation via Predictive Action Feasibility*
+
+**V5.4 当前主实验 · 2026-12-23**　[毫米级设计](docs/route_b_v5_4_mm_design.md) · [首轮结果](docs/reviews/20261223_mm_paired_v1.md) · [分层计分](docs/evidence/mm_v54/rates.csv) · [手册第 70–71 页](docs/operation_manual.pdf#page=70)
+
+视觉提供粗定位，接触后用力与腕矩纠偏。0、1、3、5 mm 是合成相对误差档位。圆销 3 mm 档上层仅视觉完成 8/16，加入当前三轴力 9/16，加入腕矩 16/16。曲面法向调节不能恢复横向错位，异形件固定偏航时平移纠偏仍会失败。项目根目录用 `python3 -m experiments.mm_evidence` 复核。以下 V5.3 数据只作历史边界研究。
+
+**下一项**　在独立倒角和摩擦组合上复验插销配对，给异形件增加可观测的调姿动作与退让复观测。同步补 T43 原帧和 T45 现场资料。R4 封存，排序训练、正式留出、设备动作继续关闭。
 
 [路线 B 主线与三任务复核](docs/route_b_research.md) · [操作手册第 62 页](docs/operation_manual.pdf#page=62)。P 插销、S 曲面恒力跟踪、I 异形件放置共同验证视觉力觉历史、动作后果预测和共享策略。D2 归入 P 的物理依据与强基线。已复核 84 个开发父组，当前允许集上的固定优先序几乎覆盖全部样本内排序收益。
 
@@ -26,7 +32,6 @@
 
 [探触选幅与几何可行性](docs/reviews/20261223_probe_size_v1.md) · [手册第 69 页](docs/operation_manual.pdf#page=69)。新批 48 个父状态、576 条分支。组合扰动、槽位误差 ±4 μm 下，同一轴向力触发的预测选幅完成 77.70%，固定 40 μm 为 74.45%，位置补偿为 78.35%。运行 `python3 -m experiments.size_export` 复核计分。
 
-**下一项为固定选幅下的探触触发对照。** 用独立工况检验轴向力阈值、背景噪声校正和重复确认，核算跳过探触的收益与损失。保留 P 减载和 S 等预算趋势对照。T43 原帧和 T45 现场资料待补。R4 封存，排序训练、正式留出和动作放行关闭。
 
 [D2 路径决策与 E 恢复对照](docs/reviews/20261223_V53_D2_v1.md) · [理论与反例](docs/path_decision_theory.md) · [现场测量](docs/field_D2.md) · [手册第 60–61 页](docs/operation_manual.pdf#page=60)。运行 `.venv/bin/python -m experiments.path_review` 复核 228 次启动。条件选择兼顾接触和节拍，腕矩未改变本批恢复动作。
 
