@@ -2,11 +2,11 @@
 
 ## 快速启动
 
-**适用范围**　Ubuntu 桌面 · Python + MuJoCo · T32d 已完成 · 路线 B v5.1 · 2026-12-22
+**路线 B v5.2**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 时域复核 · 2026-12-23
 
 ### 第一次打开
 
-按 Ctrl + Alt + T 打开终端，复制下面两行。窗口出现后，按空格播放。想看圆销进入孔内，直接在顶部下拉框中选择「T08 同轴动态插入」。
+按 Ctrl + Alt + T 打开终端，执行下面两行。按空格播放，顶部选「T08 同轴动态插入」看圆销入孔。
 
 ```bash
 cd /home/hzy/Code/Doosan/doosan_contact_learning
@@ -36,7 +36,7 @@ xdg-open docs/operation_manual.pdf
 
 ### 阅读顺序
 
-第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 页查历史回放与截图，第 8 页查实验命令和数据，第 9 页排查常见问题。第 10 页查六维载荷，第 11 页查数值敏感性，第 12 页查固定导纳，第 13 页查闭环对照，第 14 页查快照恢复，第 15 页查动作分支，第 16 页查三路观测，第 17 页查时序验证，第 18 页查 T20，第 19 页查终深和历史测量，第 20 页查路线 B，第 21 页查分组与校验，第 22 页查三任务接口，第 23 页查坐标和动作，第 24 页查插销采集，第 25 页查载荷辨识，第 26 页查物理尺度，第 27 页查双标签，第 28 页查扩展辨识，第 29 页查残差校准，第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。
+第 2 页查操作与读数，第 3 至 6 页演示 T06 至 T09。第 7 至 9 页查回放截图、命令数据、故障排查。第 10 至 13 页查六维载荷、数值敏感性、固定导纳和闭环对照，第 14 至 17 页查快照恢复、动作分支、三路观测和时序。第 18 至 20 页查 T20、终深与历史测量、路线 B。第 21 至 24 页查分组校验、接口、坐标与动作、插销采集。第 25 至 29 页查载荷辨识、物理尺度、双标签、扩展辨识和残差校准。第 30 至 33 页查载荷包络、解析界、动作域和峰值校准，第 34 至 36 页查误差分解、动作差和筛选，第 37 至 41 页查基线、前瞻、分支、收益和终点，第 42 至 49 页查匹配、初评、复测、曲面、R4、可测性、倾角和就位。第 50 页查停止追溯，第 51 页查工装设计，第 52 页查 V5.2 复核，第 53 页查 T39 独立回合，第 54 页查先导与冻结，第 55 页查插销时域和 T45。
 
 ## 通用操作与读数
 
@@ -642,7 +642,7 @@ less docs/implementation_plan_route_b.md
 
 T21 已完成小样例验证，命令见第 21 页。第 22 页的 T21a 统一任务描述、观测、候选、筛选、排序、执行与评价的接口。T21b 核对局部坐标、动作尺度和自由度掩码。T22 用新清单分开拟合和校准。
 
-T32 评审记录见 docs/decision_t32.md。腕力历史增量与三任务共享权重是主问题。辅助监督可删减，严格留一任务只作探索。T43、T44 可并行做资料准备，历史初审仍有未核实项。
+T32 评审记录见 docs/decision_t32.md。V5.2 优先核对 B1 与 B2 的几何误差传播。腕矩增量待证，排序训练暂停。T43 追溯与 T44 设计见第 50、51 页。跟踪停止根因和实机可辨性仍未知。
 
 ## T21　三任务数据契约与分组检查
 
@@ -1556,3 +1556,186 @@ head -3 "$out/endpoints.csv"
 55 条允许分支和 72 条闭环记录均通过夹持就位，constrained 为 127。未释放，completed 为 0。反向、架住和保持不足另查 placement_review 批次中的 controls.csv。保持 7 ms 的反例虽已到座，仍未达到 100 ms 要求。
 
 开发采集使用 `.venv/bin/python -m experiments.placement`，拟合与闭环使用 `.venv/bin/python -m experiments.placement_review`。各入口按配置中的摘要读原批次，不自动采用最新输出。核对来源与限制见 docs/reviews/20261222_T32d_v1.md。未开启主动偏航、训练或实机放行。
+
+## T43　两次六维停止记录追溯
+
+在项目根目录执行。只读上级 doosan_vf_admittance 的两份原表、配置、停止文件、说明和源码。每次在 outputs/hardware_log_audit 下新建目录，不需要设备。
+
+```bash
+out=$(.venv/bin/python -m experiments.hardware_log_audit)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/hardware_log_audit.csv"
+cat "$out/milestones.csv"
+.venv/bin/python -m unittest discover -s tests -p test_hardware_log_audit.py -v
+```
+
+### 时间线与预期读数
+
+| 产物 | 核对内容 |
+| --- | --- |
+| inventory.csv | 13 份历史资料摘要，含 T32e 登记的 8 份 |
+| timeline_153058.csv | 327 行，末行主机目标与反馈差 14.987 mm |
+| timeline_154440.csv | 364 行，序号重复 291 行，保持 143 行 |
+| milestones.csv | 第 182、265 行进入保持，225 行恢复 |
+| summary.json | 共 691 行，能定位的触发帧 0，两次根因未知 |
+
+row 从 1 开始，不含表头。target 为主机目标，controller 为内部目标，actual 为回调反馈。保持判断比较上一目标和当前反馈，查 prior_host_actual_mm。同行目标差查 host_actual_mm。序号变化的主机间隔中位约 100 ms，不能据此推断底层周期或命令生效延迟。
+
+### 停止记录与排查
+
+停止侧文件没有时间戳。153058 报告超过 15 mm，未见越限行。154440 末段可见 1.980 秒，末行差 2.656 mm，超时报告另记 2.481 mm。缺失量留空。
+
+文件缺失或摘要不符时查 configs/hardware_log_audit.json 和封存的 T32e 来源。查看新批次 error.txt，保留原件。详见 docs/reviews/20261222_T43_v1.md。这里只读复核，不启动历史程序。
+
+## T44　三套工装与独立测量设计
+
+项目根目录执行。前两条只查设计表和图件，第三条检验缺项、单位、分辨率预算与实测栏。无需设备。
+
+```bash
+.venv/bin/python docs/fixture_plan.py
+cat docs/fixture_measurements.csv
+.venv/bin/python -m unittest discover -s tests -p test_fixture_plan.py -v
+```
+
+![三套工装与独立计量示意](assets/t44.png)
+
+### 图和表怎样读
+
+蓝色虚线为策略视角，橙色标出独立计量。P 查销尖插深与夹持滑移，S 查实测轮廓、反力和首次覆盖，I 查底面中心、偏航与保持。未验证释放只能记夹持就位。
+
+应显示 3 套工装，15 项设计分辨率，已实测 0 项。每套各 4 项，另有 3 项共用。target_resolution 是拟用量具的读数目标。verified_resolution 留空。时间分辨率不代表同步精度。
+
+### 复核与排查
+
+查 docs/reviews/20261222_T44_v1.md 核对夹持、遮挡、换点、校准和独立复位。表格报错先查任务、通道、单位和目标值。用下方命令从制图代码重新生成 docs/assets/t44.png，会覆盖该图。
+
+```bash
+.venv/bin/python docs/fixture_plan.py --draw
+```
+
+图为测量示意，尺寸与能力未验收。保持训练和动作放行关闭。
+
+## V5.2　阶段证据与测量卡
+
+从项目根目录执行。只读已固定的 T43 和 T32e 批次，在 outputs/review_v52 下另建目录。无需接入设备，不启动仿真或训练。
+
+```bash
+.venv/bin/python docs/check_route.py
+out=$(.venv/bin/python -m experiments.review_v52)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/counts.csv"
+head -2 "$out/measurement_cards.csv"
+.venv/bin/python -m unittest discover -s tests -p test_review_v52.py -v
+```
+
+### 核对产物
+
+| 文件 | 预期读数 |
+| --- | --- |
+| hardware_log_audit.csv | 14 个事件，同一行可有多个事件。停止时间留空 |
+| figures 下两张 PNG | 主机目标、内部目标、反馈按主机行时刻绘制 |
+| vectors 两表 | 327 和 364 行，差向量按列名从左减右，单位 mm |
+| first_per_sequence.csv | 154440 按序号取首行共 73 行，最后为第 360 行 |
+| measurement_cards.csv | 8 工况各 8 行，64 项动态可辨性仍未知 |
+
+第 50 页的同名审计表按运行汇总。此处按事件列出。去重后可见峰值由 5.118 降到 5.028 mm，不能用去重记录代替逐行判断。摘要不符先查 configs/review_v52.json，不自动改用新批次。
+
+### 当前决定
+
+阶段评审见 docs/reviews/20261222_V52_v1.md。查 docs/theory_note.md 的闭合量和腕矩手算。mode_audit.csv 与 action_audit.csv 在 docs 下，仅有表头。测量卡另存副本填写，保留未测项。
+
+H1 优先。T39 开发回归见第 53 页，T38c 外部对照及 T40 先导见第 54 页。R4 已封存，训练和动作放行关闭。
+
+## T39　三任务独立回合与计分
+
+项目根目录执行。只复用 T29、T32c 和 T32d 的旧开发工况。每次在 outputs/episode 生成新目录，保留失败。无需设备。
+
+```bash
+out=$(.venv/bin/python -m experiments.episode)
+echo "$out"
+cat "$out/summary.json"
+cat "$out/pairs.csv"
+head -2 "$out/decisions.csv"
+.venv/bin/python -m unittest discover -s tests -p test_episode.py -v
+```
+
+### 对账与复核
+
+| 文件 | 本机开发回归 |
+| --- | --- |
+| episodes.csv | 9 组各跑 B1、B2，18 回合含 2 个前缀异常 |
+| decisions.csv | 55 次决定，含 1 次空集。超期不执行 |
+| pairs.csv | 26 个共同决策点，4 处集合改变，1 组决定不同 |
+| 每回合 JSON | 逐决策可见输入，按 index 从 0 查找 |
+| 每回合 NPY 与 NPZ | 原始轨迹与逐步进度、跟随差和载荷 |
+
+B1 保留载荷残差，B2 加入几何误差传播。先看 pairs.csv 中的 first_disagreement，空白为无分歧。210 的第 0 次决定分开，B1 推进后超时，B2 空集。134 在决定前就有几何异常，不能丢弃。
+
+### 读数边界与排查
+
+曲面 6 回合合格。异形件 6 回合仅夹持就位，未验证释放。follow 为每段按当前观测计算的共同跟随，只有首段比较几何筛选。插销从 300 ms 快照开始，最多执行 400 ms。
+
+若决定数不同，先查 timeout 和 exit_reason。50 ms 为本机决定软预算，耗时受负载影响。通信列空白。源摘要异常时核对 configs/episode.json 和 error.txt。详见 docs/reviews/20261222_T39_v1.md。
+
+T39 只验证实现。后续外部对照和先导见第 54 页。训练与动作放行关闭。
+
+## T38c、T40 先导与 T41、T42 审查
+
+### 先查已有结果
+
+```bash
+.venv/bin/python docs/check_route.py
+.venv/bin/python -m experiments.pilot_report
+.venv/bin/python -m experiments.evaluate
+cat docs/reviews/20261223_overnight.md
+```
+
+原编号 36/53，子项 17/22。报告固定读取 12 月 23 日开发批次。evaluate 只核对配对差和缺项，预期 formal 与 holdout_opened 都为 false。三任务均被阻塞。不要将进程正常退出解释为获准评估。
+
+### 复跑开发小试
+
+```bash
+.venv/bin/python -m experiments.spiral_trial
+.venv/bin/python -m experiments.physical_pilot
+.venv/bin/python -m unittest discover -s tests -p test_physical_pilot.py
+```
+
+两条实验命令分别在 outputs/spiral_trial 和 outputs/physical_pilot 下新建目录，终端打印路径。前者查 trial.csv，134 在零动作退出，另两组时域用尽。适配版只验证孔口搜索接口。见 docs/baseline_card.md。
+
+后者查 plan.json、episodes.csv、decisions.csv、pairs.csv。44 组、88 回合、326 次决定，163 个共同点有 11 处集合改变，执行分歧为零。复跑时本机负载可引起决定超期，保留该次日志。按回合编号查同名轨迹和观测。
+
+### 结果边界
+
+P 两法各 20 次到时，窗口不足以完成插入。S 各 12 次完成，I 各 12 次夹持就位，未释放。无超载退出，不能判定风险下降。T41 六项审查见 docs/reviews/20261223_T41_v1.md。T42 正式仿真与外推暂停。训练、动作放行关闭。
+
+## 插销时域、空集与 T45 资料复核
+
+### 只读复核已归档的开发结果
+
+```bash
+.venv/bin/python -m experiments.horizon_review
+.venv/bin/python -m experiments.horizon_resistance
+.venv/bin/python docs/fixture_plan.py
+.venv/bin/python docs/check_route.py
+```
+
+第一条核对冻结源码和 20 组已有 B2 观测。每行列组号、执行段数、退出、集合变化数、首次建议分歧。括号内依次为从零计的决定序号、B1 和 B2 建议。None 表示无分歧或该方法没有建议。源码校验失败先查归档版本。
+
+第二条输出 30 行阻力分解。excess_n 为预测上界减去仿真示例界，单位 N。without_geometry_n 和 without_peak_n 分别只去一个余量后重新取最大差值。正值仍超界。没有被拒动作的执行结果。
+
+### 复跑 B2 开发轨迹
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.peg_horizon
+.venv/bin/python -m unittest discover -s tests -p test_peg_horizon.py
+```
+
+在 outputs/peg_horizon 新建目录，查 episodes.csv、decisions.csv 及同组轨迹。四进程计时受机器负载影响。上面两条只读分析仍指向归档批次。路径、原始数据与分解表见 docs/reviews/20261223_horizon_v1.md。
+
+原 20 组仅延长 B2 至多 5.2 秒。15 组空集，5 组到时，均未达标。17 组同观测建议出现差异。B1 未独立续行，不能比较效果。正式留出关闭。
+
+### 现场资料
+
+T45 缺项见 docs/reviews/20261223_T45_v1.md。工装表 15 项均为设计值。现场授权未核实，未连接设备。原编号 36/53，子项 17/22。

@@ -2,13 +2,27 @@
 
 **[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 直达当前模式的操作说明，可复制启动命令。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
 
-## 当前路线 B · v5.1
+新对话接续见[项目交接摘要](docs/继续项目进行.md)。在本项目目录输入「继续项目进行」。
+
+## 当前路线 B · v5.2
+
+[研究修订稿](docs/route_b_v5_2_research_plan.md) · [阶段复盘与执行修订](docs/reviews/20261222_V52_v1.md) · [理论与反例](docs/theory_note.md) · [证据台账](docs/claim_evidence.csv) · [手册第 52 页](docs/operation_manual.pdf#page=52)
+
+运行 `.venv/bin/python -m experiments.review_v52` 只读复核两次停止事件并生成八工况测量卡。
 
 [执行方案原文](docs/implementation_plan_route_b.md) · [执行调整及 T21 交接](docs/route_b_execution.md) · [任务表](docs/tasks.csv) · [T32 评审记录](docs/decision_t32.md) · [操作手册第 20 页](docs/operation_manual.pdf#page=20)
 
-2026-12-22 起采用路线 B。研究圆销插入、曲面恒力跟踪和异形件受约束就位，重点检验同一允许集内腕力历史能否改善动作选择，以及同一组排序器权重能否服务三项任务。训练、跨任务泛化和实机效果均待验证。V4 的 Markdown、PDF、DOCX 供早期实验查阅。
+2026-12-22 起采用路线 B。研究圆销插入、曲面恒力跟踪和异形件受约束就位，优先检验几何误差传播能否在有效进度非劣时减少目标超限。腕矩能否排除改变决定的错误接触解释另行验证。训练、跨任务泛化和实机效果均待验证。V4 的 Markdown、PDF、DOCX 供早期实验查阅。
 
-原编号完成 32/53，新增子项完成 16/22。[T21 三任务数据契约](docs/data_contract.md)和 [T21a 七个接口](docs/task_interfaces.md)已通过小样例校验。[T21b 局部动作与坐标](docs/local_actions.md)已完成。[T22 插销先导采集](docs/peg_pilot.md)已完成。[T23 载荷辨识](docs/load_model.md)已完成，孔内误差高于保持基线。[T23a 物理尺度审查](docs/scale_audit.md)已完成。[T22a 双标签采集](docs/peg_dual.md)已完成。[T23b 扩展辨识](docs/identify_dual.md)已完成，[T24 独立家族残差校准](docs/calibration.md)已完成，存在欠覆盖与漏峰。[T25 载荷包络与容限下界](docs/envelope.md)已完成，动作放行保持关闭。已采纳 [v5.1 评审](docs/route_b_v5_1_review.md)，[T25a 复盘](docs/reviews/20261222_R1_v1.md)完成。[T25c 动作适用域](docs/action_domain.md)已完成。[T24a 峰值校准](docs/peak_audit.md)已完成，孔内仍有欠覆盖。[T24b 误差分解](docs/error_budget.md)完成。[T25b 与 R2 复盘](docs/reviews/20261222_R2_v1.md)完成。[T26 离线候选筛选](docs/candidates.md)完成。[T27 基线对照](docs/baselines.md)完成。[T28 常规法、前瞻与外部方法方案](docs/baseline_card.md)完成。[T29 同状态分支](docs/branch.md)完成。[T30 收益与事件标签](docs/labels.md)完成。[T30a 三任务独立终点](docs/endpoints.md)和 [R3 复盘](docs/reviews/20261222_R3_v1.md)完成。[T31 动作前匹配](docs/matching.md)完成。[T32 筛选混淆与学习空间初评](docs/reviews/20261222_T32_v1.md)完成，复算见[手册第 43 页](docs/operation_manual.pdf#page=43)。[T32a 独立复核](docs/reviews/20261222_T32a_v1.md)完成，见[手册第 44 页](docs/operation_manual.pdf#page=44)。[T32c 曲面最小环境](docs/surface.md)和 [R5 曲面复盘](docs/reviews/20261222_T32c_v1.md)完成，见[手册第 45 页](docs/operation_manual.pdf#page=45)。[R4 曲面独立诊断](docs/reviews/20261222_R4_surface_v1.md)完成，见[手册第 46 页](docs/operation_manual.pdf#page=46)。[T32e 实机可测性核对](docs/reviews/20261222_T32e_v1.md)完成，见[手册第 47 页](docs/operation_manual.pdf#page=47)。[T32b 固定小倾角与力矩增量诊断](docs/reviews/20261222_T32b_v1.md)完成，见[手册第 48 页](docs/operation_manual.pdf#page=48)。[T32d 受约束就位](docs/reviews/20261222_T32d_v1.md)完成，见[手册第 49 页](docs/operation_manual.pdf#page=49)。T32 子项全部完成。排序训练暂停，接续前移的 T43 历史日志核查。项目根目录运行 `.venv/bin/python docs/check_route.py` 可只读检查任务表。下方保留既有操作与历史结果。
+[插销延长窗口与阻力分解](docs/reviews/20261223_horizon_v1.md) · [T45 资料初审](docs/reviews/20261223_T45_v1.md) · [手册第 55 页](docs/operation_manual.pdf#page=55)
+
+**当前进度**　原编号完成 36/53，新增子项完成 17/22。[T38c 与 T40 开发先导](docs/reviews/20261223_overnight.md)已完成，T41 未冻结，T42 暂停。[手册第 54 页](docs/operation_manual.pdf#page=54)。[R4 决定](docs/decision_t32.md)保持排序训练暂停，动作放行关闭。
+
+- [T39 三任务独立回合](docs/reviews/20261222_T39_v1.md)已完成开发回归。运行 `.venv/bin/python -m experiments.episode`，9 个旧工况、18 回合、55 次决定，1 组发生执行分歧。见[手册第 53 页](docs/operation_manual.pdf#page=53)。
+- [T43 历史停止追溯](docs/reviews/20261222_T43_v1.md)已核对两次运行、691 行记录。两次均缺触发帧，根因未知。项目目录运行 `.venv/bin/python -m experiments.hardware_log_audit`，详见[手册第 50 页](docs/operation_manual.pdf#page=50)。
+- [T44 三套工装测量设计](docs/reviews/20261222_T44_v1.md)含[工装示意图](docs/assets/t44.png)和[量具分辨率表](docs/fixture_measurements.csv)。运行 `.venv/bin/python docs/fixture_plan.py` 核对 15 项设计，实测 0 项。见[手册第 51 页](docs/operation_manual.pdf#page=51)。
+
+[T21 三任务数据契约](docs/data_contract.md)和 [T21a 七个接口](docs/task_interfaces.md)已通过小样例校验。[T21b 局部动作与坐标](docs/local_actions.md)已完成。[T22 插销先导采集](docs/peg_pilot.md)已完成。[T23 载荷辨识](docs/load_model.md)已完成，孔内误差高于保持基线。[T23a 物理尺度审查](docs/scale_audit.md)已完成。[T22a 双标签采集](docs/peg_dual.md)已完成。[T23b 扩展辨识](docs/identify_dual.md)已完成，[T24 独立家族残差校准](docs/calibration.md)已完成，存在欠覆盖与漏峰。[T25 载荷包络与容限下界](docs/envelope.md)已完成，动作放行保持关闭。已采纳 [v5.1 评审](docs/route_b_v5_1_review.md)，[T25a 复盘](docs/reviews/20261222_R1_v1.md)完成。[T25c 动作适用域](docs/action_domain.md)已完成。[T24a 峰值校准](docs/peak_audit.md)已完成，孔内仍有欠覆盖。[T24b 误差分解](docs/error_budget.md)完成。[T25b 与 R2 复盘](docs/reviews/20261222_R2_v1.md)完成。[T26 离线候选筛选](docs/candidates.md)完成。[T27 基线对照](docs/baselines.md)完成。[T28 常规法、前瞻与外部方法方案](docs/baseline_card.md)完成。[T29 同状态分支](docs/branch.md)完成。[T30 收益与事件标签](docs/labels.md)完成。[T30a 三任务独立终点](docs/endpoints.md)和 [R3 复盘](docs/reviews/20261222_R3_v1.md)完成。[T31 动作前匹配](docs/matching.md)完成。[T32 筛选混淆与学习空间初评](docs/reviews/20261222_T32_v1.md)完成，复算见[手册第 43 页](docs/operation_manual.pdf#page=43)。[T32a 独立复核](docs/reviews/20261222_T32a_v1.md)完成，见[手册第 44 页](docs/operation_manual.pdf#page=44)。[T32c 曲面最小环境](docs/surface.md)和 [R5 曲面复盘](docs/reviews/20261222_T32c_v1.md)完成，见[手册第 45 页](docs/operation_manual.pdf#page=45)。[R4 曲面独立诊断](docs/reviews/20261222_R4_surface_v1.md)完成，见[手册第 46 页](docs/operation_manual.pdf#page=46)。[T32e 实机可测性核对](docs/reviews/20261222_T32e_v1.md)完成，见[手册第 47 页](docs/operation_manual.pdf#page=47)。[T32b 固定小倾角与力矩增量诊断](docs/reviews/20261222_T32b_v1.md)完成，见[手册第 48 页](docs/operation_manual.pdf#page=48)。[T32d 受约束就位](docs/reviews/20261222_T32d_v1.md)完成，见[手册第 49 页](docs/operation_manual.pdf#page=49)。T32 子项全部完成。项目根目录运行 `.venv/bin/python docs/check_route.py` 可只读检查任务表。下方保留既有操作与历史结果。
 
 ## 启动三维仿真界面
 

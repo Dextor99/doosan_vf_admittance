@@ -1,0 +1,1 @@
+run_id,task,parent_id,prefix_id,mode_id,source_version,cutoff_s,last_received_s,h0_ref,frame,reference_point,axis,unit,z,interval_low,interval_high,d_x,epsilon,compatible,truth_ref,truth_status,missing_reason

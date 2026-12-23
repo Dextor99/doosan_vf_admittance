@@ -1,0 +1,18 @@
+{
+  "version": "t43_stop_review_v1",
+  "training": false,
+  "action_release": false,
+  "runs": {
+    "measurability": [
+      "20261222T115439_889718Z_c66c3683efc9",
+      "3bcd353cac596926f89644e33cc3d85ace3da518af5a3c1a54d87b37c8fe9ac4"
+    ]
+  },
+  "additional_sources": {
+    "src/vf_sdu_hardware.cpp": "b677478efa11412a706eb888a55f0ea82feaaad7a2a1f4a2b65292d6268637be",
+    "include/vf_control/hardware_compat/ft_acquisition.hpp": "553b7f4d634e9bb3dd56e464f576a0300963df4c42633b039c8bc735c448ad61",
+    "include/vf_control/control/pose_math.hpp": "61d124286b632a95bc55f198ce2ab21112fa003201ae792bc4d28d7bfef0e9c5",
+    "include/vf_control/control/target_guard.hpp": "6acb1b1b1b709db7bc0e7dbc1c08a07e59066088d9105425109b5ff48742f0ae",
+    "include/vf_control/control/tracking_governor.hpp": "a9b3c1f1c3394fb1623924d30a72926d8462150bc5719c7b1562c0dcb2abd755"
+  }
+}

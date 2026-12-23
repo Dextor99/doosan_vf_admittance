@@ -1,0 +1,7 @@
+claim,comparison,version,independent_unit,denominator,effect,interval,counterexample,limitation,reviewer,evidence
+旧插销排序未见额外收益,同允许集选优对三基线,T32a,父组,47/60,均差0,[0至0],13空集,仅现有菜单,Codex,reviews/20261222_T32a_v1.md
+曲面排序未达登记门槛,复测对最强对照,R4,父组,60,稳定超过门槛0/60,,1440条无违规,无法估违规检出率,Codex,reviews/20261222_R4_surface_v1.md
+固定姿态对照存在力臂线索,正负倾角,T32b,配对设置非独立实机组,96对,约10mm,,平行壁轴向同判,未证明增量或可达冲突,Codex,reviews/20261222_T32b_v1.md
+H1待检验,B2对B1,V5.2,独立复位区组,,,,007漏峰,缺等进度独立风险证据,Codex,theory_note.md
+H-M1与H-M2待证,仅追加腕矩相容性,V5.2,独立复位区组,,,,位姿可能充分,实机动态误差未知,Codex,theory_note.md
+几何传播可改变开发工况允许集,B2对B1,T39,既有开发工况,9组18回合,26个共同点中4处改变集合且1组决定分歧,,210双方未完成,非独立先导且未证明风险下降,Codex,reviews/20261222_T39_v1.md
