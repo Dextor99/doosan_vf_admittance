@@ -1,0 +1,84 @@
+{
+  "scope": "Static D cross-section and synthetic signatures only",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "offset_mm": 1.0517504938834255,
+  "worst_margin_mm": 0.8571191865715968,
+  "angles_scanned": 1201,
+  "triple": [
+    {
+      "states": "A",
+      "ambiguity_radius_mm": 0.0,
+      "margin_mm": 2.0,
+      "beta_units": 1.15
+    },
+    {
+      "states": "B",
+      "ambiguity_radius_mm": 0.0,
+      "margin_mm": 2.0,
+      "beta_units": 1.1077022564592536
+    },
+    {
+      "states": "C",
+      "ambiguity_radius_mm": 0.0,
+      "margin_mm": 2.0,
+      "beta_units": 1.107702256459256
+    },
+    {
+      "states": "AB",
+      "ambiguity_radius_mm": 1.9070732913331767,
+      "margin_mm": 0.2484775945460741,
+      "beta_units": 1.315939108629891
+    },
+    {
+      "states": "AC",
+      "ambiguity_radius_mm": 1.9070732913331767,
+      "margin_mm": 0.248477594546074,
+      "beta_units": 1.3159391086298917
+    },
+    {
+      "states": "BC",
+      "ambiguity_radius_mm": 1.761176895221332,
+      "margin_mm": 0.2455249145788274,
+      "beta_units": 1.2776422118934405
+    },
+    {
+      "states": "ABC",
+      "ambiguity_radius_mm": 2.15,
+      "margin_mm": -0.15000000000000105,
+      "beta_units": "infeasible"
+    }
+  ],
+  "projections": {
+    "signatures": [
+      [
+        2.15,
+        0.9927595184553227
+      ],
+      [
+        -1.2331893381547492,
+        0.9927595184553227
+      ],
+      [
+        -1.2331893381547496,
+        -2.131606451953692
+      ]
+    ],
+    "V_cut": 1.6915946690773747,
+    "M_cut": 1.5621829852045073,
+    "beta": {
+      "none": "infeasible",
+      "V": 1.2776422118934405,
+      "M": 1.315939108629891,
+      "VM": 1.15
+    },
+    "frontier_tests": 27
+  },
+  "witness_vs_cells": {
+    "seed": 20261223,
+    "trials": 24,
+    "finite": 15,
+    "infeasible": 9
+  }
+}

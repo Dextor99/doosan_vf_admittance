@@ -1,0 +1,11 @@
+{
+  "units":"synthetic_cost_units",
+  "budget":6,
+  "sensing_cost":1,
+  "actions":["a_AB","a_AC","a_BC"],
+  "states":[
+    {"id":"A","box":[[-1,1]],"costs":[4,5,"fail"]},
+    {"id":"B","box":[[-1,1]],"costs":[5,"fail",4]},
+    {"id":"C","box":[[-1,1]],"costs":["fail",4,5]}
+  ]
+}

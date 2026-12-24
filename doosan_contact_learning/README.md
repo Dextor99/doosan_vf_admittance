@@ -1,5 +1,7 @@
 # Doosan 视觉力觉接触操作研究
 
+**2026-12-24 · 当前按 [V6.0](<docs/V60/Doosan_V60_Execution_Plan.md>) 执行**。研究题目为《几何不确定性下鲁棒机器人装配的决策导向视觉力觉感知》。[E0 复核与反例](docs/V60/work/README.md) · [执行表](docs/V60/work/tasks.csv) · [预测登记](docs/V60/work/predictions.md)。S0、M01 与 [B01](docs/V60/work/B01.md) 已完成。[B02/B03](docs/V60/work/B023.md) 兼容与盲法复核完成。[B04 首批](docs/V60/work/B04.md) 已完成 8/144 个父状态。下一步核查两例纠偏差异，继续 M02 查新。旧版时间规则纳入 B4。下方旧计划仅供追溯，暂不扩大仿真、训练或实机实验。
+
 **[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 直达当前模式的操作说明，可复制启动命令。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
 
 在项目根目录输入「[继续项目开发V2](docs/继续项目开发V2.md)」恢复研究上下文。若希望直接推进，原有接续方式见[项目交接摘要](docs/继续项目进行.md)。在本项目目录输入「继续项目进行」。

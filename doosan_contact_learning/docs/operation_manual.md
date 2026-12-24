@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**路线 B v5.4**　Ubuntu · Python + MuJoCo · 36/53 · 子项 17/22 · 异形件连续恢复 · 2026-12-23
+**V6.0**　10/55 · B04 首批 8/144 · 理论与开发复核见第 83–86 页 · 2026-12-24
 
 ### 第一次打开
 
@@ -2562,3 +2562,146 @@ retry 在两档分别完成 944 和 825 次。win 与 loss 表示相对参照挽
 ```
 
 仅限仿真。详见 docs/reviews/20261223_sequence_v1.md。
+
+## V6.0 · 历史审计与理论复核
+
+### 从项目根目录执行
+
+本机已备好两个环境。项目 .venv 负责旧归档读取与轮廓导出。静态求解使用 .venv-v60。新机器缺后者时用 Python 3.13 建立。
+
+```bash
+python3.13 -m venv .venv-v60
+.venv-v60/bin/python -m pip install numpy==2.3.5 scipy==1.17.0
+```
+
+第一条运行静态复核和回归测试（含一个旧仿真快照）。有完整旧 NPZ 时第二条还会复核 S0、翻转表和力矩。批次名须新建，重复执行时换名。均不连接设备。
+
+```bash
+bash experiments/check_v60.sh static_03
+bash experiments/check_v60.sh e0_03 --archive
+```
+
+### 检查已归档结果
+
+```bash
+d=outputs/v60/20261224_e0_02
+(cd "$d" && sha256sum -c SHA256SUMS)
+sha256sum -c "$d/inputs.sha256"
+cat "$d/independent.log" "$d/flips.log" "$d/probe.log"
+```
+
+| 产物 | 验证与限制 |
+|---|---|
+| raw/audit.json | 288 父状态、9216 行，旧成功位不一致 0 |
+| flips.csv | 108 行失去成功，27 条不同轨迹，保留旧时限 |
+| regression.log | 新增 7 项回归，截止等号通过，同帧停止优先 |
+| independent.csv | 86 项静态核验，含 27 点合成精度边界 |
+| probe_groups.csv | 96 组，未发现力矩降低当前最坏代理成本 |
+
+### 接续
+
+读 docs/V60/work/README.md、theory.md、predictions.md 与 tasks.csv。缺归档只跑静态项。出现未解释矛盾先核对判据、坐标和摘要。实际力矩标定和独立工艺验收待补，禁止将代理预算解释为毫秒。
+
+## V6.0 · B01 开发矩阵与信息权限
+
+### 检查已登记批次
+
+项目根目录运行。登记只写计划，不步进仿真、不访问设备。配置见 configs/recovery_v60.json，协议见 docs/V60/work/B01.md。
+
+```bash
+d=outputs/v60/20261224_b01_01
+(cd "$d" && sha256sum -c SHA256SUMS)
+sha256sum -c "$d/inputs.sha256" "$d/theory.sha256"
+wc -l "$d/planned.csv"
+.venv/bin/python -m unittest discover -s tests -p 'test_v60*.py' -v
+```
+
+### 重新生成计划
+
+另选一个不存在的目录。新计划包含表头共 5185 行，首批 8 个父状态计入 144 个父状态。程序应显示 executed 0。
+
+```bash
+.venv/bin/python -m experiments.v60_design outputs/v60/b01_copy_02
+```
+
+| 检查 | 预期与故障处理 |
+|---|---|
+| 条件覆盖 | 每父状态 36 行，方向或种子重合时停止并检查历史设计 |
+| 信息权限 | 未来帧删改或乱序不改变当前输入，停止后无决策 |
+| 四帧力觉 | 必须有四个不同且有效的采样号，检查时钟与帧龄 |
+| 模态切换 | 256 种阈值组合与直接判定一致，等号可使一段消失 |
+
+### 判读
+
+本次 V6 专项测试 17 项。观察窗口与预算阈值的验证见 docs/V60/work/theory.md 第 5 节。代理成本未换算为毫秒。登记表包含隐藏情景，禁止直接传给策略。策略适配与等时盲法复核见第 85 页。
+
+## V6.0 · B02/B03 策略兼容和等时盲法
+
+### 检查归档
+
+项目根目录运行。保留旧档和 E0 计分，未执行新 S1 矩阵。
+
+```bash
+d=outputs/v60/20261224_b023_02
+(cd "$d" && sha256sum -c SHA256SUMS)
+sha256sum -c "$d/inputs.sha256"
+cat "$d/summary.json"
+```
+
+### 本地复核
+
+第一条含单个旧起点的 MuJoCo 快照回归。第二条需要旧 NPZ 和 E0 的 raw/conditions.csv。第三条复算研究包。后两条须用新批次名。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v60*.py' -v
+.venv/bin/python -m experiments.v60_replay outputs/v60/b023_copy_03
+bash experiments/check_v60.sh b03_math_copy_03
+```
+
+| 结果 | 核对方式 |
+|---|---|
+| decisions.csv | 9216 行，分支、纠偏与退出匹配旧记录 |
+| pairs.csv | 每档 288 对，75 对复看，未复看也纳入 |
+| summary.json | 名义几何下 60 ms 净增 55，240 ms 净增 0 |
+| 测试 | V6 专项 22 项，独立数学比较 86 项 |
+
+### 解释与排错
+
+D 直接继续，W 等时屏蔽新图像，V 使用新图像。若前缀或到达时刻不一致，先核对原始档案和观测队列。若快照摘要不符，检查 MuJoCo 及数值环境。不得据历史截断轨迹推算延长后的成功。
+
+B4/B5 参数与适用条件见 docs/V60/work/B023.md。下一步先核对 8 个父状态的计时、资源和独立终点。尚未验证实机。
+
+## V6.0 · B04 首批资源和宽松预算复核
+
+### 只读复核
+
+从项目根目录运行。需要 B01 计划表和本批 8 份 NPZ 及事件记录。
+
+```bash
+d=outputs/v60/20261224_b04_01
+(cd "$d" && sha256sum -c SHA256SUMS)
+sha256sum -c "$d/inputs.sha256" "$d/checks.sha256"
+.venv/bin/python -m experiments.v60_pilot_review "$d" | diff - "$d/verified.json"
+.venv/bin/python -m unittest discover -s tests -p 'test_v60*.py' -v
+```
+
+### 重新执行首批
+
+仅离线仿真，需要 B02/B03 的 summary.json。使用新目录。按计划标记选择 8 个父状态，所有预算重新步进，不覆盖旧批次。
+
+```bash
+r=outputs/v60/b04_copy_02
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v60_pilot "$r"
+.venv/bin/python -m experiments.v60_pilot_review "$r"
+```
+
+| 产物 | 本批预期 |
+|---|---|
+| episodes.csv | 288 条计划记录与 96 条宽松对照 |
+| verified.json | 384 条复核，73 个不同轨迹摘要，800 次决策 |
+| resources.json | 四进程耗时与内存，机器不同会改变读数 |
+| S1_103.json | 对比固定与比例纠偏的读数、提交时间和动作 |
+
+### 判读
+
+3800 ms、240 ms 延迟下退让重试通过 4/8，5000 ms 下通过 7/8。若摘要、事件顺序或截止前缀不一致，先核对环境和计划。详情见 docs/V60/work/B04.md。首批只检查资源和机制，不作实机推断。

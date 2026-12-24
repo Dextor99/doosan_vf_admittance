@@ -1,0 +1,17 @@
+{
+  "version": "S1-B01-01",
+  "scope": "development_only",
+  "direction_deg": [11.25, 101.25, 191.25, 281.25],
+  "camera_mm": 3,
+  "yaw_deg": [-6, 0, 6],
+  "mu": [0.18, 0.30],
+  "shift_mm": [-1, 0, 1],
+  "noise": [540631, 540632],
+  "budget_ms": [3600, 3800, 4200],
+  "revisit_latency_ms": [60, 240],
+  "policies": ["once", "look", "retry", "B4", "B5", "W"],
+  "first_camera_delay_ms": 60,
+  "force_period_ms": 5,
+  "force_delay_ms": 10,
+  "max_age_ms": {"vision": 500, "wrench": 30, "tracking": 30}
+}

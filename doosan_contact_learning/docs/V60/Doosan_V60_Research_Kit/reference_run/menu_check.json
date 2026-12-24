@@ -1,0 +1,31 @@
+{
+  "status": "INFEASIBLE",
+  "units": "synthetic_cost_units",
+  "budget": 6,
+  "corners": 1,
+  "groups": 1,
+  "optimistic": {
+    "states": [
+      "A",
+      "B",
+      "C"
+    ],
+    "observation": [
+      -1
+    ],
+    "action": null,
+    "total": "infeasible"
+  },
+  "conservative": {
+    "states": [
+      "A",
+      "B",
+      "C"
+    ],
+    "observation": [
+      -1
+    ],
+    "action": null,
+    "total": "infeasible"
+  }
+}
