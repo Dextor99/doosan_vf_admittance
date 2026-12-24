@@ -28,10 +28,10 @@ SLOT = 5
 LOOSE = 5000
 
 
-def pilot():
+def pilot(plan=PLAN):
     design = json.loads(CONFIG.read_text())
     expected = [{k:str(v) for k,v in r.items()} for r in matrix(design)]
-    require(records(PLAN)==expected,'B01 design changed')
+    require(records(plan)==expected,'B01 design changed')
     groups = defaultdict(list)
     for r in expected:
         if r['pilot']=='1':
@@ -51,7 +51,7 @@ def make_case(r):
                 seed=int(r['noise']))
 
 
-def execute(w, row, rules, ages):
+def execute(w, row, rules, ages, *, decision_fn=choose):
     policy = row['policy']
     budget = int(row['budget_ms'])
     w.branch(budget)
@@ -68,7 +68,7 @@ def execute(w, row, rules, ages):
         begin = perf_counter()
         event = project(tuple(frames),stage=stage,now_ms=use,deadline_ms=budget,
                         max_age_ms=ages,blind=policy=='W')
-        action = choose(policy,replace(event,remaining_ms=event.remaining_ms-SLOT),rules)
+        action = decision_fn(policy,replace(event,remaining_ms=event.remaining_ms-SLOT),rules)
         elapsed = (perf_counter()-begin)*1000
         w.hold(SLOT)
         events.append(dict(stage=stage,use=use,commit=None if w.stop else w.i,
@@ -113,10 +113,10 @@ def execute(w, row, rules, ages):
 
 
 def parent(job):
-    out,rows = job
+    out,rows,prior = job
     start = perf_counter()
     name = rows[0]['parent']
-    rules = Rules(**json.loads(PRIOR.read_text())['rules'])
+    rules = Rules(**json.loads(prior.read_text())['rules'])
     ages = json.loads(CONFIG.read_text())['max_age_ms']
     cfg = json.loads(old.CFG.read_text())
     case = make_case(rows[0])
@@ -137,10 +137,10 @@ def parent(job):
                         worker_peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
 
-def run(out):
-    groups = pilot()
+def run(out, *, plan=PLAN, prior=PRIOR):
+    groups = pilot(plan)
     out.mkdir(parents=True,exist_ok=False)
-    files = [PLAN,PRIOR,CONFIG,old.CFG,ROOT/'docs/V60/work/B04_protocol.md',
+    files = [plan,prior,CONFIG,old.CFG,ROOT/'docs/V60/work/B04_protocol.md',
              ROOT/'docs/V60/work/B023.md',ROOT/'policy/recovery_baselines.py']
     files.extend(ROOT/'contact_sim'/f'{k}.py' for k in
                  ('recovery_world','observation_queue','mm_v54','paired_v54','placement','yaw_release'))
@@ -152,7 +152,7 @@ def run(out):
     start = perf_counter()
     rows,metrics = [],[]
     with ProcessPoolExecutor(max_workers=4) as pool:
-        for batch,metric in pool.map(parent,[(out,g) for g in groups.values()]):
+        for batch,metric in pool.map(parent,[(out,g,prior) for g in groups.values()]):
             rows.extend(batch)
             metrics.append(metric)
             print(metric,flush=True)

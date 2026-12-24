@@ -1,0 +1,50 @@
+{
+  "seconds": 18.03144530899999,
+  "parents": [
+    {
+      "parent": "S1_000",
+      "seconds": 9.192950564,
+      "worker_peak_kib": 75000
+    },
+    {
+      "parent": "S1_021",
+      "seconds": 8.795727107000005,
+      "worker_peak_kib": 77960
+    },
+    {
+      "parent": "S1_041",
+      "seconds": 10.951329795999982,
+      "worker_peak_kib": 73636
+    },
+    {
+      "parent": "S1_068",
+      "seconds": 6.706535576999954,
+      "worker_peak_kib": 68572
+    },
+    {
+      "parent": "S1_088",
+      "seconds": 6.898983538999971,
+      "worker_peak_kib": 69352
+    },
+    {
+      "parent": "S1_103",
+      "seconds": 9.219199781999976,
+      "worker_peak_kib": 77960
+    },
+    {
+      "parent": "S1_114",
+      "seconds": 6.588798414999985,
+      "worker_peak_kib": 75000
+    },
+    {
+      "parent": "S1_123",
+      "seconds": 6.820607332999998,
+      "worker_peak_kib": 74152
+    }
+  ],
+  "workers": 4,
+  "slot_ms": 5,
+  "python": "3.12.16",
+  "mujoco": "3.3.7",
+  "numpy": "1.26.4"
+}

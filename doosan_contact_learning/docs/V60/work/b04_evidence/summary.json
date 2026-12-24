@@ -1,0 +1,1087 @@
+{
+  "parents": [
+    "S1_000",
+    "S1_021",
+    "S1_041",
+    "S1_068",
+    "S1_088",
+    "S1_103",
+    "S1_114",
+    "S1_123"
+  ],
+  "baseline_rows": 384,
+  "unique_baseline_traces": 73,
+  "diagnostic_rows": 272,
+  "aggregate": {
+    "planned": {
+      "once": {
+        "n": 48,
+        "ok": 24,
+        "reasons": {
+          "load": 24,
+          "ok": 24
+        },
+        "elapsed_ms": 2381.25,
+        "peak_n": 7.205932,
+        "impulse_ns": 2.269267
+      },
+      "look": {
+        "n": 48,
+        "ok": 36,
+        "reasons": {
+          "ok": 36,
+          "load": 12
+        },
+        "elapsed_ms": 2878.5,
+        "peak_n": 4.799481,
+        "impulse_ns": 1.657532
+      },
+      "W": {
+        "n": 48,
+        "ok": 24,
+        "reasons": {
+          "load": 24,
+          "ok": 24
+        },
+        "elapsed_ms": 2903.75,
+        "peak_n": 7.205932,
+        "impulse_ns": 2.394049
+      },
+      "retry": {
+        "n": 48,
+        "ok": 33,
+        "reasons": {
+          "timeout": 9,
+          "ok": 33,
+          "load": 6
+        },
+        "elapsed_ms": 3104.5625,
+        "peak_n": 3.59689,
+        "impulse_ns": 1.413218
+      },
+      "B4": {
+        "n": 48,
+        "ok": 38,
+        "reasons": {
+          "ok": 38,
+          "load": 10
+        },
+        "elapsed_ms": 2963.75,
+        "peak_n": 4.398618,
+        "impulse_ns": 1.596125
+      },
+      "B5": {
+        "n": 48,
+        "ok": 48,
+        "reasons": {
+          "ok": 48
+        },
+        "elapsed_ms": 3052.5,
+        "peak_n": 2.395223,
+        "impulse_ns": 1.07997
+      },
+      "high_prop": {
+        "n": 48,
+        "ok": 48,
+        "reasons": {
+          "ok": 48
+        },
+        "elapsed_ms": 2990.0,
+        "peak_n": 2.395223,
+        "impulse_ns": 1.038376
+      },
+      "probe_prop": {
+        "n": 48,
+        "ok": 36,
+        "reasons": {
+          "load": 12,
+          "ok": 36
+        },
+        "elapsed_ms": 3040.625,
+        "peak_n": 4.800577,
+        "impulse_ns": 1.778603
+      }
+    },
+    "all": {
+      "once": {
+        "n": 64,
+        "ok": 32,
+        "reasons": {
+          "load": 32,
+          "ok": 32
+        },
+        "elapsed_ms": 2381.25,
+        "peak_n": 7.205932,
+        "impulse_ns": 2.269267
+      },
+      "look": {
+        "n": 64,
+        "ok": 48,
+        "reasons": {
+          "ok": 48,
+          "load": 16
+        },
+        "elapsed_ms": 2878.5,
+        "peak_n": 4.799481,
+        "impulse_ns": 1.657532
+      },
+      "W": {
+        "n": 64,
+        "ok": 32,
+        "reasons": {
+          "load": 32,
+          "ok": 32
+        },
+        "elapsed_ms": 2903.75,
+        "peak_n": 7.205932,
+        "impulse_ns": 2.394049
+      },
+      "retry": {
+        "n": 64,
+        "ok": 47,
+        "reasons": {
+          "timeout": 9,
+          "ok": 47,
+          "load": 8
+        },
+        "elapsed_ms": 3111.984375,
+        "peak_n": 3.59689,
+        "impulse_ns": 1.428241
+      },
+      "B4": {
+        "n": 64,
+        "ok": 52,
+        "reasons": {
+          "ok": 52,
+          "load": 12
+        },
+        "elapsed_ms": 3006.375,
+        "peak_n": 4.198186,
+        "impulse_ns": 1.565422
+      },
+      "B5": {
+        "n": 64,
+        "ok": 64,
+        "reasons": {
+          "ok": 64
+        },
+        "elapsed_ms": 3083.75,
+        "peak_n": 2.395223,
+        "impulse_ns": 1.100767
+      },
+      "high_prop": {
+        "n": 64,
+        "ok": 64,
+        "reasons": {
+          "ok": 64
+        },
+        "elapsed_ms": 2990.0,
+        "peak_n": 2.395223,
+        "impulse_ns": 1.038376
+      },
+      "probe_prop": {
+        "n": 64,
+        "ok": 52,
+        "reasons": {
+          "load": 12,
+          "ok": 52
+        },
+        "elapsed_ms": 3074.84375,
+        "peak_n": 4.199239,
+        "impulse_ns": 1.624742
+      }
+    }
+  },
+  "active": {
+    "once": {
+      "n": 32,
+      "ok": 0,
+      "reasons": {
+        "load": 32
+      },
+      "elapsed_ms": 2207.5,
+      "peak_n": 12.013571,
+      "impulse_ns": 3.499518
+    },
+    "retry": {
+      "n": 32,
+      "ok": 15,
+      "reasons": {
+        "timeout": 9,
+        "ok": 15,
+        "load": 8
+      },
+      "elapsed_ms": 3663.96875,
+      "peak_n": 4.795488,
+      "impulse_ns": 1.817466
+    },
+    "W": {
+      "n": 32,
+      "ok": 0,
+      "reasons": {
+        "load": 32
+      },
+      "elapsed_ms": 3247.5,
+      "peak_n": 12.013571,
+      "impulse_ns": 3.749082
+    },
+    "visible_hold": {
+      "n": 32,
+      "ok": 0,
+      "reasons": {
+        "load": 32
+      },
+      "elapsed_ms": 3247.5,
+      "peak_n": 12.013571,
+      "impulse_ns": 3.749082
+    },
+    "neutral_200": {
+      "n": 32,
+      "ok": 0,
+      "reasons": {
+        "load": 32
+      },
+      "elapsed_ms": 3447.5,
+      "peak_n": 12.013571,
+      "impulse_ns": 3.749082
+    },
+    "wait_only": {
+      "n": 32,
+      "ok": 0,
+      "reasons": {
+        "load": 32
+      },
+      "elapsed_ms": 3247.5,
+      "peak_n": 12.013571,
+      "impulse_ns": 3.499518
+    }
+  },
+  "cross": {
+    "S1_068": {
+      "44": {
+        "n": 4,
+        "ok": 0,
+        "reasons": {
+          "load": 4
+        },
+        "elapsed_ms": 2644.0,
+        "peak_n": 12.019141,
+        "impulse_ns": 3.511067
+      },
+      "45": {
+        "n": 4,
+        "ok": 4,
+        "reasons": {
+          "ok": 4
+        },
+        "elapsed_ms": 2990.0,
+        "peak_n": 2.398415,
+        "impulse_ns": 1.039042
+      },
+      "54": {
+        "n": 4,
+        "ok": 0,
+        "reasons": {
+          "load": 4
+        },
+        "elapsed_ms": 2644.0,
+        "peak_n": 12.019141,
+        "impulse_ns": 3.511067
+      },
+      "55": {
+        "n": 4,
+        "ok": 4,
+        "reasons": {
+          "ok": 4
+        },
+        "elapsed_ms": 2990.0,
+        "peak_n": 2.398415,
+        "impulse_ns": 1.039042
+      }
+    },
+    "S1_103": {
+      "44": {
+        "n": 8,
+        "ok": 0,
+        "reasons": {
+          "load": 8
+        },
+        "elapsed_ms": 3046.5,
+        "peak_n": 12.011913,
+        "impulse_ns": 3.645359
+      },
+      "45": {
+        "n": 8,
+        "ok": 0,
+        "reasons": {
+          "load": 8
+        },
+        "elapsed_ms": 3043.5,
+        "peak_n": 12.004806,
+        "impulse_ns": 3.614853
+      },
+      "54": {
+        "n": 8,
+        "ok": 8,
+        "reasons": {
+          "ok": 8
+        },
+        "elapsed_ms": 3392.5,
+        "peak_n": 2.398574,
+        "impulse_ns": 1.164131
+      },
+      "55": {
+        "n": 8,
+        "ok": 8,
+        "reasons": {
+          "ok": 8
+        },
+        "elapsed_ms": 3392.5,
+        "peak_n": 2.398574,
+        "impulse_ns": 1.164131
+      }
+    }
+  },
+  "triples": {
+    "n": 96,
+    "nonidentical": 46,
+    "oracle_improves": 0,
+    "max_abs_gap": 4.218847493575595e-15
+  },
+  "strata": [
+    {
+      "budget_ms": 3600,
+      "latency_ms": 60,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2788.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2858.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "timeout": 3,
+            "ok": 4,
+            "load": 1
+          },
+          "elapsed_ms": 3049.875,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.380606
+        },
+        "B4": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2788.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 2900.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 2900.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2858.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        }
+      }
+    },
+    {
+      "budget_ms": 3600,
+      "latency_ms": 240,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2968.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2948.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "timeout": 3,
+            "ok": 4,
+            "load": 1
+          },
+          "elapsed_ms": 3072.375,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.280503
+        },
+        "B4": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2968.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3080.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3080.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2948.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        }
+      }
+    },
+    {
+      "budget_ms": 3800,
+      "latency_ms": 60,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2788.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2858.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3089.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B4": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2788.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 2900.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 2900.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3132.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        }
+      }
+    },
+    {
+      "budget_ms": 3800,
+      "latency_ms": 240,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2968.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2948.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "timeout": 3,
+            "ok": 4,
+            "load": 1
+          },
+          "elapsed_ms": 3147.375,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.398264
+        },
+        "B4": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2968.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3080.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3080.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2948.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        }
+      }
+    },
+    {
+      "budget_ms": 4200,
+      "latency_ms": 60,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2788.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2858.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3089.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B4": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3089.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3132.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 2900.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3132.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        }
+      }
+    },
+    {
+      "budget_ms": 4200,
+      "latency_ms": 240,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2968.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2948.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3179.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B4": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3179.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3222.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3080.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3222.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        }
+      }
+    },
+    {
+      "budget_ms": 5000,
+      "latency_ms": 60,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2788.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2858.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3089.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B4": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3089.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3132.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 2900.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3132.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        }
+      }
+    },
+    {
+      "budget_ms": 5000,
+      "latency_ms": 240,
+      "methods": {
+        "once": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2381.25,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.269267
+        },
+        "look": {
+          "n": 8,
+          "ok": 6,
+          "reasons": {
+            "ok": 6,
+            "load": 2
+          },
+          "elapsed_ms": 2968.5,
+          "peak_n": 4.799481,
+          "impulse_ns": 1.657532
+        },
+        "W": {
+          "n": 8,
+          "ok": 4,
+          "reasons": {
+            "load": 4,
+            "ok": 4
+          },
+          "elapsed_ms": 2948.75,
+          "peak_n": 7.205932,
+          "impulse_ns": 2.394049
+        },
+        "retry": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3179.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B4": {
+          "n": 8,
+          "ok": 7,
+          "reasons": {
+            "ok": 7,
+            "load": 1
+          },
+          "elapsed_ms": 3179.25,
+          "peak_n": 3.59689,
+          "impulse_ns": 1.473311
+        },
+        "B5": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3222.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        },
+        "high_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3080.0,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.038376
+        },
+        "probe_prop": {
+          "n": 8,
+          "ok": 8,
+          "reasons": {
+            "ok": 8
+          },
+          "elapsed_ms": 3222.5,
+          "peak_n": 2.395223,
+          "impulse_ns": 1.163158
+        }
+      }
+    }
+  ]
+}

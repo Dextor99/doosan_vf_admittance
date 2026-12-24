@@ -33,9 +33,9 @@ def passed(raw, r, cfg):
                 and not free[:end+150].any() and (free[-150:]==1).all())
 
 
-def review(root):
+def review(root, *, plan=None):
     rows = records(root/'episodes.csv')
-    groups = pilot()
+    groups = pilot() if plan is None else pilot(plan)
     expected = [r for g in groups.values() for r in g]
     require([{k:r[k] for k in expected[0]} for r in rows]==expected,'plan mismatch')
     timed,stats,pairs = [],defaultdict(Counter),defaultdict(Counter)

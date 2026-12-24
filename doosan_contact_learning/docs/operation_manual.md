@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**V6.0**　10/55 · B04 首批 8/144 · 理论与开发复核见第 83–86 页 · 2026-12-24
+**V6.0**　10/55 · B04 首批 8/144 · 复核见第 83–87 页 · 2026-12-24
 
 ### 第一次打开
 
@@ -2705,3 +2705,39 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v60_pilot "$r"
 ### 判读
 
 3800 ms、240 ms 延迟下退让重试通过 4/8，5000 ms 下通过 7/8。若摘要、事件顺序或截止前缀不一致，先核对环境和计划。详情见 docs/V60/work/B04.md。首批只检查资源和机制，不作实机推断。
+
+## V6.0 · B04 复跑与纠偏归因
+
+### 核对仓库快照
+
+从项目目录执行。第一条仅用 Python 标准库，读取仓库所附的回合表、附加诊断表和静态三元组。第二条还要求项目仿真环境。
+
+```bash
+python -m experiments.v60_b04_summary
+.venv/bin/python -m unittest discover -s tests -p 'test_v60*.py'
+```
+
+### 从公开输入重建
+
+使用新的批次名。由旧 look/both 汇总重建延迟规则，仅复跑 B04 的 8 个父状态。归档含轨迹、事件和摘要，保留原 384 行和附加 272 行各自的分母。
+
+```bash
+r=outputs/v60/b04_review_local_01
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.v60_b04_audit "$r"
+.venv/bin/python -m experiments.v60_b04_summary "$r"
+sha256sum -c "$r/audit_inputs.sha256" "$r/pilot/inputs.sha256"
+```
+
+| 检查项 | 预期 |
+|---|---|
+| pilot/episodes.csv | 384 行，73 个轨迹摘要 |
+| diagnostics.csv | 128 条选路、48 条交叉、96 条控制 |
+| cross.csv | 068 仅换偏航可过，103 仅换平移可过 |
+| static_gaps.csv | 96 组最坏成本，真值优势均低于容差 |
+
+### 如何判读
+
+high_prop 为固定高位复看加比例纠偏。三档计划预算下它与 B5 均通过 48/48。各档复用同一批起点。完整分析见 docs/V60/work/B04_audit.md。
+
+若前缀或摘要不符，核对输入版本、步长与 MuJoCo 数值环境。输出目录已存在时换新名。该复跑不需要原机未上传的 B04 轨迹，无法替代对那些原始文件的核验。
