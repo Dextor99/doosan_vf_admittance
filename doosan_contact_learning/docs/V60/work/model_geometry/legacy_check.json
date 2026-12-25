@@ -1,0 +1,18 @@
+{
+  "scenario": "hypothetical uniform offset, no active yaw correction",
+  "yaw_half_width_deg": 6,
+  "edge_extra_mm": [
+    3.0048238621330086,
+    1.9226752897142632,
+    2.5479188013754666,
+    1.9226752897142632,
+    3.0048238621330086,
+    4.324902676925582
+  ],
+  "common_shift_mm": [
+    0.8884919377750546,
+    0.0
+  ],
+  "minimum_uniform_offset_mm": 3.4364107391505168,
+  "margin_at_legacy_2mm": -1.4364107391505168
+}

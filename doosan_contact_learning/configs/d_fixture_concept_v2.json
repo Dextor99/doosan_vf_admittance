@@ -1,0 +1,18 @@
+{
+  "status": "offline_concept_only",
+  "units": "mm",
+  "part": "d_outer_62x86_v1.json",
+  "datum": "Z=0 at seat, XY origin at post axis, pocket opens toward +Z",
+  "wall_normal_offset": 3,
+  "depth": 20,
+  "post_diameter": 44,
+  "post_height": 30,
+  "post_chamfer_45": 2,
+  "rim_chamfer_45": 1,
+  "optional_posts_height_chamfer": [[20,2],[40,2],[30,0.3]],
+  "plate_xyz": [140,160,16],
+  "rim_xy": [110,130],
+  "bolt_xy": [[-45,-55],[45,-55],[45,55],[-45,55]],
+  "datum_pin_xy": [[0,-56],[0,56]],
+  "action_release": false
+}

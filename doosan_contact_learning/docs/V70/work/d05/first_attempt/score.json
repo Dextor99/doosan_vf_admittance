@@ -1,0 +1,20 @@
+{
+  "reason": "load",
+  "legal": true,
+  "held": true,
+  "stable": false,
+  "peak_n": 13.864603094408686,
+  "impulse_ns": 0.013864603094408687,
+  "time_ms": 1173,
+  "end_ms": 1010,
+  "method": "B4-R-frozen-development",
+  "controls": 101,
+  "release_start_ms": 1160,
+  "scope": "MuJoCo ideal simulation only",
+  "observation_delay_ms": {
+    "vision": 20,
+    "wrench": 1
+  },
+  "deadline_ms": 6000,
+  "frozen_model_sha256": "a65ddbfe1d6da23ccc0d0f58232b5e555441cee234e45882dd0c2fe80adeca97"
+}

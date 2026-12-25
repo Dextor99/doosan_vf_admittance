@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**V6.0**　10/55 · B04 首批 8/144 · 复核见第 83–87 页 · 2026-12-24
+**V7.0**　D05 释放时序与故障检查修复 · 正式协议未冻结 · V6 模型与夹具见第 90–98 页 · 2026-12-25
 
 ### 第一次打开
 
@@ -2741,3 +2741,388 @@ sha256sum -c "$r/audit_inputs.sha256" "$r/pilot/inputs.sha256"
 high_prop 为固定高位复看加比例纠偏。三档计划预算下它与 B5 均通过 48/48。各档复用同一批起点。完整分析见 docs/V60/work/B04_audit.md。
 
 若前缀或摘要不符，核对输入版本、步长与 MuJoCo 数值环境。输出目录已存在时换新名。该复跑不需要原机未上传的 B04 轨迹，无法替代对那些原始文件的核验。
+
+## FastTrack · D 形件选路和冻结批次
+
+### 默认只核验，不再扩批
+
+从项目目录运行。需要本地原始批次。原 8 个发现起点单列，报表只含其余 136 个起点。A 固定高位复看加比例纠偏，B 为原 B5，C 只改首轮选路。注意这里的字母是方法名。
+
+```bash
+d=outputs/v60/20261224_fast_01
+sha256sum -c "$d/inputs.sha256"
+(cd "$d" && sha256sum -c SHA256SUMS)
+.venv/bin/python -m experiments.fasttrack_shadow "$d"
+.venv/bin/python -m unittest discover -s tests -p 'test_fasttrack*.py'
+```
+
+### 从保存的轨迹重算比较
+
+使用新输出目录。重算方法选择和配对表时不步进动力学。报告与两张图使用同一批次已有的 analysis 目录。
+
+```bash
+.venv/bin/python -m experiments.fasttrack_compare "$d" "$d/check_02"
+.venv/bin/python -m experiments.fasttrack_report "$d" "$d/report_02"
+```
+
+### 仅在需要复现开发归档时
+
+使用空闲新批次名。八进程运行，禁止用新结果回改本次分层阈值。
+
+```bash
+r=outputs/v60/fast_reproduction_02
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m experiments.fasttrack "$r"
+.venv/bin/python -m experiments.fasttrack_compare "$r" "$r/analysis"
+.venv/bin/python -m experiments.fasttrack_shadow "$r"
+.venv/bin/python -m experiments.fasttrack_report "$r" "$r/report"
+```
+
+原计划 4896 行、两路线对照 1632 行、宽松诊断 2176 行。C 复用已验证的同起点路线，不另计独立样本。若前缀、时序或摘要不符，先核对脚本、依赖与输入。结论见 docs/V60/work/fasttrack_results.md。
+
+## FastTrack · 现场先导与无命令核验
+
+### 先核对资料
+
+本页没有设备控制入口。读取 docs/V60/work/field_pilot/README.md 和原始 36 行先导模板。生成工具只接受尚未启动的模板，不覆盖已填写资料。
+
+```bash
+.venv/bin/python -m experiments.fasttrack_field outputs/v60/field_check_02
+```
+
+| 结果 | 用途 |
+|---|---|
+| ABC 36 | 低歧义与临界各 6 组，每层六种排列各一次 |
+| AB_24.csv | 不纳入 C 时保留原相对顺序，不能后补 C |
+| D_channels.csv | 位置、偏航、就位间隙、滑移、时钟、腕力与腕矩 |
+| started 0 | 表格检查没有启动任何机器人回合 |
+
+### 解释限制
+
+模拟回放仅检查记录、停止后的事件顺序及动作一致性。实机需核实驱动与唯一发令方、设备与审批范围、两次停止触发记录、计量分辨率、时钟与独立释放验收。现场负责人及工艺阈值待补。缺失读数不得填零。
+
+实测参数与先导规模按 docs/V60/work/fasttrack_scope.md 对照原项目依赖。不使用仿真载荷或延迟设置设备。若 C 无独立决策或未满足工艺要求，保留两法先导准备，不将仿真结果作为现场放行依据。
+
+## D 型模型 · STL 与 PLY 离线核查
+
+### 只读检查
+
+从项目根目录运行。读取 model/model1.stl 和 model/model2.ply。指定尚不存在的输出目录。代码针对这两份文件的二进制格式与轮廓，模型改版后应核对新的几何约定。
+
+```bash
+d=outputs/v60/model_geometry_02
+.venv/bin/python -m experiments.model_geometry "$d"
+diff docs/V60/work/model_geometry/geometry.json "$d/geometry.json"
+.venv/bin/python -m experiments.d_outer_check
+```
+
+### 结果
+
+| 检查项 | 本批读数 |
+|---|---|
+| geometry.json | 两个文件的摘要、源坐标尺寸与点到面的距离 |
+| profile.png | 外轮廓、贯通孔与侧面盲孔的投影视图 |
+| STL | 800 个三角面，外包 62 × 86 × 40 |
+| PLY | 10014 个点，最大表面距离约 0.0000073 |
+| 中孔 | 顶点半径 25，48 段网格，对边距离约 49.893 |
+
+### 参数边界
+
+已确认单位 mm，整件沿 Z 轴入外形槽。检查差异时先比较文件摘要，再核实单位与导出坐标。点云与网格吻合不代表独立计量通过。新轮廓与原理想 D 件不同，原间隙、质量、槽深与偏航结论不能直接移用。详见 docs/V60/work/model_geometry/README.md。
+
+新配置 configs/d_outer_62x86_v1.json 仅供几何核对。假设各边外扩 2 mm、偏航 ±6° 且只能公共平移，最优最坏裕量约 −1.436 mm。夹具新设计见下页。本入口不改冻结配置，不运行装配仿真，不访问设备。
+
+## D 型夹具 V1 · 中心柱与槽口倒角
+
+### 离线复核
+
+在项目根目录执行。图纸和 STEP 生成时使用不存在的新目录。仅查看结果可直接打开 docs/V60/work/fixture_v1/README.md、fixture.pdf 和 cad/seated.step。
+
+```bash
+.venv/bin/python -m experiments.d_fixture
+.venv/bin/python -m unittest discover -s tests -p 'test_d_fixture.py'
+.venv/bin/python -m experiments.d_fixture_sheet outputs/sheet_02
+```
+
+### 可选三维导出
+
+单独使用 CadQuery 2.6.1 环境，已安装时只执行最后一行。导出程序复读零件体积与装配实体数，并检查名义居中装入时的实体交叠。失败后检查目录是否已存在及参数是否一致。
+
+```bash
+python3 -m venv outputs/fixture_env
+outputs/fixture_env/bin/python -m pip install cadquery==2.6.1
+outputs/fixture_env/bin/python -m experiments.d_fixture outputs/cad_02
+```
+
+### 核对读数
+
+| 项目 | 设计值或理论边界 |
+|---|---|
+| 槽深与直壁 | 20 mm，六边各外扩 5 mm，入口 C1 |
+| 主柱 | Ø40 × H30，顶端 C2，柱顶高出槽口 10 mm |
+| 居中纯偏航 | 直壁约 6.99°，入口约 8.48° |
+| 对照 | 固定 H30 比 C0.3 与 C2，再固定 C2 比 H20、H30、H40 |
+
+具体读数见 cad/checks.json。设计参数见 configs/d_fixture_concept_v1.json。几何边界不能作为设备指令。夹爪撤离、工作台连接、材料、公差、强度与现场验收均待确认。未改冻结试验。
+
+## D 型夹具 V2 · 单边 3 mm
+
+### 复核与导出
+
+项目根目录执行，三维环境安装见第 91 页。默认复现 V1，命令前的版本变量仅对本行生效。导出到新目录，已有目录不会覆盖。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_d_fixture.py'
+D_FIXTURE_VERSION=2 .venv/bin/python -m experiments.d_fixture
+D_FIXTURE_VERSION=2 .venv/bin/python -m experiments.d_fixture_sheet outputs/v2_sheet
+D_FIXTURE_VERSION=2 outputs/fixture_env/bin/python -m experiments.d_fixture outputs/v2_cad
+```
+
+### 检查产物
+
+查看 docs/V60/work/fixture_v2/ 下的 fixture.pdf、cad/seated.step、cad/checks.json 和 README.md。V2 参数文件为 configs/d_fixture_concept_v2.json。
+
+| 复核项 | 预期读数 |
+|---|---|
+| 外槽 | 直壁 68 × 92，入口 70 × 94，深 20 mm |
+| 中心柱 | Ø44 × H30，C2 顶面 Ø40，理想孔 Ø50 |
+| 居中偏航 | 直壁约 4.11°，入口约 5.53° |
+| 横移 4 mm | 理想直段内外均缺 1 mm |
+| 居中偏航 5° | 槽口可进，直壁缺约 0.63 mm |
+
+### 适用范围
+
+底板保留原接口。V1 作宽松对照。先检查实测误差和装夹重复性，再复核夹指撤离、机台安装与加工公差。仅做名义几何检查，未放行加工或实机。
+
+## D 型夹具 V2 · 首触与纠偏反例
+
+### 离线检查
+
+项目根目录执行。版本变量只对本行有效。未指定 V2 时程序拒绝使用默认的 5 mm 配置。无需 CAD 环境或设备。
+
+```bash
+D_FIXTURE_VERSION=2 .venv/bin/python -m experiments.d_contact_check > outputs/contact_v2.json
+diff docs/V60/work/fixture_v2/contact.json outputs/contact_v2.json
+.venv/bin/python -m unittest discover -s tests -p 'test_d_*py'
+```
+
+### 核对结果
+
+同环境下 diff 应无输出。详见 docs/V60/work/fixture_v2/contact.md。八个起点各列五个净动作，另求连续平移的最优裕量。负值表示保持该截面姿态时存在干涉。
+
+| 项目 | 读数 |
+|---|---|
+| 横移 ±4 mm | 柱倒角首触时工件底面高 29 mm |
+| 偏航 ±5° | 共用 X 平移约 +0.741 mm 可过直壁 |
+| 偏航 ±5.4° | 平移最优余量 −0.109 mm，入口仅余 0.091 mm |
+| 左侧斜面 | 理想无摩擦，偏航镜像时轴向力归一化的 Z 力矩反号 |
+
+### 使用边界
+
+先核查装夹、轮廓、姿态和计量误差。首触为理想几何预测，力矩比值仅在建立正载荷后有定义。截面通过不等于实际就位。未验证夹爪、台面或接触控制，未放行加工或设备。
+
+## V6.0 · 公共动作理论回归
+
+### 离线运行
+
+在项目根目录运行。需要 requirements.txt 中的 SciPy。结果只覆盖凸外槽直壁和固定纠偏角。
+
+```bash
+.venv/bin/python -m experiments.v60_common_action > outputs/v60_common_action.json
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_common_action.py' -v
+```
+
+### 核对结果
+
+| 检查 | 预期读数 |
+|---|---|
+| 旧件闭区间 ±6° | 公共余量约 +0.857119 mm |
+| 旧件仅端点 ±6° | 公共余量约 +0.859027 mm |
+| 旧件三状态 | 公共余量 −0.15 mm，两两为正 |
+| 矩形理论例 | VF 临界 1.233014 mm，完全辨识 0.2 mm |
+
+执行记录及文件摘要见 docs/V60/work/theory_execution/README.md。真实观测歧义、内孔、连续角与执行路径尚未验证。数值结果不代表实际成功，不发送设备指令。
+
+## V6.0 · 中心孔与外槽联合截面
+
+### 离线复核
+
+项目根目录执行，计算需要 SciPy。该程序不连接设备。
+
+```bash
+.venv/bin/python -m experiments.v60_bore_action > outputs/v60_bore_action.json
+diff docs/V60/work/theory_execution/bore_results.json outputs/v60_bore_action.json
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_bore_action.py' -v
+```
+
+### 预期读数
+
+|算例|连续角下界至上界 mm|
+|---|---|
+|共同偏航 ±5°|+0.1111 至 +0.1574|
+|共同偏航 ±5.4°|−0.1092 至 −0.0629|
+|±5.4° 各自单例|约 +1.0085 至 +1.0548|
+|共同平移 ±4 mm|−1.0048 至 −0.9537|
+
+说明和条件见 docs/V60/work/theory_execution/bore.md。按孔心轴转动，平移各 ±2 mm、转角 ±2°。名义理想圆孔、直壁和固定动作域下计算。输出字段包含动作、外槽与内孔余量及角网格误差；数值仅供理论研究。
+
+### 限制
+
+真实观测、加工及装夹误差、接触路径、动作时间与释放尚未核实。48 边形孔以内切圆给出保守下界。外槽间隙增加时，固定中心柱可使联合余量达到平台，不能无条件线性外推。
+
+## V6.0 · 决策导向感知理论主线
+
+### 离线复算
+
+从项目根目录执行。算例是有限的合成状态和抽象时间，无硬件访问。
+
+```bash
+.venv/bin/python -m experiments.v60_decision_theory > outputs/v60_decision_cases.json
+diff docs/V60/work/theory_execution/decision_cases.json outputs/v60_decision_cases.json
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_decision_theory.py' -v
+```
+
+### 预期结果
+
+|情形|VF 最小保证时间|VFM 最小保证时间|
+|---|---:|---:|
+|力矩改变动作|6|3|
+|公共动作已足够|2|3|
+|额外感知太慢|6|7|
+|状态存在所有动作失败|无穷|无穷|
+
+详见 docs/V60/work/theory_execution/decision_mainline.md。多个状态必须在同一个读数下构成相容组。代码的 None 代表已知失败，研究包 frontier_menu.py 的 None 代表未知。
+
+### 适用范围
+
+限定有限情景、单次观测与动作、固定费用和成本表。真实误差覆盖、因接触改变状态、动态执行和实机按时释放仍待验证。工件尺寸筛选暂缓。
+
+## V6.0 · 观测和成本不确定性
+
+### 离线复核
+
+项目根目录执行。这里使用有限合成数据与抽象时间，不需要硬件。
+
+```bash
+.venv/bin/python -m experiments.v60_uncertainty > outputs/v60_uncertainty.json
+diff docs/V60/work/theory_execution/uncertainty_cases.json outputs/v60_uncertainty.json
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_uncertainty.py' -v
+```
+
+### 检查结果
+
+|情形|模型内判定|
+|---|---|
+|外包造成假重叠|UNKNOWN|
+|共同读数确证且没有公共动作|INFEASIBLE|
+|完成时间恰为预算|FEASIBLE|
+|动作结果未知|UNKNOWN|
+|感知耗时范围跨越预算|UNKNOWN|
+|额外通道丢失且共同读数冲突|INFEASIBLE|
+
+### 使用边界
+
+详见 docs/V60/work/theory_execution/uncertainty.md。上下界和状态覆盖必须另行验证，结果只在所列假设下成立。JSON 中成本端点 null 代表无穷，经验覆盖不能视为确定性覆盖。模型缺失真实状态时，读数仍可能落在非空相容组。
+
+## 跨对话接续 · 开启 V70 任务
+
+新对话输入“开启V70任务”，按项目接续规则读取 docs/开启V70任务.md。推荐将工作区打开到 doosan_contact_learning 项目目录，确保可以读取 AGENTS.md 和接续文件。若工作区未加载本项目，直接提供接续文件的路径或内容。
+
+### 记忆内容
+
+V7.0 方案和执行包已提供。D05 有轴向目标和视觉等待仿真，完整 D01–D05 尚未签收；需补充接触期变化、物理恢复及真实接口再推进 D06。具体加工尺寸及正式协议尚未锁定。
+
+### 离线验证
+
+在项目根目录执行，不连接机器人。
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_decision_theory.py' -v
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_uncertainty.py' -v
+```
+
+继续工作前核对最新用户指示、计划和工作区。历史测试、理论预测及名义工装不代表实机已验证。
+
+## V7.0 · 复盘与 D01 范围草案
+
+V7.0 的研究入口为 `docs/V70/Doosan_V70_Research_Plan.md`，现状与未决条件见 `docs/V70/D01_现状复盘与范围.md`。正式协议、工艺阈值与现场许可尚未冻结。旧 B04 的开发结果不等于 V7 的正式实验。
+
+在项目根目录执行以下离线检查，不连接机器人：
+
+```bash
+.venv/bin/python docs/V70/Doosan_V70_Kit/verify_v70.py
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_decision_theory.py' -v
+.venv/bin/python -m unittest discover -s tests -p 'test_v60_uncertainty.py' -v
+```
+
+第一条输出 JSON：合成 LML 的 `max_abs_error` 应小于 1e-10；旧 D 形两个端点约 0.859027 mm，整个区间约 0.857119 mm。后两条分别运行 5 项和 6 项测试。仅验证合成算术及静态几何，不表示实机或完整控制器验证。依赖缺失时检查项目虚拟环境中的 NumPy、SciPy，不要修改机器人环境。
+
+## V7.0 · D02 公式与输入核对
+
+查看 `docs/V70/D02_公式与输入核对.md` 中的原文链接、差异表和输入字典。VFAL 与 LML 原实验的 19 维输入不同；VFAL 轴向目标随当前力读数变化。内部契约暂拟采用 m、rad、N、N·m，几何工具采用 mm 与 rad，使用前必须显式换算并核对力矩参考点。
+
+在项目根目录执行 `.venv/bin/python docs/V70/Doosan_V70_Kit/verify_v70.py` 可复算合成例，与 `docs/V70/Doosan_V70_Kit/checked_examples.json` 对照；结果限于合成算术，不代表作者代码复现。源码、现场时钟、坐标和噪声标定仍待确认。
+
+## V7.0 · D03 离线在线接触模型
+
+在项目根目录执行以下命令，不连接机器人：
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_lml.py' -v
+.venv/bin/python -m experiments.v70_lml_check
+```
+
+第一条应通过 5 项测试。第二条输出合成 JSON：96 个样本的 `max_mean_error` 约 3.3e-15、`max_covariance_error` 约 4.5e-17，首个预测发生在测量之前；留存结果见 `docs/V70/work/d03_lml_synthetic.json`。数值可能随计算库有微小差异。
+
+调用说明见 `docs/V70/D03_离线在线模型.md`。模型只接收已经归一化、白化的数据，由调用方保证时间戳真实和同一时钟域；不能替代设备标定、动作确认或现场许可。
+
+## V7.0 · D04 开发仿真预测复核
+
+在项目根目录执行以下命令；仅离线读取历史仿真，不连接机器人：
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v70*.py' -v
+.venv/bin/python -m experiments.v70_d04_review
+```
+
+应通过 18 项测试（缺少历史轨迹时集成测试会跳过）。第二条重算并覆盖 `docs/V70/work/d04/metrics.csv` 和 `summary.json`；需要保留上次文件时先自行复制。连续接触 Fz 的 RMSE 约为持续性 0.01854 N、冻结 0.04827 N、在线 0.03480 N，完整分轴偏置、RMSE 和 99 分位见 CSV。耗时随本机负载变化。
+
+协议与限制见 `docs/V70/D04_轨迹评估协议.md`、`docs/V70/D04_动态轨迹预测复核.md`。载荷为理想仿真量，时间跨度 1 ms，指令为目标代理，未完成真实传感白化、滑移分层及现场验收。在线学习优势声明暂停，保留持续性和冻结模型对照。
+
+## V7.0 · D05 周期基线与首周评审
+
+在项目根目录执行，不连接机器人：
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v70*.py' -v
+.venv/bin/python -m experiments.v70_d05_demo
+```
+
+测试应通过 18 项（缺少历史轨迹时集成测试会跳过）。第二条重跑 MuJoCo 开发例，覆盖 `docs/V70/work/d05/` 中当前轨迹、决策日志及评分；首轮失败保存在 `first_attempt/`。当前示例应得到 `reason: ok`、2740 ms、峰值约 8.296 N；浮点末位可能因环境变化。
+
+首轮释放时下落撞击并触发载荷保护，修订后单条对中轨迹才通过评分。详见 `docs/V70/D05_周期基线与首周评审.md`；这是事后修订的仿真单例，不是独立通过率。时变力目标、完整恢复、计时和真实传感接口尚未验收，D05 未签收。
+
+## V7.0 · D05 轴向目标与视觉恢复
+
+从项目根目录执行以下离线命令：
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v70*.py' -v
+.venv/bin/python -m experiments.v70_d05_recovery
+```
+
+应通过 18 项测试（缺少历史轨迹时集成测试会跳过）。第二条覆盖 `docs/V70/work/d05_recovery/`，输出五组仿真：名义例约 2750 ms 通过；短遮挡等待 160 ms 后恢复，约 2910 ms 通过；长遮挡以 `vision_timeout` 退出；另测保持期视觉及力觉故障。原 `work/d05/` 首次失败及旧修订轨迹不受影响。
+
+详见 `docs/V70/D05_轴向目标与视觉恢复.md`。五个例子是同一仿真起点，不是独立通过率；目标变化另有历史接触力只读重放，物理退让、现场标定和完整时序仍待验收。
+
+## V7.0 · D05 问题检查与修复
+
+释放触发现在使用已到达的位姿；保持期间持续检查视觉、力觉和位姿。视觉丢失后恢复需重新计满保持时间，力觉丢失则退出。旧结果留在 `docs/V70/work/d05/revised_before_audit/` 和 `docs/V70/work/d05_recovery_previous/`。
+
+从项目根目录执行以下命令，离线重算：
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_v70*.py' -v
+.venv/bin/python -m experiments.v70_d05_contact_replay
+```
+
+应通过 18 项测试（历史轨迹缺失时集成测试跳过）；重放输出 221 个样本、其中 76 个前一时刻接触力非零，覆盖 `docs/V70/work/d05_contact_replay/`。详见 `docs/V70/D05_问题检查与修复.md`。重放不执行动作，不能证明真实闭环效果。

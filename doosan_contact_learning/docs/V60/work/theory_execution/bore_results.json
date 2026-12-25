@@ -1,0 +1,234 @@
+{
+  "model": "ideal circular bore centred on yaw axis, outer straight wall, fixed common net correction",
+  "inscribed_disk_loss_mm": 0.05352691903491302,
+  "offset_mm": 3,
+  "bore_clearance_mm": 3.0,
+  "translation_limit_mm": 2,
+  "assumptions": "geometric final section; no seating path, force, sensing or robot",
+  "cases": {
+    "shared_yaw_5": {
+      "lower_mm": 0.11109123436168034,
+      "upper_mm": 0.15735069002424742,
+      "angle_error_mm": 0.04625945566256708,
+      "angle_range_deg": [
+        -2.0,
+        2.0
+      ],
+      "max_step_deg": 0.10000000000000009,
+      "best": {
+        "angle_deg": 0.0,
+        "lower_mm": 0.11109123436168034,
+        "upper_mm": 0.11109123436168034,
+        "action_xy_mm": [
+          0.7408238133550924,
+          -0.3507087225158614
+        ],
+        "wall_margin_mm": 0.11109123436168034,
+        "bore_margin_mm": 2.1803558513094305,
+        "sides": 64
+      },
+      "status": "positive",
+      "regular_48gon_inscribed_disk_lower_mm": 0.05756431532676731
+    },
+    "shared_yaw_5p4": {
+      "lower_mm": -0.10915771218422421,
+      "upper_mm": -0.06289825652165712,
+      "angle_error_mm": 0.04625945566256708,
+      "angle_range_deg": [
+        -2.0,
+        2.0
+      ],
+      "max_step_deg": 0.10000000000000009,
+      "best": {
+        "angle_deg": 0.0,
+        "lower_mm": -0.10915771218422421,
+        "upper_mm": -0.10915771218422421,
+        "action_xy_mm": [
+          0.7999206632073701,
+          -0.3826355213778392
+        ],
+        "wall_margin_mm": -0.10915771218422421,
+        "bore_margin_mm": 2.1132739940397545,
+        "sides": 64
+      },
+      "status": "negative",
+      "regular_48gon_inscribed_disk_lower_mm": -0.16268463121913723
+    },
+    "single_yaw_plus_5p4": {
+      "lower_mm": 1.008495445992601,
+      "upper_mm": 1.054754901655168,
+      "angle_error_mm": 0.04625945566256708,
+      "angle_range_deg": [
+        -2.0,
+        2.0
+      ],
+      "max_step_deg": 0.10000000000000009,
+      "best": {
+        "angle_deg": -2.0,
+        "lower_mm": 1.008495445992601,
+        "upper_mm": 1.008495445992601,
+        "action_xy_mm": [
+          0.5041041753956748,
+          -0.22869437243068091
+        ],
+        "wall_margin_mm": 1.008495445992601,
+        "bore_margin_mm": 2.4464459054140995,
+        "sides": 64
+      },
+      "status": "positive",
+      "regular_48gon_inscribed_disk_lower_mm": 0.954968526957688
+    },
+    "single_yaw_minus_5p4": {
+      "lower_mm": 1.008495445992601,
+      "upper_mm": 1.054754901655168,
+      "angle_error_mm": 0.04625945566256708,
+      "angle_range_deg": [
+        -2.0,
+        2.0
+      ],
+      "max_step_deg": 0.10000000000000009,
+      "best": {
+        "angle_deg": 2.0,
+        "lower_mm": 1.008495445992601,
+        "upper_mm": 1.008495445992601,
+        "action_xy_mm": [
+          0.5041041753956748,
+          -1.2369027232220304
+        ],
+        "wall_margin_mm": 1.008495445992601,
+        "bore_margin_mm": 1.66431689148757,
+        "sides": 64
+      },
+      "status": "positive",
+      "regular_48gon_inscribed_disk_lower_mm": 0.954968526957688
+    },
+    "shared_opposite_shift_4": {
+      "lower_mm": -1.0048239858815702,
+      "upper_mm": -0.9537405443374329,
+      "angle_error_mm": 0.04625945566256708,
+      "angle_range_deg": [
+        -2.0,
+        2.0
+      ],
+      "max_step_deg": 0.10000000000000009,
+      "best": {
+        "angle_deg": 0.0,
+        "lower_mm": -1.0048239858815702,
+        "upper_mm": -1.0,
+        "action_xy_mm": [
+          -0.0,
+          -0.1965073990778673
+        ],
+        "wall_margin_mm": -1.0,
+        "bore_margin_mm": -1.0048239858815702,
+        "sides": 64
+      },
+      "status": "negative",
+      "regular_48gon_inscribed_disk_lower_mm": -1.0583509049164832
+    },
+    "separated_shift_4": {
+      "lower_mm": 0.9975880070592149,
+      "upper_mm": 1.046259455662567,
+      "angle_error_mm": 0.04625945566256708,
+      "angle_range_deg": [
+        -2.0,
+        2.0
+      ],
+      "max_step_deg": 0.10000000000000009,
+      "best": {
+        "angle_deg": 0.0,
+        "lower_mm": 0.9975880070592149,
+        "upper_mm": 1.0,
+        "action_xy_mm": [
+          2.0,
+          0.09825369953893569
+        ],
+        "wall_margin_mm": 1.0,
+        "bore_margin_mm": 0.9975880070592149,
+        "sides": 64
+      },
+      "status": "positive",
+      "regular_48gon_inscribed_disk_lower_mm": 0.9440610880243019
+    }
+  },
+  "fixed_post_gap_sweep": [
+    {
+      "outer_gap_mm": 0,
+      "angle_deg": 0.0,
+      "lower_mm": -7.105427357601002e-15,
+      "upper_mm": -0.0,
+      "action_xy_mm": [
+        -0.0,
+        -0.0
+      ],
+      "wall_margin_mm": -7.105427357601002e-15,
+      "bore_margin_mm": 3.0,
+      "sides": 64
+    },
+    {
+      "outer_gap_mm": 1,
+      "angle_deg": 0.0,
+      "lower_mm": 0.9999999999999929,
+      "upper_mm": 1.0,
+      "action_xy_mm": [
+        -0.0,
+        -0.0
+      ],
+      "wall_margin_mm": 0.9999999999999929,
+      "bore_margin_mm": 3.0,
+      "sides": 64
+    },
+    {
+      "outer_gap_mm": 2,
+      "angle_deg": 0.0,
+      "lower_mm": 1.999999999999993,
+      "upper_mm": 2.0,
+      "action_xy_mm": [
+        -0.0,
+        -0.0
+      ],
+      "wall_margin_mm": 1.999999999999993,
+      "bore_margin_mm": 3.0,
+      "sides": 64
+    },
+    {
+      "outer_gap_mm": 3,
+      "angle_deg": 0.0,
+      "lower_mm": 2.999999999999993,
+      "upper_mm": 3.0,
+      "action_xy_mm": [
+        -0.0,
+        -0.0
+      ],
+      "wall_margin_mm": 2.999999999999993,
+      "bore_margin_mm": 3.0,
+      "sides": 64
+    },
+    {
+      "outer_gap_mm": 4,
+      "angle_deg": 0.0,
+      "lower_mm": 3.0,
+      "upper_mm": 3.0,
+      "action_xy_mm": [
+        -0.0,
+        -0.0
+      ],
+      "wall_margin_mm": 3.999999999999993,
+      "bore_margin_mm": 3.0,
+      "sides": 64
+    },
+    {
+      "outer_gap_mm": 5,
+      "angle_deg": 0.0,
+      "lower_mm": 3.0,
+      "upper_mm": 3.0,
+      "action_xy_mm": [
+        -0.0,
+        -0.0
+      ],
+      "wall_margin_mm": 4.999999999999993,
+      "bore_margin_mm": 3.0,
+      "sides": 64
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "C_choices": {
+    "reserve": 544,
+    "predicted_saving": 136,
+    "quality": 134,
+    "sparse": 2
+  },
+  "C_wall_ms": [
+    0.06012051017023623,
+    0.14197911077644673,
+    0.21051034971605884,
+    0.38346697692759335
+  ],
+  "C_overrun": 0,
+  "sim_events": 17408,
+  "sim_overrun": 0
+}

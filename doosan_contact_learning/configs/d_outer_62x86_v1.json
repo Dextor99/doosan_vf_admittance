@@ -1,0 +1,23 @@
+{
+  "version": "d_outer_62x86_v1",
+  "status": "geometry_only",
+  "units": "mm",
+  "part_mesh": "model/model1.stl",
+  "vision_cloud": "model/model2.ply",
+  "fit": "external_profile",
+  "axis": "Z",
+  "insertion_sign": null,
+  "reference_in_mesh_mm": [31,43,0],
+  "outline_xy_mm": [[-31,-43],[14,-43],[31,-26],[31,26],[14,43],[-31,43]],
+  "height_mm": 40,
+  "bore_vertex_radius_mm": 25,
+  "mass_kg": null,
+  "fixture": {
+    "wall_offsets_mm": null,
+    "depth_mm": null,
+    "entrance_chamfer_mm": null,
+    "required_seating_mm": null
+  },
+  "tcp_transform": null,
+  "action_release": false
+}

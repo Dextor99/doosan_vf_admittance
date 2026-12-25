@@ -1,0 +1,32 @@
+{
+  "scope": "synthetic normalized inputs and whitened outputs; no robot",
+  "seed": 703,
+  "samples": 96,
+  "q": 0,
+  "first_record": {
+    "sequence": 1,
+    "decision_time": 0.0,
+    "available_at": 0.0,
+    "measured_at": 0.2,
+    "arrived_at": 0.3,
+    "prediction_before_update": [
+      3.7281667280289903,
+      1.0897343350814135,
+      -1.7249648790588652,
+      -4.671964346732035,
+      -9.405443469537179,
+      1.3295402428131238
+    ],
+    "measurement_after_prediction": [
+      5.397577772643652,
+      -6.5884056488890845,
+      8.553717055066954,
+      2.6198187176232275,
+      3.8636528132779984,
+      2.3107011430695064
+    ]
+  },
+  "max_mean_error": 3.3306690738754696e-15,
+  "max_covariance_error": 4.5102810375396984e-17,
+  "min_covariance_eigenvalue": 0.005359473607320402
+}

@@ -1,0 +1,120 @@
+{
+  "results": [
+    {
+      "reason": "ok",
+      "legal": true,
+      "held": true,
+      "stable": true,
+      "peak_n": 8.296432228962262,
+      "impulse_ns": 0.35316006715278137,
+      "time_ms": 2750,
+      "end_ms": 2450,
+      "case": "nominal",
+      "dropout_ms": null,
+      "wrench_dropout_ms": null,
+      "recoveries": 0,
+      "release_start_ms": 2600,
+      "decisions": 258,
+      "hold_decisions": 0,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    },
+    {
+      "reason": "ok",
+      "legal": true,
+      "held": true,
+      "stable": true,
+      "peak_n": 8.296432228968905,
+      "impulse_ns": 0.3531600671527814,
+      "time_ms": 2910,
+      "end_ms": 2610,
+      "case": "short_outage",
+      "dropout_ms": [
+        300,
+        480
+      ],
+      "wrench_dropout_ms": null,
+      "recoveries": 1,
+      "release_start_ms": 2760,
+      "decisions": 274,
+      "hold_decisions": 16,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    },
+    {
+      "reason": "vision_timeout",
+      "legal": true,
+      "held": false,
+      "stable": false,
+      "peak_n": 0.0,
+      "impulse_ns": 0.0,
+      "time_ms": 610,
+      "end_ms": 0,
+      "case": "long_outage",
+      "dropout_ms": [
+        300,
+        900
+      ],
+      "wrench_dropout_ms": null,
+      "recoveries": 0,
+      "release_start_ms": null,
+      "decisions": 59,
+      "hold_decisions": 25,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    },
+    {
+      "reason": "ok",
+      "legal": true,
+      "held": true,
+      "stable": true,
+      "peak_n": 8.301316462090647,
+      "impulse_ns": 0.3531600000216254,
+      "time_ms": 2920,
+      "end_ms": 2620,
+      "case": "seating_vision_outage",
+      "dropout_ms": [
+        2450,
+        2580
+      ],
+      "wrench_dropout_ms": null,
+      "recoveries": 1,
+      "release_start_ms": 2770,
+      "decisions": 275,
+      "hold_decisions": 11,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    },
+    {
+      "reason": "wrench_unavailable",
+      "legal": true,
+      "held": false,
+      "stable": false,
+      "peak_n": 0.0,
+      "impulse_ns": 0.0,
+      "time_ms": 2470,
+      "end_ms": 2450,
+      "case": "seating_wrench_outage",
+      "dropout_ms": null,
+      "wrench_dropout_ms": [
+        2450,
+        2800
+      ],
+      "recoveries": 0,
+      "release_start_ms": null,
+      "decisions": 245,
+      "hold_decisions": 0,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    }
+  ],
+  "model_sha256": "a65ddbfe1d6da23ccc0d0f58232b5e555441cee234e45882dd0c2fe80adeca97",
+  "source_sha256": {
+    "experiments/v70_d05_recovery.py": "f5d62dd90858ca70c7ed295e650762fda11c875a4b0f693bba1572892be488da",
+    "policy/v70_b4r.py": "e07896aef9754ebcab01e06c1237497f69b30dfa63354fbf06fc471cf13acd1a",
+    "policy/v70_recovery.py": "1e66c5987c8eca2cf603d2e616b0055782706874fc96d60ce4c407908c98b5d7",
+    "experiments/v70_d05_demo.py": "f0b3c5688dd262ceeb5a9f7d93834a508d291146bd41faf144c0a901758610ac",
+    "experiments/v70_d04_review.py": "6c56a9d63e499f2b32a90c08d0ad3cb74b11933beba56fbc46f7c73338b84a0c",
+    "experiments/cross_v54.py": "a35cf39e1663e38053cbf8798ecbdc71d613f1a115eca4289cd8eed4e7154f22",
+    "experiments/yaw_sequence.py": "0f0e62b9624db5c6dfbe0b7bf74d3ed34a3b4275df15038090630ca3ac05a785",
+    "contact_sim/paired_v54.py": "323bf86b93fc89d2a94f8494eb424905f0ea1a4cfc086a7de67195a15b7901e9",
+    "contact_sim/placement.py": "47c32f3060b5c5b3d473814293967e9cb8349e3bfe421b8ce9281af98939ad15",
+    "contact_sim/observation_queue.py": "5a14c75be483fc75651160a2c1c001b846c8687a7e6bb8f24d0984f290cff099",
+    "configs/peg_factorial.json": "c170f50e16511959a97f8d33cb1507e0d09350190b2f0a9e00bc86af1e5680be"
+  }
+}

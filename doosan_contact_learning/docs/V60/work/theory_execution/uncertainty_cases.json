@@ -1,0 +1,1075 @@
+{
+  "scope": "synthetic finite records, assumed bounds; abstract time units",
+  "cases": {
+    "outer_spurious_overlap": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ],
+            [
+              "y",
+              "m2"
+            ]
+          ],
+          "s2": [
+            [
+              "x",
+              "m1"
+            ],
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VF",
+        "budget": 2,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "UNKNOWN",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 2,
+        "lower_total": 1,
+        "upper_total": null,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        },
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        }
+      }
+    },
+    "witnessed_conflict": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "x",
+              "m1"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "x",
+              "m1"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VF",
+        "budget": 2,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "INFEASIBLE",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 2,
+        "lower_total": null,
+        "upper_total": null,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        },
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        }
+      }
+    },
+    "separated_pass_at_deadline": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VF",
+        "budget": 1,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "FEASIBLE",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 1,
+        "lower_total": 1,
+        "upper_total": 1,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 1,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        },
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 1,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        }
+      }
+    },
+    "unknown_action": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              0,
+              null
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VF",
+        "budget": 2,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "UNKNOWN",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 2,
+        "lower_total": 1,
+        "upper_total": null,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 0,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        },
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        }
+      }
+    },
+    "uncertain_fee": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          2
+        ],
+        "mode": "VF",
+        "budget": 2,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "UNKNOWN",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 2,
+        "lower_total": 1,
+        "upper_total": 3,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        },
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 2,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": false
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": false
+            }
+          ],
+          "threshold": 3,
+          "guaranteed": false
+        }
+      }
+    },
+    "empirical_coverage": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ]
+          ],
+          "s2": [
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VF",
+        "budget": 2,
+        "coverage": "empirical"
+      },
+      "result": {
+        "status_under_assumptions": "FEASIBLE",
+        "coverage_evidence": "empirical",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 2,
+        "lower_total": 1,
+        "upper_total": 1,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        },
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1"
+              ],
+              "action": "a",
+              "worst_followup": 1,
+              "meets_budget": true
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s2"
+              ],
+              "action": "b",
+              "worst_followup": 1,
+              "meets_budget": true
+            }
+          ],
+          "threshold": 1,
+          "guaranteed": true
+        }
+      }
+    },
+    "empty_inner": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [],
+          "s2": []
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "m1"
+            ],
+            [
+              "y",
+              "m2"
+            ]
+          ],
+          "s2": [
+            [
+              "x",
+              "m1"
+            ],
+            [
+              "y",
+              "m2"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VF",
+        "budget": 2,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "UNKNOWN",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VF",
+        "budget": 2,
+        "lower_total": 0,
+        "upper_total": null,
+        "infinity_encoding": "null",
+        "inner_analysis": null,
+        "outer_analysis": {
+          "mode": "VF",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            },
+            {
+              "observation": [
+                "y"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        }
+      }
+    },
+    "missing_extra_channel": {
+      "input": {
+        "states": [
+          "s1",
+          "s2"
+        ],
+        "actions": [
+          "a",
+          "b"
+        ],
+        "inner": {
+          "s1": [
+            [
+              "x",
+              "lost"
+            ]
+          ],
+          "s2": [
+            [
+              "x",
+              "lost"
+            ]
+          ]
+        },
+        "outer": {
+          "s1": [
+            [
+              "x",
+              "lost"
+            ]
+          ],
+          "s2": [
+            [
+              "x",
+              "lost"
+            ]
+          ]
+        },
+        "costs": {
+          "s1": {
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              null,
+              null
+            ]
+          },
+          "s2": {
+            "a": [
+              null,
+              null
+            ],
+            "b": [
+              1,
+              1
+            ]
+          }
+        },
+        "fee": [
+          0,
+          0
+        ],
+        "mode": "VFM",
+        "budget": 2,
+        "coverage": "unverified"
+      },
+      "result": {
+        "status_under_assumptions": "INFEASIBLE",
+        "coverage_evidence": "unverified",
+        "empirical_is_deterministic": false,
+        "mode": "VFM",
+        "budget": 2,
+        "lower_total": null,
+        "upper_total": null,
+        "infinity_encoding": "null",
+        "inner_analysis": {
+          "mode": "VFM",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x",
+                "lost"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        },
+        "outer_analysis": {
+          "mode": "VFM",
+          "fee": 0,
+          "budget": 2,
+          "groups": [
+            {
+              "observation": [
+                "x",
+                "lost"
+              ],
+              "states": [
+                "s1",
+                "s2"
+              ],
+              "action": null,
+              "worst_followup": null,
+              "meets_budget": false
+            }
+          ],
+          "threshold": null,
+          "guaranteed": false
+        }
+      }
+    }
+  }
+}

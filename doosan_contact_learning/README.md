@@ -1,8 +1,18 @@
 # Doosan 视觉力觉接触操作研究
 
-**2026-12-24 · 当前按 [V6.0](<docs/V60/Doosan_V60_Execution_Plan.md>) 执行**。研究题目为《几何不确定性下鲁棒机器人装配的决策导向视觉力觉感知》。[E0 复核与反例](docs/V60/work/README.md) · [执行表](docs/V60/work/tasks.csv) · [预测登记](docs/V60/work/predictions.md)。S0、M01 与 [B01](docs/V60/work/B01.md) 已完成。[B02/B03](docs/V60/work/B023.md) 兼容与盲法复核完成。[B04 首批](docs/V60/work/B04.md) 已完成 8/144 个父状态。[B04 复跑与归因](docs/V60/work/B04_audit.md)已补 272 条同起点诊断。三档计划中，高位复看加比例纠偏与 B5 同为 48/48，平均少用 62.5 ms。六点计时回归通过。下一步固定强对照与分组后再扩 B04，并继续 M02 查新。暂不训练、打开正式留出或执行设备动作。下方旧计划仅供追溯。
+**跨对话接续**　输入“开启V70任务”恢复[当前研究记忆](docs/开启V70任务.md)。当前优先研究工件无关理论。
+
+**2026-12-25 · [V6.0 理论与执行](docs/V60/work/theory_execution/README.md)**　新方案优先，暂停工件尺寸筛选，已完成工件无关的公共动作判定与观测、成本不确定性三值界，继续推进时序与状态变化理论。旧计划与旧结果保留。
+
+**2026-12-24 · [D 型夹具设计评审](docs/V60/work/fixture_v2/README.md)**　V2 内外单边 3 mm，槽深 20 mm，中心柱 Ø44。V1 单边 5 mm 留作对照。首选 H30、柱 C2、槽 C1，保留 H40 对照。下文旧槽假设仅供追溯。[首触与纠偏反例](docs/V60/work/fixture_v2/contact.md)已核算。下一项核实误差窗口、夹指和台面接口，尚未放行加工或实机。
+
+**2026-12-24 · [FastTrack](docs/V60/Doosan_V60_FastTrack.md) 当前执行入口**　[开发冻结与配对结果](docs/V60/work/fasttrack_results.md) · [范围](docs/V60/work/fasttrack_scope.md) · [任务表](docs/V60/work/tasks.csv) · [现场清单](docs/V60/work/field_pilot/README.md)。B04 已完成 144/144，C 相对高位比例少通过 10 条且平均慢 1.96 ms，停止作为独立实机候选。下一步核实 D 件七通道、触发原帧、独立验收与驱动版本，仅准备 A/B 计量先导。设备未启动，正式留出封存。下方旧计划按历史读取。
+
+[D 型模型核查](docs/V60/work/model_geometry/README.md) 已完成。六边形外轮廓、中孔和侧孔已分开登记。已确认单位 mm，整件沿 Z 轴入匹配外形槽。新配置 d_outer_62x86_v1 仅用于几何，槽设计见夹具 V2，待核实装夹，原冻结参数未改。
 
 **[操作手册 · PDF 图文版](docs/operation_manual.pdf)　|　[Markdown 命令速查](docs/operation_manual.md)**　新启动的工作台按 F1 直达当前模式的操作说明，可复制启动命令。后续每个任务同步更新两版，维护约定见 [AGENTS.md](AGENTS.md)。
+
+**V7.0 · 2026-12-25**　[研究方案](docs/V70/Doosan_V70_Research_Plan.md) · [D01 复盘](docs/V70/D01_现状复盘与范围.md) · [D02 文献与输入](docs/V70/D02_公式与输入核对.md) · [D03 离线模型](docs/V70/D03_离线在线模型.md) · [D04 动态轨迹](docs/V70/D04_动态轨迹预测复核.md) · [D05 问题检查与修复](docs/V70/D05_问题检查与修复.md)。已修复仿真释放触发的位姿时序和保持期间故障检查；闭环接触与现场条件尚未验收。
 
 在项目根目录输入「[继续项目开发V2](docs/继续项目开发V2.md)」恢复研究上下文。若希望直接推进，原有接续方式见[项目交接摘要](docs/继续项目进行.md)。在本项目目录输入「继续项目进行」。
 

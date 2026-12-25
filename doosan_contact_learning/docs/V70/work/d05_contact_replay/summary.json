@@ -1,0 +1,11 @@
+{
+  "scope": "historical MuJoCo open-loop replay, no action executed",
+  "source": "outputs/cross_yaw/20261223T085703_482640Z_6fb02409454d/I_7_6_0.3_0.npz",
+  "source_sha256": "90952c7c2e01f48594dc11e4dfac96915362de71f2f71d3a6e8f0b12dcfb8be5",
+  "model_sha256": "a65ddbfe1d6da23ccc0d0f58232b5e555441cee234e45882dd0c2fe80adeca97",
+  "samples": 221,
+  "nonzero_force_samples": 76,
+  "scaled_target_min": 0.0383824540324035,
+  "scaled_target_max": 0.6,
+  "note": "camera and tracking are ideal replay inputs, not historical sensor frames"
+}

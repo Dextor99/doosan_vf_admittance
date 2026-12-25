@@ -1,0 +1,72 @@
+{
+  "source_sha256": {
+    "stl": "3ece37e39ebdbb0d81132e663863a63df971ced4dfad0f92f81b9726025a72a9",
+    "ply": "a503ba5f5cc84df5a74ae76bde217ca916c687ea9bf727618c29482b91e8ddf7"
+  },
+  "units": "native",
+  "size_xyz": [
+    62.0,
+    86.0,
+    40.0
+  ],
+  "stl_faces": 800,
+  "stl_vertices": 400,
+  "ply_points": 10014,
+  "outer_xy": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      45.0,
+      0.0
+    ],
+    [
+      62.0,
+      17.0
+    ],
+    [
+      62.0,
+      69.0
+    ],
+    [
+      45.0,
+      86.0
+    ],
+    [
+      0.0,
+      86.0
+    ]
+  ],
+  "bore_axis_xy": [
+    31.0,
+    43.0
+  ],
+  "bore_radius": 25,
+  "bore_segments": 48,
+  "side_blind_yz": [
+    [
+      10,
+      8
+    ],
+    [
+      10,
+      32
+    ],
+    [
+      76,
+      8
+    ],
+    [
+      76,
+      32
+    ]
+  ],
+  "side_radius": 4,
+  "side_depth_x": 8,
+  "volume": 121803.95185428923,
+  "cloud_to_stl_p95_max": [
+    2.69739830471849e-06,
+    7.273170113098385e-06
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "cases": 1088,
+  "matched_latency_pairs": 544,
+  "routes": {
+    "look": 816,
+    "probe": 272
+  }
+}

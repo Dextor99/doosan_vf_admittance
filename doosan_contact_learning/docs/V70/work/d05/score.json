@@ -1,0 +1,29 @@
+{
+  "reason": "ok",
+  "legal": true,
+  "held": true,
+  "stable": true,
+  "peak_n": 8.296432228961226,
+  "impulse_ns": 0.3531600671527813,
+  "time_ms": 2740,
+  "end_ms": 2440,
+  "method": "B4-R-frozen-development",
+  "controls": 260,
+  "release_start_ms": 2590,
+  "scope": "MuJoCo ideal simulation only",
+  "observation_delay_ms": {
+    "vision": 20,
+    "wrench": 1
+  },
+  "deadline_ms": 6000,
+  "frozen_model_sha256": "a65ddbfe1d6da23ccc0d0f58232b5e555441cee234e45882dd0c2fe80adeca97",
+  "source_sha256": {
+    "experiments/v70_d05_demo.py": "f0b3c5688dd262ceeb5a9f7d93834a508d291146bd41faf144c0a901758610ac",
+    "policy/v70_b4r.py": "e07896aef9754ebcab01e06c1237497f69b30dfa63354fbf06fc471cf13acd1a",
+    "policy/v70_recovery.py": "1e66c5987c8eca2cf603d2e616b0055782706874fc96d60ce4c407908c98b5d7",
+    "experiments/v70_d04_review.py": "6c56a9d63e499f2b32a90c08d0ad3cb74b11933beba56fbc46f7c73338b84a0c",
+    "experiments/yaw_sequence.py": "0f0e62b9624db5c6dfbe0b7bf74d3ed34a3b4275df15038090630ca3ac05a785",
+    "contact_sim/observation_queue.py": "5a14c75be483fc75651160a2c1c001b846c8687a7e6bb8f24d0984f290cff099",
+    "configs/peg_factorial.json": "c170f50e16511959a97f8d33cb1507e0d09350190b2f0a9e00bc86af1e5680be"
+  }
+}

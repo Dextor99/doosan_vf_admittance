@@ -1,0 +1,87 @@
+{
+  "version": "V7.0",
+  "type": "research_preregistration_template",
+  "ready_for_hardware": false,
+  "revision": {
+    "repository_commit": null,
+    "driver": null,
+    "firmware": null,
+    "calibration_ids": [],
+    "cad_revisions": [],
+    "physical_parts": [],
+    "program_id": null
+  },
+  "splits": {
+    "development_manifest": null,
+    "calibration_blocks": null,
+    "holdout_manifest": null,
+    "truth_isolation_verified": null
+  },
+  "geometry": {
+    "reference_point": null,
+    "units": "mm, rad",
+    "clearance_definition": null,
+    "angle_branches": null,
+    "action_menu": null,
+    "minimum_margin_mm": null,
+    "uncertainty_ledger": null
+  },
+  "sensing": {
+    "tool_point_m": null,
+    "visual_age_max_ms": null,
+    "clock_tolerance_ms": null,
+    "observation_window_ms": null,
+    "contact_features": null,
+    "coverage_definition": null,
+    "mask_rules": null
+  },
+  "policy": {
+    "primary": [
+      "V7",
+      "B4-A"
+    ],
+    "common_prefix": null,
+    "feature_scaling": null,
+    "G0": null,
+    "P0": null,
+    "Q": null,
+    "lambda_vision": null,
+    "mu_motion": null,
+    "relook_max": 1,
+    "time_budget_ms": null
+  },
+  "endpoint": {
+    "start": "request_first_frame",
+    "end": "independent_stability_end",
+    "seating_tolerance_mm": null,
+    "release_verified_by": null,
+    "stability_ms": null,
+    "max_slip_mm": null,
+    "stop_handling": null
+  },
+  "statistics": {
+    "primary": "equal-weight paired risk difference (V7 minus B4-A)",
+    "strata": [
+      "S",
+      "K"
+    ],
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "minimum_useful_difference": null,
+    "unit_of_independence": null,
+    "n_pairs": null,
+    "power_model": null,
+    "ci_method": null,
+    "missingness": null,
+    "allocation_seed": null
+  },
+  "site_evidence": {
+    "reviewer": null,
+    "site_approval_record": null,
+    "limits_source": null,
+    "fixture_approval_record": null,
+    "stop_validation_record": null,
+    "scope": null,
+    "expiry": null
+  }
+}

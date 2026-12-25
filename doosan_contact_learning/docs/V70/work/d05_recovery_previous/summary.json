@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "reason": "ok",
+      "legal": true,
+      "held": true,
+      "stable": true,
+      "peak_n": 8.173151338999654,
+      "impulse_ns": 0.35316007031435737,
+      "time_ms": 2739,
+      "end_ms": 2439,
+      "case": "nominal",
+      "dropout_ms": null,
+      "recoveries": 0,
+      "release_start_ms": 2589,
+      "decisions": 241,
+      "hold_decisions": 0,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    },
+    {
+      "reason": "ok",
+      "legal": true,
+      "held": true,
+      "stable": true,
+      "peak_n": 8.173151339006264,
+      "impulse_ns": 0.3531600703143574,
+      "time_ms": 2899,
+      "end_ms": 2599,
+      "case": "short_outage",
+      "dropout_ms": [
+        300,
+        480
+      ],
+      "recoveries": 1,
+      "release_start_ms": 2749,
+      "decisions": 257,
+      "hold_decisions": 16,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    },
+    {
+      "reason": "vision_timeout",
+      "legal": true,
+      "held": false,
+      "stable": false,
+      "peak_n": 0.0,
+      "impulse_ns": 0.0,
+      "time_ms": 610,
+      "end_ms": 0,
+      "case": "long_outage",
+      "dropout_ms": [
+        300,
+        900
+      ],
+      "recoveries": 0,
+      "release_start_ms": null,
+      "decisions": 59,
+      "hold_decisions": 25,
+      "scope": "simulated ideal inputs; development examples, not hardware"
+    }
+  ],
+  "model_sha256": "a65ddbfe1d6da23ccc0d0f58232b5e555441cee234e45882dd0c2fe80adeca97",
+  "source_sha256": {
+    "experiments/v70_d05_recovery.py": "66e15a9537a2700016ecd04fb82849913a0aaf41acd6b3e815250d6a8fa8a5e1",
+    "policy/v70_b4r.py": "4dd73506d1c4656a67fe340b618a5e97e2a70dd44873166dfbeb6ab8bf4854a8",
+    "policy/v70_recovery.py": "6532047894f5238f648367159919da0eed437f784a313066c40c32189c999907",
+    "experiments/v70_d05_demo.py": "980f313416bf01a238f182bb2eee15c0e806c3e5b6b23b63abf9cd40a2a91f33",
+    "experiments/v70_d04_review.py": "6c56a9d63e499f2b32a90c08d0ad3cb74b11933beba56fbc46f7c73338b84a0c",
+    "experiments/cross_v54.py": "a35cf39e1663e38053cbf8798ecbdc71d613f1a115eca4289cd8eed4e7154f22",
+    "experiments/yaw_sequence.py": "0f0e62b9624db5c6dfbe0b7bf74d3ed34a3b4275df15038090630ca3ac05a785",
+    "contact_sim/paired_v54.py": "323bf86b93fc89d2a94f8494eb424905f0ea1a4cfc086a7de67195a15b7901e9",
+    "contact_sim/placement.py": "47c32f3060b5c5b3d473814293967e9cb8349e3bfe421b8ce9281af98939ad15",
+    "contact_sim/observation_queue.py": "5a14c75be483fc75651160a2c1c001b846c8687a7e6bb8f24d0984f290cff099",
+    "configs/peg_factorial.json": "c170f50e16511959a97f8d33cb1507e0d09350190b2f0a9e00bc86af1e5680be"
+  }
+}

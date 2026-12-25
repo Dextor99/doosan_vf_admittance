@@ -1,0 +1,8 @@
+﻿task,channel,unit,design_interval,target_resolution,instrument,reference,independent_check,missing_if,verified_resolution
+placement,position,mm,0.100,0.020,独立顶视及侧视计量相机,底面中心相对槽基准,定位量块与槽底深度规,底面变换或侧视缺失,
+placement,yaw,rad,0.020,0.004,定向标靶与顶视计量相机,切边外法向或唯一键向,转角标准件与反向件,方向混淆或键标遮挡,
+placement,seat_gap,mm,0.100,0.010,三处高度标与深度规,槽底平面至零件底面,已知垫片及架住反例,边缘高度不足以判倾斜,
+placement,slip,mm,0.050,0.010,两指与零件分离标记,工件相对夹爪及释放点,已知相对位移与分离间隙,开爪后工件仍被遮挡,
+all,clock,s,0.020,0.001,独立同步事件记录器,主机单调时间,首中尾共同时标与留出脉冲,缺设备时刻或时钟映射,
+all,wrist_force,N,0.005,0.001,腕部六维传感器原始通道,逐工具换点与任务轴,独立参考及匹配空载对照,方向或动态背景缺失,
+all,wrist_moment,N·m,0.0002,0.00004,腕部六维传感器原始通道,各工具腕点,独立参考力偶及已知力臂,换点或有效带宽未知,

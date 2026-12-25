@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "delay_ms": 240,
+    "gain": 0.75,
+    "dead_mm": 0.5,
+    "dead_deg": 1.0,
+    "cap_mm": 2.0,
+    "cap_deg": 6.0,
+    "correction_ms": 200,
+    "settle_ms": 80,
+    "travel_ms": 400,
+    "insert_ms": 850,
+    "held_ms": 150,
+    "free_ms": 150
+  },
+  "workers": 8,
+  "slot_ms": 5,
+  "mujoco": "3.3.7",
+  "numpy": "1.26.4",
+  "python": "3.10.15 | packaged by conda-forge | (main, Oct 16 2024, 01:24:24) [GCC 13.3.0]"
+}
