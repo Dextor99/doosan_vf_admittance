@@ -75,3 +75,59 @@ def select(camera, samples, height):
     return choices,dict(actions=actions,cost=cost,nominal=nominal,worst=worst,
                         margins=values,states=states,keep=keep,
                         bearing=np.zeros(2) if bearing is None else bearing)
+
+
+def continuous(states, camera_yaw):
+    """Inscribed 96-gon LP for a conservative grid-exit diagnostic."""
+    from scipy.optimize import linprog
+    if not len(states):
+        return None
+    normals = ring(1,96)
+    apothem = np.cos(np.pi/96)
+    n,b = profile()
+    matrix = np.vstack((np.c_[n,np.ones(len(n))],
+                        np.c_[normals,np.full(len(normals),apothem)],
+                        np.c_[normals,np.zeros(len(normals))]))
+    bore = (25*np.cos(np.pi/48)-22)*apothem-(states[:,:2]@normals.T).max(axis=0)
+    best, action = .1, None
+    for turn in RESIDUAL-camera_yaw:
+        a = np.radians(states[:,2]+turn)
+        c,s = np.cos(a),np.sin(a)
+        rot = np.stack((c,s,-s,c),axis=1).reshape(-1,2,2)
+        points = offset(0)@rot+states[:,None,:2]
+        wall = b+3-(points@n.T).max(axis=(0,1))
+        solution = linprog([0,0,-1],A_ub=matrix,
+                           b_ub=np.r_[wall,bore,np.full(len(normals),4*apothem)],
+                           bounds=(None,None))
+        if not solution.success:
+            raise ValueError(solution.message)
+        candidate = np.r_[solution.x[:2],turn]
+        value = float(margins(states,candidate[None]).min())
+        if np.linalg.norm(candidate[:2])<=4+1e-9 and value>=best:
+            best, action = value, candidate
+    return action
+
+
+def additional(camera, choices, data):
+    """Compare an unfiltered fused estimate and a grid-exit LP."""
+    kept = data["states"][data["keep"]]
+    actions = data["actions"]
+    if not len(kept):
+        return {"相容均值":None,"连续平移":None}
+    scale = np.array([1.,1.,25*np.pi/180])
+    size = np.sum((actions*scale)**2,axis=1)
+    cost = np.sum(((actions+kept.mean(axis=0))*scale)**2,axis=1)+.001*size
+    mean = int(np.lexsort((np.arange(len(size)),size,cost))[0])
+    j = choices["V7"]
+    if j is None:
+        candidate = continuous(kept,camera[2])
+        if candidate is not None:
+            j = len(actions)
+            data["actions"] = np.vstack((actions,candidate))
+            v = margins(np.vstack((camera,data["states"])),candidate[None])
+            data["margins"] = np.column_stack((data["margins"],v))
+            data["nominal"] = np.r_[data["nominal"],v[0,0]]
+            data["worst"] = np.r_[data["worst"],v[1+data["keep"]].min()]
+            value = np.sum(((candidate+camera)*scale)**2)+.001*np.sum((candidate*scale)**2)
+            data["cost"] = np.r_[data["cost"],value]
+    return {"相容均值":mean,"连续平移":j}

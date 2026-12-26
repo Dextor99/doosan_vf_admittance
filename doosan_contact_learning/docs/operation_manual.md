@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–124 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–126 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度探触 | ./run_assembly.sh --study sixd | 重算四个分支，回放见第 124 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–126 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3491,3 +3491,50 @@ export QT_QPA_PLATFORM=offscreen MUJOCO_GL=egl VIEWER_GUI_TEST=1
 ```
 
 归档索引见 docs/V70/work/sixd。用 ./run_assembly.sh --review 后接单个实验目录回放。仅用于离线诊断。
+
+## 实验中心 · 斜向联合筛选
+
+2026-12-26　实验中心选「V7 · 斜向联合筛选」。先选场景编号与对照组，再点运行。F1 回到本页。
+
+```bash
+./run_assembly.sh --center
+./run_assembly.sh --study joint
+```
+
+![联合筛选回放](assets/assembly_joint.png)
+
+0–47 每相邻偶数与奇数共用初姿和视觉误差，奇数有力觉噪声和漂移。编号 0 选 V7 行，用 X 位置对比 B4-A。编号 9 原四法的 V7 无候选，换「补充对照」查看连续平移。空格播放，事件可定位探触与分支。固定使用 D 件，编辑器草稿不参与。
+
+rim 表示槽壁余量不足。no_candidate 表示无合格动作，outside 表示模型外，均计失败。表中最差余量按离散假设计算。对照组仅用于开发。结果目录和重放示例见 docs/V70/work/joint/README.md。
+
+```bash
+.venv/bin/python -m experiments.v70_joint
+.venv/bin/python -m experiments.v70_joint --extra
+```
+
+两条命令分别产生原四法与补充对照的批目录。请保留目录内的 folders.txt 和对应 studies 原始记录。
+
+## 实验中心 · 柱高与连续误差
+
+2026-12-26　实验中心选「V7 · 柱高与连续误差」，F1 打开本页。固定 D 件与 V2。选择编号、柱高和进给，再点运行。编辑器草稿保留。
+
+```bash
+./run_assembly.sh --center
+./run_assembly.sh --study height
+```
+
+![柱高与调平回放](assets/assembly_height.png)
+
+编号 0–15 为水平初姿。编号 16–31 带倾角并追加槽口检查。20 mm 可选分段进给，30 和 40 mm 用原轨迹。编号 16、30 mm，分别保留倾角和参考调平，比较释放后的底板支承和合力。选行、切换通道、用事件跳转，空格播放。
+
+横向力释放检查默认关闭。开启后若 10 ms 块的横向力超额中位数超过 0.2 N，重新保持。编号 27、40 mm 调平后对比开关。timeout 仍为失败。槽、柱法向力只供复核。无候选或探触过载时不会插入。
+
+```bash
+.venv/bin/python -m experiments.v70_height
+.venv/bin/python -m experiments.v70_height --staged
+.venv/bin/python -m experiments.v70_height --fresh
+.venv/bin/python -m experiments.v70_height --flat
+.venv/bin/python -m experiments.v70_height --lateral
+```
+
+依次为原批、20 mm 分段、倾斜新起点、调平及横向力检查。每批生成独立目录。复核与限制见 docs/V70/work/height/README.md。

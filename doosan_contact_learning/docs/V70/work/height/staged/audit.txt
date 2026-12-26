@@ -1,0 +1,14 @@
+disagreements []
+20 common Counter({'': 16}) source Counter({'rim': 8, 'rim+post': 8})
+B4-A Counter({'ok': 11, 'rim': 4, 'load': 1}) Counter({'toward': 16})
+V7 Counter({'no_candidate': 16}) Counter({'exit': 16})
+首触方向 Counter({'load': 10, 'rim': 5, 'post': 1}) Counter({'zero': 16})
+按柱高辨向 Counter({'ok': 9, 'rim': 4, 'load': 3}) Counter({'toward': 14, 'wrong': 2})
+B4-A Counter({'ok': 11, 'rim': 4, 'load': 1}) inner/outer [7, 4]
+V7 Counter({'no_candidate': 16}) inner/outer [0, 0]
+首触方向 Counter({'load': 10, 'rim': 5, 'post': 1}) inner/outer [0, 0]
+按柱高辨向 Counter({'ok': 9, 'rim': 4, 'load': 3}) inner/outer [6, 3]
+vs direct B4-A Counter({(False, True): 11, (False, False): 5})
+vs direct V7 Counter({(False, False): 16})
+vs direct 首触方向 Counter({(False, False): 16})
+vs direct 按柱高辨向 Counter({(False, True): 9, (False, False): 7})

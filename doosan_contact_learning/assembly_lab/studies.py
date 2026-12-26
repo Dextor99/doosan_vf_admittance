@@ -33,6 +33,10 @@ def table(path, rows):
 
 def prepare(key, design, selected, params=None, varied=None, store=STORE):
     params = settings(key, params)
+    if key == "height":
+        from .v7_height import scene
+        design = scene(int(params["parent"]),int(params["height"]),params["feed"])
+        selected = varied = 3
     if key == "joint":
         from .v7_joint import scene
         design = scene(int(params["parent"]))
@@ -131,7 +135,10 @@ def execute(folder):
     run = Run(Path(folder))
     if (run.path/"report.json").exists():
         raise FileExistsError("已完成的实验不能覆盖")
-    if run.key == "joint":
+    if run.key == "height":
+        from .v7_height import run_study
+        run_study(run)
+    elif run.key == "joint":
         from .v7_joint import run_study
         run_study(run)
     elif run.key == "sixd":

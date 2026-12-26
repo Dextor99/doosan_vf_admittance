@@ -23,6 +23,7 @@ from .studies import prepare, load_report, read
 from .window import button, label, panel, menu_button
 
 COLUMNS = {
+    "height": "reason dx dy turn worst peak_n peak_nm ms",
     "joint": "reason dx dy turn worst penalty peak_n peak_nm ms",
     "sixd": "reason dx dy loaded peak_n peak_nm final_z_mm ms",
     "p0": "reason ms peak_n peak_nm goal worst margin slip first_delta_ms tolerance_1um longest_contact_ms loaded_at_fork",
@@ -41,7 +42,7 @@ TITLES = dict(turn="转角 °", penalty="代价增量", dx="修正 X mm", dy="�
               final_error_mm="终偏 mm", stable="释放稳定", held="保持", coverage="覆盖率", loss_s="失接 s",
               phase="阶段", channel="通道", count="样本", abs_p99="绝对误差 P99", margin_mm="最差裕量 mm",
               dx_mm="修正 X mm", dy_mm="修正 Y mm", active_count="紧约束数", rmse="RMSE", bias="偏差")
-LABELS = dict(gate_min_N="释放测力块最小值 N", floor_N="底板支承 N", power_W="接触功率 W", section_mm="截面裕量 mm", norm_N="接触合力 N", norm_Nm="合力矩 Nm", normal_sum_N="法向力之和 N", penetration_mm="穿入 mm",
+LABELS = dict(lateral_excess_N="横向力超额 N", post_normal_N="柱法向力之和 N", rim_normal_N="槽法向力之和 N", gate_min_N="释放测力块最小值 N", floor_N="底板支承 N", power_W="接触功率 W", section_mm="截面裕量 mm", norm_N="接触合力 N", norm_Nm="合力矩 Nm", normal_sum_N="法向力之和 N", penetration_mm="穿入 mm",
               x_mm="X 位置 mm", y_mm="Y 位置 mm", z_mm="Z 位置 mm", yaw_deg="偏航 °",
               trim_mm="修正 mm", hold="暂停保持", released="释放", target_N="目标力 N", contacts="接触数")
 CSS = """
@@ -305,6 +306,15 @@ class Center(QDialog):
             w.setObjectName(name)
             self.fields[name] = w
             form.addRow(title, w)
+        if key == "height":
+            feed, height = self.fields["feed"], self.fields["height"]
+
+            def enable_feed():
+                if height.currentText()!="20":
+                    feed.setCurrentIndex(0)
+                feed.setEnabled(height.currentText()=="20")
+            height.currentTextChanged.connect(enable_feed)
+            enable_feed()
         if key in ("p0", "recovery", "geometry"):
             selector, requirements = {
                 "p0": ("experiment", {"parent": "配对", "edge_id": "边界", "bias_id": "边界",
@@ -435,7 +445,7 @@ class Center(QDialog):
             self.source.setText("使用所载记录的初始装配  ·  "+str(len(design.parts))+" 件")
             self.path, self.report = path, data
             self.status.setText("结果已保存    "+str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path))
-            subtitle = {"p0": "experiment", "paired": "task", "predict": "dataset",
+            subtitle = {"height": "parent", "joint": "parent", "p0": "experiment", "paired": "task", "predict": "dataset",
                         "fasttrack": "parent", "surface": "disturbance"}.get(key)
             self.title.setText(FIELDS[key][0]+("    /    "+spec["params"][subtitle] if subtitle else ""))
             self.count.setText(f"{len(rows)} 组    ·    已完成计算")
@@ -461,6 +471,7 @@ class Center(QDialog):
             self.table.scrollToTop()
             self.bottom.setVisible(key != "predict")
             text = {
+                "height": "柱高 "+spec["params"].get("height","")+" mm。槽、柱法向力仅用于事后核验。离散最差余量不覆盖连续误差。",
                 "joint": "开发诊断。最差余量只覆盖离散相容组。无候选计失败。",
                 "sixd": "10 ms 控制，观测延迟 1 ms。仅柱端有载时启用横向反馈。释放前后各检查 150 ms。",
                 "p0": "保持、释放各 150 ms。有载按真值 > 0.2 N 计。观测由同种子重建。放宽列仅供诊断。",
@@ -472,6 +483,13 @@ class Center(QDialog):
                 "geometry": "按最差裕量降序。正值代表有余量，负值代表至少一个误差状态存在干涉。",
                 "predict": "持续值、冻结和在线模型的单步预测误差。通道后缀 n 表示 N，nm 表示 N·m。仅限历史开发仿真。",
             }[key]
+            if key == "joint":
+                from .v7_joint import CASES
+                i = int(spec["params"]["parent"])
+                angle,radius,yaw = CASES[i//2]
+                profile = "噪声与漂移" if i%2 else "干净"
+                text = (f"{angle}° / {radius} mm    视觉偏航 {yaw}°    {profile}    "
+                        f"相容数 {data['extra'].get('states','—')}    "+text)
             if key == "p0":
                 o = data["extra"]["origin"]
                 text = f'母场景 {data["extra"]["parent"]}    x {o[0]:.2f} mm    y {o[1]:.2f} mm    偏航 {np.degrees(o[3]):g}°    ·    '+text
@@ -643,7 +661,8 @@ class Center(QDialog):
 
     def help(self):
         self.pause()
-        self.handbook.show_mode({"joint":"实验中心 · 斜向联合筛选",
+        self.handbook.show_mode({"height":"实验中心 · 柱高与连续误差",
+                                 "joint":"实验中心 · 斜向联合筛选",
                                  "sixd":"实验中心 · 六自由度探触纠偏"}.get(
                                      self.protocol.currentData(),"实验中心 · 运行与回放"))
 

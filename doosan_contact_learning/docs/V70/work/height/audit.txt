@@ -1,0 +1,24 @@
+disagreements []
+20 common Counter({'': 8, 'load': 8}) source Counter({'rim': 8, 'rim+post': 8})
+B4-A Counter({'load': 9, 'ok': 6, 'rim': 1}) Counter({'toward': 8, 'exit': 8})
+V7 Counter({'no_candidate': 8, 'load': 8}) Counter({'exit': 16})
+首触方向 Counter({'load': 11, 'rim': 4, 'post': 1}) Counter({'zero': 8, 'exit': 8})
+按柱高辨向 Counter({'load': 10, 'ok': 5, 'rim': 1}) Counter({'exit': 8, 'toward': 7, 'wrong': 1})
+30 common Counter({'': 16}) source Counter({'post': 12, 'rim+post': 4})
+B4-A Counter({'ok': 11, 'rim': 4, 'load': 1}) Counter({'toward': 16})
+V7 Counter({'no_candidate': 8, 'ok': 4, 'rim': 3, 'outside': 1}) Counter({'exit': 9, 'toward': 7})
+首触方向 Counter({'ok': 11, 'rim': 5}) Counter({'toward': 12, 'zero': 4})
+按柱高辨向 Counter({'ok': 14, 'rim': 2}) Counter({'toward': 16})
+40 common Counter({'': 16}) source Counter({'post': 14, 'rim+post': 2})
+B4-A Counter({'ok': 11, 'rim': 3, 'timeout': 1, 'load': 1}) Counter({'toward': 16})
+V7 Counter({'no_candidate': 5, 'ok': 5, 'outside': 3, 'rim': 2, 'load': 1}) Counter({'exit': 8, 'toward': 8})
+首触方向 Counter({'ok': 11, 'rim': 4, 'load': 1}) Counter({'toward': 12, 'zero': 3, 'wrong': 1})
+按柱高辨向 Counter({'ok': 14, 'timeout': 1, 'rim': 1}) Counter({'toward': 16})
+B4-A Counter({'ok': 28, 'load': 11, 'rim': 8, 'timeout': 1}) inner/outer [18, 10]
+V7 Counter({'no_candidate': 21, 'ok': 9, 'load': 9, 'rim': 5, 'outside': 4}) inner/outer [5, 4]
+首触方向 Counter({'ok': 22, 'rim': 13, 'load': 12, 'post': 1}) inner/outer [10, 12]
+按柱高辨向 Counter({'ok': 33, 'load': 10, 'rim': 4, 'timeout': 1}) inner/outer [17, 16]
+vs direct B4-A Counter({(True, True): 16, (False, False): 14, (False, True): 12, (True, False): 6})
+vs direct V7 Counter({(False, False): 26, (True, False): 13, (True, True): 9})
+vs direct 首触方向 Counter({(False, False): 26, (True, True): 22})
+vs direct 按柱高辨向 Counter({(True, True): 22, (False, False): 15, (False, True): 11})

@@ -1,0 +1,12 @@
+coverage 48 states Counter({4: 26, 2: 13, 6: 9})
+selection ms [2.433035   3.90995404 4.496357  ]
+disagreements []
+B4-A Counter({'rim': 24, 'ok': 24}) clean/noisy 12 12
+vs A Counter({(False, False): 24, (True, True): 24})
+B5-N Counter({'rim': 22, 'no_candidate': 16, 'ok': 10}) clean/noisy 5 5
+vs A Counter({(False, False): 24, (True, False): 14, (True, True): 10})
+V7 Counter({'ok': 36, 'no_candidate': 12}) clean/noisy 18 18
+vs A Counter({(False, True): 18, (True, True): 18, (True, False): 6, (False, False): 6})
+首触方向 Counter({'ok': 48}) clean/noisy 24 24
+vs A Counter({(False, True): 24, (True, True): 24})
+V7 exits [(6, -0.5617921788944451), (7, -0.5617921788944451), (8, -0.026258272960989704), (9, 0.36849619843090275), (18, -0.7886567729548428), (19, -0.7886567729548428), (22, 0.12694814788382702), (23, 0.12694814788382702), (30, -0.03417026216754282), (31, -0.03417026216754282), (42, -0.5617958674630925), (43, -0.5617958674630925)]

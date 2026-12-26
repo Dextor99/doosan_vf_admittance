@@ -9,7 +9,7 @@ from scipy.signal import lfilter
 from .design import ROOT
 from .physics import Simulation
 from . import v7_contact as base
-from policy.v70_joint import ERRORS, METHODS, select
+from policy.v70_joint import ERRORS, METHODS, select, additional
 
 CASES = list(product((45,135,225,315),(3,5,6),(-5,5)))
 
@@ -49,9 +49,11 @@ def run_study(run):
     stop = base.probe(parent,noise)
     fork = len(parent.history)-1
     run.extra.update(parent=i,fork=fork,stress=bool(i%2),camera=camera,error=error)
+    supplement = run.config["mode"]=="补充对照"
     if stop:
-        for name in METHODS:
-            run.start(name,len(METHODS))
+        methods = ("相容均值","连续平移") if supplement else METHODS
+        for name in methods:
+            run.start(name,len(methods))
             base.record(run,parent,name,np.zeros(2),stop,stop,fork,np.empty((0,6)),2,noise)
         return
     times = np.arange(fork-102,fork,20)
@@ -60,6 +62,9 @@ def run_study(run):
     height = np.array([rows[0][4],rows[-1][4]])
     start = perf_counter()
     choices,data = select(camera,samples,height)
+    first = choices["B4-A"]
+    if supplement:
+        choices = additional(camera,choices,data)
     runtime = (perf_counter()-start)*1000
     np.savez_compressed(run.path/"menu.npz",**data,times=times,samples=samples,height=height)
     keep = data["keep"]
@@ -71,12 +76,12 @@ def run_study(run):
         extra = dict(goal=j,covered=bool(error in keep),states=len(keep))
         if j is None:
             delta = np.zeros(2)
-            reason = "outside" if not len(keep) and name=="V7" else "no_candidate"
+            reason = "outside" if not len(keep) and (name=="V7" or supplement) else "no_candidate"
         else:
             action = data["actions"][j]
             delta = action[:2]
             extra.update(turn=float(action[2]),nominal=float(data["nominal"][j]),
                          worst=float(data["worst"][j]) if len(keep) else None,
-                         penalty=float(data["cost"][j]-data["cost"][choices["B4-A"]]))
+                         penalty=float(data["cost"][j]-data["cost"][first]))
             reason = base.follow(sim,delta,-action[2],2,noise)
         base.record(run,sim,name,delta,reason,stop,fork,samples[1:],2,noise,extra)

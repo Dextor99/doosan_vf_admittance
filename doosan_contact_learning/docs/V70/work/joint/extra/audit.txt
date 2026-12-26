@@ -1,0 +1,4 @@
+相容均值 Counter({'ok': 45, 'rim': 3})
+连续平移 Counter({'ok': 39, 'no_candidate': 9})
+LP additions [(9, 'ok', 0.3669522297357868), (22, 'ok', 0.12540600585920103), (23, 'ok', 0.12540600585920103)]
+disagreements []

@@ -86,19 +86,38 @@ def support_min(history, stride):
     return min(history[-1-DELAY-j][12] for j in range(0,CYCLE,stride))
 
 
-def follow(sim, delta, yaw, stride, noise=None):
+def lateral_excess(measured, mu):
+    """Necessary friction check only. No contact identity is available."""
+    return np.median(np.linalg.norm(measured[:,:2],axis=1)-mu*measured[:,2])
+
+
+def follow(sim, delta, yaw, stride, noise=None, descent=None, align_flat=False, lateral=False):
     servo = sim.drives[3]
     start = sim.data.time
     pos, orient, _, _ = servo.target(start)
-    raised = np.r_[pos[:2], .055]
+    high = sim.design.parts[3].pos[2]*.001
+    raised = np.r_[pos[:2], high]
     aligned = raised + np.r_[delta*.001, 0.]
     turn = rotation([0, 0, -yaw]).as_rotvec()
     level = rotation([0, 0, -yaw])*orient
+    if align_flat:
+        # Only the drive reference is leveled. Keep commanded heading and timing.
+        heading = orient.as_euler("xyz",degrees=True)[2]
+        level = rotation([0,0,heading-yaw])
+        turn = (level*orient.inv()).as_rotvec()
     zero = np.zeros(3)
     servo.path = [(start,pos,orient,raised-pos,zero,.4),
-                  (start+.4,raised,orient,aligned-raised,turn,.3),
-                  (start+.7,aligned,level,np.array([0.,0.,-.03525]),zero,1.35)]
-    servo.ends = start+np.array([.4,.7,2.05])
+                  (start+.4,raised,orient,aligned-raised,turn,.3)]
+    elapsed = .7
+    ends = [.4,.7]
+    current = aligned
+    for duration,dz in descent or [(1.35,round(19.75-high*1000,9))]:
+        shift = np.array([0.,0.,dz/1000])
+        servo.path.append((start+elapsed,current,level,shift,zero,duration))
+        current = current+shift
+        elapsed += duration
+        ends.append(elapsed)
+    servo.ends = start+np.array(ends)
     sim.solve()
     held = 0
     for _ in range(250):
@@ -112,7 +131,15 @@ def follow(sim, delta, yaw, stride, noise=None):
         else:
             end = len(sim.history)-1-DELAY
             minimum = min(sim.history[end-j][12]+noise[end-j,2] for j in range(0,CYCLE,stride))
-        held = held+1 if row[0] >= start+2.05 and abs(row[4]-20)<1 and minimum>.1 else 0
+        ready = row[0] >= start+2.05 and abs(row[4]-20)<1 and minimum>.1
+        if lateral and ready:
+            end = len(sim.history)-1-DELAY
+            indexes = np.arange(end-CYCLE+stride,end+1,stride)
+            measured = np.array([sim.history[int(k)][10:13] for k in indexes])
+            if noise is not None:
+                measured += noise[indexes,:3]
+            ready = lateral_excess(measured,sim.design.parts[3].friction)<=.2
+        held = held+1 if ready else 0
         if held >= 16:
             sim.design.parts[3].release_s = sim.data.time
             sim.solve()
@@ -120,7 +147,7 @@ def follow(sim, delta, yaw, stride, noise=None):
     return "timeout"
 
 
-def evaluate(q, floor, release):
+def evaluate(q, floor, release, post_height=30.):
     """Check the entire before/after window, including tilt and actual floor support."""
     if release < WINDOW or len(q)-release-1 != WINDOW:
         return "window"
@@ -139,7 +166,7 @@ def evaluate(q, floor, release):
     # Conservative full-height envelope with a 0.1 mm reserve on both boundaries.
     if (xyz[:,:,:2] @ n.T - b).max() > 2.9:
         return "rim"
-    post = (np.array([[0,0,0],[0,0,30]])-end[:,None,:3]*1000) @ rot
+    post = (np.array([[0,0,0],[0,0,post_height]])-end[:,None,:3]*1000) @ rot
     if np.linalg.norm(post[:,:,:2],axis=2).max() > 2.9:
         return "post"
     return "ok"
@@ -182,7 +209,7 @@ def record(run,sim,name,delta,reason,stop,fork,obs,stride,noise=None,extra=None)
     floor = np.array([r[-1].get(0,(0,0,0,0))[2] for r in rows])
     release = round(sim.design.parts[3].release_s/DT)
     if not reason:
-        reason = evaluate(q,floor,release)
+        reason = evaluate(q,floor,release,sim.design.parts[2].size[1])
     ix = np.arange(len(rows))//CYCLE*CYCLE-DELAY
     measured = w if noise is None else w+noise[:len(w)]
     seen = measured[ix.clip(0)].copy()
@@ -197,6 +224,15 @@ def record(run,sim,name,delta,reason,stop,fork,obs,stride,noise=None,extra=None)
     ch.update(zip(("roll_deg","pitch_deg","yaw_deg"),
                   Rotation.from_quat(q[:,[4,5,6,3]]).as_euler("xyz",degrees=True).T))
     ch.update(floor_N=floor, released=(np.arange(len(q))>release).astype(float) if release else np.zeros(len(q)))
+    if run.key=="height":
+        residual = np.full(len(rows),np.nan)
+        for tick in range(CYCLE*2,len(rows),CYCLE):
+            end = tick-DELAY
+            residual[tick:tick+CYCLE] = lateral_excess(
+                measured[end-CYCLE+stride:end+1:stride],sim.design.parts[3].friction)
+        ch["lateral_excess_N"] = residual
+        for body,label in ((1,"rim"),(2,"post")):
+            ch[label+"_normal_N"] = np.array([r[-1].get(body,(0,0,0,0))[3] for r in rows])
     events = [[fork*.5,"分支" if not stop else stop]]
     if not stop:
         events.insert(0,[(fork-5*CYCLE)*.5,"探触触发"])

@@ -1,0 +1,30 @@
+disagreements []
+20 common Counter({'': 16}) source Counter({'rim': 12, 'post': 2, 'rim+post': 2})
+B4-A Counter({'ok': 12, 'rim': 2, 'load': 2}) Counter({'toward': 16})
+V7 Counter({'no_candidate': 16}) Counter({'exit': 16})
+首触方向 Counter({'load': 12, 'rim': 3, 'post': 1}) Counter({'zero': 16})
+按柱高辨向 Counter({'ok': 12, 'rim': 2, 'load': 2}) Counter({'toward': 16})
+槽口检查 Counter({'ok': 12, 'rim': 2, 'load': 2}) Counter({'toward': 16})
+30 common Counter({'': 16}) source Counter({'post': 13, 'rim+post': 2, 'rim': 1})
+B4-A Counter({'ok': 12, 'load': 2, 'timeout': 1, 'rim': 1}) Counter({'toward': 16})
+V7 Counter({'no_candidate': 4, 'ok': 4, 'rim': 4, 'outside': 3, 'load': 1}) Counter({'toward': 9, 'exit': 7})
+首触方向 Counter({'ok': 9, 'rim': 6, 'load': 1}) Counter({'toward': 13, 'zero': 3})
+按柱高辨向 Counter({'ok': 12, 'rim': 4}) Counter({'toward': 16})
+槽口检查 Counter({'ok': 12, 'rim': 4}) Counter({'toward': 16})
+40 common Counter({'': 16}) source Counter({'post': 13, 'rim+post': 3})
+B4-A Counter({'ok': 12, 'load': 2, 'timeout': 1, 'rim': 1}) Counter({'toward': 16})
+V7 Counter({'no_candidate': 5, 'ok': 4, 'outside': 3, 'rim': 3, 'load': 1}) Counter({'exit': 8, 'toward': 8})
+首触方向 Counter({'ok': 9, 'rim': 4, 'load': 1, 'timeout': 1, 'unsupported': 1}) Counter({'toward': 13, 'zero': 3})
+按柱高辨向 Counter({'ok': 12, 'rim': 2, 'timeout': 1, 'unsupported': 1}) Counter({'toward': 16})
+槽口检查 Counter({'ok': 12, 'rim': 2, 'timeout': 1, 'unsupported': 1}) Counter({'toward': 16})
+B4-A Counter({'ok': 36, 'load': 6, 'rim': 4, 'timeout': 2}) inner/outer [24, 12]
+V7 Counter({'no_candidate': 25, 'ok': 8, 'rim': 7, 'outside': 6, 'load': 2}) inner/outer [8, 0]
+首触方向 Counter({'ok': 18, 'load': 14, 'rim': 13, 'post': 1, 'timeout': 1, 'unsupported': 1}) inner/outer [8, 10]
+按柱高辨向 Counter({'ok': 36, 'rim': 8, 'load': 2, 'timeout': 1, 'unsupported': 1}) inner/outer [20, 16]
+槽口检查 Counter({'ok': 36, 'rim': 8, 'load': 2, 'timeout': 1, 'unsupported': 1}) inner/outer [20, 16]
+guard vs height Counter({(True, True): 35, (False, False): 11, (True, False): 1, (False, True): 1})
+vs direct B4-A Counter({(False, True): 26, (True, True): 10, (True, False): 8, (False, False): 4})
+vs direct V7 Counter({(False, False): 28, (True, False): 12, (True, True): 6, (False, True): 2})
+vs direct 首触方向 Counter({(False, False): 30, (True, True): 18})
+vs direct 按柱高辨向 Counter({(False, True): 18, (True, True): 18, (False, False): 12})
+vs direct 槽口检查 Counter({(False, True): 18, (True, True): 18, (False, False): 12})
