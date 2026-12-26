@@ -1,0 +1,3 @@
+tilt False frames 119 counts Counter({1: 66, 2: 33, 4: 12, 3: 8}) valid single 66 finite angle 12 vertical cone 4 within correction 12
+tilt True frames 111 counts Counter({1: 86, 2: 25}) valid single 86 finite angle 38 vertical cone 42 within correction 33
+{'parent': 23, 'height': 40, 'accepted': True, 'old_error': 35.71744440018832, 'selected': 5, 'evaluated': 5, 'single': 5, 'valid_single': 5, 'max_geometry': 28.8418724502623, 'max_point_error': 17.04492724157565}
