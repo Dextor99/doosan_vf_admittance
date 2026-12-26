@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–128 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–129 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–128 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–129 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3570,3 +3570,23 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m experiments.v70_bou
 ```
 
 将覆盖 angles.csv、pressure.csv、trace_*.npz 和混淆表，建议在副本执行。预期 210 条目标及 12 条重复。先查 fork 和 prefix，再看释放步 release、峰值与末态。相同前缀或重播不符时程序报错。此处使用真值设定边界试验目标，只用于物理诊断。
+
+## V7 D13 · 中性动作库与传感消融
+
+2026-12-26，项目目录命令行。在六自由度平台复验 16 个起点、三档柱高。已有完整记录时直接核对。
+
+```bash
+.venv/bin/python -m experiments.v70_ablation_audit
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_ablation.py'
+```
+
+docs/V70/work/ablation/ 包含 results.csv、pairs.csv、coverage.csv 和 48 份 p编号_h柱高.npz。核查 163 个执行分支、48 个新帧覆盖及 4 项测试。配对 delta 为完整方法成功指示减对照。退出记失败。真实传感标定未完成。
+
+### 从头运行
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_ablation --workers 6
+.venv/bin/python -m experiments.v70_ablation_audit
+```
+
+在副本执行，原始轨迹及表格会被替换。首个过载或释放时刻不一致时检查版本和噪声种子。核对 35 号 20 mm 柱，取 prefix 拼接 a268 与 a1254，分别观察合成新帧与原视觉目标。未连接相机和机械臂。
