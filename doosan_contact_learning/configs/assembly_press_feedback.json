@@ -1,0 +1,16 @@
+{
+  "variable": "线刚度 N/mm",
+  "values": "2, 4, 6",
+  "duration": 2.0,
+  "axis": "Z",
+  "target": 8.0,
+  "gain": 2.0,
+  "control_start": 1.0,
+  "stroke": 5.0,
+  "noise": 0.05,
+  "delay": 10,
+  "sampling": 5.0,
+  "gap": "1150, 1250",
+  "force_limit": 30.0,
+  "moment_limit": 1.0
+}

@@ -1,0 +1,35 @@
+0 H V7 False True
+8 H V7 False True
+14 H V7 False True
+26 H V7 False True
+31 H V7 False True
+moment {'ok': 28, 'clean': 14, 'stress': 14}
+MN {'ok': 28, 'clean': 14, 'stress': 14}
+MV {'ok': 28, 'clean': 14, 'stress': 14}
+A {'ok': 28, 'clean': 14, 'stress': 14}
+N {'ok': 28, 'clean': 14, 'stress': 14}
+V7 {'ok': 28, 'clean': 14, 'stress': 14}
+visual {'ok': 28, 'clean': 14, 'stress': 14}
+initial {'seat': 6, 'deadline': 20, 'ok': 2, 'clean': 2}
+force {'seat': 5, 'ok': 3, 'clean': 1, 'deadline': 20, 'stress': 2}
+H {'seat': 5, 'ok': 23, 'clean': 13, 'stress': 10}
+last {'seat': 6, 'deadline': 20, 'ok': 2, 'clean': 2}
+R {'ok': 28, 'clean': 14, 'stress': 14}
+visual->A {'command': 0, 'motion': 0}
+A->moment {'command': 23, 'motion': 23}
+A->N {'command': 0, 'motion': 0}
+A->V7 {'command': 0, 'motion': 0}
+moment->MN {'command': 0, 'motion': 0}
+moment->MV {'command': 18, 'motion': 18}
+MN->MV {'command': 18, 'motion': 18}
+H->V7 {'command': 28, 'motion': 28, 'gain': 5}
+R->A {'command': 28, 'motion': 28}
+edge visual {'strict': 126, '1um': 128, 'changed_vs_A': 0, 'gain': 0, 'loss': 0}
+edge A {'strict': 126, '1um': 128, 'changed_vs_A': 0, 'gain': 0, 'loss': 0}
+edge N {'strict': 126, '1um': 128, 'changed_vs_A': 0, 'gain': 0, 'loss': 0}
+edge V7 {'strict': 128, '1um': 128, 'changed_vs_A': 64, 'gain': 2, 'loss': 0}
+edge moment {'strict': 125, '1um': 128, 'changed_vs_A': 100, 'gain': 0, 'loss': 1}
+edge MN {'strict': 125, '1um': 128, 'changed_vs_A': 100, 'gain': 0, 'loss': 1}
+edge MV {'strict': 128, '1um': 128, 'changed_vs_A': 96, 'gain': 2, 'loss': 0}
+edge sensitivity A {'strict': 30, '1um': 36}
+edge sensitivity V7 {'strict': 36, '1um': 36}

@@ -60,7 +60,7 @@ class Handbook(QDialog):
 
     def display(self):
         page = self.sections.currentData()
-        self.command = next((s for s in page.splitlines() if s.startswith("./run_viewer.sh") and "--run" not in s and "--snapshot" not in s), "")
+        self.command = next((s for s in page.splitlines() if s.startswith(("./run_viewer.sh", "./run_assembly.sh")) and "--run" not in s and "--snapshot" not in s), "")
         self.copy.setVisible(bool(self.command))
         self.copy.setText("复制启动命令")
         self.text.setMarkdown("## " + page)

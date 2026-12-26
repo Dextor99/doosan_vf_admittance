@@ -1,0 +1,32 @@
+This plugin does not support propagateSizeHints()
+.This plugin does not support propagateSizeHints()
+.This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+.This plugin does not support propagateSizeHints()
+............1 / 1    线刚度 N/mm  4
+..1 / 2    质量 kg  0.4
+2 / 2    质量 kg  0.6
+1 / 4    质量 kg  0.4  #1
+2 / 4    质量 kg  0.4  #2
+3 / 4    质量 kg  0.6  #1
+4 / 4    质量 kg  0.6  #2
+.1 / 1    history
+1 / 1    filtered
+.V2    公共探测与独立分支…
+1 / 2    A
+2 / 2    V7
+.1 / 1    long_outage
+.1 / 1    原始装配
+...This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+.This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+.
+----------------------------------------------------------------------
+Ran 26 tests in 54.000s
+
+OK

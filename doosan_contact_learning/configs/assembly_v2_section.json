@@ -1,0 +1,11 @@
+{
+  "profile": "V2 · 六边形",
+  "states": "0,0,5.4\n0,0,-5.4",
+  "yaw_span": 0.0,
+  "gap_mm": 3.0,
+  "limit": 2.0,
+  "bore": "启用",
+  "inner_radius": 25.0,
+  "post_radius": 22.0,
+  "angles": "-2,-1.5,-1,-0.5,0,0.5,1,1.5,2"
+}
