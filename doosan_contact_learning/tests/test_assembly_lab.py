@@ -176,6 +176,15 @@ class Mechanics(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv("VIEWER_GUI_TEST") == "1", "requires Qt and OpenGL")
 class Editor(unittest.TestCase):
+    def wait_for_view(self, w):
+        from PyQt5.QtTest import QTest
+        # X11 can deliver its first expose after processEvents() returns.
+        for _ in range(100):
+            if w.view.renderer is not None and hasattr(w.view, "eye"):
+                return
+            QTest.qWait(20)
+        self.fail("first viewport frame was not rendered")
+
     def test_editor(self):
         from PyQt5.QtWidgets import QApplication, QMessageBox
         from PyQt5.QtTest import QTest
@@ -189,7 +198,7 @@ class Editor(unittest.TestCase):
         w.resize(1366, 768)
         w.show()
         try:
-            app.processEvents()
+            self.wait_for_view(w)
             self.assertIsNotNone(w.view.renderer)
             w.help()
             self.assertTrue(w.handbook.isVisible())
@@ -271,6 +280,7 @@ class Editor(unittest.TestCase):
             w.inspector.mark(False)
             w.close()
         self.addCleanup(close)
+        self.wait_for_view(w)
         return w
 
     def gesture(self, w, button, modifiers, delta, start=None, cancel=False):

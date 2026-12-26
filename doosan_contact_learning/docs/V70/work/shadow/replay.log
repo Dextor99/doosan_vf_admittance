@@ -1,0 +1,7 @@
+normal Counter({'candidate': 30, 'reject': 18})
+faults Counter({'clock': 96, 'missing': 48, 'stale': 48, 'coordinates': 48, 'outside': 48, 'queue': 48, 'load': 48, 'invalid': 48, 'schema': 48})
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.520s
+
+OK

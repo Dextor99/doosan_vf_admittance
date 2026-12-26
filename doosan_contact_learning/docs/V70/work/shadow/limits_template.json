@@ -1,0 +1,8 @@
+{
+  "protocol_id": null,
+  "budget_ms": null,
+  "stability_ms": null,
+  "max_depth_error_mm": null,
+  "max_gap_mm": null,
+  "max_slip_mm": null
+}

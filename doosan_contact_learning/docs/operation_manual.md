@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–130 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–131 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–130 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–131 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3612,3 +3612,31 @@ docs/V70/work/readiness/ 中 inventory.json 记录清单摘要，decision.csv �
 ```
 
 当前空表应被拒绝。来源相交时先复查原始登记。通过检查仅说明所填标识一致，不会冻结或执行留出。
+
+## V7 D15 · 无发令回放与独立评分
+
+2026-12-26，命令行，仅模拟观测。项目目录执行
+
+```bash
+.venv/bin/python -m experiments.v70_shadow
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_shadow.py'
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_endpoint.py'
+```
+
+docs/V70/work/shadow/ 下 inputs.jsonl 与 events.csv 按行对应。48 条原始输入中 30 个候选、18 次无解，480 个故障均拒绝。按 tick 和 digest 定位，逐行摘要不含换行。若候选或拒绝原因不同，检查 D13 记录和软件版本。
+
+### 独立验收
+
+按 replacement.md 核对测量来源。将 limits_template.json 与 truth_template.json 另存为项目目录 limits.json 与 truth.json，限值和独立读数需有依据。执行
+
+```bash
+.venv/bin/python -m experiments.v70_endpoint limits.json truth.json
+```
+
+空模板缺启动标志会报错。已启动缺测记 0，未启动为空，完整通过才记 1。工具不核实原始测量真伪。未完成现场准入。
+
+### 桌面环境回归
+
+```bash
+VIEWER_GUI_TEST=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests
+```
