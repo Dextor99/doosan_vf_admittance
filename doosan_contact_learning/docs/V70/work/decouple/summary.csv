@@ -1,0 +1,11 @@
+﻿kind,metric,vision,force,mix,oracle,mix_only,lost
+post,seated,10,14,15,16,0,0
+post,precise,8,13,14,16,1,0
+D3,seated,10,3,12,16,1,1
+D3,precise,8,0,9,16,3,2
+D1,seated,0,0,4,16,4,0
+D1,precise,0,0,0,16,0,0
+D05,seated,0,0,0,16,0,0
+D05,precise,0,0,0,16,0,0
+clip,seated,0,0,2,16,2,0
+clip,precise,0,0,0,16,0,0

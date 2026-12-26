@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–133 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–134 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–133 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–134 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3679,3 +3679,23 @@ export OPENBLAS_NUM_THREADS=1
 ```
 
 以上覆盖同名记录。预期 828 条因子组合、184 条接触常数复核和 36 条附加诊断。旧目标或摘要不符先检查软件版本。两组原释放规则不同，不能合并估计。所有变更仅供仿真。
+
+## 论文 A2 · 中心柱与非圆轮廓解耦
+
+2026-12-26，项目根目录，从归档重新评分
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_decouple_audit
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_decouple.py'
+```
+
+查看 docs/V70/work/decouple/ 的 summary.csv、pairs.csv 与 results.csv。检查 80 条共同前缀和 320 条分支。每个工装分母 16，seated 为稳定落座，precise 另需精密余量。真值对中仅用于核查。
+
+### 重跑六自由度动力学
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_decouple --workers 8
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_decouple_audit
+```
+
+复跑会替换同名数据。用 p54_D3.npz 核对融合挽回，用 p50_D3.npz 核对反例。将 prefix 与各自方法名下的数组按行拼接。摘要或释放时刻不符时检查软件与几何版本。切角件为开发图纸。
