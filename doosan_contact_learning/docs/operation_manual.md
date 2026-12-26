@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–129 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–130 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–129 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–130 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3590,3 +3590,25 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_ablation --workers 6
 ```
 
 在副本执行，原始轨迹及表格会被替换。首个过载或释放时刻不一致时检查版本和噪声种子。核对 35 号 20 mm 柱，取 prefix 拼接 a268 与 a1254，分别观察合成新帧与原视觉目标。未连接相机和机械臂。
+
+## V7 D14 · 分区与计算成本
+
+2026-12-26，项目根目录。只查计划使用第一行。第二行会额外重跑 10 个开发回合并覆盖计时结果。
+
+```bash
+.venv/bin/python -m experiments.v70_readiness
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_readiness --cost
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_readiness.py'
+```
+
+docs/V70/work/readiness/ 中 inventory.json 记录清单摘要，decision.csv 与 cost.csv 分开保存选择和整回合用时。预期 192 个逻辑父编号，物理指派为 0。现场实测与封存均未完成。
+
+### 对将来的独立副本做检查
+
+先另存 simulation_slots.jsonl 和生成的 lineage_template.csv。前者按父编号填物理输入，后者补完整来源及独立标定行。假设两份副本位于项目目录，执行
+
+```bash
+.venv/bin/python -m experiments.v70_readiness --manifest slots.jsonl --binding sources.csv
+```
+
+当前空表应被拒绝。来源相交时先复查原始登记。通过检查仅说明所填标识一致，不会冻结或执行留出。

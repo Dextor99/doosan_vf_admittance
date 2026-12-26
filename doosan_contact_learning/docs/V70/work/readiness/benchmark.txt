@@ -1,0 +1,4 @@
+{'slots': 3834, 'parents': 192, 'assigned': 0, 'stage_counts': {'dev': 84, 'holdout': 3600, 'mechanism_subset': 150}, 'missing_physical_rows': 3834} [{'path': 'fixture_measurements.csv', 'verified': 0, 'total': 15}, {'path': 'D_channels.csv', 'verified': 0, 'total': 7}]
+p50 p95 p99 max ms [1.5656105  1.76571773 1.85782413 2.119285  ] >10ms 0
+mean seconds 1.6251510423084254 3600 serial hours 1.6251510423084254 raw GB 2.607984
+Linux-5.15.0-67-generic-x86_64-with-glibc2.31 3.10.15 1.26.4 1.15.3 3.3.7 OpenBLAS threads 1

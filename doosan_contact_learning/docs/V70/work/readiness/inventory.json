@@ -1,0 +1,34 @@
+{
+  "plan": {
+    "slots": 3834,
+    "parents": 192,
+    "assigned": 0,
+    "stage_counts": {
+      "dev": 84,
+      "holdout": 3600,
+      "mechanism_subset": 150
+    },
+    "missing_physical_rows": 3834
+  },
+  "pilot_planned": 36,
+  "verified_resolution": [
+    {
+      "path": "fixture_measurements.csv",
+      "verified": 0,
+      "total": 15
+    },
+    {
+      "path": "D_channels.csv",
+      "verified": 0,
+      "total": 7
+    }
+  ],
+  "freeze": false,
+  "source_sha256": {
+    "simulation_slots.jsonl": "8183c336621d58dd70b2bd75b2c26db39591000dedc8f95785423e39238d545c",
+    "pilot_36.jsonl": "9900ef7f79dd77c13890613e74985b2fb54204fc1b91a346be8b32495f713bf5",
+    "fixture_measurements.csv": "97e3b4e0423871158588df8e4d426bf87b7b29aedd71a77365b326256b3f2af8",
+    "D_channels.csv": "1e5e99234d110c64580f4e33dbc5cebf2567445dd905fbf10d935fd6365776c6",
+    "freeze_template.json": "0616cb90905abb1df02c216ea5c95f697a0255433cf36f5a69c14f33be4f18f3"
+  }
+}
