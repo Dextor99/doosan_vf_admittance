@@ -1,0 +1,188 @@
+# Sprint 1 详细执行方案（Linux 端 Codex 执行指令书）
+
+> **分工协作模式**：
+> - **方案设计与验收端（Gemini）**：负责研究思路、数学理论框架、实验设计、数据验收与论文凝练。
+> - **执行与实现端（Ubuntu Linux · Codex）**：拉取本文件并严格按规格实现代码、运行仿真/硬件采集、生成结构化日志与报告，推送回 GitHub 供验收。
+> - **参考基线**：`main` 分支 `8fde9e2`（含 D11 `ce8ce70`、D12 `0a19ead`、D13 `e7850cb`、D14/D15 `afa7669`）。
+> - **配套理论文档**：同目录 [`theory_framework.md`](theory_framework.md)、[`final_consensus_plan.md`](final_consensus_plan.md)。
+
+---
+
+## 0. 全局执行纪律（Codex 必须严格遵守）
+
+1. **暂停原 V70 D16+ 大规模实验**：本阶段**不执行**原 V70 的 3600 回合正式留出与 5 工件排期，**不修改**既有 `docs/V70/`、`policy/`、`assembly_lab/`、`contact_sim/` 的原有接口与测试逻辑（确保既有 596 项工程回归继续 100% 通过）。
+2. **统一隔离输出路径**：
+   - 所有新增代码统一放在：`doosan_contact_learning/Gemini/sprint1/src/`
+   - 所有新增单元测试放在：`doosan_contact_learning/Gemini/sprint1/tests/`
+   - 所有实验结果与日志放在：`doosan_contact_learning/Gemini/sprint1/results/<任务编号>/`（如 `results/A1/`、`results/A2/`、`results/A3/`、`results/A4/`、`results/B_hardware/`）
+3. **本阶段暂停文档膨胀**：Sprint 1 探索期间**不更新** `docs/operation_manual.md` 和 `docs/operation_manual.pdf`，也**不新增** Qt/GUI 界面；待 Sprint 1 验收通过并冻结结论后再统一归档手册。
+4. **Git 体积控制（重要）**：推送回 GitHub 时，**禁止提交大体积原始轨迹压缩包（如数十 MB 的 `.npz` / `.zip`）**。原始大轨迹可留存在 Ubuntu 本机 `outputs/gemini_sprint1/`，推送到 `Gemini/sprint1/results/<任务编号>/` 的文件仅保留：
+   - `summary.csv`（核心逐条统计表）
+   - `metrics.json`（汇总指标与关键分位数）
+   - `figures/*.png`（关键可视化图）
+   - `tests.log`（自动化测试与反泄漏检查日志）
+   - `REPORT.md`（结构化实验总结，**必须如实列出全部负结果、失败反例与限制，禁止只报喜**）
+   单个任务推送目录总大小控制在 **5 MB 以内**，保证跨机 Git 同步快速稳定。
+5. **严格反数据泄漏红线**：
+   - 所有在线决策算法只能读取决策时刻之前已到达的观测与已知标定误差界，**严禁**将仿真真值（真实初始偏移、真实接触身份标签、底板法向力）送入策略或用来反推在线参数；
+   - 仿真真值仅允许用于：① 生成带噪观测；② 事后独立评分与理论界核验。
+
+---
+
+## 1. 仿真执行任务（S1-A1 至 S1-A4，按顺序推进，每完成一项即可独立提交推送）
+
+### 任务 S1-A1（P0）：柔顺捕获机理分离与双指标重评实验
+
+**科学目标**  
+彻底查清此前 `height/flat` 中 23 例 `rim`（目标余量 `-1.525 ~ +0.027 mm`）以及 D12 中 18 例贴底 `timeout`（中心高度 `20 ± 0.002 mm`）究竟由哪些物理因素主导，明确**真实柔顺捕获域 $\mathcal{F}_{\text{comp}}(c, \mu, K_{xy}, w_{\text{ch}}, m)$** 的构成，避免把 MuJoCo 数值柔性或倒角误当作统一捕获半径。
+
+**实验设计规格**
+1. **底层物理扩展（不改原 `assembly_lab/physics.py`）**：
+   - 在 `Gemini/sprint1/src/compliant_sim.py` 中继承或封装 `assembly_lab.physics.Simulation` 与 `Servo`，支持**各向异性伺服刚度**（独立设置横向刚度 $K_{xy}$ 与轴向刚度 $K_z$，旋转刚度 $K_r$ 保持可调），并额外实现一个**显式横向导纳模式**（每 10 ms 周期按延迟力反馈 $\tilde{f}_{xy}$ 更新横向参考偏移 $M_a\ddot{\delta}+D_a\dot{\delta}+K_a\delta = \tilde{f}_{xy}$，用于对照纯位置弹簧伺服）。
+2. **因子扫描矩阵**（固定 D 形件 + V2 夹具，统一启用高位调平 `align_flat=True`，固定典型柱高 `H=30 mm`，选取跨越正负 `target_gap` 的可控初姿网格）：
+   - **目标残差梯度**：
+     - 组 1（纯平移偏移误差，偏航对齐 $0^\circ$）：沿主轴与斜向（$0^\circ, 45^\circ$）令目标平面余量 `target_gap` 均匀覆盖 `[+1.0, +0.3, 0.0, -0.3, -0.6, -0.9, -1.2, -1.5, -2.0, -2.5] mm`（共 10 档 × 2 方向 = 20 个初姿）；
+     - 组 2（纯偏航超限，中心对齐）：偏航角覆盖 `[3.0°, 4.0°, 4.5°, 5.0°, 5.5°, 6.0°, 7.0°]`（检验“横向柔顺不能挽救纯偏航超限”的理论推论！）。
+   - **物理因素扫描**：
+     - 倒角宽度 $w_{\text{ch}} \in \{0.0,\; 1.0,\; 2.0\}\text{ mm}$（同步调外槽倒角与柱顶倒角，并做 1 组“仅柱倒角 vs 仅槽倒角”对照）；
+     - 横向柔顺模式：$K_{xy} \in \{4.0\text{ (原刚性)},\; 1.0,\; 0.3\}\text{ N/mm}$（保持 $K_z = 4.0\text{ N/mm}$），另加 1 组显式横向导纳 `admittance_xy`（$M_a=1.0\text{ kg}, D_a=80\text{ N}\cdot\text{s/m}, K_a=0\text{ N/m}$）；
+     - 摩擦系数 $\mu \in \{0.05,\; 0.18,\; 0.30\}$；
+     - **数值柔性核查对照**：在典型工况下对比 `contact_ms = 3.0` 与 `contact_ms = 1.0`（分离 MuJoCo 接触时间常数引入的数值柔性）。
+3. **强制双指标评价体系**（所有后续任务统一沿用）：
+   - `strict_ok`（布尔）：满足原 `evaluate()` 全部条件（有底板支承、滑移 ≤ 1 mm、深度差 ≤ 1 mm、外槽与内孔余量均 $\ge 0.1\text{ mm}$、无过载超时）；
+   - `physically_seated`（布尔）：满足底板支承、滑移 ≤ 1 mm、深度差 ≤ 1 mm、且释放前无过载/超时（即真实落座并稳定释放，不要求额外的 0.1 mm 无接触余量）；
+   - 同时逐行记录：`min_outer_margin_mm`、`min_post_margin_mm`、`release_lat_force_N`（释放前横向挤压合力）、`peak_force_N`、`peak_moment_Nm`、`final_z_mm`、`reason`。
+
+**验收产出（`Gemini/sprint1/results/A1/`）**
+- `summary.csv`、`metrics.json`、`tests.log`、`REPORT.md`
+- `figures/capture_vs_gap.png`（横轴 `target_gap_mm`，纵轴 `strict_ok` 与 `physically_seated` 比例及 `peak_force_N`，按 $w_{\text{ch}}$、$K_{xy}$/导纳、$\mu$ 分曲线展示）
+- `figures/yaw_vs_compliance.png`（验证偏航超限时柔顺能否挽救）
+
+**核心验收问题**
+1. D12 中 18 次贴底 `timeout` 与 `height` 中 23 次 `rim`，换用低横向刚度或显式横向导纳后是否转化为无挤压稳定落座？
+2. 真实物理捕获边界随 $(w_{\text{ch}}, K_{xy}, \mu)$ 如何定量移动？`contact_ms = 1.0` 与 `3.0` 的差异有多大？
+3. 纯偏航超过直壁极限时，横向柔顺是否确实无法挽救（验证定理 2 核心推论）？
+
+---
+
+### 任务 S1-A2（P0）：内孔与非圆外轮廓约束解耦 + 跨工件验证
+
+**科学目标**  
+解决此前 47/50 失败被中心圆孔径向约束主导的问题，并在同步放开纠偏行程（避免行程截断混杂）的条件下，检验**去掉中心柱后，纯非圆外轮廓与偏航耦合是否仍能产生清晰的视觉-力觉互补区域（相区 IV）**，同时在全新工件（切角矩形）上验证跨几何通用性。
+
+**实验设计规格**
+1. **4 套解耦几何配置**（全部基于 `assembly_lab` 原生 6-DOF 仿真，统一调平 + 采用 A1 验证最稳健的柔顺执行参数）：
+   - `G1_post_only`：仅有底板 + 中心导向柱（去掉外槽框），径向间隙扫描 $c_{\text{in}} \in \{3.0,\; 1.0,\; 0.5\}\text{ mm}$（作为圆形余弦解析界的严格对照）；
+   - `G2_d_outer_only`：**去除中心柱的纯 D 形外轮廓**，外槽单边间隙扫描 $c_{\text{out}} \in \{3.0,\; 1.2,\; 0.6\}\text{ mm}$；
+   - `G3_d_asymmetric_gap`：D 形外轮廓 + 中心柱，测试「内松外紧」（$c_{\text{in}}=3.0\text{ mm},\; c_{\text{out}}=0.8\text{ mm}$）与「双紧」（$c_{\text{in}}=0.8\text{ mm},\; c_{\text{out}}=0.8\text{ mm}$）；
+   - `G4_cut_rect`：**全新切角矩形工件**（长 60 mm × 宽 36 mm × 高 40 mm，右上角切 10 mm × 10 mm 45° 斜角保证方向唯一），外槽单边间隙 $c_{\text{out}} \in \{1.2,\; 0.6\}\text{ mm}$。
+2. **动作预算与误差生成（彻底解除 4 mm 行程截断限制）**：
+   - 单步最大横向纠偏行程放宽至 $s_{\max} = 8.0\text{ mm}$，偏航纠偏范围 $|\phi| \le 10^\circ$；
+   - 每套几何配置生成 **32 个独立分层随机初姿**（初始横向偏移 $r \in [1.5, 6.0]\text{ mm}$ 均匀覆盖全方向，初始偏航 $\theta \in [-6^\circ, +6^\circ]$，初始微倾角 $\alpha, \beta \in [-0.5^\circ, +0.5^\circ]$）；
+   - 合成视觉观测误差（模拟真实眼在手上遮挡/低精度）：位置误差连续分布 $\epsilon_{p,V} \in [0.5, 4.0]\text{ mm}$，偏航误差 $\epsilon_{\theta,V} \in [-3^\circ, +3^\circ]$；力觉叠加与真实 XJC 标定同量级的相关噪声（$\sigma_f = 0.08\text{ N}, \sigma_\tau = 0.004\text{ N}\cdot\text{m}$ + 缓慢漂移）。
+3. **同前提 4 组基线对比**（共用相同探触前缀、调平、柔顺执行、动作预算和保护）：
+   - `M1_vision_only`：仅使用视觉位姿目标（平移 + 偏航）；
+   - `M2_wrench_pure`：严格仅用力觉探触反演平移方向（**不使用视觉偏航**，偏航纠偏置零，明确标注为纯力觉对照）；
+   - `M3_wrench_vis_yaw`：力觉反演平移方向 + 视觉偏航（对应此前 `槽口检查/首触方向` 的实际信息权限）；
+   - `M4_oracle_select`：事后从 `M1 / M2 / M3` 中选优（仅作互补空间上限诊断，标明非在线策略）。
+
+**验收产出（`Gemini/sprint1/results/A2/`）**
+- `summary.csv`、`complementarity_2x2.csv`（每种几何及每档间隙下 `M1` vs `M2`、`M1` vs `M3` 的 2×2 配对成功四格表与互补净空间）
+- `metrics.json`、`tests.log`、`REPORT.md`
+- `figures/decoupling_complementarity.png`（4 种几何 × 间隙档位下各基线成功率与相区分布对比图）
+
+**核心验收问题**
+1. 去掉中心柱后（`G2_d_outer_only` 与 `G4_cut_rect`），在 $c_{\text{out}} = 0.6\text{–}1.2\text{ mm}$ 紧公差下是否清晰出现**高比例的视觉-力觉互补区**（`M1` 失败且 `M2/M3` 成功，以及 `M2/M3` 失败且 `M1` 成功）？
+2. 在哪些工况下“纯力觉（无视觉偏航）会因非圆轮廓偏航超限而失败，而视觉提供的偏航信息 + 力觉提供的平移信息形成不可替代的互补”？
+
+---
+
+### 任务 S1-A3（P1）：定理 1（物理力矩反演误差界）离线核验
+
+**科学目标**  
+用已有 D12 真实物理接触窗口与 A2 新非圆外轮廓接触窗口，检验 [`theory_framework.md`](theory_framework.md) **定理 1** 的精确反演公式：
+$$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\tilde{\tau}_y \\ \tilde{\tau}_x\end{bmatrix} + \hat{z}_m \tilde{f}_\perp\right), \qquad \rho_m(\tilde{w}) = \frac{\epsilon_\tau + (|\hat{z}_m| + R_{\max,m})\epsilon_f + \delta z_m(\|\tilde{f}_\perp\|_2 + \epsilon_f)}{\tilde{f}_z}$$
+核查它能否**不靠人为手调 `25°/15°` 阈值**，准确覆盖真实反演误差（特别是 D12 倾斜组最大 `35.72°` 偏差），并检验双模式可分离判据。
+
+**实验设计规格**
+1. **数据集 1（直接复用，禁止重造）**：读取 `docs/V70/work/signature/windows.npz` 与 `windows.csv`（96 个 D 件前缀，含水平组与倾斜组）。
+   - 分别计算：① 无倾角高度不确定度（$\delta z_m = 0$）；② 计入由倾斜角界 $\epsilon_\psi$ 引起的接触点高度漂移 $\delta z_m = R_{\max,m}\sin\epsilon_\psi$ 与多点接触/摩擦切向力项后的 $\rho_m(\tilde{w})$ 与方位角界 $\alpha_m(\tilde{w}) = \arcsin(\min(1, \rho_m / R_{\min,m}))$。
+   - **逐条误差分解**：对倾斜组偏差最大的 5 个案例（含 `35.72°` 案例），拆解误差来源——究竟来自 ① 倾角引起的力臂高度变化 $\Delta r_z$、② 侧向摩擦力 $f_\perp$、③ 多点同时接触（反演点落在两接触点凸包内）、还是 ④ 传感器噪声？
+2. **数据集 2（来自 A2）**：对 `G2_d_outer_only`（外槽口接触）和 `G4_cut_rect`（切角矩形外槽口接触）的探触首触窗口，检验定理 1 在非圆外槽口接触模式下的反演覆盖率与多模式（柱端 vs 槽口）可分离准确率。
+3. **对比基准**：将定理 1 自适应物理角界 $\alpha_m(\tilde{w})$ 与固定阈值 `15°`、`25°`、`35°` 对比「真值覆盖率」与「平均相容扇区宽度」。
+
+**验收产出（`Gemini/sprint1/results/A3/`）**
+- `inversion_audit.csv`、`error_decomposition.csv`、`coverage_comparison.csv`、`metrics.json`、`tests.log`、`REPORT.md`
+- `figures/bearing_error_envelope.png`（横轴 $\tilde{f}_z$ 或倾角，纵轴实际方位误差 vs 定理 1 预测上界包络线，直观检验是否 100% 覆盖且不过度宽泛）
+
+---
+
+### 任务 S1-A4（P1）：连续视觉-力觉联合相容集 + 低维凸优化求解验证
+
+**科学目标**  
+打破 D11（纯视觉连续圆盘 `0/48`）与 D13（屏蔽新帧时刚性连续约束 `0/48`）的僵局，验证：**在固定接触模式与离散偏航网格上，用“连续视觉椭球 $\cap$ 定理 1 连续力觉相容集” + 低维凸优化（SOCP/LP，并结合 A1 实测标定的柔顺捕获裕度）**，能否在不泄漏真值的前提下，**在线稳定超越全部强基线**，并实测求解耗时。
+
+**实验设计规格**
+1. **核心求解器实现（`Gemini/sprint1/src/continuous_fusion.py`）**：
+   - 输入：视觉连续误差椭球 $\mathcal{X}_V = (\hat{t}_V, \epsilon_{t,V}, \hat{\theta}_V, \epsilon_{\theta,V})$ + 探触力觉观测 $\tilde{w}$ 经定理 1 构造的各相容模式集合 $\mathcal{X}_{F,m}(\tilde{w})$（$m \in \mathcal{M}_{\text{cons}}$）。
+   - **安全原则（吸收复审意见）**：当存在多个无法区分的相容接触模式时，**严禁只挑最有利模式**，必须在所有相容模式交集对应的联合不确定性集合上求共同可行动作 $u \in \bigcap_{m\in\mathcal{M}_{\text{cons}}} \mathcal{U}_m$。
+   - **两种凸求解器模式对比**：
+     - `F1_rigid_socp`：刚体 0.1 mm 裕度连续凸求解（对比 D11/D13 的刚性约束 `C`）；
+     - `F2_compliant_socp`：计入 A1 标定的柔顺捕获裕度（按平移/偏航解耦，严格遵守“偏航必须直壁可行、柔顺只作用于平移捕获”的定理 2 结构）的连续凸求解。
+   - 若连续联合集仍无共同安全解（落入相区 V），显式记录为 `abstain_phase_V` 并同时输出一个可比照的“降级回退执行（如安全置信度加权目标）”以便完整对比，**不得隐藏退出率**。
+2. **两大验证测试集**：
+   - **测试集 1（D13 遮挡/无新帧复测）**：直接复用 D13（`docs/V70/work/ablation/`）的 48 个共同接触前缀在**「屏蔽新帧」**条件下的观测（此前 `A = 36/48`、`C = 0/48`）；
+   - **测试集 2（A2 非圆紧公差测试）**：在 A2 的 `G2_d_outer_only`（$c=0.8\text{–}1.2\text{ mm}$）和 `G4_cut_rect`（$c=0.8\text{–}1.2\text{ mm}$）上运行完整闭环仿真对比。
+3. **必须包含的 6 组公平对照**（共享前缀、调平、柔顺执行、动作预算、保护）：
+   - `vision_only`、`first_contact_bearing`（标明是否用视觉偏航）、`fixed_weight_fusion`（视觉与力觉固定权重加权）、`adaptive_conf_fusion`（按视觉半径与力觉角界反比加权）、`F1_rigid_socp`、`F2_compliant_socp`。
+4. **耗时与精度基准**：对所有决策记录求解耗时（P50 / P95 / P99 / Max，单位 ms），记录错误放行率、过度保守退出率、双指标成功率、峰值力/矩与装配耗时。
+
+**验收产出（`Gemini/sprint1/results/A4/`）**
+- `summary.csv`、`pairs.csv`、`timing.json`、`metrics.json`、`tests.log`、`REPORT.md`
+- `figures/fusion_comparison.png`（6 方法在 D13 屏蔽新帧与 A2 非圆件上的双指标对比 + 求解耗时箱线图）
+
+---
+
+## 2. 硬件摸底执行规范（S1-B1 至 S1-B6，Ubuntu 硬件机并行准备）
+
+> **安全总红线（不可违背）**：
+> - Codex **不得**在无人确认下直接触发真实机械臂自动运动；所有硬件脚本必须提供 `--dry-run` / `--monitor` 只读模式，运动模式必须打印完整路径与限值并等待操作人员显式回车确认；
+> - 软件合力保护阈值统一设为 **10–15 N**（禁止使用旧 X 程序默认 200 N），运动速度上限 ≤ **20 mm/s**（轻触测试 ≤ **5 mm/s**）；
+> - 严禁刻意制造硬碰撞或过载来测试极限。
+
+请 Codex 在 `doosan_contact_learning/Gemini/sprint1/hardware/` 下编写轻量化采集与分析脚本（复用 `legacy-baseline/doosan_ft_calibration_cpp` 既有二进制或独立 Python/C++ 解析器），并在操作人员完成实测后将脱敏摘要输出到 `Gemini/sprint1/results/B_hardware/`：
+
+| 编号 | 脚本/工具目标 | 采集协议 | 必须输出的标准字段（写入 `hardware_summary.json` + 对应 CSV） |
+|---|---|---|---|
+| **B1** | `b1_xjc_noise.py` | 静止 60 s + 低速空载往返（10–20 mm/s）60 s，核对轴序与正负号 | 静止与运动两档的 6 轴均值、STD、P99 峰峰值、60 s 零漂，导出实测 $(\epsilon_f, \epsilon_\tau)$ |
+| **B2** | `b2_doosan_latency.py` | 无接触低速小幅步进/正弦（行程 ≤ 20 mm，速 ≤ 20 mm/s） | 实际控制周期均值/P99 抖动（ms）、指令到实际运动端到端延迟 $\tau$（ms）、跟踪误差峰值 $\epsilon_{\text{track}}$（mm） |
+| **B3** | `b3_d435i_error.py` | 眼在手上在工作高度（150–300 mm）对固定基准槽块多姿态拍 20–30 帧，比对精密微动真值 | 平移误差分布 $(\epsilon_{x,V}, \epsilon_{y,V})$、偏航误差界 $\epsilon_{\theta,V}$、端到端帧龄（ms）、遮挡临界高度 |
+| **B4** | `b4_grasp_level.py` | 反复重夹工件 15 次 + 执行高位调平，记录实测偏心与倾角 | 重复夹持偏心 $\epsilon_{\text{grasp},p}$、偏航 $\epsilon_{\text{grasp},\theta}$、调平后残余倾角 $\epsilon_\psi$ |
+| **B5** | `b5_geometry_friction.py` | 录入实体工件/夹具卡尺实测尺寸与简易斜坡静摩擦角测量 | 实测单边间隙 $c_{\text{meas}}$、倒角尺寸、静摩擦系数 $\mu_{\text{meas}}$ 区间 |
+| **B6** | `b6_light_touch.py` | 速度 ≤ 5 mm/s、力限 10 N，在已知偏移（+2 / +4 mm）下分别轻触槽口与柱顶，接触即停退回，各 5 次 | 原始 6D 力螺旋与位姿录波摘要、按定理 1 反演的接触位置误差与方位角误差、**是否存在 50 Hz 接触弹跳/振颤现象（决定后续是否启用定理 3）** |
+
+---
+
+## 3. Codex 交付清单与推送流程（供 Gemini 验收）
+
+每完成一个子任务（推荐按 `S1-A1` → `S1-A2` → `S1-A3` → `S1-A4` 与 `S1-B` 的顺序逐个交付，不必等全部做完才推）：
+
+1. **运行单元测试与既有回归**：
+   ```bash
+   .venv/bin/python -m unittest discover -s Gemini/sprint1/tests -v
+   .venv/bin/python -m unittest discover -s tests -p 'test_v70*.py' -v
+   ```
+2. **撰写该任务的 `REPORT.md`**，必须按以下固定 5 节组织，方便大脑快速验收：
+   - `1. 实验配置与复跑命令`（附软件版本与随机种子）
+   - `2. 核心定量结果表`（完整分母，同时列 `strict_ok` 与 `physically_seated`）
+   - `3. 关键物理发现与反例`（列举具体失败案例编号与原因）
+   - `4. 限制、异常与负结果`（实事求是，不隐藏）
+   - `5. 给大脑（Gemini）的验收决策点`（明确指出对下一步理论公式或实验参数的影响）
+3. **拉取合并并推送到 GitHub `main`**：
+   ```bash
+   git pull --rebase origin main
+   git add doosan_contact_learning/Gemini/sprint1/
+   git commit -m "exp(gemini-sprint1): 完成 S1-A1 柔顺捕获机理分离实验与报告"
+   git push origin main
+   ```
+4. 推送完成后，用户在本地通知 Gemini 拉取 `Gemini/sprint1/results/<任务编号>/` 进行逐项验收、修正理论公式并下达下一批指令。
