@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–131 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–132 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–131 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–132 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3640,3 +3640,18 @@ docs/V70/work/shadow/ 下 inputs.jsonl 与 events.csv 按行对应。48 条原�
 ```bash
 VIEWER_GUI_TEST=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest discover -s tests
 ```
+
+## V7 · 连续动作复算与开发图表
+
+2026-12-26，D16 实测前的离线分析。项目目录执行
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_projection
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_certificate
+.venv/bin/python -m experiments.v70_figures
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_projection.py'
+```
+
+输出在 docs/V70/work/diagnosis/。refinement.csv 保留 48 条开发条件。exits.csv 中 7 条受孔柱限制，11 条受联合约束限制。upper.csv 有 4338 个区间上界，最高约 −0.071 mm。比较门槛为 0.1 mm。上界未能排除时须保留未知。
+
+comparison.png 和 comparison.pdf 由 D13 表与 35 号记录生成。先检查两条轨迹摘要。制图需要 Noto Sans CJK 或文泉驿微米黑。更换字体后检查 PDF 中文。methods.md 为开发方法稿。该操作不修改任何现场计量或正式留出。
