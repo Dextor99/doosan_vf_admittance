@@ -1,0 +1,8 @@
+Counter({('4', 'timeout', 'rim'): 16, ('1', 'rim', 'rim'): 10, ('1', 'timeout', 'rim'): 8, ('4', 'timeout', 'timeout'): 2})
+verified 1012 fixed targets 46
+{'group': 'ok', 'bevel': 1, 'mu': 0.18, 'tau': 3, 'kp': 4, 'n': 5, 'seated': 5, 'precise': 5, 'load': 0, 'rim': 0, 'post': 0, 'timeout': 0, 'unsupported': 0, 'depth': 0, 'slip': 0, 'gains': 0, 'losses': 0}
+{'group': 'ok', 'bevel': 1, 'mu': 0.18, 'tau': 3, 'kp': 1, 'n': 5, 'seated': 5, 'precise': 5, 'load': 0, 'rim': 0, 'post': 0, 'timeout': 0, 'unsupported': 0, 'depth': 0, 'slip': 0, 'gains': 0, 'losses': 0}
+{'group': 'timeout', 'bevel': 1, 'mu': 0.18, 'tau': 3, 'kp': 4, 'n': 18, 'seated': 0, 'precise': 0, 'load': 0, 'rim': 0, 'post': 0, 'timeout': 18, 'unsupported': 0, 'depth': 0, 'slip': 0, 'gains': 0, 'losses': 0}
+{'group': 'timeout', 'bevel': 1, 'mu': 0.18, 'tau': 3, 'kp': 1, 'n': 18, 'seated': 10, 'precise': 0, 'load': 0, 'rim': 10, 'post': 0, 'timeout': 8, 'unsupported': 0, 'depth': 0, 'slip': 0, 'gains': 0, 'losses': 0}
+{'group': 'rim', 'bevel': 1, 'mu': 0.18, 'tau': 3, 'kp': 4, 'n': 23, 'seated': 23, 'precise': 0, 'load': 0, 'rim': 23, 'post': 0, 'timeout': 0, 'unsupported': 0, 'depth': 0, 'slip': 0, 'gains': 0, 'losses': 0}
+{'group': 'rim', 'bevel': 1, 'mu': 0.18, 'tau': 3, 'kp': 1, 'n': 23, 'seated': 23, 'precise': 0, 'load': 0, 'rim': 23, 'post': 0, 'timeout': 0, 'unsupported': 0, 'depth': 0, 'slip': 0, 'gains': 0, 'losses': 0}

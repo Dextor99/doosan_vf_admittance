@@ -91,7 +91,8 @@ def lateral_excess(measured, mu):
     return np.median(np.linalg.norm(measured[:,:2],axis=1)-mu*measured[:,2])
 
 
-def follow(sim, delta, yaw, stride, noise=None, descent=None, align_flat=False, lateral=False):
+def follow(sim, delta, yaw, stride, noise=None, descent=None, align_flat=False, lateral=False,
+           lateral_mu=None):
     servo = sim.drives[3]
     start = sim.data.time
     pos, orient, _, _ = servo.target(start)
@@ -138,7 +139,8 @@ def follow(sim, delta, yaw, stride, noise=None, descent=None, align_flat=False, 
             measured = np.array([sim.history[int(k)][10:13] for k in indexes])
             if noise is not None:
                 measured += noise[indexes,:3]
-            ready = lateral_excess(measured,sim.design.parts[3].friction)<=.2
+            mu = sim.design.parts[3].friction if lateral_mu is None else lateral_mu
+            ready = lateral_excess(measured,mu)<=.2
         held = held+1 if ready else 0
         if held >= 16:
             sim.design.parts[3].release_s = sim.data.time

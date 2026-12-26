@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–132 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–133 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–132 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–133 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3655,3 +3655,27 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_certificate
 输出在 docs/V70/work/diagnosis/。refinement.csv 保留 48 条开发条件。exits.csv 中 7 条受孔柱限制，11 条受联合约束限制。upper.csv 有 4338 个区间上界，最高约 −0.071 mm。比较门槛为 0.1 mm。上界未能排除时须保留未知。
 
 comparison.png 和 comparison.pdf 由 D13 表与 35 号记录生成。先检查两条轨迹摘要。制图需要 Noto Sans CJK 或文泉驿微米黑。更换字体后检查 PDF 中文。methods.md 为开发方法稿。该操作不修改任何现场计量或正式留出。
+
+## 论文 A1 · 柔顺捕获与双指标
+
+2026-12-26，feat/paper-final 分支，沿用六自由度平台，项目目录执行。已有归档可直接复核。
+
+```bash
+.venv/bin/python -m experiments.v70_capture_audit
+.venv/bin/python -m experiments.v70_capture_plot
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_capture.py'
+```
+
+docs/V70/work/capture/ 中 summary.csv 分列稳定落座 seated 和精密合格 precise。gate_pairs.csv 对照同前缀下的释放检查。capture.png 按原超时和外壁不足两组着色。s06 为原超时示例，k 表示横向刚度，t 表示接触时间常数。
+
+### 从头复跑
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m experiments.v70_capture --workers 9
+.venv/bin/python -m experiments.v70_capture --workers 9 --sensitivity
+.venv/bin/python -m experiments.v70_capture_gate
+.venv/bin/python -m experiments.v70_capture_audit
+```
+
+以上覆盖同名记录。预期 828 条因子组合、184 条接触常数复核和 36 条附加诊断。旧目标或摘要不符先检查软件版本。两组原释放规则不同，不能合并估计。所有变更仅供仿真。
