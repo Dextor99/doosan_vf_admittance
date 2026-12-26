@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–126 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–127 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–126 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–127 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3538,3 +3538,14 @@ rim 表示槽壁余量不足。no_candidate 表示无合格动作，outside 表�
 ```
 
 依次为原批、20 mm 分段、倾斜新起点、调平及横向力检查。每批生成独立目录。复核与限制见 docs/V70/work/height/README.md。
+
+## V7 D11 · 连续覆盖与动作账本
+
+2026-12-26　命令行复核，项目根目录执行。使用已有调平汇总表，无需启动图形界面。
+
+```bash
+.venv/bin/python -m experiments.v70_continuous
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_continuous.py' -v
+```
+
+打开 docs/V70/work/continuous/ledger.csv，筛选编号 25、柱高 30 或 40 mm。legacy_worst 是旧值，legacy_bound 是当前连续界，legacy_target 仅用于事后检查。C 为空表示无可保证目标。5 mm 档覆盖 48 条，合格 0 条。若缺少原表，检查 docs/V70/work/height/flat/summary.csv。重算会覆盖同名账本。
