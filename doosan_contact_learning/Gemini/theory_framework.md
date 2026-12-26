@@ -1,30 +1,29 @@
 # Track A：核心数学理论框架（可直接用于论文 Section III–IV）
 
-> **目标期刊**：IEEE T-ASE / IEEE T-MECH / RCIM（中科院一区）  
-> **建议英文题目**：*Compliance-Aware Perception–Action Feasibility and Mode-Consistent Vision–Force Control for Tight-Clearance Non-Circular Assembly*  
-> **建议中文题目**：面向紧公差非圆件装配的柔顺感知-动作可行性理论与接触模式一致视觉-力觉控制
+> **文档性质**：待完善与实验核验的理论草稿（V1.1 严谨化修订版）。后续将依据 Sprint 1 实验 A1–A4 与实机 B1–B6 证据逐项核实、收紧或修正假设边界。  
+> **目标期刊**：IEEE T-ASE / IEEE T-MECH / RCIM（中科院一二区）  
+> **建议英文题目**：*Compliance-Aware Perception Accuracy Bounds and Vision–Force Decision Making for Precision Assembly of Non-Circular Parts*  
+> **建议中文题目**：面向非圆件精密装配的柔顺感知精度界与视觉力觉协同决策
 
 ---
 
-## 0. 理论架构总览（三大定理与前人工作的本质区别）
+## 0. 理论架构总览（主线两定理 + 一项条件启用控制扩展）
 
-本框架用三个严密衔接的定理，打通以往文献中被割裂的三个层面——**接触力学感知（Sensing）**、**柔顺几何可行性（Geometry & Compliance）**、**低频离散闭环控制（Control）**：
+本框架以**引理 1 + 定理 1 + 定理 2** 为当前论文核心主线，打通**接触力学感知（Sensing）**与**柔顺几何可行性（Geometry & Compliance）**；**第 4 节（定理 3：50 Hz 离散延迟无源性）明确作为条件启用扩展模块**，仅当实机摸底（B2/B6）证实存在普通导纳无法处理的 50 Hz 硬接触失稳时才并入主论文，防止研究范围失控。
 
 ```mermaid
 flowchart LR
-  T1["定理 1：接触力学力矩反演与多模式可辨识条件<br/>(摩擦锥 + 接触高度 + 6D 传感噪声界)"] --> T2["定理 2：柔顺捕获可行域与连续感知精度相图<br/>(Minkowski 消去律 + 3变量 SOCP + 4相区)"]
-  T2 -->|"相区 III：存在安全公共动作"| QP["毫秒级连续 SOCP/QP<br/>生成最优柔顺纠偏目标"]
-  T2 -->|"相区 IV：模式歧义/倾角超界"| PROBE["单步确定性消歧动作<br/>(调平 + 最小代价探触)"]
-  QP --> T3["定理 3：50 Hz 离散延迟无源性与力锥安全滤波<br/>(能量罐 + 异步视觉无冲击插值 + 防卡滞 CBF)"]
-  PROBE --> T3
+  T1["定理 1（主线）：接触力学力矩反演上界与模式相容集<br/>(区分接触点方位与非圆纠偏方向)"] --> T2["定理 2（主线）：有限行程柔顺捕获域与临界感知精度<br/>(条件性充分/充要界 + 连续 SOCP + 跨工件五相区)"]
+  T2 -->|"存在安全公共动作"| QP["固定模式/偏航下低维凸优化<br/>生成最优纠偏目标"]
+  T2 -->|"相区 V：信息或行程不足"| ABSTAIN["显式退出 / 降级回退记录"]
+  QP --> CTRL["固定调平 + 稳健柔顺执行<br/>(仅实机检出失稳时启用定理 3 扩展)"]
 ```
 
-| 现有痛点（V7.0 / 文献局限） | 本理论框架的本质突破 |
+| 现有痛点（V7.0 / 文献局限） | 本理论框架的针对性改进 |
 |---|---|
-| V7.0 采用 2D 刚体零渗透 + 16 点离散假设，一加 ±0.5° 倾角或连续误差即崩盘（`height` 8/48） | 引入 **3D 微倾角扫描损失引理** + **Minkowski 消去律柔顺捕获域** + **连续 SOCP**，既不忽略 3D 倾角，也不对柔顺导纳过度保守 |
-| V7.0/ChatGPT 的离散角度容差 $b^*$ 仅是鲁棒可行半径的离散换皮 | 从库仑摩擦锥与 6D 传感噪声 $(\epsilon_f,\epsilon_\tau)$ **解析导出**连续误差半径 $\rho_m(\tilde{w})$ 与闭式临界精度界 $\epsilon_t^*(c,\epsilon_\theta,\mu)$ |
-| 简单首触力矩方向法在“槽口接触 vs 柱端接触”时出现**反向纠偏过载** | 定理 1 给出**多接触模式可分离的精确解析条件**，在线识别并规避反向歧义 |
-| VFAL / LML / 传统导纳在工业 50 Hz 通信延迟与异步视觉跳变下缺乏硬稳定性与防卡滞保证 | 定理 3 给出 **50 Hz 延迟无源阻尼下界** + **异步参考无能量冲击调制** + **力-力矩锥安全滤波** |
+| V7.0 采用 2D 刚体零渗透 + 16 点离散假设，一加 ±0.5° 倾角或连续误差即崩盘（`height` 8/48，D11/D13 退化为 0/48） | 引入 **3D 微倾角扫描损失引理** + **区分刚体可行域与物理柔顺捕获域的条件性理论** + **固定模式/偏航下的连续凸优化** |
+| 固定经验力矩方向阈值（25°/15°）在倾斜组失效（D12 最大偏角 35.72°） | 从库仑摩擦锥与 6D 传感噪声 $(\epsilon_f,\epsilon_\tau)$ **解析导出保守误差上界 $\rho_m(\tilde{w})$**，并**显式区分接触点方位与非圆纠偏方向的几何偏角** |
+| 已有方案未明确区分“允许柔顺位移”与“保证捕获位移”，且缺少有限纠偏行程约束 | 定理 2 显式引入**保证捕获集合 $\mathcal{D}_{\text{cap}}$**、**有限行程 $\|u\|_2\le s_{\max}$** 及**偏航求交与柔顺扩张的不可交换性（充分内界）** |
 
 ---
 
@@ -44,9 +43,9 @@ flowchart LR
 
 ### 1.2 引理 1（3D 微倾角投影间隙损失界）
 
-> **引理 1（3D Tilt Clearance Loss）**：设工件进入直壁段的有效轴向啮合高度跨度为 $L_{\text{eng}} > 0$，相对槽轴存在小倾角 $\psi = [\alpha, \beta]^\top$（$\|\psi\|_2 \le \epsilon_\psi \ll 1$）。记二维旋转矩阵 $S = \begin{bmatrix}0 & 1 \\ -1 & 0\end{bmatrix}$。则在轴向跨度 $L_{\text{eng}}$ 内，工件横截面沿第 $i$ 条壁面法向 $n_i$ 的 3D 投影外扩量满足精确一阶上界：
-> $$\Delta_{\text{tilt},i}(\psi, L_{\text{eng}}) = \frac{L_{\text{eng}}}{2} \big| n_i^\top S \psi \big| + \mathcal{O}\big(R_{\max}\epsilon_\psi^2\big) \;\le\; \frac{L_{\text{eng}}}{2}\epsilon_\psi + \frac{R_{\max}}{2}\epsilon_\psi^2 =: \Delta_{\text{tilt}}(\epsilon_\psi, L_{\text{eng}}),$$
-> 其中 $R_{\max} = \max_{p\in\mathcal{P}}\|p\|_2$ 为截面最大半径。
+> **引理 1（3D Tilt Clearance Loss）**：设工件进入直壁段的有效轴向啮合高度跨度为 $L_{\text{eng}} > 0$，旋转参考中心取啮合段中点（若旋转中心偏离中点距离为 $z_0$，则最大端面臂长由 $\frac{L_{\text{eng}}}{2}$ 替换为 $\frac{L_{\text{eng}}}{2}+|z_0|$）。相对槽轴存在小倾角 $\psi = [\alpha, \beta]^\top$（$\|\psi\|_2 \le \epsilon_\psi \ll 1$）。记二维旋转矩阵 $S = \begin{bmatrix}0 & 1 \\ -1 & 0\end{bmatrix}$。则在轴向跨度 $L_{\text{eng}}$ 内，工件横截面沿第 $i$ 条壁面法向 $n_i$ 的 3D 投影外扩量满足：
+> $$\Delta_{\text{tilt},i}(\psi, L_{\text{eng}}) = \left(\frac{L_{\text{eng}}}{2}+|z_0|\right) \big| n_i^\top S \psi \big| + \mathcal{O}\big(R_{\max}\epsilon_\psi^2\big) \;\le\; \left(\frac{L_{\text{eng}}}{2}+|z_0|\right)\sin\epsilon_\psi + \frac{R_{\max}}{2}\epsilon_\psi^2 =: \Delta_{\text{tilt}}(\epsilon_\psi, L_{\text{eng}}),$$
+> 其中 $R_{\max} = \max_{p\in\mathcal{P}}\|p\|_2$ 为截面最大半径。**注意**：绕插入轴的偏航角 $\theta$ 造成的投影变化由截面的方向支撑函数 $h_{\mathcal{P}}(R_\theta^\top n_i)$ 单独精确刻画，不与轴向倾角损失混算。
 
 **证明要点**：对工件上高度差为 $\Delta z \in [-\frac{L_{\text{eng}}}{2}, \frac{L_{\text{eng}}}{2}]$ 的任意点 $q = [p^\top, \Delta z]^\top$，小角旋转矢量 $\delta\omega = [\alpha, \beta, 0]^\top$ 引起的一阶水平位移为 $\delta\omega \times [0,0,\Delta z]^\top = \Delta z[\beta, -\alpha, 0]^\top = \Delta z\, S\psi$；二阶余弦缩减与垂直项对截面半径的影响不超过 $\frac{1}{2}R_{\max}\|\psi\|_2^2$。沿法向 $n_i$ 取上下端最大投影即得上式。$\square$
 
@@ -69,20 +68,24 @@ $$f \in \mathcal{K}(\nu_c, \mu) = \left\{ f \in \mathbb{R}^3 : f^\top \nu_c \ge 
 针对每个候选模式 $m$，利用名义接触高度 $\hat{z}_m$ 构造平面接触点反演估计量（当 $\tilde{f}_z > \epsilon_f$ 时）：
 $$\hat{r}_\perp^{(m)}(\tilde{w}) := \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\tilde{\tau}_y \\ \tilde{\tau}_x\end{bmatrix} + \hat{z}_m \tilde{f}_\perp\right), \qquad \tilde{f}_\perp := \begin{bmatrix}\tilde{f}_x \\ \tilde{f}_y\end{bmatrix}.$$
 
-### 2.2 定理 1（非渐近精确反演误差界与多模式可分离条件）
+### 2.2 定理 1（单点接触非渐近保守误差上界、模式可分充分条件与几何偏角映射）
 
-> **定理 1（Exact Multi-Mode Contact Wrench Identifiability）**：  
-> 设真实接触发生在模式 $m$、真实接触点为 $r_c = [r_\perp^\top, r_z]^\top$（$r_\perp \in \mathcal{R}_m,\; |r_z - \hat{z}_m| \le \delta z_m$），且垂直力读数满足 $\tilde{f}_z > \epsilon_f$。定义模式 $m$ 下的**接触点反演不确定性半径**：
+> **定理 1（Conservative Multi-Mode Contact Wrench Error Bound & Separability）**：  
+> 设真实接触为单点接触且发生在模式 $m$、真实接触点为 $r_c = [r_\perp^\top, r_z]^\top$（$r_\perp \in \mathcal{R}_m,\; |r_z - \hat{z}_m| \le \delta z_m$），垂直力读数满足 $\tilde{f}_z > \epsilon_f$。定义模式 $m$ 下的**接触点反演保守误差上界半径**（非渐近最坏上界，不声称为最紧精确界）：
 > $$\rho_m(\tilde{w}) := \frac{\epsilon_\tau + \big(|\hat{z}_m| + R_{\max,m}\big)\epsilon_f + \delta z_m \big(\|\tilde{f}_\perp\|_2 + \epsilon_f\big)}{\tilde{f}_z},$$
-> 其中 $R_{\max,m} = \sup_{r \in \mathcal{R}_m}\|r\|_2$。则下列三个结论严格成立：
+> 其中 $R_{\max,m} = \sup_{r \in \mathcal{R}_m}\|r\|_2$。则下列四个结论成立：
 >
-> 1. **（精确覆盖界）** 无需任何线性化近似，真实平面接触点必落在观测球内：
+> 1. **（单点接触点位置保守覆盖上界）** 无需线性化近似，真实平面接触点必落在半径为 $\rho_m(\tilde{w})$ 的观测球内：
 >    $$\big\|\hat{r}_\perp^{(m)}(\tilde{w}) - r_\perp\big\|_2 \le \rho_m(\tilde{w}).$$
-> 2. **（解析方位角误差界）** 若 $R_{\min,m} := \inf_{r\in\mathcal{R}_m}\|r\|_2 > \rho_m(\tilde{w})$，则力矩反演纠偏方位角 $\hat{\varphi}_m = \operatorname{atan2}(\hat{r}_y^{(m)}, \hat{r}_x^{(m)})$ 的最大方向角误差严格有界：
->    $$|\Delta \varphi_m| \le \alpha_m(\tilde{w}) := \arcsin\!\left(\frac{\rho_m(\tilde{w})}{R_{\min,m}}\right).$$
-> 3. **（双模式严格可分离条件）** 给定两种接触模式 $m_1, m_2 \in \mathcal{M}$（如内柱接触 vs 外槽接触），记二者高度差引起的摩擦-力臂平移向量为 $s_{12}(\tilde{w}) := (\hat{z}_{m_1} - \hat{z}_{m_2})\frac{\tilde{f}_\perp}{\tilde{f}_z}$。若观测满足：
+>    （*多点同时接触注记*：若同一瞬间发生多点接触，等效作用中心位于各接触点的力加权凸包内，须通过力矩-接触几何一致性校验或实验 A3 误差分解单独核查。）
+> 2. **（接触点方位角保守上界）** 若 $R_{\min,m} := \inf_{r\in\mathcal{R}_m}\|r\|_2 > \rho_m(\tilde{w})$，则反演**接触点方位角** $\hat{\varphi}_{c,m} = \operatorname{atan2}(\hat{r}_y^{(m)}, \hat{r}_x^{(m)})$ 相对真实接触点方位角 $\varphi_c$ 的误差满足：
+>    $$|\hat{\varphi}_{c,m} - \varphi_c| \le \alpha_m(\tilde{w}) := \arcsin\!\left(\frac{\rho_m(\tilde{w})}{R_{\min,m}}\right).$$
+> 3. **（接触点方位 $\to$ 真实纠偏方向的非圆几何映射）** 记理想平移纠偏方向角为 $\varphi_{\text{corr}} = \operatorname{atan2}(-t_y, -t_x)$。对**轴对称圆形内孔-中心柱**单点接触，几何上恒有 $\varphi_c = \varphi_{\text{corr}}$；但对**非圆外轮廓（如 D 形、切角矩形）**，接触发生在多边形顶点或斜边上，真实接触点方位与理想纠偏方向存在由轮廓几何决定的固有偏角 $\Delta\varphi_{\text{geom}}(x, \mathcal{P}, m) := \operatorname{wrap}(\varphi_c - \varphi_{\text{corr}})$。因此，直接用反演接触点方位作为纠偏方向时，总纠偏方向误差上界为：
+>    $$|\hat{\varphi}_{c,m} - \varphi_{\text{corr}}| \le \alpha_m(\tilde{w}) + \big|\Delta\varphi_{\text{geom}}(x, \mathcal{P}, m)\big|.$$
+>    这意味着**对非圆工件不能直接把接触点方位等同于纠偏方向**，而应将球 $\mathcal{B}(\hat{r}_\perp^{(m)}, \rho_m(\tilde{w}))$ 经由零件 CAD 接触边界反投影回状态空间 $(t,\theta)$ 形成力觉相容集 $\mathcal{X}_{F,m}(\tilde{w})$。
+> 4. **（双模式严格可分离的充分条件）** 给定两种接触模式 $m_1, m_2 \in \mathcal{M}$，记高度差引起的摩擦-力臂平移向量为 $s_{12}(\tilde{w}) := (\hat{z}_{m_1} - \hat{z}_{m_2})\frac{\tilde{f}_\perp}{\tilde{f}_z}$。若观测满足：
 >    $$\operatorname{dist}\!\Big(\mathcal{R}_{m_1},\; \mathcal{R}_{m_2} + s_{12}(\tilde{w})\Big) > \rho_{m_1}(\tilde{w}) + \rho_{m_2}(\tilde{w}),$$
->    则模式 $m_1$ 与 $m_2$ **可由单帧 6D 力螺旋严格区分**（至多一个模式满足相容条件 $\operatorname{dist}(\hat{r}_\perp^{(m)}, \mathcal{R}_m) \le \rho_m(\tilde{w})$）。反之，若两模式均相容，则仅凭当前力螺旋存在**物理不可消除的模式歧义**，禁止直接执行单一方向启发式纠偏。
+>    则单帧 6D 力螺旋**充分保证**两模式在当前保守误差模型下严格可分（至多一个模式相容）。**严谨声明**：若上述不等式不成立（两模式误差包络重叠），仅表明**单帧最坏保守判据无法排除歧义**，不能据此断言物理上一定不可辨识；在线安全策略须对全部相容模式取交集求公共动作 $u \in \bigcap_{m\in\mathcal{M}_{\text{cons}}}\mathcal{U}_m$，禁止仅挑选最有利模式。
 
 **证明**：  
 由叉乘定义 $\tau = r_c \times f$ 得 $[-\tau_y, \tau_x]^\top = f_z r_\perp - r_z f_\perp$。代入 $\tilde{\tau} = \tau + \eta_\tau$ 与 $\tilde{f} = f + \eta_f$，做精确恒等变形：
@@ -112,66 +115,71 @@ $$s_i(\theta; c) := b_i + c - h_{\mathcal{P}}(R_\theta^\top n_i) - \Delta_{\text
 
 > **注 1.1（内孔-中心柱联合约束）**：若工件同时具有中心圆孔（半径 $r_{\text{bore}}$）与中心柱（半径 $r_{\text{post}}$，径向间隙 $c_{\text{in}} = r_{\text{bore}} - r_{\text{post}}$），只需向 $\mathcal{Q}(\theta; c)$ 中追加欧几里得球约束 $\|q\|_2 \le c_{\text{in}} - \Delta_{\text{tilt}}(\epsilon_\psi, L_{\text{post}})$（凸集合，SOCP 直接支持，无需 48 边形近似！）。
 
-**引入底层导纳的物理柔顺捕获半径 $r_{\text{adm}}$**：  
-设槽口倒角宽度为 $w_{\text{ch}}$、倒角半角为 $\gamma$（满足无自锁滑动条件 $\mu < \cot\gamma$），底层横向导纳刚度为 $k_\perp$、允许安全侧向力上限为 $F_{\perp,\max}$。在防楔紧条件下，底层导纳可在接触滑动中**被动吸收**的刚体平移顺应量上界为：
-$$r_{\text{adm}}(\mu, k_\perp) = \begin{cases}
-\min\!\left(w_{\text{ch}},\; \dfrac{F_{\perp,\max}}{k_\perp}\cdot \dfrac{1 - \mu\tan\gamma}{1 + \mu\cot\gamma}\right), & \mu < \cot\gamma, \\
-0, & \mu \ge \cot\gamma.
-\end{cases}$$
+**引入物理保证捕获集合 $\mathcal{D}_{\text{cap}}$（严格区分“最大允许柔顺位移”与“保证捕获能力”）**：  
+设底层柔顺控制器参数为 $\pi = (K_d, D_d, v_z)$、摩擦系数为 $\mu$、倒角参数为 $(w_{\text{ch}}, \gamma)$。需要严格区分两个物理量：
+1. **最大允许导纳位移上界 $r_{\text{adm}}(\mu, k_\perp)$**：在无自锁滑动（$\mu < \cot\gamma$）和侧向力限 $F_{\perp,\max}$ 下，机构最多能被动偏移的几何/力限上界：
+   $$r_{\text{adm}}(\mu, k_\perp) = \begin{cases}
+   \min\!\left(w_{\text{ch}},\; \dfrac{F_{\perp,\max}}{k_\perp}\cdot \dfrac{1 - \mu\tan\gamma}{1 + \mu\cot\gamma}\right), & \mu < \cot\gamma, \\
+   0, & \mu \ge \cot\gamma.
+   \end{cases}$$
+2. **实际保证捕获集合 $\mathcal{D}_{\text{cap}}(\theta, c, \mu, \pi, m) \subseteq \mathcal{B}(0, r_{\text{adm}})$**：在给定偏航 $\theta$、接触模式 $m$ 与控制器 $\pi$ 下，接触反力与柔顺机制**确实能够沿正确方向将工件导入直壁并稳定落座**的真实偏差吸收集合。**注意**：允许被动偏移 1 mm 并不自动保证在任意接触法向、摩擦与多点接触下都能向正确方向纠正 1 mm，因此 $\mathcal{D}_{\text{cap}}$ 一般为方向相关、模式相关的真子集，其内含保证捕获半径 $r_{\text{cap}} \le r_{\text{adm}}$ 须由接触动力学建模与实验 A1 实测分离确定（不能直接将 $r_{\text{adm}}$ 当作保证捕获半径）。
 
-**核心物理事实（量词顺序与 Minkowski 和）**：  
-高层先下发一次纠偏指令 $a = (u, \phi)$，随后真实隐藏状态 $(t, \theta) \in \mathcal{U}$ 接触倒角，底层导纳针对**该真实状态**产生一个被动平移顺应 $\delta u \in \mathcal{B}(0, r_{\text{adm}})$。因此，状态 $(t,\theta)$ 在指令 $a=(u,\phi)$ 下能通过柔顺漏斗顺利入槽，**当且仅当**：
-$$t + u \in \mathcal{Q}(\theta + \phi; c) \oplus \mathcal{B}(0, r_{\text{adm}}).$$
-注意：若 $\mathcal{Q}(\theta+\phi; c) = \varnothing$（偏航本身已超出直壁极限），则 $\varnothing \oplus \mathcal{B}(0, r_{\text{adm}}) = \varnothing$——**横向导纳永远无法挽救超出极限的偏航角**，这与真实三维装配物理完全一致！
+**真实物理捕获集合（计入偏航与柔顺耦合）**：  
+在给定偏航角 $\theta+\phi$ 下，状态 $t$ 经高层指令 $a=(u,\phi)$ 后可被底层柔顺执行器成功捕获的平移集合写作：
+$$\mathcal{F}_{\text{comp}}(\theta+\phi; c) := \mathcal{Q}(\theta+\phi; c) \oplus \mathcal{D}_{\text{cap}}(\theta+\phi; c, \mu, \pi).$$
+注意：若 $\mathcal{Q}(\theta+\phi; c) = \varnothing$（偏航本身已超出直壁极限），则 $\varnothing \oplus \mathcal{D}_{\text{cap}} = \varnothing$——横向柔顺无法挽救超出直壁极限的纯偏航错位。
 
-### 3.2 定理 2（柔顺捕获临界感知精度界与连续 SOCP 求解）
+### 3.2 定理 2（有限纠偏行程下的条件性临界感知精度界与充分内界）
 
-设经传感融合得到的连续状态不确定性集合可由凸平移集合 $\mathcal{T} \subset \mathbb{R}^2$ 与偏航区间 $\Theta = [\hat{\theta} - \epsilon_\theta,\; \hat{\theta} + \epsilon_\theta]$ 联合覆盖（一般相关集合可通过支撑函数直接推广；此处先给最核心的球/椭球闭式主定理）。
+设传感融合得到的连续状态不确定性集合覆盖为 $\mathcal{T} \times \Theta$（$\Theta = [\hat{\theta} - \epsilon_\theta,\; \hat{\theta} + \epsilon_\theta]$），机器人单步允许的有限纠偏动作域为 $\mathcal{A}_u = \{u \in \mathbb{R}^2 : \|u\|_2 \le s_{\max}\}$、$\mathcal{A}_\phi = \{\phi : |\phi| \le \phi_{\max}\}$。
 
-定义固定指令偏航 $\phi$ 下的**偏航鲁棒构型交集**：
-$$\mathcal{Q}_{\cap}(\Theta, \phi; c) := \bigcap_{\theta \in \Theta} \mathcal{Q}(\theta + \phi; c) = \left\{ q \in \mathbb{R}^2 : n_i^\top q \le \underline{s}_i(\Theta, \phi; c),\; i=1,\dots,m \right\},$$
-其中最坏有效截距 $\underline{s}_i(\Theta, \phi; c) := \min_{\theta \in \Theta} s_i(\theta + \phi; c)$ 可在**有限个解析临界点**（区间端点与对齐角 $\beta_i - \phi - \alpha_l$）上**零离散误差精确求得**。
+**关键数学性质（集合求交与 Minkowski 扩张不可交换）**：  
+对偏航不确定性区间 $\Theta$，真实物理要求是指令 $u$ 落入“先按各偏航柔顺扩张、再对偏航求交”的集合，它**严格包含**“先求偏航交集、再按共同捕获集扩张”的集合：
+$$\mathcal{F}_{\text{comp}}^{\cap}(\Theta, \phi; c) := \bigcap_{\theta \in \Theta}\Big(\mathcal{Q}(\theta+\phi; c) \oplus \mathcal{D}_{\text{cap}}(\theta+\phi)\Big) \;\supseteq\; \mathcal{Q}_\cap(\Theta, \phi; c) \oplus \mathcal{D}_{\text{cap}}^{\cap}(\Theta, \phi),$$
+其中 $\mathcal{Q}_\cap(\Theta,\phi;c) := \bigcap_{\theta\in\Theta}\mathcal{Q}(\theta+\phi;c)$ 为偏航鲁棒刚体多面体（最坏截距 $\underline{s}_i(\Theta,\phi;c)$ 在有限解析临界点上零离散误差求得），$\mathcal{D}_{\text{cap}}^{\cap} := \bigcap_{\theta\in\Theta}\mathcal{D}_{\text{cap}}(\theta+\phi)$ 为对整个偏航区间一致有效的保证捕获内集（若存在内含保证球 $\mathcal{B}(0, r_{\text{cap}}) \subseteq \mathcal{D}_{\text{cap}}^{\cap}$，则 $r_{\text{cap}} \ge 0$ 为保守保证捕获半径）。
 
-定义该多面体的 **Chebyshev 内切圆半径**（只需解一个 3 变量线性规划）：
-$$\rho_{\text{in}}(\Theta, \phi; c) := \max_{q \in \mathbb{R}^2,\; r \ge 0} r \quad \text{s.t.} \quad n_i^\top q + r \le \underline{s}_i(\Theta, \phi; c),\;\forall i=1,\dots,m.$$
-（若 $\mathcal{Q}_\cap = \varnothing$，约定 $\rho_{\text{in}} = -\infty$。）
+记固定估计中心 $\hat{t}$ 在有限行程 $s_{\max}$ 下的**可达刚体安全域**：
+$$\mathcal{Q}_{\cap}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max}) := \mathcal{Q}_\cap(\Theta, \phi; c) \;\cap\; \mathcal{B}(\hat{t}, s_{\max}),$$
+其 Chebyshev 内切圆半径 $\rho_{\text{in}}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max})$ 可由一个 **3 变量二阶锥规划（SOCP）** 精确求得（若交集为空则约定为 $-\infty$）。
 
-> **定理 2（Exact Critical Perception Accuracy Bound via Minkowski Cancellation）**：  
-> 设平移定位误差集合为欧几里得球 $\mathcal{T} = \mathcal{B}(\hat{t}, \epsilon_t)$，偏航不确定性区间为 $\Theta = [\hat{\theta} - \epsilon_\theta, \hat{\theta} + \epsilon_\theta]$，且底层柔顺捕获半径为 $r_{\text{adm}} \ge 0$。当给定纠偏转角 $\phi$ 满足偏航可行性条件 $\mathcal{Q}_\cap(\Theta, \phi; c) \ne \varnothing$ 时：
+> **定理 2（Conditional Critical Perception Accuracy Bound Under Limited Stroke）**：  
+> 设平移感知误差集合为欧几里得球 $\mathcal{T} = \mathcal{B}(\hat{t}, \epsilon_t)$，偏航不确定性区间为 $\Theta = [\hat{\theta} - \epsilon_\theta, \hat{\theta} + \epsilon_\theta]$，机器人单步横向纠偏上限为 $s_{\max} > 0$，且在 $\Theta$ 上存在经力学验证的一致保证捕获球 $\mathcal{B}(0, r_{\text{cap}}) \subseteq \mathcal{D}_{\text{cap}}^{\cap}(\Theta, \phi)$（$r_{\text{cap}} \ge 0$）。当 $\phi \in \mathcal{A}_\phi$ 使 $\mathcal{Q}_\cap(\Theta, \phi; c) \ne \varnothing$ 时：
 >
-> 1. **（精确充要条件——Minkowski 消去律）** 存在公共平移纠偏指令 $u \in \mathbb{R}^2$ 使集合 $\mathcal{T} \times \Theta$ 内**所有连续位姿**均被柔顺漏斗捕获（即 $\mathcal{B}(\hat{t}+u, \epsilon_t) \subseteq \mathcal{Q}_\cap(\Theta, \phi; c) \oplus \mathcal{B}(0, r_{\text{adm}})$），**当且仅当**平移感知误差半径满足：
->    $$\epsilon_t \;\le\; \epsilon_t^*(c, \epsilon_\theta, \mu; \phi) \;:=\; r_{\text{adm}}(\mu, k_\perp) + \rho_{\text{in}}(\Theta, \phi; c).$$
+> 1. **（条件性充分保证界与理想模型充要界）** 若平移感知误差半径满足：
+>    $$\epsilon_t \;\le\; \epsilon_t^{\text{suff}}(\hat{t}; c, \epsilon_\theta, s_{\max}, r_{\text{cap}}, \phi) \;:=\; r_{\text{cap}} + \rho_{\text{in}}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max}),$$
+>    则**充分保证**存在满足行程限制 $\|u\|_2 \le s_{\max}$ 的公共平移纠偏指令 $u$，使得 $\mathcal{B}(\hat{t}+u, \epsilon_t) \subseteq \mathcal{F}_{\text{comp}}^{\cap}(\Theta, \phi; c)$（即所有连续位姿均落入柔顺捕获域）。  
+>    - **退化特例 1（理想各向同性常捕获球 + 无行程限制）**：当 $\mathcal{D}_{\text{cap}}(\theta) \equiv \mathcal{B}(0, r_{\text{cap}})$ 与偏航无关且 $s_{\max} \to \infty$ 时，由 Rådström–Minkowski 消去定理，上式在集合模型 $\mathcal{Q}_\cap \oplus \mathcal{B}(0, r_{\text{cap}})$ 内退化为**精确充要条件** $\epsilon_t \le r_{\text{cap}} + \rho_{\text{in}}(\mathcal{Q}_\cap)$。  
+>    - **退化特例 2（圆形内孔 + 刚体 $r_{\text{cap}}=0$ + 固定行程 $s$）**：可达交集条件直接导出 $|r - s| \le c_{\text{eff}}$ 与余弦方向误差界 $|\delta| \le \arccos\!\left(\frac{r^2+s^2-c_{\text{eff}}^2}{2rs}\right)$。
 > 2. **（对偏航的临界感知精度上界）** 若偏航误差 $\epsilon_\theta$ 超过轮廓的**最大偏航容限**
 >    $$\epsilon_\theta^*(c) := \sup\left\{ \epsilon_\theta \ge 0 : \exists \phi \in \mathcal{A}_\phi,\; \mathcal{Q}_\cap([-\epsilon_\theta, \epsilon_\theta], \phi; c) \ne \varnothing \right\},$$
->    则**无论平移测量多精确（即便 $\epsilon_t = 0$）、横向导纳多柔顺**，均不存在无碰撞的单步公共纠偏动作。
-> 3. **（任意非球形连续不确定性集合 $\mathcal{U}$ 的毫秒级 SOCP 求解）** 当视觉椭球 $\mathcal{E}_V = \{t : \|E_V^{-1}(t - \hat{t}_V)\|_2 \le 1\}$ 与定理 1 给出的力觉多模式相容集 $\mathcal{U}_{F,m}$ 求交得到一般凸集 $\mathcal{T}_{VF} = \mathcal{E}_V \cap \mathcal{U}_{F,m}$ 时，最大公共柔顺裕度及最优安全纠偏目标由以下**连续二阶锥规划（SOCP）**给出（固定 $\phi$ 下为严格凸优化，变量数仅 3–5 维，无需网格搜索）：
->    $$\max_{u \in \mathcal{A}_u,\; g \in \mathbb{R}} \; g \quad \text{s.t.} \quad \begin{cases}
->    n_i^\top u + h_{\mathcal{T}_{VF}}(n_i) + g \le \underline{s}_i(\Theta_{VF}, \phi; c) + r_{\text{adm}}^{\text{eff}}(\Theta_{VF},\phi), & \forall i=1,\dots,m,\\
->    \rho_{\text{in}}(\Theta_{VF}, \phi; c) \ge g_{\min} \ge 0,
->    \end{cases}$$
->    其中 $r_{\text{adm}}^{\text{eff}} = \min\big(r_{\text{adm}},\, \sup\{r : \mathcal{Q}_\cap(\Theta_{VF},\phi;c) \ne \varnothing\}\big)$ 保证仅在偏航严格可行时激活柔顺扩展，且当内孔-中心柱存在时同步加入二次锥约束 $\|u + t\|_2 \le c_{\text{in}} + r_{\text{adm}} - g$。
+>    则在仅依靠横向柔顺捕获的模型下，无论平移测量多精确（即便 $\epsilon_t = 0$），均不存在无碰撞的单步公共纠偏动作。
+> 3. **（固定接触模式与偏航下的低维凸优化 SOCP）** 当视觉连续椭球 $\mathcal{E}_V = \{t : \|E_V^{-1}(t - \hat{t}_V)\|_2 \le 1\}$ 与定理 1 给出的全部相容接触模式交集 $\mathcal{X}_{F,m}$ 构造连续不确定性集合 $\mathcal{T}_{VF,m} = \mathcal{E}_V \cap \mathcal{X}_{F,m}$ 时，对所有相容模式 $m \in \mathcal{M}_{\text{cons}}$ **同时取交集**求公共安全动作：
+>    $$\max_{\|u\|_2 \le s_{\max},\; g \in \mathbb{R}} \; g \quad \text{s.t.} \quad \forall m \in \mathcal{M}_{\text{cons}},\;\forall i=1,\dots,m_{\text{wall}}:\;\; n_i^\top u + h_{\mathcal{T}_{VF,m}}(n_i) + g \le \underline{s}_i(\Theta_{VF,m}, \phi; c) + r_{\text{cap},m}^{\text{eff}},$$
+>    同时要求刚体偏航可行条件 $\rho_{\text{in}}(\Theta_{VF,m}, \phi; c) \ge 0$ 成立。固定 $\phi$ 与有限模式集合 $\mathcal{M}_{\text{cons}}$ 时，该问题为 3 变量标准凸 SOCP（实际在线求解耗时须由实验 A4 实测 P50/P95/P99，不预先承诺低于 1 ms）。
 
-**证明要点（结论 1，核心亮点）**：  
-$\mathcal{Q}_\cap(\Theta, \phi; c)$ 为非空紧致凸集。分两种情况：
-- **情况 A（$\epsilon_t \ge r_{\text{adm}}$）**：将左端拆分为 Minkowski 和 $\mathcal{B}(\hat{t}+u, \epsilon_t) = \mathcal{B}(\hat{t}+u, \epsilon_t - r_{\text{adm}}) \oplus \mathcal{B}(0, r_{\text{adm}})$。由凸分析经典的 **Rådström–Minkowski 消去定理**（对任意闭凸集 $A, C$ 及紧凸集 $B$，$A \oplus B \subseteq C \oplus B \iff A \subseteq C$），包含关系 $\mathcal{B}(\hat{t}+u, \epsilon_t) \subseteq \mathcal{Q}_\cap \oplus \mathcal{B}(0, r_{\text{adm}})$ 严格等价于 $\mathcal{B}(\hat{t}+u, \epsilon_t - r_{\text{adm}}) \subseteq \mathcal{Q}_\cap$，而后者存在解 $u$ 当且仅当 $\epsilon_t - r_{\text{adm}} \le \rho_{\text{in}}(\mathcal{Q}_\cap)$，即 $\epsilon_t \le r_{\text{adm}} + \rho_{\text{in}}(\mathcal{Q}_\cap)$。
-- **情况 B（$\epsilon_t < r_{\text{adm}}$）**：因 $\mathcal{Q}_\cap \ne \varnothing$，取 $q^* \in \mathcal{Q}_\cap$ 并令 $u = q^* - \hat{t}$，则 $\mathcal{B}(\hat{t}+u, \epsilon_t) = \mathcal{B}(q^*, \epsilon_t) \subseteq \mathcal{B}(q^*, r_{\text{adm}}) \subseteq \mathcal{Q}_\cap \oplus \mathcal{B}(0, r_{\text{adm}})$ 恒成立；同时显然 $\epsilon_t < r_{\text{adm}} \le r_{\text{adm}} + \rho_{\text{in}}$。两情况合并即证。$\square$
+**证明要点（结论 1）**：  
+因 $\mathcal{Q}_\cap^{\text{reach}} \subseteq \mathcal{Q}_\cap$ 为非空紧致凸集，且 $\mathcal{B}(\hat{t}+u, \epsilon_t) \subseteq \mathcal{Q}_\cap^{\text{reach}} \oplus \mathcal{B}(0, r_{\text{cap}}) \subseteq \mathcal{Q}_\cap \oplus \mathcal{D}_{\text{cap}}^{\cap} \subseteq \mathcal{F}_{\text{comp}}^{\cap}$：
+- 当 $\epsilon_t \ge r_{\text{cap}}$ 时，由 Rådström–Minkowski 消去定理，$\mathcal{B}(\hat{t}+u, \epsilon_t) \subseteq \mathcal{Q}_\cap^{\text{reach}} \oplus \mathcal{B}(0, r_{\text{cap}}) \iff \mathcal{B}(\hat{t}+u, \epsilon_t - r_{\text{cap}}) \subseteq \mathcal{Q}_\cap^{\text{reach}}$，存在 $u$（且圆心 $q^* = \hat{t}+u \in \mathcal{Q}_\cap^{\text{reach}} \subseteq \mathcal{B}(\hat{t}, s_{\max}) \implies \|u\|_2 \le s_{\max}$）当且仅当 $\epsilon_t - r_{\text{cap}} \le \rho_{\text{in}}^{\text{reach}}$。
+- 当 $\epsilon_t < r_{\text{cap}}$ 时，任取 $q^* \in \mathcal{Q}_\cap^{\text{reach}}$ 令 $u = q^* - \hat{t}$ 满足 $\|u\|_2 \le s_{\max}$ 且 $\mathcal{B}(q^*, \epsilon_t) \subseteq \mathcal{B}(q^*, r_{\text{cap}}) \subseteq \mathcal{Q}_\cap^{\text{reach}} \oplus \mathcal{B}(0, r_{\text{cap}})$。
+因 $\mathcal{Q}_\cap \oplus \mathcal{D}_{\text{cap}}^\cap \subseteq \mathcal{F}_{\text{comp}}^\cap$ 一般为真包含，故对一般偏航相关捕获域，本界为**严格充分条件**。$\square$
 
-### 3.3 推论 1：视觉-力觉四相区相图（Modality Complementarity Phase Diagram）
+### 3.3 推论 1：可事前计算的五类视觉-力觉决策区域（Five-Regime Complementarity）
 
-记 $\Gamma_V, \Gamma_F, \Gamma_{VF}$ 分别为仅视觉集合 $\mathcal{U}_V$、仅力觉相容集 $\mathcal{U}_F(\tilde{w})$、以及联合相容集 $\mathcal{U}_{VF} = \mathcal{U}_V \cap \mathcal{U}_F(\tilde{w})$ 在定理 2 下的最大柔顺公共裕度，工艺安全门槛为 $d_{\text{safe}} > 0$。在参数空间 $(c,\, \epsilon_{t,V},\, \epsilon_{\theta,V},\, \mu)$ 上，系统自然划分为**四个可事前预测并可在真机实验验证的物理相区**：
+记 $\mathcal{C}_V, \mathcal{C}_F, \mathcal{C}_{VF}$ 分别为视觉、力觉及联合相容集在定理 2 下的公共可行动作集合（工艺门槛 $d_{\text{safe}}$）。在物理参数空间 $(c,\, \epsilon_{t,V},\, \epsilon_{\theta,V},\, \epsilon_f,\, \epsilon_\tau,\, \mu,\, s_{\max})$ 上，事前可计算以下五类区域边界（核心研究价值在于**从物理参数跨工件提前预测边界并在新工件与实机上验证**，而非五类标签划分本身）：
 
-| 相区 | 数学判据 | 物理机制与在线策略动作 |
-|---|---|---|
-| **相区 I：视觉充分区** | $\Gamma_V \ge d_{\text{safe}}$ | 视觉精度已落入柔顺捕获界内（如 $c=3\text{ mm}$ 宽松夹具），直接执行视觉+导纳即可，无需复杂融合 |
-| **相区 II：力觉充分区** | $\Gamma_V < d_{\text{safe}},\; \Gamma_F \ge d_{\text{safe}}$（且定理 1 满足单模式可分） | 视觉误差超界，但单次首触 6D 力矩已唯一确定接触模式与纠偏方向 |
-| **相区 III：必须视觉-力觉融合区** | $\Gamma_V < d_{\text{safe}},\; \Gamma_F < d_{\text{safe}},\; \Gamma_{VF} \ge d_{\text{safe}}$ | **核心创新区**：纯视觉误差大于间隙必撞边，纯力觉因摩擦锥/多模式或偏航不可观存在歧义，但**交集 $\mathcal{U}_V \cap \mathcal{U}_F$** 消除歧义，SOCP 一次解出安全纠偏目标 |
-| **相区 IV：必须主动消歧/调平区** | $\Gamma_{VF} < d_{\text{safe}}$ | 3D 倾角损失过大或接触模式严重重叠，触发**单步确定性动作**（高位调平 $\psi\to 0$ + 沿最大模式分离方向微探触），随后重算相区 |
-
-> **审稿人最喜欢的亮点**：用这套四相区相图，你可以**直接解释之前所有历史实验的成败**——V5 圆销与 V6/V7 3 mm 大间隙之所以单模态拿 100%，是因为它们落在相区 I/II；而把实机工装间隙收到 **0.3–0.5 mm** 时，D435i 的手眼误差（1–2.5 mm, 2–4°）与 XJC 的力矩摩擦不确定性恰好把系统推入**相区 III（必须融合区）**！
+| 区域 | 视觉 $\mathcal{C}_V$ | 力觉 $\mathcal{C}_F$ | 联合 $\mathcal{C}_{VF}$ | 决策意义与验证重点 |
+|---|---|---|---|---|
+| **区域 I** | 非空 | 非空 | 非空 | 任一模态均足够（如 $c=3\text{ mm}$ + 清晰新帧） |
+| **区域 II** | 非空 | 空 | 非空 | 视觉主导（如大偏移下力觉角误差超界或模式重叠） |
+| **区域 III** | 空 | 非空 | 非空 | 力觉主导（如视觉遮挡/小偏移下视觉方向误差极大） |
+| **区域 IV（核心）** | **空** | **空** | **非空** | **视觉-力觉必须融合区**：单模态各自均无法保证公共可行动作，但交集 $\mathcal{X}_V \cap \mathcal{X}_F$ 恢复公共安全动作 |
+| **区域 V** | 空 | 空 | 空 | 显式区分三种成因：① 感知信息不足；② 动作行程 $s_{\max}$ 不足；③ 真实机械/偏航不可行（禁止直接宣称主动探触必能解决） |
 
 ---
 
-## 4. 定理 3：50 Hz 离散延迟导纳的无源性、异步视觉无冲击调制与力锥安全滤波
+## 4. 【条件启用扩展模块 · 暂缓】50 Hz 离散延迟导纳的无源性、能量罐与力锥安全滤波
+
+> **状态声明**：本节为**备选控制理论扩展（当前主论文暂不启用）**。本节推导建立在线性弹性环境、固定步数延迟 $d$ 等简化假设下，尚不足以单独保证一般六自由度非线性接触不发生弹跳或卡滞。**仅当第 1 周 Doosan 实机摸底（B2/B6）确证普通调平+固定导纳在 50 Hz 下存在显著延迟失稳时，才激活本节扩展。**
 
 针对 Doosan M0609 真实硬件约束——**控制周期 $T_s = 20\text{ ms}$（50 Hz TCP `servol`）、环路延迟 $d \in \{1,2,3\}$ 步（20–60 ms）、眼在手上 D435i 异步低频更新（15–30 Hz）**——构建底层 6-DOF 安全柔顺控制器。
 
@@ -235,8 +243,8 @@ $$\min_{v_{k+1}} \; \|v_{k+1} - v_{\text{nom},k+1}\|_{W_v}^2 \quad \text{s.t.} \
 
 ## 5. 论文核心章节与实验验证一一映射表（Paper-Driven）
 
-| 论文核心论点 | 对应数学定理 | 仿真验证（`assembly_lab`） | Doosan M0609 实机验证 |
+| 论文核心论点 | 对应数学定理 | 仿真验证（`Gemini/sprint1`） | Doosan M0609 实机验证 |
 |---|---|---|---|
-| 多接触模式力矩反演误差与可辨识条件 | **定理 1** | D 件柱端 vs 槽口接触力臂反演误差包络验证（覆盖原 `height` #12/#13/#25） | XJC 标定 $(\epsilon_f,\epsilon_\tau)$ 后，实测不同接触力下的反演误差与模式判别准确率 |
-| 柔顺捕获临界感知精度界与 4 相区相图 | **定理 2 + 推论 1** | 2D 理论相图边界叠加仿真成功率热力图（D 件 + 切角矩形两件零样本验证） | 主件配 **3 档可换间隙槽（如 0.3 / 0.8 / 2.0 mm）**，实测成功率在相变边界处的跃升 |
-| 50 Hz 延迟无源性与异步视觉无冲击防卡滞 | **定理 3 + CBF** | 延迟 $d=0,1,2,3$ 步下对比固定低阻尼 vs 能量罐无源变阻尼的力峰与稳定性 | Doosan M0609 + D435i 紧公差（0.3–0.5 mm）5 法对比（纯视觉/固定导纳/螺旋搜索/首触方向/VFAL适配 vs 本方法） |
+| 多接触模式力矩反演误差上界与非圆几何偏角 | **引理 1 + 定理 1** | D12 已有 96 窗 + A2 纯 D/切角矩形外槽窗，**分开核验**接触点方位误差与纠偏方向误差 | XJC 标定 $(\epsilon_f,\epsilon_\tau)$ 后，低速轻触实测反演误差包络覆盖率 |
+| 有限行程柔顺捕获域与五类决策区域边界预测 | **定理 2 + 推论 1** | A1（捕获机理分离）+ A2（纯 D 外轮廓/切角矩形解耦）+ A4（D13 遮挡与非圆件连续联合求解与耗时实测） | 按实机 B1–B5 实测误差选定间隙档位，主件+未参与调参的新工件跨几何预测验证 |
+| （条件启用）50 Hz 延迟无源性与安全滤波 | **第 4 节（备选）** | 仅当 B2/B6 实测存在真实 50 Hz 接触失稳时启用 | 对比固定导纳 vs 延迟无源阻尼的接触力峰与稳定性 |

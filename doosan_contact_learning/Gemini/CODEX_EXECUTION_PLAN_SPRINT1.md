@@ -97,23 +97,27 @@
 
 ---
 
-### 任务 S1-A3（P1）：定理 1（物理力矩反演误差界）离线核验
+### 任务 S1-A3（P1）：定理 1（物理力矩反演误差上界与非圆几何偏角）离线核验
 
 **科学目标**  
-用已有 D12 真实物理接触窗口与 A2 新非圆外轮廓接触窗口，检验 [`theory_framework.md`](theory_framework.md) **定理 1** 的精确反演公式：
+用已有 D12 真实物理接触窗口与 A2 新非圆外轮廓接触窗口，检验 [`theory_framework.md`](theory_framework.md)（V1.1 修订版）**定理 1** 的保守反演公式：
 $$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\tilde{\tau}_y \\ \tilde{\tau}_x\end{bmatrix} + \hat{z}_m \tilde{f}_\perp\right), \qquad \rho_m(\tilde{w}) = \frac{\epsilon_\tau + (|\hat{z}_m| + R_{\max,m})\epsilon_f + \delta z_m(\|\tilde{f}_\perp\|_2 + \epsilon_f)}{\tilde{f}_z}$$
-核查它能否**不靠人为手调 `25°/15°` 阈值**，准确覆盖真实反演误差（特别是 D12 倾斜组最大 `35.72°` 偏差），并检验双模式可分离判据。
+核查它能否**不靠人为手调 `25°/15°` 阈值**覆盖真实反演误差，同时**严格区分**“反演接触点方位误差”与“真实纠偏方向误差”（D12 评估的是后者，在非圆工件上两者之间存在固有几何偏角 $\Delta\varphi_{\text{geom}}$）。
 
 **实验设计规格**
 1. **数据集 1（直接复用，禁止重造）**：读取 `docs/V70/work/signature/windows.npz` 与 `windows.csv`（96 个 D 件前缀，含水平组与倾斜组）。
-   - 分别计算：① 无倾角高度不确定度（$\delta z_m = 0$）；② 计入由倾斜角界 $\epsilon_\psi$ 引起的接触点高度漂移 $\delta z_m = R_{\max,m}\sin\epsilon_\psi$ 与多点接触/摩擦切向力项后的 $\rho_m(\tilde{w})$ 与方位角界 $\alpha_m(\tilde{w}) = \arcsin(\min(1, \rho_m / R_{\min,m}))$。
-   - **逐条误差分解**：对倾斜组偏差最大的 5 个案例（含 `35.72°` 案例），拆解误差来源——究竟来自 ① 倾角引起的力臂高度变化 $\Delta r_z$、② 侧向摩擦力 $f_\perp$、③ 多点同时接触（反演点落在两接触点凸包内）、还是 ④ 传感器噪声？
-2. **数据集 2（来自 A2）**：对 `G2_d_outer_only`（外槽口接触）和 `G4_cut_rect`（切角矩形外槽口接触）的探触首触窗口，检验定理 1 在非圆外槽口接触模式下的反演覆盖率与多模式（柱端 vs 槽口）可分离准确率。
+   - **强制拆分两个误差指标**：
+     - 指标 ① **接触点反演误差**：$\|\hat{r}_\perp^{(m)} - r_{\perp,\text{true}}\|_2$（mm）与接触点方位角误差 $|\hat{\varphi}_{c,m} - \varphi_{c,\text{true}}|$（°），直接对照定理 1 的保守上界 $\rho_m(\tilde{w})$ 与 $\alpha_m(\tilde{w})$；
+     - 指标 ② **纠偏方向误差**：$|\hat{\varphi}_{c,m} - \varphi_{\text{corr,true}}|$（°），并单独算出非圆/多点接触引入的几何映射偏角 $\Delta\varphi_{\text{geom}} = \operatorname{wrap}(\varphi_{c,\text{true}} - \varphi_{\text{corr,true}})$。
+   - 分别计算无倾角高度不确定度（$\delta z_m = 0$）与计入倾角引起的高度漂移 $\delta z_m = R_{\max,m}\sin\epsilon_\psi$ 后的覆盖率。
+   - **逐条误差分解**：对倾斜组偏差最大的 5 个案例（含 `35.72°` 案例），拆解误差来源——① 倾角引起的力臂高度变化 $\Delta r_z$、② 侧向摩擦力 $f_\perp$、③ 多点同时接触、④ 接触点到纠偏方向的几何偏角 $\Delta\varphi_{\text{geom}}$、⑤ 传感器噪声。
+2. **数据集 2（来自 A2）**：对 `G2_d_outer_only`（外槽口接触）和 `G4_cut_rect`（切角矩形外槽口接触）的探触首触窗口，分别报告上述两项指标及由接触边界反投影状态空间得到的力觉相容集覆盖率；检查双模式可分离充分条件的命中率（注意：包络重叠记为“保守判据未分离”，不标为“物理不可分”）。
 3. **对比基准**：将定理 1 自适应物理角界 $\alpha_m(\tilde{w})$ 与固定阈值 `15°`、`25°`、`35°` 对比「真值覆盖率」与「平均相容扇区宽度」。
 
 **验收产出（`Gemini/sprint1/results/A3/`）**
-- `inversion_audit.csv`、`error_decomposition.csv`、`coverage_comparison.csv`、`metrics.json`、`tests.log`、`REPORT.md`
-- `figures/bearing_error_envelope.png`（横轴 $\tilde{f}_z$ 或倾角，纵轴实际方位误差 vs 定理 1 预测上界包络线，直观检验是否 100% 覆盖且不过度宽泛）
+- `inversion_audit.csv`（必须同时含 `contact_point_err_mm`、`contact_azimuth_err_deg`、`geom_offset_deg`、`correction_dir_err_deg`、`rho_bound_mm`、`alpha_bound_deg`、`covered_contact`）
+- `error_decomposition.csv`、`coverage_comparison.csv`、`metrics.json`、`tests.log`、`REPORT.md`
+- `figures/bearing_error_envelope.png`（分别绘制接触点方位误差 vs 定理 1 上界包络，以及几何偏角 $\Delta\varphi_{\text{geom}}$ 分布）
 
 ---
 
@@ -146,8 +150,9 @@ $$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\t
 ## 2. 硬件摸底执行规范（S1-B1 至 S1-B6，Ubuntu 硬件机并行准备）
 
 > **安全总红线（不可违背）**：
+> - 执行任何运动前须按 Doosan 官方安全手册完成完整工作站风险评估并核查控制柜安全监控配置；
 > - Codex **不得**在无人确认下直接触发真实机械臂自动运动；所有硬件脚本必须提供 `--dry-run` / `--monitor` 只读模式，运动模式必须打印完整路径与限值并等待操作人员显式回车确认；
-> - 软件合力保护阈值统一设为 **10–15 N**（禁止使用旧 X 程序默认 200 N），运动速度上限 ≤ **20 mm/s**（轻触测试 ≤ **5 mm/s**）；
+> - 脚本默认软件合力保护阈值可先设为 **10–15 N 作为待现场风险评估核定的初始建议值**（禁止沿用旧 X 程序默认 200 N），并必须明确记录“触发停止时的软件阈值”与“完全停稳前的实际峰值力”（两者并不相等）；运动速度上限 ≤ **20 mm/s**（轻触测试 ≤ **5 mm/s**）；
 > - 严禁刻意制造硬碰撞或过载来测试极限。
 
 请 Codex 在 `doosan_contact_learning/Gemini/sprint1/hardware/` 下编写轻量化采集与分析脚本（复用 `legacy-baseline/doosan_ft_calibration_cpp` 既有二进制或独立 Python/C++ 解析器），并在操作人员完成实测后将脱敏摘要输出到 `Gemini/sprint1/results/B_hardware/`：
