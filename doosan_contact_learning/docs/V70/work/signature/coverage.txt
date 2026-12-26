@@ -1,0 +1,6 @@
+tilt False 20 post windows 0 used 0 not-post 0 covered 0 max angle None
+tilt False 30 post windows 12 used 12 not-post 0 covered 12 max angle 15.267307041662335
+tilt False 40 post windows 14 used 12 not-post 0 covered 12 max angle 9.920925178492642
+tilt True 20 post windows 3 used 0 not-post 0 covered 0 max angle None
+tilt True 30 post windows 13 used 13 not-post 0 covered 9 max angle 29.871804190174252
+tilt True 40 post windows 13 used 12 not-post 0 covered 8 max angle 35.717444400188306

@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–127 页 · 协议未冻结
+**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–128 页 · 协议未冻结
 
 ### 第一次打开
 
@@ -21,7 +21,7 @@ cd /home/hzy/Code/Doosan/doosan_contact_learning
 | --- | --- | --- |
 | 通用装配与测力 | ./run_assembly.sh | 拖动工件，空格仿真 |
 | 论文与自建实验 | ./run_assembly.sh --center | 选择示例参数，运行实验 |
-| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–127 页 |
+| V7 六自由度与柱高 | ./run_assembly.sh --center | 见第 124–128 页 |
 | T06 看空场位置跟随 | ./run_viewer.sh | 空格播放 |
 | T07 手动试直孔碰撞 | ./run_viewer.sh --probe | 拖动滑块 |
 | T08 看同轴动态插入 | ./run_viewer.sh --bore | 空格播放 |
@@ -3549,3 +3549,24 @@ rim 表示槽壁余量不足。no_candidate 表示无合格动作，outside 表�
 ```
 
 打开 docs/V70/work/continuous/ledger.csv，筛选编号 25、柱高 30 或 40 mm。legacy_worst 是旧值，legacy_bound 是当前连续界，legacy_target 仅用于事后检查。C 为空表示无可保证目标。5 mm 档覆盖 48 条，合格 0 条。若缺少原表，检查 docs/V70/work/height/flat/summary.csv。重算会覆盖同名账本。
+
+## V7 D12 · 接触判向与边界试验
+
+2026-12-26，项目根目录，命令行。F1 可读本页，无需打开窗口或连接设备。
+
+```bash
+.venv/bin/python -m experiments.v70_signature
+.venv/bin/python -m experiments.v70_confusion
+.venv/bin/python -m unittest discover -s tests -p 'test_v70_signature.py'
+```
+
+输出位于 docs/V70/work/signature/。windows.csv 每行对应一条物理前缀。observed 为事后接触标签，error_deg 为空表示未判向。confusion.csv 中 TP、FP、FN、TN 依次为预测通过且成功、误放、漏判、预测失败且失败。exit 单列，不并入误判率。复核会读取并核验 49 份原始轨迹。
+
+### 在六自由度平台重新试验
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m experiments.v70_boundary
+.venv/bin/python -m experiments.v70_confusion
+```
+
+将覆盖 angles.csv、pressure.csv、trace_*.npz 和混淆表，建议在副本执行。预期 210 条目标及 12 条重复。先查 fork 和 prefix，再看释放步 release、峰值与末态。相同前缀或重播不符时程序报错。此处使用真值设定边界试验目标，只用于物理诊断。
