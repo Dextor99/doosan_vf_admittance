@@ -14,8 +14,16 @@ test_missing_measurements_never_pass (test_b1.Static) ... ok
 test_public_static_evidence (test_b1.Static) ... ok
 test_saturation_duration_and_mass (test_b1.Static) ... ok
 test_three_independent_rejections (test_b1.Static) ... ok
+test_cancel (test_b1_tare.StationaryTest) ... ok
+test_capture_crc (test_b1_tare.StationaryTest) ... ok
+test_changed_wrench (test_b1_tare.StationaryTest) ... ok
+test_motion_between_writes (test_b1_tare.StationaryTest) ... ok
+test_no_retry (test_b1_tare.StationaryTest) ... ok
+test_only_bias_changes (test_b1_tare.StationaryTest) ... ok
+test_overlap_rotation_and_failed_tare (test_b1_tare.StationaryTest) ... ok
+test_public_stationary_result (test_b1_tare.StationaryTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.089s
+Ran 24 tests in 0.109s
 
 OK
