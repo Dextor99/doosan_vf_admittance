@@ -1,5 +1,8 @@
 # Codex 实机执行规范（Sprint 2：Doosan M0609 + XJC + D435i 安全摸底 B1–B3）
 
+> **⚠️ 当前状态：冻结待命（HOLD — 严禁自动启动！）**  
+> 用户明确指示**先完成仿真收官（`S1-Final`，见 `CODEX_EXECUTION_PLAN_SPRINT1.md` §4.12）**。在 S1-Final 验收通过且收到用户/大脑明确启动通知前，**请勿运行本文件中的任何实机脚本或移动机械臂**。
+
 > **角色分工**：大脑（Gemini）负责方案设计、安全红线与验收；执行端（Ubuntu Linux 侧 Codex + 现场操作员）负责在实机工作站逐项执行、记录原始与脱敏证据、提交推送至 `origin/main` 等待验收。  
 > **前置完成状态**：
 > - Sprint 1 仿真线（S1-A1 ～ S1-A6）已在 [`73756db`](https://github.com/Dextor99/doosan_vf_admittance/commit/73756db9b554abfff545fb9b2ac89e9e6f356414) 正式收官（135 项 Sprint 1 单测 + 603 项全仓回归全绿），确立**引理 1 + 定理 1/1b + 定理 2 二维相图 + 相图驱动三层执行架构**。

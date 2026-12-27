@@ -437,6 +437,46 @@ $$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\t
      - **Tier 3（超出倒角漏斗的紧公差小倒角）**：覆盖数引导的多点慢速垂直轻触 + 倒角原地导纳接管（H2 拿下 `92.2% P / 85.9% N`，过载暴降 86%）。
   4. **Sprint 1 仿真阶段正式归档结束**，立即全面转入 **Sprint 2 实机摸底与验证阶段**，详见 [CODEX_EXECUTION_PLAN_SPRINT2_HARDWARE.md](CODEX_EXECUTION_PLAN_SPRINT2_HARDWARE.md)。
 
+---
+
+### 4.12 【当前最终激活指令】S1-Final：统一 `PG-3T` 零样本留出盲测与仿真阶段完整收官
+
+> **执行定位**：用户要求**暂不动实机（Sprint 2 冻结待命），先彻底完成仿真阶段的高标准收官**。S1-Final 是 Sprint 1 的**最后一个仿真任务**（预计总计 960 条新闭环，8 核并行约 10–15 分钟跑完），完成两件事：① 把 `theory_framework.md` V1.4 **命题 3** 的单一确定性在线算法 **`PG-3T`（零拟合超参数）** 在 **A6 原 256 例** 与 **192 例全新未见留出工况（含全新第三种非圆工件 `G5`）** 上一次性盲测定案；② 输出一份可直接支撑论文 Section III–V 的仿真收官总账 `Gemini/sprint1/SIMULATION_CLOSEOUT.md`。  
+> **红线**：全部新代码写入 `Gemini/sprint1/src/s1_final_*.py`、`Gemini/sprint1/tests/test_s1_final.py`，结果写入 `Gemini/sprint1/results/FINAL/` 及 `Gemini/sprint1/SIMULATION_CLOSEOUT.md`；**严禁修改任何基线代码、既有 A1–A6 测试或 `operation_manual.*`；严禁触碰任何实机硬件脚本**。完成后提交推送至 `origin/main` 并停在 S1-Final 等待验收。
+
+#### 1. 统一在线算法 `PG-3T`（严格按 `theory_framework.md` 命题 3，零拟合超参数）
+- 仅输入在线可观测量 `Vision(fixture, bevel, camera, radius, yaw_error)` 与观测流，严禁读取真位姿或工况标签：
+  1. **精确漏斗先验命中概率 $p_{\text{hit}}^{\text{exact}}$**：在偏航区间 $[-\epsilon_{\theta,V}, +\epsilon_{\theta,V}]$ 上按 $\le 0.25^\circ$（或 Gauss-Legendre / 中点积分）精确计算 $\mathcal{Q}(\theta; c + w_{\text{ch}}) \cap \mathcal{B}(0, \epsilon_{t,V})$ 的面积并除以 $\pi \epsilon_{t,V}^2$（与视觉盘 32 面一致），作为纯几何无参指标（同时附报告刚体/柔顺 `F2` 捕获半径 `cap = min(0.5, 0.5 * w_ch)` 下的相区 II 判定）；
+  2. **确定性三层路由（唯一硬边界：$p_{\text{hit}}^{\text{exact}} = 0.50$）**：
+     - **Tier 1（`certify(v, initial(v), cap)` 通过，相区 II）** → **0 次探触**，直接执行认证安全动作 `(u^*, φ^*)` + 高位调平 + `0.25 N` 死区 XY 导纳；
+     - **Tier 2（未通过相区 II，且 $p_{\text{hit}}^{\text{exact}} \ge 0.50$）** → **1 次受控探触 + 定理 1 半径加权 `M4`** + 高位调平 + `0.25 N` 死区 XY 导纳；
+     - **Tier 3（未通过相区 II，且 $p_{\text{hit}}^{\text{exact}} < 0.50$）** → **覆盖数引导多点慢速垂直轻触（同 A6 `B_fixed_probe`：$K_{\max}=4$，中心 + $0.6\epsilon_{t,V}$ 正三角覆盖点，触及倒角或直壁立即原地无缝切换 `0.25 N` 死区 XY 导纳插装）**。
+- 同步记录 **`PG-3T_rigid`**（Tier 1 用 `cap = 0` 的刚体消融）以对比 `cap = 0` vs `cap = min(0.5, 0.5*w_ch)`。
+
+#### 2. 两套验证集：已有 A6 汇总 + 全新未见留出盲测（彻底杜绝事后拟合质疑）
+- **集合 A（A6 256 例统一核算 — 零重复跑旧基线）**：
+  - 直接在 A6 的 256 个 `C0 / H1 / H2` 条件下运行 `PG-3T`（与已有 `M1 / M1p / M4 / B_fixed_probe / F2_GSP` 共享完全相同的初姿、视觉观测与噪声流；若某例路由至对应分支且动作完全一致，可直接复用并核验轨迹哈希），输出 `PG-3T` 相对 5 个单策略基线的 **256 例全口径对比总表**（`P / N / S / 过载 / 平均探数 / 装配 P50 秒 / 路由分布`）。
+- **集合 B（全新未见留出泛化测试集 — 192 例新鲜初姿，从未在 A1–A6 中出现）**：
+  - **子集 B1：全新第三种非圆工件 `G5_asym_pentagon`（非对称五边形凸外槽，$n = 96$）**：
+    - 独立在 `s1_final_geometry.py` 中构造一个真正的非对称凸五边形外槽（例如标称外包尺寸约 `64 × 44 mm`，截去一个 `14 × 14 mm` 大角与一个 `8 × 20 mm` 非对称斜边，保证 5 条直壁两两不等、无镜面对称性！不改动原 `a2_geometry.py`），采用与 A6 相同的 0.5 ms 积分、3 ms 接触、0.18 摩擦、`±0.5°` 初始微倾角、全新独立随机种子 `270217` 生成 3 组各 32 个分层初姿：
+      - `U1_G5_easy`（预期命中 Tier 1）：$c = 1.0\text{ mm},\; w_{\text{ch}} = 1.5\text{ mm},\; \epsilon_{t,V} = 0.5\text{ mm},\; \epsilon_{\theta,V} = \pm 0.25^\circ$（$n=32$）
+      - `U2_G5_mid`（预期命中 Tier 2）：$c = 1.0\text{ mm},\; w_{\text{ch}} = 1.5\text{ mm},\; \epsilon_{t,V} = 2.6\text{ mm},\; \epsilon_{\theta,V} = \pm 0.75^\circ$（$n=32$）
+      - `U3_G5_tight`（预期命中 Tier 3）：$c = 0.6\text{ mm},\; w_{\text{ch}} = 0.5\text{ mm},\; \epsilon_{t,V} = 2.0\text{ mm},\; \epsilon_{\theta,V} = \pm 0.50^\circ$（$n=32$）
+  - **子集 B2：全新未见中间参数（`c = 0.8 mm`, `w_ch = 1.0 mm`）上的 `G2` 与 `G4`（$n = 96$）**：
+    - 全新独立随机种子 `270218` 生成每组 32 个初姿（16 个 `G2` + 16 个 `G4`），跨 3 个全新误差点：
+      - `U4_mid_easy`：$\epsilon_{t,V} = 0.4\text{ mm},\; \epsilon_{\theta,V} = \pm 0.25^\circ$（$n=32$）
+      - `U5_mid_funnel`：$\epsilon_{t,V} = 2.0\text{ mm},\; \epsilon_{\theta,V} = \pm 0.50^\circ$（$n=32$）
+      - `U6_mid_hard`：$\epsilon_{t,V} = 3.2\text{ mm},\; \epsilon_{\theta,V} = \pm 0.50^\circ$（$n=32$）
+  - 在全部 192 例留出工况上公平对比 **5 个完整在线方法**：`M1_vision_only`、`M1_prior_clipped`、`M4_adaptive_conf_fusion`、`B_fixed_probe`、`PG-3T`（外加离线检查 `PG-3T_rigid` 分流差异），统一按 `tol = 0.10 mm`（$c \ge 1.0\text{ mm}$）或 `0.05 mm`（$c < 1.0\text{ mm}$）报告 `P / N / S / 过载 / 探触次数 / 物理耗时 / 路由比例 / McNemar 配对检验` 与串行决策耗时。
+
+#### 3. 交付物清单（全部位于 `Gemini/sprint1/results/FINAL/` + 顶层总账）
+1. `results/FINAL/REPORT.md`（完整实验报告：A6 256 例汇总 + 192 例零样本留出盲测 + 分工况与总计 McNemar 配对检验 + 任何失败反例与负结果如实披露）；
+2. `results/FINAL/summary.csv`、`pairs.csv`、`routing_audit.csv`、`metrics.json`、`timing.json`、`tests.log`；
+3. `results/FINAL/figures/pg3t_heldout_benchmark.png`（论文核心主图：展示 `PG-3T` 在 A6 + 全新 `G5` + 全新中间参数共 448 例上的 `P / N / S / Overloads / Cycle Time / Probes` 帕累托最优表现，一眼看出没有任何单一固定基线能同时在所有指标打赢 `PG-3T`！）；
+4. **`Gemini/sprint1/SIMULATION_CLOSEOUT.md`（Sprint 1 仿真阶段终极收官总账）**：
+   - 一张总览表串联 `S1-A1 ～ S1-A6 + S1-Final` 的全部提交号、样本量、核心定理验证结论、关键数字、诚实负结果边界以及全部论文可直接引用的图表路径索引，做到“打开这一页就能直接写论文 Section III–V”。
+
+
 
 
 
