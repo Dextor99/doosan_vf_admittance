@@ -487,6 +487,48 @@ $$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\t
   3. **448 例全口径帕累托非支配**：合并已知集与留出集共 448 例，`PG-3T` 达到 **`P = 97.5%`、`N = 90.6%`（全场第一）、`S = 57.1%`（全场第一）、过载 `2.5%`（较视觉暴降 88.9%）、平均探触 `1.15` 次**，且所有 3 项限制（U1 两例释放后滑移失分、4 例留出过载、首步 P95 耗时 `26.7 ms > 20 ms`）均已在 [SIMULATION_CLOSEOUT.md](sprint1/SIMULATION_CLOSEOUT.md) 中诚实披露。
 - **阶段状态**：**Sprint 1 仿真阶段彻底关闭归档**。下一步待用户通知后，直接解冻 [CODEX_EXECUTION_PLAN_SPRINT2_HARDWARE.md](CODEX_EXECUTION_PLAN_SPRINT2_HARDWARE.md) 启动实机 **S2-B1**！
 
+---
+
+### 4.14 【补充 P0+P1 审稿防线实验】S1-Boundary：证明 CAD 几何计算、偏航耦合与柔顺捕获的不可替代性
+
+> **设立背景（吸收独立外部审稿人精准指摘）**：外部审稿核查 `results/FINAL/routing_audit.csv` 发现，在已有 448 例中，由于三层样本参数间距过大（$\Phi_{\text{funnel}}$ 缺失 `0.35–0.58` 临界带），一个**完全不看 CAD 轮廓、不看偏航误差、不做柔顺捕获的 3 标量规则**（$r \le c \to \text{T1}$；$c < r \le \sqrt{2}(c+w) \to \text{T2}$；否则 $\to \text{T3}$）与 `PG-3T` 的路由一致率高达 `448/448`（100%），且 `PG-3T_rigid` 与 `PG-3T` 在 448 例上无一次换层。  
+> **核心目标**：保留既有 448 例不动，仅补充一轮极精简、事前经数学精确验算锁定坐标的独立边界对照实验 **S1-Boundary**（共 **4 个小套件、约 288 个全新留出初姿**，8 核约 10–15 分钟跑完），正面回答 RA-L 审稿人的 4 个必问问题。全部代码写入 `Gemini/sprint1/src/s1_boundary_*.py`、测试写入 `tests/test_s1_boundary.py`、结果写入 `Gemini/sprint1/results/BOUNDARY/`；**严禁修改既有 A1–A6、S1-Final、基线代码或操作手册**。
+
+#### 1. 事前精确验算锁定的 4 个独立边界套件（全部采用新独立种子 `270219`，每子组 32 个全新分层初姿）
+
+所有坐标均已由大脑在 Windows 端按精确格林公式圆-多边形交面积 + 4 点 Gauss–Legendre 积分与严格 3D LP 事前算准（零事后挑点）：
+
+1. **套件 B-Yaw（P0：固定 $(c, w, r)$，仅变偏航误差 $\epsilon_\theta$ — 击穿简单标量规则！）**
+   - 参数锁定：$c = 1.0\text{ mm},\; w = 1.0\text{ mm},\; r = 0.75\text{ mm}$（因 $r = 0.75 \le c = 1.0$，**简单标量规则恒选 Tier 1 零探触**），在 `G2` 上对比两档偏航误差：
+     - `BY1_G2_small_yaw`：$\epsilon_\theta = \pm 0.25^\circ$（`PG-3T` 选 **Tier 1**，验证无冗余探触，32 例）；
+     - `BY2_G2_large_yaw`：$\epsilon_\theta = \pm 1.50^\circ$（$\rho_{\text{rigid}} = 0.008\text{ mm},\; \rho_{\text{rigid}}+0.5 = 0.508 < 0.75$，**`PG-3T` 切至 Tier 2 单触融合**，而简单标量规则死守 Tier 1 盲插！32 例）。
+2. **套件 B-Shape（P0 最强证据：完全相同的 $(c, w, r, \epsilon_\theta)$，仅变工件非圆 CAD 形状！）**
+   - 参数锁定：**$c = 0.8\text{ mm},\; w = 1.0\text{ mm},\; r = 2.30\text{ mm},\; \epsilon_\theta = \pm 1.75^\circ$**（因 $2.30 \le \sqrt{2}(1.8)=2.546$，**简单标量规则对三种工件全部盲选 Tier 2**），同时对比三种不同轮廓（各 32 例，共 96 例）：
+     - `BS1_G2`（$R_{\max}=53.01\text{ mm}$）：$\Phi_{\text{funnel}} = 0.439 < 0.50 \implies$ **`PG-3T` 选 Tier 3（多点轻触防撞）**；
+     - `BS2_G4`（$R_{\max}=34.99\text{ mm}$）：$\Phi_{\text{funnel}} = 0.513 \ge 0.50 \implies$ **`PG-3T` 选 Tier 2（单触融合保 `S`）**；
+     - `BS3_G5`（$R_{\max}=38.83\text{ mm}$）：$\Phi_{\text{funnel}} = 0.503 \ge 0.50 \implies$ **`PG-3T` 选 Tier 2**。
+3. **套件 B-Band（P0：填补 $\Phi_{\text{funnel}} \in [0.35, 0.65]$ 空白临界带，检验 `0.50` 切换阈值）**
+   - 固定 `G2`、$c = 0.8\text{ mm},\; w = 1.0\text{ mm},\; \epsilon_\theta = \pm 0.50^\circ$，扫描 3 个贴近 `0.50` 的平移误差点（各 32 例，共 96 例）：
+     - `BB1_r240`：$r = 2.40\text{ mm}$（$\Phi_{\text{funnel}} = 0.575$，Tier 2）；
+     - `BB2_r260`：$r = 2.60\text{ mm}$（$\Phi_{\text{funnel}} = 0.490$，刚跨过 `0.50` 进入 Tier 3；且在同参数的 `G4` 上 $\Phi_{\text{funnel}} = 0.528$ 仍在 Tier 2）；
+     - `BB3_r290`：$r = 2.90\text{ mm}$（$\Phi_{\text{funnel}} = 0.394$，Tier 3）。
+   - 同时离线对比不同候选阈值 $\tau \in \{0.40, 0.45, 0.50, 0.55, 0.60\}$ 的 P/N/S 与过载权衡曲线（只读 `M4` 与 `B` 同源轨迹，不额外增跑动力学，用于证明 `0.50` 位于合理甜点区）。
+4. **套件 B-Comp（P1：证明柔顺捕获半径 $r_{\text{cap}}$ 进入高层门控的独立收益！）**
+   - 参数锁定：**$c = 0.8\text{ mm},\; w = 1.0\text{ mm},\; \epsilon_\theta = \pm 0.25^\circ,\; r = 0.85\text{ mm}$**（在 `G2 / G4 / G5` 上，刚性内切半径仅 `0.600–0.628 mm < 0.85 mm`，但柔顺扩张后达 `1.100–1.128 mm > 0.85 mm`；同时因 $r=0.85 > c=0.80$，简单标量规则与 `PG-3T_rigid` **均被迫选 Tier 2 浪费 1 次探触**，唯有柔顺感知的 **`PG-3T` 放行 Tier 1 零探触**！）。
+   - 每种形状各 16 例（`G2 16 + G4 16 + G5 16 = 48` 例），直接量化**柔顺感知高层门控节省 1.00 次探触（节拍缩短 ~35%）的同时是否保持高 `P / N` 与零过载**（若出现任何过载或 `S` 损失必须如实披露）。
+
+#### 2. 强制对比方法（完全配对，共享初姿、观测与噪声流）
+- **`Simple_Scalar_Rule`**（新增核心 P0 基线：$r \le c \to$ M1p 零探触；$c < r \le \sqrt{2}(c+w) \to$ M4 单触；$r > \sqrt{2}(c+w) \to$ B 覆盖多触）
+- **`PG-3T_rigid`**（高层门控 `cap = 0`）
+- **`PG-3T`**（完整柔顺感知 + 精确 CAD $\Phi_{\text{funnel}}$）
+- 附带单策略参照：`M1p`、`M4`、`B_fixed_probe`（复用对应路由轨迹哈希，避免重复积分）。
+
+#### 3. 交付物（`Gemini/sprint1/results/BOUNDARY/`）
+- `REPORT.md`、`summary.csv`、`pairs.csv`（重点报 `PG-3T` vs `Simple_Scalar_Rule` 和 `PG-3T` vs `PG-3T_rigid` 的配对差异与 McNemar 检验）、`threshold_sensitivity.csv`、`metrics.json`、`tests.log`；
+- `figures/boundary_ablation.png`（4 面板清晰展示：`B-Yaw` 偏航分流收益、`B-Shape` 纯形状分流收益、`B-Band` 0.50 阈值权衡曲线、`B-Comp` 柔顺门控省探触收益）。
+- 完成后同步在 `SIMULATION_CLOSEOUT.md` 末尾补一行 `S1-Boundary` 索引，推送至 `origin/main` 停下验收。
+
+
 
 
 

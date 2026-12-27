@@ -1,25 +1,25 @@
-# Track A：核心数学理论框架（可直接用于论文 Section III–IV）
+# Track A：核心数学理论框架（V1.5 审稿严谨化定稿版 — 可直接用于论文 Section III–IV）
 
-> **文档性质**：**V1.4 仿真收官定稿版**（已完整纳入 S1-A1～A6 全部正/负实证结果）。以**引理 1 + 定理 1/1b（多点压心反演）→ 定理 2（柔顺感知精度二维相图）→ 命题 3（基于精确漏斗命中概率 $p_{\text{hit}}^{\text{exact}}$ 的相图驱动三层执行架构 `PG-3T`）**构成主论文完整理论主线，待 S1-Final 留出泛化盲测与 Sprint 2 实机验证后直接成稿；第 4 节（50 Hz 延迟无源性）保持为条件启用扩展。  
+> **文档性质**：**V1.5 RA-L 审稿严谨化定稿版**（已吸收外部独立评审意见与 S1-A1～Final 全部正/负证据）。完成五项核心严谨化修正：① 定理 2 柔顺扩张公式与代码内接 16 边形 Minkowski 和严格对齐（消除逐壁角点外扩 `+41.4%–56.1%` 漏洞）；② 明确 $r_{\text{cap}}$ 为经 A1 经验标定的条件性保守设计余量；③ 移除无严格证明的“贪心步数 $\le$ 最优覆盖数”定理 3，将其降格为硬集合雕琢物理边界评注；④ 将 $p_{\text{hit}}$ 严谨更名为**居中漏斗覆盖指数 $\Phi_{\text{funnel}}$**，消除与 `M4` 零平移首探入槽率的概念混用；⑤ 明确区分任务落座率 `P`、无侧载率 `N` 与严格居中余量 `S`。  
 > **目标期刊**：IEEE RA-L / IEEE T-ASE / IEEE T-MECH（中科院一二区）  
-> **建议英文题目**：*Compliance-Aware Perception Accuracy Bounds and Vision–Force Decision Making for Precision Assembly of Non-Circular Parts*  
-> **建议中文题目**：面向非圆件精密装配的柔顺感知精度界与视觉力觉协同决策
+> **建议英文题目**：*Compliance-Aware Perception Accuracy Bounds and Geometry-Guided Probing Tier Selection for Non-Circular Robotic Assembly*  
+> **建议中文题目**：面向非圆件精密装配的柔顺感知精度界与几何引导分级探触决策
 
 ---
 
-## 0. 理论架构总览（主线两定理 + 决策命题 + 一项条件启用控制扩展）
+## 0. 理论架构总览（主线两定理 + 几何分级命题 + 边界评注 + 条件启用控制扩展）
 
-本框架以**引理 1 + 定理 1/1b + 定理 2 + 命题 3（`PG-3T` 相图驱动三层执行架构）**为论文核心主线，逻辑严密地串联全部实证结果：
-1. **感知与接触边界（引理 1 + 定理 1/1b）**：解析推导 3D 倾角损失、非圆几何偏角、最小预载定律与非凸外槽多点压心 Carathéodory 反投影；
-2. **相图与硬集合天花板（定理 2 + A5/A6 实证边界）**：解析画出跨工件二维 $(\epsilon_{t,V}, \epsilon_{\theta,V})$ 柔顺感知精度相图，并定量证明**为何纯最坏情况集合控制仅在相区 II 零探触认证中表现完美，而在相区 V（多点压心跨腔 + 切向不可观 + 受载弹性横移）中会过度保守**；
-3. **无调参三层分流架构（命题 3：`PG-3T`）**：依据定理 2 认证与第一性原理倒角漏斗命中概率 $p_{\text{hit}}^{\text{exact}}$ 在线切换 Tier 1（零探触认证）/ Tier 2（单触定理 1 加权融合）/ Tier 3（覆盖数多触 + 倒角原地导纳接管）。
+本框架以**引理 1 + 定理 1/1b + 定理 2 + 命题 1（`PG-3T` 几何引导分级探触架构）**为论文核心主线，逻辑严密地串联全部实证证据：
+1. **接触力学反演与多点压心边界（引理 1 + 定理 1/1b）**：解析推导 3D 微倾角间隙损失、非圆几何偏角（中位 `36.5°`）、最小预载定律与非凸外槽多点压心 Carathéodory 反投影（消除 `37/128` 误排并揭示平触面积保留 `96.7–99.6%` 的物理上限）；
+2. **柔顺感知精度界与二维相图（定理 2 + 评注 3.1/3.2）**：在固定偏航与内接多边形 Minkowski 扩张下给出条件性充分精度界，精准预测跨 5 工装的 Phase II / V 边界；同时以 A5/A6 实证解释**为何纯最坏情况硬集合控制仅适合做相区 II 零风险门控，而在相区 V 中会因多点跨腔、单壁切向不可观与倒角弹性横移而过度保守**；
+3. **无拟合超参数的几何分级决策架构（命题 1：`PG-3T`）**：综合定理 2 认证与纯几何**居中漏斗覆盖指数 $\Phi_{\text{funnel}}$**，在零探触（Tier 1）、单触定理 1 加权融合（Tier 2）与覆盖数多触倒角接管（Tier 3）间自主切换，兼顾装配完成率 `P`、无侧载率 `N`、严格居中质量 `S` 与探触成本。
 
 ```mermaid
 flowchart LR
-  T1["定理 1 & 1b：多点压心反演界<br/>36.5° 几何偏角 + 最小预载定律"] --> T2["定理 2：柔顺感知精度二维相图<br/>(精准预测跨工件 II/V 边界)"]
-  T2 -->|"Tier 1 (相区 II)：视觉已认证"| L1["0 次探触直放 (最快节拍 / 0% 误放行)"]
-  T2 -->|"Tier 2 (相区 V 且 p_hit ≥ 50%)"| L2["1 次轻触 + 定理 1 半径加权 M4<br/>+ 0.25 N 死区 XY 导纳"]
-  T2 -->|"Tier 3 (相区 V 且 p_hit < 50%)"| L3["覆盖数引导多点慢速轻触<br/>+ 倒角原地导纳接管 (暴降过载)"]
+  T1["定理 1 & 1b：多点压心反演界<br/>36.5° 几何偏角 + 最小预载定律"] --> T2["定理 2：条件性柔顺感知精度界<br/>(内接 16 边形 Minkowski 和 + 二维相图)"]
+  T2 -->|"Tier 1 (相区 II)：视觉已认证"| L1["0 次探触直放 (最快节拍)"]
+  T2 -->|"Tier 2 (相区 V 且 Φ_funnel ≥ 0.50)"| L2["1 次轻触 + 定理 1 半径加权 M4<br/>+ 0.25 N 死区 XY 导纳"]
+  T2 -->|"Tier 3 (相区 V 且 Φ_funnel < 0.50)"| L3["覆盖数引导多点慢速轻触<br/>+ 倒角原地导纳接管 (暴降过载)"]
 ```
 
 | 现有痛点（V7.0 / 文献局限） | 本理论框架的针对性改进 |
@@ -179,9 +179,11 @@ $$\mathcal{Q}_{\cap}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max}) := \math
 > 2. **（对偏航的临界感知精度上界）** 若偏航误差 $\epsilon_\theta$ 超过轮廓的**最大偏航容限**
 >    $$\epsilon_\theta^*(c) := \sup\left\{ \epsilon_\theta \ge 0 : \exists \phi \in \mathcal{A}_\phi,\; \mathcal{Q}_\cap([-\epsilon_\theta, \epsilon_\theta], \phi; c) \ne \varnothing \right\},$$
 >    则在仅依靠横向柔顺捕获的模型下，无论平移测量多精确（即便 $\epsilon_t = 0$），均不存在无碰撞的单步公共纠偏动作。
-> 3. **（固定接触模式与偏航下的低维凸优化 SOCP）** 当视觉连续椭球 $\mathcal{E}_V = \{t : \|E_V^{-1}(t - \hat{t}_V)\|_2 \le 1\}$ 与定理 1 给出的全部相容接触模式交集 $\mathcal{X}_{F,m}$ 构造连续不确定性集合 $\mathcal{T}_{VF,m} = \mathcal{E}_V \cap \mathcal{X}_{F,m}$ 时，对所有相容模式 $m \in \mathcal{M}_{\text{cons}}$ **同时取交集**求公共安全动作：
->    $$\max_{\|u\|_2 \le s_{\max},\; g \in \mathbb{R}} \; g \quad \text{s.t.} \quad \forall m \in \mathcal{M}_{\text{cons}},\;\forall i=1,\dots,m_{\text{wall}}:\;\; n_i^\top u + h_{\mathcal{T}_{VF,m}}(n_i) + g \le \underline{s}_i(\Theta_{VF,m}, \phi; c) + r_{\text{cap},m}^{\text{eff}},$$
->    同时要求刚体偏航可行条件 $\rho_{\text{in}}(\Theta_{VF,m}, \phi; c) \ge 0$ 成立。固定 $\phi$ 与有限模式集合 $\mathcal{M}_{\text{cons}}$ 时，该问题为 3 变量标准凸 SOCP（实际在线求解耗时须由实验 A4 实测 P50/P95/P99，不预先承诺低于 1 ms）。
+> 3. **（固定偏航与内接多边形 Minkowski 扩张下的三变量凸 LP — 与代码实现严格一致）** 当视觉连续不确定集与相容模式交集给出平移外包 $\mathcal{T}_{VF,m}$ 与偏航包络 $\Theta_{VF,m}$ 时，先检查刚体偏航可行多边形 $\mathcal{Q}_\cap(\Theta_{VF,m}, \phi; c) \ne \varnothing$。**严谨注记（消除逐壁角点外扩漏洞）**：若简单对原 $m_{\text{wall}}$ 条壁面逐一加上标量 $+r_{\text{cap}}$，在多边形锐角/直角处会将可行域顶点向外多推 $1/\cos(\alpha/2)$ 倍（经精确验算，`G4` 直角处角点过度外扩达 **`+41.4%`**，`G5` 非对称角点达 **`+56.1%`**！）。因此，实际构造柔顺扩张多边形时必须使用**精确内接正 $K$-边形捕获球 $\mathcal{B}_K(0, r_{\text{cap}})$（代码中 $K=16$）的支撑函数 Minkowski 和**：记扩充法向集合 $\mathcal{N}_{\text{ext}} = \{n_1,\dots,n_{m_{\text{wall}}}\} \cup \{\tilde{n}_1,\dots,\tilde{n}_K\}$，每条法向 $v \in \mathcal{N}_{\text{ext}}$ 上的精确扩张截距为
+>    $$\bar{b}_v(\Theta_{VF,m}, \phi; c, r_{\text{cap}}) \;:=\; h_{\mathcal{Q}_\cap(\Theta_{VF,m},\phi;c)}(v) \;+\; r_{\text{cap}}\, h_{\mathcal{B}_K(0,1)}(v).$$
+>    在此基础上对所有相容模式 $m \in \mathcal{M}_{\text{cons}}$ 同时取交集、并以内接正 64 边形落实有限行程 $\|u\|_2 \le s_{\max}$，求解标准 **3 变量线性规划（LP）**：
+>    $$\max_{(u_x, u_y, g) \in \mathbb{R}^3} \; g \quad \text{s.t.} \quad \forall m \in \mathcal{M}_{\text{cons}},\;\forall v \in \mathcal{N}_{\text{ext}}:\;\; v^\top u + h_{\mathcal{T}_{VF,m}}(v) + g \le \bar{b}_v(\Theta_{VF,m}, \phi; c, r_{\text{cap}}),\quad \|u\|_{\text{poly64}} \le s_{\max}.$$
+>    **经验参数边界声明**：工程实现中采用的 $r_{\text{cap}} = \min(0.5,\, w_{\text{ch}}/2)\text{ mm}$ 为依据 A1 倒角柔顺实验设定的**保守经验捕获余量**，并非跨所有摩擦与接触动力学的普适物理定理，故本定理给出的仍是**条件性充分内界**；且实际在线决策中单次串行耗时约 `17.4 ms`（P50）/ `26.7 ms`（P95），适用于探触前单次路由决策，不宣称 50 Hz 逐周期实时重求。
 
 **证明要点（结论 1）**：  
 因 $\mathcal{Q}_\cap^{\text{reach}} \subseteq \mathcal{Q}_\cap$ 为非空紧致凸集，且 $\mathcal{B}(\hat{t}+u, \epsilon_t) \subseteq \mathcal{Q}_\cap^{\text{reach}} \oplus \mathcal{B}(0, r_{\text{cap}}) \subseteq \mathcal{Q}_\cap \oplus \mathcal{D}_{\text{cap}}^{\cap} \subseteq \mathcal{F}_{\text{comp}}^{\cap}$：
@@ -189,9 +191,9 @@ $$\mathcal{Q}_{\cap}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max}) := \math
 - 当 $\epsilon_t < r_{\text{cap}}$ 时，任取 $q^* \in \mathcal{Q}_\cap^{\text{reach}}$ 令 $u = q^* - \hat{t}$ 满足 $\|u\|_2 \le s_{\max}$ 且 $\mathcal{B}(q^*, \epsilon_t) \subseteq \mathcal{B}(q^*, r_{\text{cap}}) \subseteq \mathcal{Q}_\cap^{\text{reach}} \oplus \mathcal{B}(0, r_{\text{cap}})$。
 因 $\mathcal{Q}_\cap \oplus \mathcal{D}_{\text{cap}}^\cap \subseteq \mathcal{F}_{\text{comp}}^\cap$ 一般为真包含，故对一般偏航相关捕获域，本界为**严格充分条件**。$\square$
 
-### 3.3 推论 1：可事前计算的五类视觉-力觉决策区域（Five-Regime Complementarity）
+### 3.3 推论 1：可事前计算的决策区域划分与物理边界（A5 实证收缩声明）
 
-记 $\mathcal{C}_V, \mathcal{C}_F, \mathcal{C}_{VF}$ 分别为视觉、力觉及联合相容集在定理 2 下的公共可行动作集合（工艺门槛 $d_{\text{safe}}$）。在物理参数空间 $(c,\, \epsilon_{t,V},\, \epsilon_{\theta,V},\, \epsilon_f,\, \epsilon_\tau,\, \mu,\, s_{\max})$ 上，事前可计算以下五类区域边界（核心研究价值在于**从物理参数跨工件提前预测边界并在新工件与实机上验证**，而非五类标签划分本身）：
+记 $\mathcal{C}_V, \mathcal{C}_F, \mathcal{C}_{VF}$ 分别为视觉、力觉及联合相容集在定理 2 下的公共可行动作集合（含工艺门槛 $d_{\text{safe}}$）。在物理参数空间 $(c,\, \epsilon_{t,V},\, \epsilon_{\theta,V},\, \epsilon_f,\, \epsilon_\tau,\, \mu,\, s_{\max})$ 上，可事前划分五类理论决策区域（核心贡献在于**跨工件解析预测相区 II 与相区 V 的边界**；须诚实声明：**在纯非圆外槽单次平底垂直触探下，A5 已在 10,752 个格点上证实严格相区 IV 仅占 `0.009%`，因此本论文不再主张“单次平触能普遍打开非圆件相区 IV”，而是将其作为为何需要分级探触策略的直接物理动机**）：
 
 | 区域 | 视觉 $\mathcal{C}_V$ | 力觉 $\mathcal{C}_F$ | 联合 $\mathcal{C}_{VF}$ | 决策意义与验证重点 |
 |---|---|---|---|---|
@@ -206,43 +208,31 @@ $$\mathcal{Q}_{\cap}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max}) := \math
 > 1. **偏航硬天花板**：一旦视觉偏航不确定性 $\epsilon_{\theta,V} > \epsilon_\theta^*(c)$（例如 G2 `1.2/0.6 mm` 直壁极限仅 `±2.025° / ±1.004°`，而 A4 合成视觉误差为 `±3.0°`），单次平面探触难以压缩偏航至阈值内，必然大面积落入**相区 V**；
 > 2. **平移有限互补带**：相区 IV 并非在任意大的 $\epsilon_{t,V}$ 下都存在，而是集中分布在一个**有限带宽的临界互补带**内——当 $\epsilon_{t,V} \le \rho_{\text{in}} + r_{\text{cap}}$ 时属于**相区 II**（视觉单独已足够）；当 $\epsilon_{t,V}$ 超出该带上限且力觉半空间截割后的切向弦长仍大于有效容许宽度时，必然转入**相区 V**（单次触探在几何上不可认证，诚实退出是唯一安全选择）。因此，实验验证必须在真实眼在手相机误差覆盖的二维 $(\epsilon_{t,V}, \epsilon_{\theta,V})$ 平面上绘制完整相图，而非仅测相区 V 内的单点。
 
-### 3.4 新定理 3（相图驱动受控触探的精确凸集雕琢与有限步可认证上界）
+### 3.4 评注 3.2（硬集合雕琢的物理与数学边界 — 取代原“定理 3”，解释为何不采用硬集合主控）
 
-S1-A5 已在 5 种工装、7,392 组格点上实证：在纯非圆外槽（G2、G4）上，单次平底垂直触探受制于**多点压心跨腔（面积保留 `96.7%–99.6%`）**与**单壁切向不可观**，严格融合相区 IV 占比不足 `0.01%`。为打破这一物理天花板、且保持 100% 适用于 50 Hz Doosan 实机的纯调平垂直动作原语（无需高风险侧刮或 3D 倾角运动学非线性），本节建立**相图驱动的按需多触点集合雕琢定理（Phase-Guided Multi-Touch Set-Carving）**。
+> **严谨修正说明**：旧草稿 V1.3 曾尝试提出“多触点受控垂直探触硬集合雕琢（平顶外半空间补集分解 + 倒角入深交集）可在至多 $N_{\text{cov}}$ 步内保证恢复相区 IV”。经 S1-A6（1,792 条闭环）与独立数学复核，该强命题存在**两项明确边界限制**，故正式从主定理中移除，改为指导架构设计的**诊断性边界评注**：
+> 1. **数学反例（贪心步数不等于最优覆盖数）**：即便在理想一维区间 $[-1.8, 1.8]$ 上，两个半径为 $1.0$ 的开区间（中心 $\pm 0.9$）即可完全覆盖，但若第一步先贪心取中心 $0$，剩余两端仍至少需要 $2$ 步（共 $3 > 2$ 步）。因此“最大剩余凸片中心贪心策略的步数 $\le$ 最小覆盖数 $N_{\text{cov}}$”在数学上不成立。
+> 2. **物理受载变形与小倒角保守性（A6 实证）**：在 `H1`（`2 mm` 倒角）上，即便关闭 XY 导纳，刚性位置伺服在 $45^\circ$ 倒角受载时仍产生 `0.38–0.51 mm` 弹性横移，导致 `16/128` 例静态入深上界误排且仅 `2/128` 例恢复相区 IV；在 `H2`（`0.5 mm` 小倒角）上，扣除保守缩紧余量后平顶单次仅能挖除 `~5%` 面积，表现落后于单触定理 1 加权（`M4`）与覆盖数多触原地导纳接管（`B`）。
 
-设工装入口带名义宽度为 $w_{\text{ch}} \ge 0$、斜角 $45^\circ$ 的均匀倒角（槽口顶面标称高度 $z_{\text{rim}}$），高度观测与弹性变形综合保守容差为 $\delta_{\text{excl}}, \delta_{\text{incl}} > 0$。令机器人先高位调平（$\psi \approx 0$），每次在已知相对平移偏置 $u_k \in \mathbb{R}^2$ 处沿 $-z_H$ 慢速受控下探，直至触力达 $\tilde{f}_z \ge F_{\text{stop}}$ 或进入直壁段（$z_k < z_{\text{rim}} - w_{\text{ch}} - \delta_0$），测得停止高度 $z_k$ 与力螺旋 $\tilde{w}_k = (\tilde{f}_k, \tilde{\tau}_k)$。记当前连续相容位姿集合为有限凸多边形分片之并 $\mathcal{X}_{k-1} = \bigcup_{\ell} (P_\ell \times \Theta_\ell)$（$\mathcal{X}_0 = \mathcal{X}_V$）。
+### 3.5 命题 1（无拟合超参数的几何引导三层探触决策架构 `PG-3T`）
 
-> **定理 3（Exact Convex Set-Carving & Finite-Step Certifiability of Guarded Vertical Probing）**：  
-> 设偏航不确定性满足直壁可行条件 $\epsilon_{\theta,V} < \epsilon_\theta^*(c)$，且第 $k$ 次调平垂直探触在已知偏置 $u_k$ 处产生观测 $(z_k, \tilde{w}_k)$：
->
-> 1. **（平顶未入槽的精确凸多边形补集雕琢）** 若工件停留在槽口顶面（$z_k \ge z_{\text{rim}} - \delta_{\text{drop}}$），则真实相对位姿不可能位于缩紧后的倒角入口多边形 $\mathcal{Q}_{\text{excl}}(\theta) := \mathcal{Q}(\theta;\, c + w_{\text{ch}} - \delta_{\text{excl}})$ 内部。因为凸多边形的补集恰为 $m$ 个外半空间的精确有限并：
->    $$\mathbb{R}^2 \setminus \operatorname{int}\!\big(\mathcal{Q}_{\text{excl}}(\theta)\big) \;=\; \bigcup_{j=1}^{m} \left\{ p \in \mathbb{R}^2 : n_j^\top p \ge s_j(\theta;\, c + w_{\text{ch}} - \delta_{\text{excl}}) \right\},$$
->    故更新后的相容集
->    $$\mathcal{X}_k \;=\; \Big(\mathcal{X}_{k-1} \setminus \operatorname{int}\big(-u_k + \mathcal{Q}_{\text{excl}}\big)\Big) \;\cap\; \mathcal{X}_{F,\text{CoP}}^{\text{mp}}(\tilde{w}_k; u_k)$$
->    仍为**精确的有限连续凸分片之并**（零平移网格离散误差、对任意多点平底接触严格保真），且每次未入槽至少从 $\mathcal{X}_{k-1}$ 中挖去一整块半径为 $\rho_{\text{in}}(\mathcal{Q}_{\text{excl}})$ 的核心区域。
-> 2. **（倒角/槽口入深的精确多边形交集与摩擦锥壁面约束）** 若工件跌入倒角或槽口（$z_k < z_{\text{rim}} - \delta_{\text{drop}}$，实测入深 $d_k := z_{\text{rim}} - z_k$）：
->    - **直入直壁**：若 $d_k > w_{\text{ch}} + \delta_{\text{incl}}$ 且未过载，工件已物理进入直壁腔内，直接无缝切换至 XY 导纳插装到底；
->    - **停于倒角段**：则真实位姿必同时落在**扩宽后的当前高度入口多边形**内：
->      $$\mathcal{X}_k \;\subseteq\; \mathcal{X}_{k-1} \;\cap\; \Big(-u_k + \mathcal{Q}\big(\theta;\, c + \max(0, w_{\text{ch}} - d_k) + \delta_{\text{incl}}\big)\Big),$$
->      且至少存在一条倒角壁面 $j$ 处于接触带 $n_j^\top(t + u_k) \ge s_j(\theta;\, c + \max(0, w_{\text{ch}} - d_k) - \delta_{\text{incl}})$；当侧向反应力显著（$\|\tilde{f}_{\perp,k}\|_2 > f_{\text{lat,min}}$）且 $45^\circ$ 倒角摩擦满足 $\mu \le \mu_{\max}$ 时，接触壁面法向还须满足库仑摩擦锥方向一致性条件，进一步从周界中剪除背向侧壁。
-> 3. **（相图驱动最小步数上界与零冗余选择性）** 采用如下确定性策略：每步先在 $\mathcal{X}_k$ 上运行定理 2 认证求解器，一旦认证成功即刻停止探触并执行公共安全动作；若仍处相区 V，则选取当前最大面积剩余凸分片 $P_{\ell^*}$ 的 Chebyshev 中心 $c_{\ell^*}$ 令 $u_{k+1} = -c_{\ell^*}$ 进行下一次探触。则：
->    - **相区 II 零代价**：当 $\mathcal{X}_0 = \mathcal{X}_V$ 落入相区 II 时，所需探触次数严格为 **$K = 0$**；
->    - **相区 V 有限步必入槽上界**：记 $\mathcal{Q}_{\text{excl}}$ 覆盖初始平移不确定盘 $\mathcal{B}(0, \epsilon_{t,V})$ 的最小平移覆盖数为 $N_{\text{cov}}(\epsilon_{t,V}, \mathcal{Q}_{\text{excl}})$。由于每次未入槽均精确挖除中心在 $-u_k$、形状为 $\mathcal{Q}_{\text{excl}}$ 的开集（面积不小于 $|\mathcal{Q}_{\text{excl}}|$ 或与剩余集交出显著面积），至多经过有限步 $K \le N_{\text{cov}}$ 次探触必然落入倒角/槽口触发第 2 条的强收缩，恢复公共安全动作（多触点认证相区 IV）。
+基于定理 1/1b（力觉反演误差半径）、定理 2（相区 II 零探触认证）以及评注 3.1/3.2 揭示的硬集合控制边界，构建面向非圆件柔顺装配的**无事后拟合超参数几何引导三层在线执行架构（Phase-Guided Three-Tier Executive, `PG-3T`）**。
 
-**证明要点**：结论 1 直接由凸多边形交集德摩根律 $\mathbb{R}^2 \setminus \bigcap_j H_j^- = \bigcup_j H_j^+$ 及定理 1b 保真性得出。结论 2 由 $45^\circ$ 倒角在深度 $d_k$ 处的有效横截面扩张恰好为 $\max(0, w_{\text{ch}} - d_k)$ 及上下高度容差 $\delta_{\text{incl}}$ 得出。结论 3 由每次未入槽严格剔除包含 $-u_k$ 的开邻域 $-u_k + \operatorname{int}(\mathcal{Q}_{\text{excl}})$，任意有限次未入槽探触点两两之间均不可能互落入对方的 $\mathcal{Q}_{\text{excl}}$ 内部（构成 $\mathcal{B}(0, \epsilon_{t,V})$ 内的填充点集），故其总数严格受限于相应的填充/覆盖数上界。$\square$
+**定义（居中倒角漏斗覆盖指数 $\Phi_{\text{funnel}}$）**：  
+为量化给定工件 CAD、单边间隙 $c$、倒角宽度 $w_{\text{ch}}$ 与视觉不确定性 $(\epsilon_{t,V}, \epsilon_{\theta,V})$ 下的工况几何难度，定义**理想居中视姿落入倒角入口多边形的面积覆盖比**：
+$$\Phi_{\text{funnel}}(\mathcal{P}, c, w_{\text{ch}}, \epsilon_{t,V}, \epsilon_{\theta,V}) \;:=\; \frac{1}{2\epsilon_{\theta,V}}\int_{-\epsilon_{\theta,V}}^{\epsilon_{\theta,V}} \frac{\mathrm{Area}\!\Big(\mathcal{Q}(\theta;\, c + w_{\text{ch}}) \cap \mathcal{B}(0, \epsilon_{t,V})\Big)}{\pi \epsilon_{t,V}^2}\, d\theta \;\in\; [0, 1].$$
+> **严谨概念对齐（消除理论与代码脱节）**：$\Phi_{\text{funnel}}$ 描述的是**理想视觉居中下落时的几何漏斗覆盖比例**，用作**无量纲工况难度与策略路由先验指标**；实际执行 Tier 2（`M4`）时，首触在零平移偏置仅纠正视觉偏航处执行（以获取接触力矩方向信息），因此 $\Phi_{\text{funnel}}$ **不应**直接等同于 `M4` 首次探触的物理入槽概率（如 S1-Final 中 `U2/U5` 的 $\Phi_{\text{funnel}} \in [0.805, 0.917]$，而 `M4` 零平移首触入槽为 `11/64`）。
 
-### 3.5 命题 3（实证边界与无调参相图驱动三层执行架构 `PG-3T`）
+**三层确定性路由规则（仅依赖在线可观测量，无测试集调参）**：
+1. **Tier 1（相区 II 零探触认证直放：$\mathcal{C}_V(c, r_{\text{cap}}) \ne \varnothing$）**：由定理 2 内接 16 边形 LP 认证通过时，**0 次探触**，直接执行认证动作 + 高位调平 + `0.25 N` 死区 XY 导纳（最短节拍；注：静态几何证书不自动涵盖释放后动态滑移，如 S1-Final `U1` 出现 `2/32` 例释放后跌破严格余量 `S`）；
+2. **Tier 2（漏斗主导区：$\mathcal{C}_V = \varnothing$ 且 $\Phi_{\text{funnel}} \ge 0.50$）**：几何漏斗覆盖过半视觉误差盘，执行 **1 次受控探触 + 定理 1 误差半径 $\rho_m(\tilde{w})$ 反比加权融合（`M4`）+ 死区 XY 导纳**（兼顾高物理落座、高严格居中余量 `S` 与短节拍）；
+3. **Tier 3（超漏斗紧公差/大误差区：$\mathcal{C}_V = \varnothing$ 且 $\Phi_{\text{funnel}} < 0.50$）**：单次居中落空概率过半，自动切换为**覆盖数引导的多点慢速垂直轻触（$K_{\max}=4$：中心 + $0.6\epsilon_{t,V}$ 正三角覆盖点）+ 触及倒角或直壁原地无缝切换 XY 导纳**（大幅抑制过载撞机）。
 
-S1-A6 在 256 组非圆紧公差闭环上验证了上述凸集雕琢的真实力学边界：在 `C0` 相区 II 实现了 `64/64` 零探触完美认证；但在困难工况（`H1`、`H2`）下，刚性位置伺服在 $45^\circ$ 倒角受载时仍存在 `0.38–0.51 mm` 弹性横移（超出静态刚体假设），且在小倒角（`0.5 mm`）下缩紧排除带仅剩 `0.50 mm`，使得**纯最坏情况硬集合雕琢在相区 V 中过于保守**（反而落后于单触定理 1 加权与覆盖数多触倒角接管）。
-
-据此，直接从 CAD 几何与定理 2 导出**无事后拟合超参数的相图驱动三层在线执行架构（Phase-Guided Three-Tier Executive, `PG-3T`）**。定义单次居中调平下落命中倒角漏斗 $\mathcal{Q}(\theta; c + w_{\text{ch}})$ 的**精确几何先验命中概率**：
-$$p_{\text{hit}}^{\text{exact}}(\mathcal{P}, c, w_{\text{ch}}, \epsilon_{t,V}, \epsilon_{\theta,V}) \;:=\; \frac{1}{2\epsilon_{\theta,V}}\int_{-\epsilon_{\theta,V}}^{\epsilon_{\theta,V}} \frac{\mathrm{Area}\!\Big(\mathcal{Q}(\theta;\, c + w_{\text{ch}}) \cap \mathcal{B}(0, \epsilon_{t,V})\Big)}{\pi \epsilon_{t,V}^2}\, d\theta \;\in\; [0, 1].$$
-在线仅依据可观测量 $(\text{CAD}, w_{\text{ch}}, \epsilon_{t,V}, \epsilon_{\theta,V})$ 自动分流为三层：
-1. **Tier 1（相区 II 认证直放：$\mathcal{C}_V(c, r_{\text{cap}}) \ne \varnothing$）**：**0 次探触**，直接执行定理 2 认证安全动作 + 高位调平 + `0.25 N` 死区 XY 导纳（最短节拍、零风险）；
-2. **Tier 2（漏斗主导区：$\mathcal{C}_V = \varnothing$ 且 $p_{\text{hit}}^{\text{exact}} \ge 0.50$）**：单次视觉/融合大概率落入倒角可捕获带，执行 **1 次受控探触 + 定理 1 误差半径 $\rho_m(\tilde{w})$ 反比加权融合（`M4`）+ 死区 XY 导纳**（兼顾高物理落座率、高严格居中余量 `S` 与短节拍）；
-3. **Tier 3（超漏斗精密区：$\mathcal{C}_V = \varnothing$ 且 $p_{\text{hit}}^{\text{exact}} < 0.50$）**：单次直落超半数概率直接撞击平顶，启动**覆盖数引导的多点慢速垂直轻触（$K_{\max}=4$：中心 + $0.6\epsilon_{t,V}$ 正三角覆盖点）+ 触及倒角/直壁原地无缝导纳接管**（大幅压低碰撞过载率）。
-
-该分流规则不含任何针对特定测试集拟合的经验常数（唯一分界线为 $p_{\text{hit}}^{\text{exact}} = 0.50$ 的自然几何对称点），可直接零样本推广至任意未见凸多边形轮廓、间隙与倒角宽度。
+**评价指标分层约定（论文严谨表述）**：
+全文所有仿真与实机结果严格区分三个不同工艺层级的指标，绝不混用：
+- **任务物理落座率 `P`（Task Completion）**：稳定落至槽底、有支承、无过载、释放滑移与深差 $\le 1\text{ mm}$；
+- **无侧载落座率 `N`（Side-Load-Free Seating）**：满足 `P` 且释放前侧壁力峰值为 0（无楔紧/残余侧挤）；
+- **严格居中几何余量率 `S`（Strict Centering Margin）**：满足 `P` 且释放前后最小外槽法向余量均达标（$\ge 0.10\text{ mm}$ for $c \ge 1\text{ mm}$，$\ge 0.05\text{ mm}$ for $c < 1\text{ mm}$）——衡量最高等级的对中装配质量而非基本装配成败。
 
 ---
 
@@ -316,5 +306,5 @@ $$\min_{v_{k+1}} \; \|v_{k+1} - v_{\text{nom},k+1}\|_{W_v}^2 \quad \text{s.t.} \
 |---|---|---|---|
 | 多接触模式力矩反演上界、非圆几何偏角与多点压心凸包反投影 | **引理 1 + 定理 1 & 1b** | A3（217/217 单点覆盖、36.5° 几何偏角、最小预载定律）+ A4/A5（37/37 非圆多点误排与 21/21 空集全部消除，同时揭示平触 `96.7–99.6%` 面积保留上限） | XJC 标定 $(\epsilon_f,\epsilon_\tau)$ 与预载均值噪声，验证实机反演覆盖率 |
 | 有限行程柔顺捕获域与二维 $(\epsilon_{t,V}, \epsilon_{\theta,V})$ 五相区边界预测 | **定理 2 + 推论 1 + 注 3.1** | A1（捕获机理分离）+ A2（纯 D/切角矩形解耦）+ A5（5 工装二维相图精确吻合解析边界，证明单次平触非圆相区 IV < 0.01%） | 按实机 B1–B3 实测 $(\epsilon_{t,V},\epsilon_{\theta,V})$ 标定所处相区，在 3D 打印可调垫片工装上跨间隙验证 |
-| 相图驱动三层在线执行架构 `PG-3T` 与硬集合雕琢边界 | **定理 3 + 命题 3** | A6（证实 C0 零探触 64/64 及硬集合雕琢的受载横移/小倒角边界）+ **S1-Final（统一 `PG-3T` 在 A6 256 例汇总 + 全新未见非对称五边形 `G5` 与 `0.8 mm/1.0 mm` 中间参数留出盲测）** | 实机在 Tier 1（0 探触）、Tier 2（1 触 `M4`）与 Tier 3（覆盖数轻触+倒角接管）上验证跨间隙表现 |
+| 几何引导三层在线执行架构 `PG-3T` 与边界/柔顺独立收益 | **命题 1 + 评注 3.2** | S1-Final（448 例 + 零样本 `G5` 总榜）+ **S1-Boundary（P0+P1 边界对照：简单标量规则 vs `PG-3T`、同参数跨形状/跨偏航分流、`Φ_funnel ∈ [0.35, 0.65]` 临界带、刚性 vs 柔顺 Tier 1 独立收益）** | 实机在 Tier 1（0 探触）、Tier 2（1 触 `M4`）与 Tier 3（覆盖数轻触+倒角接管）上验证跨间隙表现 |
 | （条件启用）50 Hz 延迟无源性与安全滤波 | **第 4 节（备选）** | 仅当 B2/B6 实测存在真实 50 Hz 接触失稳时启用 | 对比固定导纳 vs 延迟无源阻尼的接触力峰与稳定性 |
