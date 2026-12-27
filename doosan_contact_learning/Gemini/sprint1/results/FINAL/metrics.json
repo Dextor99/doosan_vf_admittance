@@ -1,0 +1,4516 @@
+{
+  "cells": {
+    "ALL": {
+      "M1_vision_only": {
+        "n": 448,
+        "counts": [
+          349,
+          334,
+          232,
+          99
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.504270089285714,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 448,
+        "counts": [
+          354,
+          342,
+          230,
+          94
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.527238839285714,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 448,
+        "counts": [
+          437,
+          406,
+          256,
+          11
+        ],
+        "probes_mean": 1.1517857142857142,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 15.22,
+          "p99": 15.89,
+          "max": 15.94
+        },
+        "seconds_mean": 7.9012533482142855,
+        "tiers": [
+          128,
+          192,
+          128
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 448,
+        "counts": [
+          392,
+          369,
+          240,
+          56
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.8065,
+          "p99": 7.84,
+          "max": 7.86
+        },
+        "seconds_mean": 7.4556941964285715,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 448,
+        "counts": [
+          440,
+          387,
+          193,
+          8
+        ],
+        "probes_mean": 1.6116071428571428,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.11,
+          "p95": 15.25,
+          "p99": 15.89,
+          "max": 15.94
+        },
+        "seconds_mean": 8.727404017857143,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 448,
+        "counts": [
+          437,
+          406,
+          256,
+          11
+        ],
+        "probes_mean": 1.1517857142857142,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 15.22,
+          "p99": 15.89,
+          "max": 15.94
+        },
+        "seconds_mean": 7.9012533482142855,
+        "tiers": [
+          128,
+          192,
+          128
+        ]
+      }
+    },
+    "A": {
+      "M1_vision_only": {
+        "n": 256,
+        "counts": [
+          200,
+          194,
+          138,
+          56
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.509888671874999,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 256,
+        "counts": [
+          202,
+          195,
+          134,
+          54
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.52581640625,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 256,
+        "counts": [
+          249,
+          239,
+          152,
+          7
+        ],
+        "probes_mean": 1.16015625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 15.22,
+          "p99": 15.89,
+          "max": 15.94
+        },
+        "seconds_mean": 7.9491953125,
+        "tiers": [
+          64,
+          128,
+          64
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 256,
+        "counts": [
+          229,
+          220,
+          143,
+          27
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.8225,
+          "p99": 7.84,
+          "max": 7.86
+        },
+        "seconds_mean": 7.5024609375,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 256,
+        "counts": [
+          251,
+          224,
+          108,
+          5
+        ],
+        "probes_mean": 1.625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.12,
+          "p95": 15.2575,
+          "p99": 15.89,
+          "max": 15.94
+        },
+        "seconds_mean": 8.77668359375,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 256,
+        "counts": [
+          237,
+          215,
+          139,
+          19
+        ],
+        "probes_mean": 2.1953125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.015,
+          "p95": 15.985,
+          "p99": 16.330000000000002,
+          "max": 16.41
+        },
+        "seconds_mean": 10.531005859375,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 256,
+        "counts": [
+          216,
+          198,
+          129,
+          0
+        ],
+        "probes_mean": 2.1953125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.015,
+          "p95": 15.5525,
+          "p99": 15.6645,
+          "max": 15.74
+        },
+        "seconds_mean": 9.893828124999999,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 256,
+        "counts": [
+          249,
+          239,
+          152,
+          7
+        ],
+        "probes_mean": 1.16015625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 15.22,
+          "p99": 15.89,
+          "max": 15.94
+        },
+        "seconds_mean": 7.9491953125,
+        "tiers": [
+          64,
+          128,
+          64
+        ]
+      }
+    },
+    "C0": {
+      "M1_vision_only": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          64,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          63,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.84,
+          "p99": 7.8474,
+          "max": 7.86
+        },
+        "seconds_mean": 7.727187500000001,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.12,
+          "p95": 7.12,
+          "p99": 7.12,
+          "max": 7.12
+        },
+        "seconds_mean": 7.119999999999999,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 64,
+        "counts": [
+          64,
+          64,
+          64,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "C0/G2/1.2": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.705,
+          "p95": 7.8345,
+          "p99": 7.853800000000001,
+          "max": 7.86
+        },
+        "seconds_mean": 7.73625,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.12,
+          "p95": 7.12,
+          "p99": 7.12,
+          "max": 7.12
+        },
+        "seconds_mean": 7.12,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      }
+    },
+    "C0/G4/1.2": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          31,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.84,
+          "p99": 7.84,
+          "max": 7.84
+        },
+        "seconds_mean": 7.718125000000001,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.12,
+          "p95": 7.12,
+          "p99": 7.12,
+          "max": 7.12
+        },
+        "seconds_mean": 7.12,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      }
+    },
+    "H1": {
+      "M1_vision_only": {
+        "n": 128,
+        "counts": [
+          107,
+          102,
+          58,
+          21
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.623539062499999,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 128,
+        "counts": [
+          108,
+          102,
+          55,
+          20
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.63923828125,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 128,
+        "counts": [
+          126,
+          120,
+          65,
+          2
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.8265,
+          "p99": 7.84,
+          "max": 7.8500000000000005
+        },
+        "seconds_mean": 7.6957265625,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 128,
+        "counts": [
+          126,
+          120,
+          65,
+          2
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.8265,
+          "p99": 7.84,
+          "max": 7.8500000000000005
+        },
+        "seconds_mean": 7.6957265625,
+        "tiers": [
+          0,
+          128,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 128,
+        "counts": [
+          128,
+          105,
+          21,
+          0
+        ],
+        "probes_mean": 1.4296875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.11,
+          "p95": 15.293000000000001,
+          "p99": 15.3619,
+          "max": 15.39
+        },
+        "seconds_mean": 8.270703125,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 128,
+        "counts": [
+          125,
+          107,
+          57,
+          3
+        ],
+        "probes_mean": 2.953125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.75,
+          "p95": 16.145500000000002,
+          "p99": 16.3373,
+          "max": 16.41
+        },
+        "seconds_mean": 12.6336484375,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 128,
+        "counts": [
+          112,
+          97,
+          52,
+          0
+        ],
+        "probes_mean": 2.953125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.675,
+          "p95": 15.6095,
+          "p99": 15.7065,
+          "max": 15.74
+        },
+        "seconds_mean": 12.049687500000001,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 128,
+        "counts": [
+          126,
+          120,
+          65,
+          2
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.8265,
+          "p99": 7.84,
+          "max": 7.8500000000000005
+        },
+        "seconds_mean": 7.6957265625,
+        "tiers": [
+          0,
+          128,
+          0
+        ]
+      }
+    },
+    "H1/G2/1.2": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          27,
+          26,
+          17,
+          5
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.644171875,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          26,
+          25,
+          16,
+          6
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.578453125,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          21,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.8345,
+          "p99": 7.846900000000001,
+          "max": 7.8500000000000005
+        },
+        "seconds_mean": 7.7353125,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          21,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.8345,
+          "p99": 7.846900000000001,
+          "max": 7.8500000000000005
+        },
+        "seconds_mean": 7.7353125,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          7,
+          0
+        ],
+        "probes_mean": 1.40625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.115,
+          "p95": 15.293500000000002,
+          "p99": 15.365200000000002,
+          "max": 15.39
+        },
+        "seconds_mean": 8.213750000000001,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          20,
+          0
+        ],
+        "probes_mean": 2.78125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.725000000000001,
+          "p95": 15.804,
+          "p99": 16.221500000000002,
+          "max": 16.330000000000002
+        },
+        "seconds_mean": 12.1740625,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          30,
+          28,
+          19,
+          0
+        ],
+        "probes_mean": 2.78125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.700000000000001,
+          "p95": 15.5905,
+          "p99": 15.6538,
+          "max": 15.66
+        },
+        "seconds_mean": 11.8578125,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          21,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.8345,
+          "p99": 7.846900000000001,
+          "max": 7.8500000000000005
+        },
+        "seconds_mean": 7.7353125,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "H1/G2/0.6": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          25,
+          25,
+          24,
+          7
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.5103124999999995,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          26,
+          26,
+          20,
+          6
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.574484375,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          31,
+          30,
+          25,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7845,
+          "p99": 7.803800000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.65240625,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          31,
+          30,
+          25,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7845,
+          "p99": 7.803800000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.65240625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          7,
+          0
+        ],
+        "probes_mean": 1.59375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.11,
+          "p95": 15.285,
+          "p99": 15.360700000000001,
+          "max": 15.370000000000001
+        },
+        "seconds_mean": 8.7159375,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          30,
+          28,
+          12,
+          2
+        ],
+        "probes_mean": 3.28125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 13.846250000000001,
+          "p95": 16.297,
+          "p99": 16.3369,
+          "max": 16.34
+        },
+        "seconds_mean": 13.529765625000001,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          24,
+          22,
+          8,
+          0
+        ],
+        "probes_mean": 3.28125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.67,
+          "p95": 15.6205,
+          "p99": 15.704500000000001,
+          "max": 15.72
+        },
+        "seconds_mean": 12.39375,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          31,
+          30,
+          25,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7845,
+          "p99": 7.803800000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.65240625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "H1/G4/1.2": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          31,
+          27,
+          9,
+          1
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.89596875,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          31,
+          27,
+          10,
+          1
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.89596875,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          10,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.8345,
+          "p99": 7.84,
+          "max": 7.84
+        },
+        "seconds_mean": 7.738125,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          10,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.8345,
+          "p99": 7.84,
+          "max": 7.84
+        },
+        "seconds_mean": 7.738125,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          27,
+          4,
+          0
+        ],
+        "probes_mean": 1.09375,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.11,
+          "p95": 7.15,
+          "p99": 12.80110000000001,
+          "max": 15.34
+        },
+        "seconds_mean": 7.354375000000001,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          19,
+          0
+        ],
+        "probes_mean": 2.46875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.315,
+          "p95": 15.5845,
+          "p99": 15.6935,
+          "max": 15.74
+        },
+        "seconds_mean": 11.278125,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          19,
+          0
+        ],
+        "probes_mean": 2.46875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.315,
+          "p95": 15.5845,
+          "p99": 15.6935,
+          "max": 15.74
+        },
+        "seconds_mean": 11.278125,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          10,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.8345,
+          "p99": 7.84,
+          "max": 7.84
+        },
+        "seconds_mean": 7.738125,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "H1/G4/0.6": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          24,
+          24,
+          8,
+          8
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.443703125000001,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          25,
+          24,
+          9,
+          7
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.508046875,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          31,
+          28,
+          9,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.7945,
+          "p99": 7.8138000000000005,
+          "max": 7.82
+        },
+        "seconds_mean": 7.6570625,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          31,
+          28,
+          9,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.7945,
+          "p99": 7.8138000000000005,
+          "max": 7.82
+        },
+        "seconds_mean": 7.6570625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          18,
+          3,
+          0
+        ],
+        "probes_mean": 1.625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.11,
+          "p95": 15.289000000000001,
+          "p99": 15.3276,
+          "max": 15.34
+        },
+        "seconds_mean": 8.79875,
+        "tiers": null
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          31,
+          19,
+          6,
+          1
+        ],
+        "probes_mean": 3.28125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 14.57225,
+          "p95": 16.1565,
+          "p99": 16.360400000000002,
+          "max": 16.41
+        },
+        "seconds_mean": 13.552640624999999,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          26,
+          17,
+          6,
+          0
+        ],
+        "probes_mean": 3.28125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.71,
+          "p95": 15.592500000000001,
+          "p99": 15.6338,
+          "max": 15.64
+        },
+        "seconds_mean": 12.6690625,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          31,
+          28,
+          9,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.7945,
+          "p99": 7.8138000000000005,
+          "max": 7.82
+        },
+        "seconds_mean": 7.6570625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "H2": {
+      "M1_vision_only": {
+        "n": 64,
+        "counts": [
+          29,
+          28,
+          16,
+          35
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.92375,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.8324765625000006,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 64,
+        "counts": [
+          30,
+          29,
+          15,
+          34
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9232500000000003,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.8647890625000003,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 64,
+        "counts": [
+          39,
+          36,
+          15,
+          25
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.71,
+          "p99": 7.71,
+          "max": 7.71
+        },
+        "seconds_mean": 6.8912031250000005,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 64,
+        "counts": [
+          59,
+          55,
+          23,
+          5
+        ],
+        "probes_mean": 2.640625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.485,
+          "p95": 15.793999999999997,
+          "p99": 15.94,
+          "max": 15.94
+        },
+        "seconds_mean": 11.445328125,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 64,
+        "counts": [
+          59,
+          55,
+          23,
+          5
+        ],
+        "probes_mean": 2.640625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.485,
+          "p95": 15.793999999999997,
+          "p99": 15.94,
+          "max": 15.94
+        },
+        "seconds_mean": 11.445328125,
+        "tiers": [
+          0,
+          0,
+          64
+        ]
+      },
+      "F2_GSP": {
+        "n": 64,
+        "counts": [
+          48,
+          44,
+          18,
+          16
+        ],
+        "probes_mean": 2.875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.5,
+          "p95": 15.9585,
+          "p99": 15.987400000000001,
+          "max": 16.0
+        },
+        "seconds_mean": 11.8967265625,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 64,
+        "counts": [
+          40,
+          37,
+          13,
+          0
+        ],
+        "probes_mean": 2.875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.84,
+          "p95": 15.2485,
+          "p99": 15.27,
+          "max": 15.27
+        },
+        "seconds_mean": 10.5159375,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 64,
+        "counts": [
+          59,
+          55,
+          23,
+          5
+        ],
+        "probes_mean": 2.640625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.485,
+          "p95": 15.793999999999997,
+          "p99": 15.94,
+          "max": 15.94
+        },
+        "seconds_mean": 11.445328125,
+        "tiers": [
+          0,
+          0,
+          64
+        ]
+      }
+    },
+    "H2/G2/0.6": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          15,
+          15,
+          15,
+          17
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.926,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.873390625,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          14,
+          14,
+          14,
+          18
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9232500000000003,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.808375,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          17,
+          17,
+          12,
+          15
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.7,
+          "p99": 7.7069,
+          "max": 7.71
+        },
+        "seconds_mean": 6.735734375,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          18,
+          0
+        ],
+        "probes_mean": 2.65625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.48,
+          "p95": 15.538,
+          "p99": 15.89,
+          "max": 15.89
+        },
+        "seconds_mean": 11.5946875,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          18,
+          0
+        ],
+        "probes_mean": 2.65625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.48,
+          "p95": 15.538,
+          "p99": 15.89,
+          "max": 15.89
+        },
+        "seconds_mean": 11.5946875,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          22,
+          22,
+          15,
+          10
+        ],
+        "probes_mean": 3.03125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 13.79775,
+          "p95": 15.9745,
+          "p99": 15.9938,
+          "max": 16.0
+        },
+        "seconds_mean": 12.286421874999998,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          16,
+          16,
+          10,
+          0
+        ],
+        "probes_mean": 3.03125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.84,
+          "p95": 12.5035,
+          "p99": 14.417500000000004,
+          "max": 15.27
+        },
+        "seconds_mean": 10.398125,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          30,
+          18,
+          0
+        ],
+        "probes_mean": 2.65625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.48,
+          "p95": 15.538,
+          "p99": 15.89,
+          "max": 15.89
+        },
+        "seconds_mean": 11.5946875,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    "H2/G4/0.6": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          14,
+          13,
+          1,
+          18
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.90325,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.7915625,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          16,
+          15,
+          1,
+          16
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 3.933,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.921203125,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          22,
+          19,
+          3,
+          10
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.71,
+          "p99": 7.71,
+          "max": 7.71
+        },
+        "seconds_mean": 7.0466718749999995,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          27,
+          25,
+          5,
+          5
+        ],
+        "probes_mean": 2.625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.504999999999999,
+          "p95": 15.5495,
+          "p99": 15.94,
+          "max": 15.94
+        },
+        "seconds_mean": 11.29596875,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          27,
+          25,
+          5,
+          5
+        ],
+        "probes_mean": 2.625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.504999999999999,
+          "p95": 15.5495,
+          "p99": 15.94,
+          "max": 15.94
+        },
+        "seconds_mean": 11.29596875,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      },
+      "F2_GSP": {
+        "n": 32,
+        "counts": [
+          26,
+          22,
+          3,
+          6
+        ],
+        "probes_mean": 2.71875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.48,
+          "p95": 15.576,
+          "p99": 15.950000000000001,
+          "max": 15.950000000000001
+        },
+        "seconds_mean": 11.50703125,
+        "tiers": null
+      },
+      "F2_GSP_strict": {
+        "n": 32,
+        "counts": [
+          24,
+          21,
+          3,
+          0
+        ],
+        "probes_mean": 2.71875,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 10.835,
+          "p95": 15.2545,
+          "p99": 15.2669,
+          "max": 15.27
+        },
+        "seconds_mean": 10.63375,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          27,
+          25,
+          5,
+          5
+        ],
+        "probes_mean": 2.625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.504999999999999,
+          "p95": 15.5495,
+          "p99": 15.94,
+          "max": 15.94
+        },
+        "seconds_mean": 11.29596875,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    "B": {
+      "M1_vision_only": {
+        "n": 192,
+        "counts": [
+          149,
+          140,
+          94,
+          43
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.496778645833333,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 192,
+        "counts": [
+          152,
+          147,
+          96,
+          40
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.529135416666667,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 192,
+        "counts": [
+          188,
+          167,
+          104,
+          4
+        ],
+        "probes_mean": 1.140625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 15.22,
+          "p99": 15.328500000000002,
+          "max": 15.94
+        },
+        "seconds_mean": 7.837330729166667,
+        "tiers": [
+          64,
+          64,
+          64
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 192,
+        "counts": [
+          163,
+          149,
+          97,
+          29
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.76,
+          "p99": 7.7827,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.393338541666665,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 192,
+        "counts": [
+          189,
+          163,
+          85,
+          3
+        ],
+        "probes_mean": 1.59375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.08,
+          "p95": 15.25,
+          "p99": 15.374000000000002,
+          "max": 15.94
+        },
+        "seconds_mean": 8.661697916666666,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 192,
+        "counts": [
+          188,
+          167,
+          104,
+          4
+        ],
+        "probes_mean": 1.140625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 15.22,
+          "p99": 15.328500000000002,
+          "max": 15.94
+        },
+        "seconds_mean": 7.837330729166667,
+        "tiers": [
+          64,
+          64,
+          64
+        ]
+      }
+    },
+    "U1_G5_easy": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          28,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.78,
+          "p99": 7.800700000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.71875,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          26,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.08,
+          "p95": 7.08,
+          "p99": 7.08,
+          "max": 7.08
+        },
+        "seconds_mean": 7.08,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      }
+    },
+    "B1": {
+      "M1_vision_only": {
+        "n": 96,
+        "counts": [
+          78,
+          71,
+          42,
+          18
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.571989583333334,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 96,
+        "counts": [
+          77,
+          75,
+          42,
+          19
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.55128125,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 96,
+        "counts": [
+          95,
+          80,
+          48,
+          1
+        ],
+        "probes_mean": 1.1458333333333333,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 15.22,
+          "p99": 15.264499999999998,
+          "max": 15.92
+        },
+        "seconds_mean": 7.867421875000002,
+        "tiers": [
+          32,
+          32,
+          32
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 96,
+        "counts": [
+          82,
+          70,
+          40,
+          14
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.772500000000001,
+          "p99": 7.8100000000000005,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.409041666666666,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 96,
+        "counts": [
+          95,
+          81,
+          39,
+          1
+        ],
+        "probes_mean": 1.5833333333333333,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.08,
+          "p95": 15.23,
+          "p99": 15.349999999999998,
+          "max": 15.92
+        },
+        "seconds_mean": 8.647838541666667,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 96,
+        "counts": [
+          95,
+          80,
+          48,
+          1
+        ],
+        "probes_mean": 1.1458333333333333,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 15.22,
+          "p99": 15.264499999999998,
+          "max": 15.92
+        },
+        "seconds_mean": 7.867421875000002,
+        "tiers": [
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "U1_G5_easy/G5/1": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          28,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.71,
+          "p95": 7.78,
+          "p99": 7.800700000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.71875,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          26,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.08,
+          "p95": 7.08,
+          "p99": 7.08,
+          "max": 7.08
+        },
+        "seconds_mean": 7.08,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          30,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      }
+    },
+    "U2_G5_mid": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          31,
+          27,
+          8,
+          1
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.895046875,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          30,
+          29,
+          9,
+          2
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.831171875,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7700000000000005,
+          "p99": 7.797600000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.7165625,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7700000000000005,
+          "p99": 7.797600000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.7165625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          26,
+          6,
+          0
+        ],
+        "probes_mean": 1.3125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.085,
+          "p95": 15.290000000000001,
+          "p99": 15.3107,
+          "max": 15.32
+        },
+        "seconds_mean": 7.937812500000001,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7700000000000005,
+          "p99": 7.797600000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.7165625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "U2_G5_mid/G5/1": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          31,
+          27,
+          8,
+          1
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.895046875,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          30,
+          29,
+          9,
+          2
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.831171875,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7700000000000005,
+          "p99": 7.797600000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.7165625,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7700000000000005,
+          "p99": 7.797600000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.7165625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          26,
+          6,
+          0
+        ],
+        "probes_mean": 1.3125,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.085,
+          "p95": 15.290000000000001,
+          "p99": 15.3107,
+          "max": 15.32
+        },
+        "seconds_mean": 7.937812500000001,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7700000000000005,
+          "p99": 7.797600000000001,
+          "max": 7.8100000000000005
+        },
+        "seconds_mean": 7.7165625,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "U3_G5_tight": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          15,
+          12,
+          4,
+          17
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9137500000000003,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.860921875,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          15,
+          14,
+          3,
+          17
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9195,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.8626718749999998,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          18,
+          13,
+          1,
+          14
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.71,
+          "p99": 7.71,
+          "max": 7.71
+        },
+        "seconds_mean": 6.791812500000001,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          31,
+          23,
+          7,
+          1
+        ],
+        "probes_mean": 2.4375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.76,
+          "p95": 15.23,
+          "p99": 15.706100000000001,
+          "max": 15.92
+        },
+        "seconds_mean": 10.925703124999998,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          31,
+          23,
+          7,
+          1
+        ],
+        "probes_mean": 2.4375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.76,
+          "p95": 15.23,
+          "p99": 15.706100000000001,
+          "max": 15.92
+        },
+        "seconds_mean": 10.925703124999998,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          31,
+          23,
+          7,
+          1
+        ],
+        "probes_mean": 2.4375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.76,
+          "p95": 15.23,
+          "p99": 15.706100000000001,
+          "max": 15.92
+        },
+        "seconds_mean": 10.925703124999998,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    "U3_G5_tight/G5/0.6": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          15,
+          12,
+          4,
+          17
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9137500000000003,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.860921875,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          15,
+          14,
+          3,
+          17
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9195,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.8626718749999998,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          18,
+          13,
+          1,
+          14
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.71,
+          "p99": 7.71,
+          "max": 7.71
+        },
+        "seconds_mean": 6.791812500000001,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          31,
+          23,
+          7,
+          1
+        ],
+        "probes_mean": 2.4375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.76,
+          "p95": 15.23,
+          "p99": 15.706100000000001,
+          "max": 15.92
+        },
+        "seconds_mean": 10.925703124999998,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          31,
+          23,
+          7,
+          1
+        ],
+        "probes_mean": 2.4375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.76,
+          "p95": 15.23,
+          "p99": 15.706100000000001,
+          "max": 15.92
+        },
+        "seconds_mean": 10.925703124999998,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          31,
+          23,
+          7,
+          1
+        ],
+        "probes_mean": 2.4375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.76,
+          "p95": 15.23,
+          "p99": 15.706100000000001,
+          "max": 15.92
+        },
+        "seconds_mean": 10.925703124999998,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    "U4_mid_easy": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          31,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.7245,
+          "p99": 7.7369,
+          "max": 7.74
+        },
+        "seconds_mean": 7.7015625,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          31,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.04,
+          "p95": 7.04,
+          "p99": 7.04,
+          "max": 7.04
+        },
+        "seconds_mean": 7.04,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          32,
+          0,
+          0
+        ]
+      }
+    },
+    "B2": {
+      "M1_vision_only": {
+        "n": 96,
+        "counts": [
+          71,
+          69,
+          52,
+          25
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.421567708333334,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 96,
+        "counts": [
+          75,
+          72,
+          54,
+          21
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.5069895833333335,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 96,
+        "counts": [
+          93,
+          87,
+          56,
+          3
+        ],
+        "probes_mean": 1.1354166666666667,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 15.2325,
+          "p99": 15.303499999999998,
+          "max": 15.94
+        },
+        "seconds_mean": 7.807239583333334,
+        "tiers": [
+          32,
+          32,
+          32
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 96,
+        "counts": [
+          81,
+          79,
+          57,
+          15
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.73,
+          "p99": 7.7505,
+          "max": 7.76
+        },
+        "seconds_mean": 7.377635416666666,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 96,
+        "counts": [
+          94,
+          82,
+          46,
+          2
+        ],
+        "probes_mean": 1.6041666666666667,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.045,
+          "p95": 15.25,
+          "p99": 15.3225,
+          "max": 15.94
+        },
+        "seconds_mean": 8.675557291666665,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 96,
+        "counts": [
+          93,
+          87,
+          56,
+          3
+        ],
+        "probes_mean": 1.1354166666666667,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 15.2325,
+          "p99": 15.303499999999998,
+          "max": 15.94
+        },
+        "seconds_mean": 7.807239583333334,
+        "tiers": [
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "U4_mid_easy/G2/0.8": {
+      "M1_vision_only": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          16,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.715,
+          "p99": 7.727,
+          "max": 7.73
+        },
+        "seconds_mean": 7.699375,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.04,
+          "p95": 7.04,
+          "p99": 7.04,
+          "max": 7.04
+        },
+        "seconds_mean": 7.04,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          16,
+          0,
+          0
+        ]
+      }
+    },
+    "U4_mid_easy/G4/0.8": {
+      "M1_vision_only": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          16,
+          0,
+          0
+        ]
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          15,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.705,
+          "p95": 7.725,
+          "p99": 7.737,
+          "max": 7.74
+        },
+        "seconds_mean": 7.703749999999999,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          15,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.04,
+          "p95": 7.04,
+          "p99": 7.04,
+          "max": 7.04
+        },
+        "seconds_mean": 7.04,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          16,
+          0
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.96,
+        "tiers": [
+          16,
+          0,
+          0
+        ]
+      }
+    },
+    "U5_mid_funnel": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          29,
+          28,
+          15,
+          3
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.767546875000001,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          29,
+          28,
+          14,
+          3
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.7669999999999995,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          31,
+          30,
+          15,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.739,
+          "p99": 7.7569,
+          "max": 7.76
+        },
+        "seconds_mean": 7.636296875000001,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          31,
+          30,
+          15,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.739,
+          "p99": 7.7569,
+          "max": 7.76
+        },
+        "seconds_mean": 7.636296875000001,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          32,
+          25,
+          6,
+          0
+        ],
+        "probes_mean": 1.40625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.05,
+          "p95": 15.2545,
+          "p99": 15.280700000000001,
+          "max": 15.290000000000001
+        },
+        "seconds_mean": 8.16125,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          31,
+          30,
+          15,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.739,
+          "p99": 7.7569,
+          "max": 7.76
+        },
+        "seconds_mean": 7.636296875000001,
+        "tiers": [
+          0,
+          32,
+          0
+        ]
+      }
+    },
+    "U5_mid_funnel/G2/0.8": {
+      "M1_vision_only": {
+        "n": 16,
+        "counts": [
+          15,
+          15,
+          12,
+          1
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.833281250000001,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 16,
+        "counts": [
+          15,
+          15,
+          11,
+          1
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.8321875,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.715,
+          "p99": 7.727,
+          "max": 7.73
+        },
+        "seconds_mean": 7.69875,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.715,
+          "p99": 7.727,
+          "max": 7.73
+        },
+        "seconds_mean": 7.69875,
+        "tiers": [
+          0,
+          16,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 16,
+        "counts": [
+          16,
+          15,
+          4,
+          0
+        ],
+        "probes_mean": 1.4375,
+        "probes_p95": 3.25,
+        "seconds": {
+          "p50": 7.055,
+          "p95": 13.227500000000001,
+          "p99": 14.8775,
+          "max": 15.290000000000001
+        },
+        "seconds_mean": 8.248750000000001,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 16,
+        "counts": [
+          16,
+          16,
+          11,
+          0
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.7,
+          "p95": 7.715,
+          "p99": 7.727,
+          "max": 7.73
+        },
+        "seconds_mean": 7.69875,
+        "tiers": [
+          0,
+          16,
+          0
+        ]
+      }
+    },
+    "U5_mid_funnel/G4/0.8": {
+      "M1_vision_only": {
+        "n": 16,
+        "counts": [
+          14,
+          13,
+          3,
+          2
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.7018125,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 16,
+        "counts": [
+          14,
+          13,
+          3,
+          2
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.7018125,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 16,
+        "counts": [
+          15,
+          14,
+          4,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.695,
+          "p95": 7.7524999999999995,
+          "p99": 7.7585,
+          "max": 7.76
+        },
+        "seconds_mean": 7.57384375,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 16,
+        "counts": [
+          15,
+          14,
+          4,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.695,
+          "p95": 7.7524999999999995,
+          "p99": 7.7585,
+          "max": 7.76
+        },
+        "seconds_mean": 7.57384375,
+        "tiers": [
+          0,
+          16,
+          0
+        ]
+      },
+      "B_fixed_probe": {
+        "n": 16,
+        "counts": [
+          16,
+          10,
+          2,
+          0
+        ],
+        "probes_mean": 1.375,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 7.05,
+          "p95": 15.2525,
+          "p99": 15.2585,
+          "max": 15.26
+        },
+        "seconds_mean": 8.07375,
+        "tiers": null
+      },
+      "PG-3T": {
+        "n": 16,
+        "counts": [
+          15,
+          14,
+          4,
+          1
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.695,
+          "p95": 7.7524999999999995,
+          "p99": 7.7585,
+          "max": 7.76
+        },
+        "seconds_mean": 7.57384375,
+        "tiers": [
+          0,
+          16,
+          0
+        ]
+      }
+    },
+    "U6_mid_hard": {
+      "M1_vision_only": {
+        "n": 32,
+        "counts": [
+          10,
+          9,
+          5,
+          22
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.895,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.53715625,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 32,
+        "counts": [
+          14,
+          12,
+          8,
+          18
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.91625,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.7939687499999994,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 32,
+        "counts": [
+          18,
+          17,
+          11,
+          14
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.7145,
+          "p99": 7.7407,
+          "max": 7.75
+        },
+        "seconds_mean": 6.795046875000001,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 32,
+        "counts": [
+          30,
+          25,
+          9,
+          2
+        ],
+        "probes_mean": 2.40625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.795000000000002,
+          "p95": 15.259,
+          "p99": 15.7323,
+          "max": 15.94
+        },
+        "seconds_mean": 10.825421875,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 32,
+        "counts": [
+          30,
+          25,
+          9,
+          2
+        ],
+        "probes_mean": 2.40625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.795000000000002,
+          "p95": 15.259,
+          "p99": 15.7323,
+          "max": 15.94
+        },
+        "seconds_mean": 10.825421875,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      },
+      "PG-3T": {
+        "n": 32,
+        "counts": [
+          30,
+          25,
+          9,
+          2
+        ],
+        "probes_mean": 2.40625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.795000000000002,
+          "p95": 15.259,
+          "p99": 15.7323,
+          "max": 15.94
+        },
+        "seconds_mean": 10.825421875,
+        "tiers": [
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    "U6_mid_hard/G2/0.8": {
+      "M1_vision_only": {
+        "n": 16,
+        "counts": [
+          6,
+          6,
+          5,
+          10
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.9204999999999997,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.6743749999999995,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 16,
+        "counts": [
+          9,
+          9,
+          8,
+          7
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 4.96,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 4.0595,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 16,
+        "counts": [
+          10,
+          10,
+          8,
+          6
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 7.69,
+          "p95": 7.7125,
+          "p99": 7.7185,
+          "max": 7.72
+        },
+        "seconds_mean": 6.9236875,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 16,
+        "counts": [
+          15,
+          15,
+          8,
+          1
+        ],
+        "probes_mean": 2.0625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.78,
+          "p95": 14.189875,
+          "p99": 15.037975,
+          "max": 15.25
+        },
+        "seconds_mean": 9.86103125,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 16,
+        "counts": [
+          15,
+          15,
+          8,
+          1
+        ],
+        "probes_mean": 2.0625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.78,
+          "p95": 14.189875,
+          "p99": 15.037975,
+          "max": 15.25
+        },
+        "seconds_mean": 9.86103125,
+        "tiers": [
+          0,
+          0,
+          16
+        ]
+      },
+      "PG-3T": {
+        "n": 16,
+        "counts": [
+          15,
+          15,
+          8,
+          1
+        ],
+        "probes_mean": 2.0625,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 9.78,
+          "p95": 14.189875,
+          "p99": 15.037975,
+          "max": 15.25
+        },
+        "seconds_mean": 9.86103125,
+        "tiers": [
+          0,
+          0,
+          16
+        ]
+      }
+    },
+    "U6_mid_hard/G4/0.8": {
+      "M1_vision_only": {
+        "n": 16,
+        "counts": [
+          4,
+          3,
+          0,
+          12
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.8832500000000003,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.3999375,
+        "tiers": null
+      },
+      "M1_prior_clipped": {
+        "n": 16,
+        "counts": [
+          5,
+          3,
+          0,
+          11
+        ],
+        "probes_mean": 0.0,
+        "probes_p95": 0.0,
+        "seconds": {
+          "p50": 2.88625,
+          "p95": 4.96,
+          "p99": 4.96,
+          "max": 4.96
+        },
+        "seconds_mean": 3.5284375,
+        "tiers": null
+      },
+      "M4_adaptive_conf_fusion": {
+        "n": 16,
+        "counts": [
+          8,
+          7,
+          3,
+          8
+        ],
+        "probes_mean": 1.0,
+        "probes_p95": 1.0,
+        "seconds": {
+          "p50": 6.68525,
+          "p95": 7.72,
+          "p99": 7.744,
+          "max": 7.75
+        },
+        "seconds_mean": 6.66640625,
+        "tiers": null
+      },
+      "B_fixed_probe": {
+        "n": 16,
+        "counts": [
+          15,
+          10,
+          1,
+          1
+        ],
+        "probes_mean": 2.75,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.52,
+          "p95": 15.4375,
+          "p99": 15.8395,
+          "max": 15.94
+        },
+        "seconds_mean": 11.7898125,
+        "tiers": null
+      },
+      "PG-3T_rigid": {
+        "n": 16,
+        "counts": [
+          15,
+          10,
+          1,
+          1
+        ],
+        "probes_mean": 2.75,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.52,
+          "p95": 15.4375,
+          "p99": 15.8395,
+          "max": 15.94
+        },
+        "seconds_mean": 11.7898125,
+        "tiers": [
+          0,
+          0,
+          16
+        ]
+      },
+      "PG-3T": {
+        "n": 16,
+        "counts": [
+          15,
+          10,
+          1,
+          1
+        ],
+        "probes_mean": 2.75,
+        "probes_p95": 4.0,
+        "seconds": {
+          "p50": 12.52,
+          "p95": 15.4375,
+          "p99": 15.8395,
+          "max": 15.94
+        },
+        "seconds_mean": 11.7898125,
+        "tiers": [
+          0,
+          0,
+          16
+        ]
+      }
+    }
+  },
+  "pareto_common": {
+    "ALL": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "A": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "C0": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "C0/G2/1.2": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "C0/G4/1.2": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "H1": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H1/G2/1.2": [
+      "M1_vision_only",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H1/G2/0.6": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H1/G4/1.2": [
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H1/G4/0.6": [
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H2": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H2/G2/0.6": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "H2/G4/0.6": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "B": [
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U1_G5_easy": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "B1": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U1_G5_easy/G5/1": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "U2_G5_mid": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U2_G5_mid/G5/1": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U3_G5_tight": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U3_G5_tight/G5/0.6": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U4_mid_easy": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "B2": [
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U4_mid_easy/G2/0.8": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "U4_mid_easy/G4/0.8": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "PG-3T"
+    ],
+    "U5_mid_funnel": [
+      "M1_vision_only",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U5_mid_funnel/G2/0.8": [
+      "M1_vision_only",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U5_mid_funnel/G4/0.8": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U6_mid_hard": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U6_mid_hard/G2/0.8": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ],
+    "U6_mid_hard/G4/0.8": [
+      "M1_vision_only",
+      "M1_prior_clipped",
+      "M4_adaptive_conf_fusion",
+      "B_fixed_probe",
+      "PG-3T"
+    ]
+  },
+  "outcomes": [
+    "physically_seated",
+    "no_side_load_seated",
+    "fixture_strict_ok",
+    "load"
+  ],
+  "changed_tier": 0,
+  "changed_path": 66,
+  "max_fine_delta": 3.0144835775347545e-06,
+  "max_polygon_delta": 0.0022246700112246165,
+  "alternate_gate_changes": 0,
+  "sha256": {
+    "pairs.csv": "cb92b327b207a5a591bf894bed7e66e9699a3120c82cf18433e1d094a3b7565c",
+    "routing_audit.csv": "86c8c77889d0dc64f99516a59568e19df81ae95cba5ad4a41361d9b98b830c1d",
+    "summary.csv": "e29e934fe22478f00037e712e8bb273245a04718cfc5abde57fe8555949e3f81"
+  }
+}
