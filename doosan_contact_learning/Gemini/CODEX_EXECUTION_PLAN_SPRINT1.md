@@ -271,5 +271,81 @@ $$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\t
    - 记录 `F1 / F2` 单次在线决策的 **P50 / P95 / P99 / Max 耗时（ms）**（单独计时，含 `boundary_distance` 过滤与 LP/SOCP 求解）；
    - 统计实际测试样本落入理论**五类决策区域（I–V）**的分布，检验理论事前预测的“相区 IV（必须融合区）”中 `F1/F2` 相对单模态的真实净挽回率。
 
+### 4.7 S1-A4 验收结论（已通过 — 提交 `735dc8c`）
+
+- **验收状态**：**PASS（A+ 级工程执行与科研诚实度）**。完整交付 21 个文件、`results/A4/`（3.09 MB），Sprint 1 单测 93/93 + 全仓回归 603/603 + V70 专项 65/65 全绿，零基线代码篡改、零数据泄漏；主动构造了不依赖外包凸包的独立两点冲突检验（`a4_witness.py`，在 229/256 非圆窗证明真冲突），严格分离门控与降级回退。
+- **大脑采纳的 3 项关键复审判断**：
+  1. **完全接受 A4 测试域 352/352 落入相区 V 的负结果，并查明双根因**：① 非圆组 `205/256` 死于 `yaw_envelope`，因为沿用的合成视觉偏航误差 `±3.0°`（宽 `6.0°`）超出 `G2 0.6/1.2 mm`（`2.01° / 4.05°`）和 `G4`（`2.54° / 5.12°`）的直壁偏航上限；② 其余 `125/352` 死于 `uncertainty`，因为 `4–5 mm` 视觉误差盘（直径 `8–10 mm`）经单壁半空间裁剪后切向弦长仍远超有效容许宽度，且 D13 归档探触力中位仅 `0.48 N`（未做 `3.5 N` 预载）、非圆 50 帧预载仍套用单帧保守 XJC 预算（$\rho \approx 5.5\text{–}6.4\text{ mm}$）。而单测已证实进入真实眼在手精度带（如 `3.5 mm, ±0.25°, 4 N`）后相区 IV 确实存在。
+  2. **彻底破案 37/128 非圆预载误排的力学根因（多点压心凸包跨腔）**：独立复算表明，单点接触窗口真值保留率 **`42/42`（100%）**；全部 **`37/37` 例误排**均满足 `contact_min >= 2`，且典型误排（如 `G2-in0-out1.2-04`、`G4-in0-out1.2-04/13`）位于槽顶平面 `z = 39.92–40.00 mm`、侧滑仅 `0.02–0.04 mm`。这是非凸外槽在平底多点接触时合成压心 CoP 跨过腔口转角所致，已写入 `theory_framework.md` **定理 1b**（含内摩擦抵消的多点误差半径 $\rho^{\text{mp}}$ + Carathéodory 3-壁子集分解）。
+  3. **剔除先验裁剪假阳性**：虽然 `F1+` 回退在 352 窗总表上高于 `M1–M4`（S: `36.9%` vs `28.1%–31.2%`，过载最少 `69` vs `83–140`），但大量胜出例 `area_ratio == 1.0`，实际收益来自 `‖t‖ ≤ 6 mm` 工作域先验裁剪与 Minimax 居中收缩而非力觉裁剪。后续实验必须加入 **`M1_prior_clipped`** 公平对照。
+
+---
+
+### 4.8 【当前激活指令】S1-A5：多点压心凸包修正、二维五相区相图与真实精度带闭环验证
+
+> **执行定位**：S1-A5 是 Sprint 1 仿真线的**决定性收官验证**（预计运行耗时控制在 15–45 分钟内，请严格复用 A4 已有归档前缀，不做无谓的全网格暴力动力学仿真）。全部产出写入 `Gemini/sprint1/results/A5/`，不触碰任何基线代码与 `operation_manual.*`。完成后停在 S1-A5 并提交推送，等待大脑验收（**暂不启动实机 B1–B6，等用户实机布置完成后再通知**）。
+
+#### 1. 核心理论升级：按 `theory_framework.md` 定理 1b 实现多点压心凸包反投影
+- 在 `Gemini/sprint1/src/continuous_fusion.py`（或新建 `a5_multipoint.py` 复用公共工具，**不得破坏现有 A4 测试**）实现：
+  1. **多点平面接触反演半径 $\rho_m^{\text{mp}}(\tilde{w})$**：在 $\tilde{f}_z > \epsilon_f$ 时，将高度耦合项升级为覆盖多点内摩擦抵消的
+     $$\rho_m^{\text{mp}}(\tilde{w}) = \frac{\epsilon_\tau + \big(|\hat{z}_m| + R_{\max,m}\big)\epsilon_f + \delta z_m\,\mu\big(\tilde{f}_z + \epsilon_f\big)}{\tilde{f}_z}$$
+     （外槽/柱模式均按事前固定摩擦上界 $\mu_{\max}$ 计算，如仿真已知标称 $\mu = 0.18$ 时取保守界 $\mu_{\max} = 0.25$，须在报告中事前写明，禁止看测试结果调参；对单点已知或取与单点公式较大值确保不放宽任何保守性）。
+  2. **Carathéodory 非凸外槽连续反投影（$1 \le |\mathcal{J}| \le 3$）**：
+     - 对每个偏航薄片 $[\theta_{\text{lo}}, \theta_{\text{hi}}]$（仍用 `0.5°` 步长及中角弦长/倾角余量外包 $\Delta_{\text{slab}}$），枚举外槽壁面非空子集 $\mathcal{J} \subseteq \{1,\dots,m\}$（$1 \le |\mathcal{J}| \le 3$）：
+       - **第一步（同时悬挑多边形）**：$T_{\mathcal{J}} = \text{base} \cap \bigcap_{j \in \mathcal{J}}\{t : n_j^\top t \ge b_j - (h_{\mathcal{P}}(R_{\bar{\theta}}^\top n_j) + \Delta_{\text{slab}})\}$；若 $T_{\mathcal{J}} = \varnothing$ 直接剪除。
+       - **第二步（压心凸包相容检验）**：
+         - 若 $|\mathcal{J}| = 1$（$\mathcal{J}=\{j\}$）：保留 A4 的精确单壁裁剪；
+         - 若 $|\mathcal{J}| \in \{2, 3\}$：对每个 $j \in \mathcal{J}$ 构造该壁在 $T_{\mathcal{J}}$ 上的最大可能悬挑带 $U_j(T_{\mathcal{J}}) = \{q \in \mathcal{P}_{\text{pad}} : n_j^\top R_{\bar{\theta}} q \ge b_j - \max_{t\in T_{\mathcal{J}}} n_j^\top t - \Delta_{\text{slab}}\}$，检验 $\operatorname{dist}\big(\hat{q},\ \operatorname{conv}(\bigcup_{j\in\mathcal{J}} U_j(T_{\mathcal{J}}))\big) \le \rho_{\text{rim}}^{\text{mp}}$；通过即保留凸分片 $T_{\mathcal{J}}$，否则剪除。
+     - 中心柱模式本身为凸支承面，沿用并替换为 $\rho_{\text{post}}^{\text{mp}}$。
+     - 保留完整单元测试，验证：① 任意 2-点/3-点跨腔接触合成算例 100% 保留真位姿；② 单侧悬挑时能剪除对侧错误位姿；③ 反泄漏（只读 `SensorInput`）。
+
+#### 2. 独立噪声预算标定与 D13 受控预载补齐（严禁看测试结果调参）
+- **两档严格事前标定的噪声预算**（均仅由独立空载噪声流统计，不触碰测试窗）：
+  1. `xjc_conservative_budget`：`0.15 N / 0.010 N·m`（单帧保守规格）；
+  2. `calibrated_preload50_budget`：用与 A2/D13 各自噪声生成器同分布、但独立种子（如 4,096 条独立空载流）抽取连续 50 帧均值的三维力范数与三维力矩范数 **99.5% 分位数**（分别对应 D13 噪声流与 A2 噪声流，分别报告具体数值，并说明边际分位语义）。
+- **补齐 D13 受控预载分支**：从 A4 已验证的 48 个 D13 冻结前缀出发，复用与 `G2/G4` 相同的 `press()` 受控预载逻辑（目标 `3.5 N`，稳态 `[3.0, 4.5] N` 保持 50 ms，限幅 `12 N` 保护），解决 D13 归档中位力仅 `0.48 N` 的低载瓶颈（`G2/G4` 直接复用 A4 已跑完的 128 个预载分支点快照，不重复跑探触）。
+
+#### 3. 任务一：A4 176 组预载分支点上的「单壁 vs Carathéodory 多点 CoP」回归核验（零新动力学）
+- 在全部 176 个预载分支点（`D13 48` + `G2 64` + `G4 64`，分 `calibrated_preload50_budget` 与 `xjc_conservative_budget`）上直接对比：
+  - 旧 `A4 single-wall` vs 新 `A5 multipoint-CoP` 的：① `frame_contains_truth`（分支点末帧真位姿保留率）；② `initial_check`（初始位姿保留率）；③ `empty_joint` 空集率；④ 非空面积压缩比 `nonempty_area_ratio`；⑤ 串行求解耗时 P50 / P95 / Max（ms）。
+- **明确验收指标**：检验 `G2/G4` 原先 `37/128` 误排与 `21/128` 空集是否被多点 CoP 凸包基本消除（逐例交代任何残余误排原因，如深倒角倾斜法向或 99.5% 分位尾噪声）。
+
+#### 4. 任务二：二维五相区相图扫描 $(\epsilon_{t,V} \times \epsilon_{\theta,V})$（离线精确规划，覆盖真实 D435i 精度区）
+- 在全部 176 个预载物理分支点上，按 5 个工装间隙分组：`D13 (3.0 mm, n=48)`、`G2 (1.2 mm, n=32)`、`G2 (0.6 mm, n=32)`、`G4 (1.2 mm, n=32)`、`G4 (0.6 mm, n=32)`。
+- 扫描覆盖真实眼在手相机与退化视觉的二维误差网格（共 7 × 6 = 42 格）：
+  - $\epsilon_{t,V} \in \{0.6,\; 1.0,\; 1.5,\; 2.0,\; 2.5,\; 3.0,\; 4.0\}\text{ mm}$
+  - $\epsilon_{\theta,V} \in \{0.25^\circ,\; 0.5^\circ,\; 1.0^\circ,\; 1.5^\circ,\; 2.0^\circ,\; 3.0^\circ\}$
+- **严格可复现、无泄漏的视觉观测构造**：对每个分支点与每格 $(\epsilon_{t,V}, \epsilon_{\theta,V})$，用固定独立随机种子从该分支点**末帧真位姿**周围的均匀误差圆盘 $\mathcal{B}(t_{\text{fork}}, \epsilon_{t,V})$ 与均匀偏航区间 $[\theta_{\text{fork}}-\epsilon_{\theta,V}, \theta_{\text{fork}}+\epsilon_{\theta,V}]$ 中生成唯一观测 $(\hat{t}_V, \hat{\theta}_V)$（确保视觉观测满足其声称的误差界，不构造越界视觉破坏相图语义；并在每个格点上对 `F1 (cap=0)` 与 `F2 (cap=0.5 mm)` 分别计算相区 I / II / III / IV / V 占比，同时输出 `calibrated_preload50_budget` 为主图、`xjc_conservative_budget` 为附表对照）。
+- 产出高质量论文级相图 `Gemini/sprint1/results/A5/figures/phase_diagram_2d.png`：清晰叠加**定理 2 理论偏航上限 $\epsilon_\theta^*(c)$ 虚线**与**刚体/柔顺纯视觉平移临界线 $\epsilon_t^{\text{suff}}(r_{\text{cap}})$**，直观展示 **Phase II → Phase IV（必须融合带）→ Phase V（不可认证退出区）** 的相变全貌。
+
+#### 5. 任务三：代表性真实精度工况的完整 6-DOF MuJoCo 闭环对照（含 `M1_prior_clipped` 公平基线）
+- 事前固定 **3 个贴近真实 D435i 眼在手精度的工况点**（不看闭环结果事后挑点），使用 `calibrated_preload50_budget` + 新 Carathéodory 多点 CoP 求解器跑完整 6-DOF MuJoCo 闭环（共享预载分支点、高位调平、4.05 s 降速 + 0.25 N 死区导纳、8 mm 行程、12 N / 0.5 Nm 保护）：
+  - **工况 R1（高精度眼在手）**：$\epsilon_{t,V} = 1.5\text{ mm},\; \epsilon_{\theta,V} = \pm 0.5^\circ$ → 在 `G2 1.2 mm (32)`、`G2 0.6 mm (32)`、`G4 1.2 mm (32)`、`G4 0.6 mm (32)` 上运行；
+  - **工况 R2（中等精度眼在手）**：$\epsilon_{t,V} = 2.0\text{ mm},\; \epsilon_{\theta,V} = \pm 1.0^\circ$ → 在 `G2 1.2 mm (32)`、`G4 1.2 mm (32)`、`D13 3.0 mm (48)` 上运行；
+  - **工况 R3（视觉退化 / 遮挡 D13）**：$\epsilon_{t,V} = 3.5\text{ mm},\; \epsilon_{\theta,V} = \pm 0.5^\circ$ → 在 `D13 3.0 mm (48)` 上运行（直接验证单模态失败而联合在相区 IV 挽回的闭环表现）。
+  （合计 288 组独立工况窗口，远小于 A2 规模，8 核并行约 10–20 分钟完成。）
+- **7 组完全公平在线对照**（全部同步报 `P / N / S`、`load` 过载次数、严格放行率、**条件错误放行率** `executed & !P / !N / !S`、以及 **相区 IV 子集净挽回率**）：
+  1. `M1_vision_only`（原视觉目标限行程）
+  2. **`M1_prior_clipped`**（**新增核心公平基线**：将视觉误差盘同样先裁剪到 `‖t‖ ≤ 6 mm` 工作域与偏航先验内，再取中心或视觉最近点作为纠偏目标——彻底剥离工作域先验收缩的假阳性增益！）
+  3. `M2_wrench_heuristic`
+  4. `M3_fixed_weight_fusion`
+  5. `M4_adaptive_conf_fusion`
+  6. `pure_wrench_no_yaw`
+  7. `F1_rigid_convex` & `F2_compliant_convex`（`cap=0.5 mm`，仍严格分开报告**纯严格放行**与**降级回退**两列，严禁混算！）
+- 同步对比 `xjc_conservative_budget` 在 R1–R3 上的离线门控与相区分布（或直接跑闭环，如耗时允许）以量化低/高传感信噪比对相区 IV 宽度的影响。
+
+#### 6. S1-A5 交付物清单（全部位于 `Gemini/sprint1/results/A5/`）
+- `REPORT.md`（结构与 A4 一致：复跑命令、多点 CoP 回归对比表、二维相图汇总表、R1–R3 闭环 7 方法总表与相区 IV 净挽回/条件错误放行率表、失败反例、限制与负结果、给大脑的验收决策点）
+- `multipoint_audit.csv`（176 预载分支点的 A4 单壁 vs A5 多点 CoP 逐例核验）
+- `phase_grid.csv`（5 工装 × 42 误差格 × 2 预算 × F1/F2 的完整五相区统计）
+- `closed_loop_summary.csv` & `closed_loop_pairs.csv`（R1–R3 闭环总表与含 `M1_prior_clipped` 的四格配对表）
+- `timing.json`、`metrics.json`、`tests.log`
+- `figures/phase_diagram_2d.png` & `figures/closed_loop_regimes.png`（高分辨率、中文或清晰英文图注、无重叠标签）
+
+#### 7. S1-A5 验收红线（严防任何作弊或失真）
+- 若多点 CoP 凸包在 R1–R3 中仍出现严格放行后失败（条件错误放行 > 0），**必须逐例披露失败物理原因**（例如倒角切向滑移、预载后残余微倾角、边际 99.5% 噪声超界等），绝不事后放宽容差掩盖；
+- 若在真实精度区间 R1–R3 中相区 IV 占比依然很低（例如 `< 5%`），**如实报告并给出具体几何原因**，为大脑决定是否转向「两步/边角触探」或直接锁定实机实验设计提供硬证据。
+
+
 
 

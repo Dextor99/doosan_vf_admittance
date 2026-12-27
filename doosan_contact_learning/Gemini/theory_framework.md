@@ -1,7 +1,7 @@
 # Track A：核心数学理论框架（可直接用于论文 Section III–IV）
 
-> **文档性质**：待完善与实验核验的理论草稿（V1.1 严谨化修订版）。后续将依据 Sprint 1 实验 A1–A4 与实机 B1–B6 证据逐项核实、收紧或修正假设边界。  
-> **目标期刊**：IEEE T-ASE / IEEE T-MECH / RCIM（中科院一二区）  
+> **文档性质**：待完善与实验核验的理论草稿（**V1.2 Sprint 1 A1–A4 实证修订版**）。已纳入 S1-A1～A4 暴露的物理边界：补充**非凸外槽多点接触压心（CoP）凸包反投影与 Carathéodory 分解（定理 1b）**，以及**单次平壁探触切向不可观性与二维相区互补带（注 3.1）**；后续将继续结合 S1-A5 相图与实机 B1–B6 证据定稿。  
+> **目标期刊**：IEEE RA-L / IEEE T-ASE / IEEE T-MECH（中科院一二区）  
 > **建议英文题目**：*Compliance-Aware Perception Accuracy Bounds and Vision–Force Decision Making for Precision Assembly of Non-Circular Parts*  
 > **建议中文题目**：面向非圆件精密装配的柔顺感知精度界与视觉力觉协同决策
 
@@ -99,8 +99,31 @@ $$\begin{aligned}
 
 **对 Doosan 实机与既有实验的直接指导价值**：
 - **取代任意手调阈值**：此前代码中拍脑袋写的 `25°` 或事后调出的 `15°` 方向容差，现在完全由 XJC 实测噪声界 $(\epsilon_f, \epsilon_\tau)$ 与当前法向接触力 $\tilde{f}_z$ 自动算出精确上界 $\alpha_m(\tilde{w})$；
-- **量化最小探触载荷**：在 Doosan XJC 静态残差 $\epsilon_f \approx 0.15\text{ N}$、$\epsilon_\tau \approx 0.01\text{ N}\cdot\text{m}$、力臂 $R \approx 25\text{ mm}$ 下，若想让方向误差角 $\alpha_m \le 15^\circ$（即 $\rho_m \le 6.5\text{ mm}$），由定理 1 直接反推出**首触法向力至少需达到 $\tilde{f}_z \ge 2.5\text{–}3.5\text{ N}$**——彻底解释了为何 `p0` 里 $0.015\text{ N}$ 的微接触在真机上完全不可用！
-- **根治反向纠偏**：由结论 3 可在线判定“柱端接触”与“槽口接触”是否重叠；一旦两者均相容，进入相区 IV 触发单步消歧，不再盲推过载。
+- **量化最小探触载荷（Probing SNR Law，S1-A3 实证）**：在 Doosan XJC 静态残差 $\epsilon_f \approx 0.15\text{ N}$、$\epsilon_\tau \approx 0.01\text{ N}\cdot\text{m}$、力臂 $R \approx 25\text{ mm}$ 下，轻触（$0.5\text{ N}$）仅给出 $\rho \approx 35\text{–}42\text{ mm}$；将首触预载受控提升至 $\tilde{f}_z \approx 3.4\text{–}4.5\text{ N}$ 并辅以多帧稳态均值降噪，方可使 $\rho$ 缩小约 6–15 倍进入毫米级定位区。
+- **根治非圆件力臂误导与多点接触误排（S1-A3/A4 实证）**：S1-A3 证实纯非圆外槽的几何偏角 $|\Delta\varphi_{\text{geom}}|$ 中位数高达 `36.4°–36.5°`（单点可达 `141°`），证明必须使用 CAD 边界反投影；而 S1-A4 进一步暴露：平底工件在 `3.4 N` 预载下贴平外槽会产生多点接触，需要下面的**定理 1b** 补齐非凸支承面的压心凸包理论。
+
+### 2.3 定理 1b（平面多点接触的压心反演界与非凸外槽 Carathéodory 反投影）
+
+S1-A4 发现：单点接触窗口上定理 1 单壁反投影真值保留率为 **`42/42`（100%）**；但在 `3.4 N` 预载下，全部 **`37/37` 例误排**均发生在多点接触（$\ge 2$ 接触点），哪怕工件几乎无侧滑（`xy_shift = 0.02–0.04 mm`）且稳居槽顶平面（`z = 39.92–40.00 mm`）。其根本力学原因在于**凸支承面与非凸支承面的本质区别**：
+
+> **定理 1b（Multi-Point Planar CoP Bound & Carathéodory Non-Convex Rim Back-Projection）**：  
+> 设平底工件在位姿 $(t, \theta)$ 下于标称平面 $r_{z,k} \in [\hat{z}_m - \delta z_m,\; \hat{z}_m + \delta z_m]$ 上发生任意 $K \ge 1$ 个同时接触点 $q_1,\dots,q_K \in \mathcal{R}_m$，各点法向接触力满足 $f_{z,k} \ge 0$、$\sum_{k=1}^K f_{z,k} = f_z > 0$，且局部摩擦力满足库仑摩擦锥 $\|f_{\perp,k}\|_2 \le \mu f_{z,k}$。定义法向力加权压心（Center of Pressure, CoP）$q_{\text{CoP}} := \frac{1}{f_z}\sum_{k=1}^K f_{z,k} q_k \in \operatorname{conv}(\mathcal{R}_m)$。当 $\tilde{f}_z > \epsilon_f$ 时：
+>
+> 1. **（含内摩擦抵消的多点压心保守上界）** 即使多点切向摩擦力在合力中相互抵消（$\sum_k\|f_{\perp,k}\|_2 > \|f_\perp\|_2$），真实压心仍严格满足：
+>    $$\big\|\hat{r}_\perp^{(m)}(\tilde{w}) - q_{\text{CoP}}\big\|_2 \;\le\; \rho_m^{\text{mp}}(\tilde{w}) := \frac{\epsilon_\tau + \big(|\hat{z}_m| + R_{\max,m}\big)\epsilon_f + \delta z_m\,\mu\big(\tilde{f}_z + \epsilon_f\big)}{\tilde{f}_z}.$$
+>    （若单点接触则与定理 1 上界取小者仍有效；在 $\delta z_m \approx 0.5\text{ mm}, \mu \approx 0.18$ 时，多点高度-摩擦项 $\delta z_m \mu \approx 0.09\text{ mm}$，几乎不放大半径却严格覆盖任意多点内摩擦抵消。）
+> 2. **（凸支承面不变性 vs 非凸槽口跨腔效应）**
+>    - 对**凸支承面**（如中心导向柱顶面 $\mathcal{S}_{\text{post}} = \mathcal{B}(0, R)$），因凸集对凸组合封闭，任意多点接触压心仍满足 $t + R(\theta)q_{\text{CoP}} \in \mathcal{S}_{\text{post}}$，单点反投影条件自动对多点接触保持严格有效。
+>    - 对**非凸外槽顶面** $\mathcal{S}_{\text{rim}} = \mathbb{R}^2 \setminus \operatorname{int}(\mathcal{H})$，记第 $j$ 条槽壁上的工件悬挑接触区为 $\mathcal{C}_j(t,\theta) := \{q \in \mathcal{P} : n_j^\top (t + R(\theta)q) \ge b_j\}$。任意多点接触的真实压心必满足 $q_{\text{CoP}} \in \operatorname{conv}\big(\bigcup_{j=1}^m \mathcal{C}_j(t,\theta)\big)$，而**不必**落入任何单条槽壁 $\mathcal{C}_j$（双壁/转角接触时压心可跨腔悬空落在 $\operatorname{int}(\mathcal{H})$ 内）。
+> 3. **（Carathéodory 连续无采样外包分解）** 由二维 Carathéodory 定理，任意 $q_{\text{CoP}} \in \operatorname{conv}(\bigcup_{j=1}^m \mathcal{C}_j)$ 均可由至多 3 个支承点凸组合而成，故必存在壁面子集 $\mathcal{J} \subseteq \{1,\dots,m\}$（$1 \le |\mathcal{J}| \le 3$）同时满足：
+>    - **同时悬挑条件（精确线性半空间交集）**：对所有 $j \in \mathcal{J}$，
+>      $$n_j^\top t \;\ge\; b_j - h_{\mathcal{P}}(R_\theta^\top n_j),$$
+>      记该交集裁剪先验平移域后的凸多边形为 $T_{\mathcal{J}}$（空集即剪除，对向壁在偏航限内自然为空）；
+>    - **压心凸包相容条件**：若 $|\mathcal{J}| = 1$（$\mathcal{J}=\{j\}$）直接采用更紧的单壁裁剪 $n_j^\top t \ge b_j - \max_{q \in \mathcal{P}\cap\mathcal{B}(\hat{q},\rho^{\text{mp}})} n_j^\top R(\theta)q$；若 $|\mathcal{J}| \in \{2, 3\}$，定义各壁在 $T_{\mathcal{J}}$ 上的最大可能悬挑带 $U_j(T_{\mathcal{J}}) := \{q \in \mathcal{P} : n_j^\top R(\theta)q \ge b_j - \max_{t\in T_{\mathcal{J}}} n_j^\top t\}$，必有
+>      $$\operatorname{dist}\!\left(\hat{r}_\perp^{(\text{rim})}(\tilde{w}),\; \operatorname{conv}\!\left(\bigcup_{j\in\mathcal{J}} U_j(T_{\mathcal{J}})\right)\right) \;\le\; \rho_{\text{rim}}^{\text{mp}}(\tilde{w}).$$
+>    对所有通过检验的子集 $\mathcal{J}$ 取连续凸分片 $T_{\mathcal{J}}$ 的并集，即构成任意多点平底接触的**严格、连续、无平移采样的外包相容集 $\mathcal{X}_{F,\text{rim}}^{\text{mp}}(\tilde{w})$**（对 $m \le 6$ 边形至多检验 $\binom{6}{1}+\binom{6}{2}+\binom{6}{3}=41$ 个子集，其中绝大多数对向壁组合在第一步即为空）。
+
+**证明要点**：由 $\tau = \sum_k r_{c,k} \times f_k$ 得 $[-\tau_y,\tau_x]^\top = f_z q_{\text{CoP}} - \hat{z}_m f_\perp + \sum_k(\hat{z}_m - r_{z,k})f_{\perp,k}$。利用 $\|q_{\text{CoP}}\|_2 \le R_{\max,m}$ 与 $\sum_k \|f_{\perp,k}\|_2 \le \mu \sum_k f_{z,k} = \mu f_z \le \mu(\tilde{f}_z+\epsilon_f)$，沿定理 1 同一恒等变形取范数即得结论 1。结论 2 由凸集封闭性直接得出。结论 3 由 $\mathbb{R}^2$ 上 Carathéodory 定理（任意凸包内点为至多 $2+1=3$ 个原集合点的凸组合）及单调包含关系 $\mathcal{C}_j(t,\theta) \subseteq U_j(T_{\mathcal{J}})$（$\forall t \in T_{\mathcal{J}}$）直接得出。$\square$
 
 ---
 
@@ -175,6 +198,11 @@ $$\mathcal{Q}_{\cap}^{\text{reach}}(\hat{t}, \Theta, \phi; c, s_{\max}) := \math
 | **区域 IV（核心）** | **空** | **空** | **非空** | **视觉-力觉必须融合区**：单模态各自均无法保证公共可行动作，但交集 $\mathcal{X}_V \cap \mathcal{X}_F$ 恢复公共安全动作 |
 | **区域 V** | 空 | 空 | 空 | 显式区分三种成因：① 感知信息不足；② 动作行程 $s_{\max}$ 不足；③ 真实机械/偏航不可行（禁止直接宣称主动探触必能解决） |
 
+> **注 3.1（单次平壁触探的切向不可观性与相区 IV 有限互补带 — S1-A4 关键理论澄清）**：  
+> 在单次垂直平壁探触下，力觉仅能从法向半空间裁剪视觉误差盘 $\mathcal{B}(\hat{t}_V, \epsilon_{t,V})$，无法直接观测沿该壁面切向的平移；若切面距圆盘中心偏移 $d$，剩余弓形域的法向宽度为 $\epsilon_{t,V} - d$，而切向弦长仍为 $2\sqrt{\epsilon_{t,V}^2 - d^2}$（$d>0$ 时）或 $2\epsilon_{t,V}$（$d \le 0$ 时）。由此得出两条与 S1-A4 完全吻合的相图边界律：
+> 1. **偏航硬天花板**：一旦视觉偏航不确定性 $\epsilon_{\theta,V} > \epsilon_\theta^*(c)$（例如 G2 `1.2/0.6 mm` 直壁极限仅 `±2.025° / ±1.004°`，而 A4 合成视觉误差为 `±3.0°`），单次平面探触难以压缩偏航至阈值内，必然大面积落入**相区 V**；
+> 2. **平移有限互补带**：相区 IV 并非在任意大的 $\epsilon_{t,V}$ 下都存在，而是集中分布在一个**有限带宽的临界互补带**内——当 $\epsilon_{t,V} \le \rho_{\text{in}} + r_{\text{cap}}$ 时属于**相区 II**（视觉单独已足够）；当 $\epsilon_{t,V}$ 超出该带上限且力觉半空间截割后的切向弦长仍大于有效容许宽度时，必然转入**相区 V**（单次触探在几何上不可认证，诚实退出是唯一安全选择）。因此，实验验证必须在真实眼在手相机误差覆盖的二维 $(\epsilon_{t,V}, \epsilon_{\theta,V})$ 平面上绘制完整相图，而非仅测相区 V 内的单点。
+
 ---
 
 ## 4. 【条件启用扩展模块 · 暂缓】50 Hz 离散延迟导纳的无源性、能量罐与力锥安全滤波
@@ -245,6 +273,6 @@ $$\min_{v_{k+1}} \; \|v_{k+1} - v_{\text{nom},k+1}\|_{W_v}^2 \quad \text{s.t.} \
 
 | 论文核心论点 | 对应数学定理 | 仿真验证（`Gemini/sprint1`） | Doosan M0609 实机验证 |
 |---|---|---|---|
-| 多接触模式力矩反演误差上界与非圆几何偏角 | **引理 1 + 定理 1** | D12 已有 96 窗 + A2 纯 D/切角矩形外槽窗，**分开核验**接触点方位误差与纠偏方向误差 | XJC 标定 $(\epsilon_f,\epsilon_\tau)$ 后，低速轻触实测反演误差包络覆盖率 |
-| 有限行程柔顺捕获域与五类决策区域边界预测 | **定理 2 + 推论 1** | A1（捕获机理分离）+ A2（纯 D 外轮廓/切角矩形解耦）+ A4（D13 遮挡与非圆件连续联合求解与耗时实测） | 按实机 B1–B5 实测误差选定间隙档位，主件+未参与调参的新工件跨几何预测验证 |
+| 多接触模式力矩反演上界、非圆几何偏角与多点压心凸包反投影 | **引理 1 + 定理 1 & 1b** | A3（217/217 单点覆盖、36.5° 几何偏角破案、最小预载定律）+ A4（暴露 37/128 非凸槽多点 CoP 跨腔）+ **A5（Carathéodory 多点压心凸包修正与 50 帧预载标定核验）** | XJC 标定 $(\epsilon_f,\epsilon_\tau)$ 与 50 帧预载均值噪声后，实测反演误差包络覆盖率 |
+| 有限行程柔顺捕获域与二维 $(\epsilon_{t,V}, \epsilon_{\theta,V})$ 五相区边界预测 | **定理 2 + 推论 1 + 注 3.1** | A1（捕获机理分离）+ A2（纯 D/切角矩形解耦）+ A4（验证相区 V 诚实退出与 229/256 独立两点冲突证据）+ **A5（二维五相区相图、相区 IV 净挽回率与含 `M1_prior_clipped` 的公平闭环验证）** | 按实机 B1–B3 实测 $(\epsilon_{t,V},\epsilon_{\theta,V})$ 标定所处相区，在 3D 打印可调垫片工装（主件 + 切角矩形新工件）上跨间隙验证 |
 | （条件启用）50 Hz 延迟无源性与安全滤波 | **第 4 节（备选）** | 仅当 B2/B6 实测存在真实 50 Hz 接触失稳时启用 | 对比固定导纳 vs 延迟无源阻尼的接触力峰与稳定性 |
