@@ -1,0 +1,21 @@
+test_fails_on_repeated_orientation_and_bad_mount (test_b1.Gravity) ... ok
+test_historical_15_5 (test_b1.Gravity) ... ok
+test_moment_units_and_undefined_bound (test_b1.Gravity) ... ok
+test_mount_and_first_moment (test_b1.Gravity) ... ok
+test_noise_retains_model_residual_and_slow_drift (test_b1.Gravity) ... ok
+test_strict_split (test_b1.Gravity) ... ok
+test_twenty_pose_split (test_b1.Gravity) ... ok
+test_unknown_mass_cannot_identify_common_force_gain (test_b1.Gravity) ... ok
+test_window_alignment_and_order (test_b1.Gravity) ... ok
+test_bad_frames (test_b1.Static) ... ok
+test_gate_accepts_both_sensor_signs (test_b1.Static) ... ok
+test_legacy_fc04 (test_b1.Static) ... ok
+test_missing_measurements_never_pass (test_b1.Static) ... ok
+test_public_static_evidence (test_b1.Static) ... ok
+test_saturation_duration_and_mass (test_b1.Static) ... ok
+test_three_independent_rejections (test_b1.Static) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.089s
+
+OK
