@@ -1,13 +1,16 @@
 # Codex 实机执行规范（Sprint 2：Doosan M0609 + XJC + D435i 安全摸底 B1–B3）
 
-> **⚠️ 当前状态：冻结待命（HOLD — 严禁自动启动！）**  
-> 用户明确指示**先完成仿真收官（`S1-Final`，见 `CODEX_EXECUTION_PLAN_SPRINT1.md` §4.12）**。在 S1-Final 验收通过且收到用户/大脑明确启动通知前，**请勿运行本文件中的任何实机脚本或移动机械臂**。
+> **✅ 当前状态：已正式解冻激活（仅激活 `S2-B1`，完成后停在 B1 等待验收，严禁自动连跑 B2/B3！）**  
+> Sprint 1 仿真阶段已于 `8acc889` 完美收官；`docs/datasheet/` 下 Doosan、XJC 与因时夹爪官方手册已核验完毕。
 
 > **角色分工**：大脑（Gemini）负责方案设计、安全红线与验收；执行端（Ubuntu Linux 侧 Codex + 现场操作员）负责在实机工作站逐项执行、记录原始与脱敏证据、提交推送至 `origin/main` 等待验收。  
 > **前置完成状态**：
 > - Sprint 1 仿真线（S1-A1 ～ S1-A6）已在 [`73756db`](https://github.com/Dextor99/doosan_vf_admittance/commit/73756db9b554abfff545fb9b2ac89e9e6f356414) 正式收官（135 项 Sprint 1 单测 + 603 项全仓回归全绿），确立**引理 1 + 定理 1/1b + 定理 2 二维相图 + 相图驱动三层执行架构**。
 > - 四台实机硬件基础通信已在 [`235fe6f`](https://github.com/Dextor99/doosan_vf_admittance/commit/235fe6f8338cc81c7e8211282a5ff35de1c03d4d) 验证通过（Doosan M0609 有线延迟 `0.472 ms`、D435i RGB+Depth 30 FPS 正常、XJC `/dev/ttyUSB1` Modbus FC04 正常、因时夹爪 `/dev/ttyUSB0` 正常）。
 > - **明确声明**：本阶段**不使用 D435i 的 IMU 模块**，脚本显式仅开启 RGB/Depth 流，禁止因 IIO 权限问题阻塞或修改系统 root 权限。
+> - **已核验官方 Datasheet 硬件参数（`docs/datasheet/`）**：
+>   - **XJC-6F-XD80-H28-200N-5N.m-F (RS485)**：量程 `Fx/Fy/Fz = ±200 N`、`Mx/My/Mz = ±5 N·m`，安全过载 `300% F.S.`，重复性 `≤±0.1% F.S.`（`±0.2 N / ±0.005 N·m`），非线性/滞后 `≤±0.5% F.S.`，串扰 `3% F.S.`，**正常出厂零点输出应在 `±5% F.S.`（`±10 N`）以内**（故 `235fe6f` 读出的 `Fz = -167.15 N` 已占量程 83.6%，极可能系此前受载状态误清零或法兰压应力所致，B1.1 须先确认悬空无触碰并按需清零后再挂已知重物核验线性度）；Modbus RTU `115200 8N1`，支持最高 `640 SPS`（软件 SOP 中 FX–MZ 地址与 `POC` 上电清零参数见 `XJC-6F-D80软件连接及曲线采集设置(解密).pdf`）。
+>   - **因时伺服电动夹爪 EG2-4X2**：最大开口 **`70 mm`**，夹持力 `1.5–2.0 kg`，重复定位精度 **`±0.5 mm`**，串口协议 `0xEB 0x90` 见 `docs/datasheet/Yinshi/inspire_gripper.py`（注意原示例 `movemin`/`moveminhold` 中 `power > 1000` 校验笔误写成 `speed > 1000`，封装时须修正）。
 
 ---
 
