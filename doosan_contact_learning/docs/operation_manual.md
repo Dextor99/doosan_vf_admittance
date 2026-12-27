@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-26**　V7 辨识 106 页 · 装配力学 107–114 页 · 实验中心 115–132 页 · 协议未冻结
+**2026-12-27**　辨识 106 · 装配力学 107–114 · 实验中心 115–132 · 硬件通信 133 · 协议未冻结
 
 ### 第一次打开
 
@@ -3655,3 +3655,40 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m experiments.v70_certificate
 输出在 docs/V70/work/diagnosis/。refinement.csv 保留 48 条开发条件。exits.csv 中 7 条受孔柱限制，11 条受联合约束限制。upper.csv 有 4338 个区间上界，最高约 −0.071 mm。比较门槛为 0.1 mm。上界未能排除时须保留未知。
 
 comparison.png 和 comparison.pdf 由 D13 表与 35 号记录生成。先检查两条轨迹摘要。制图需要 Noto Sans CJK 或文泉驿微米黑。更换字体后检查 PDF 中文。methods.md 为开发方法稿。该操作不修改任何现场计量或正式留出。
+
+## 硬件通信 · 四台设备只读检查
+
+2026-12-27，四台设备均有真实反馈。D435i 的彩色、深度流通过，IMU 连续采样受 Linux IIO 权限限制。本次未申请控制权、使能、运动、清零或保存图像。
+
+### 查看公开记录
+
+从 doosan_contact_learning 目录运行。第一条查看报告，第二条从脱敏日志提取各项结果。
+
+```bash
+cat docs/evidence/connectivity/20261227.md
+grep -E 'communication OK|FAILED' docs/evidence/connectivity/20261227_public.txt
+```
+
+| 设备 | 现场连接 | 复测结果 |
+| --- | --- | --- |
+| Doosan M0609 | 有线 DRFL | 23 组关节角，SAFE_OFF 和 MANUAL |
+| XJC 六维力 | FTDI，ttyUSB1 | 功能码 04，12 帧通过 CRC 校验 |
+| 因时夹爪 | CH341，ttyUSB0 | 两条读指令校验通过，故障码 0 |
+| D435i | USB 3.2 | 彩色 35、深度 33 个不同帧号 |
+| D435i 惯性模块 | Linux IIO | 启动被拒，未验证连续采样 |
+
+### 实验台复测
+
+以下命令限原实验台，使用装有 pyrealsense2 和 NumPy 的 py310 环境。本地检查脚本与 doosan_cpp/build 下的 doosan_info、doosan_joints、xjc_force 需已就绪。公开记录省略设备标识和内网地址，查阅报告无需接入硬件。
+
+```bash
+lsusb -t
+ls -l /dev/serial/by-id/
+timeout -k 3s 35s python -Bu tools/check_connections.py
+```
+
+两串口均为 115200 8N1、地址 1。重插后按转接器标识核对用途。相机使用 SDK 设备序列号。完整复测退出码为 1，仅 IMU 失败。出现 Permission denied 时检查 udev 规则和 IIO 节点权限。
+
+### 读数限制
+
+XJC 的 Fz 原始值约 −167.1，需核对负载、零点和标定。夹爪开口值 1003 略超标称上限 1000，不能当作毫米数。控制器伺服关闭。此次仅核查通信，未验证动作或力控。

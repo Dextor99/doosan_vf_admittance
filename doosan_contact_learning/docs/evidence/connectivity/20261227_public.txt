@@ -1,0 +1,67 @@
+2026-12-27 · Doosan 实验台通信检查（北京时间，公开版）
+
+公开版隐去了设备序列号、工作站路径和网络标识，IIO 报错中的物理路径简写为同一节点的总线链接。尖括号内为占位符。
+首次查询与复测均未申请控制权、使能、运动、清零或保存图像。
+16:46 有线 ping -I <ethernet> -c 3 -W 1 <controller>
+3/3 应答，丢包 0%，min/avg/max = 0.358/0.472/0.698 ms。
+16:48 D435i 读到 SDK 序列号 <camera_serial>，ASIC 序列号 <asic_serial>。
+首次绑定 USB 描述符中的 ASIC 编号未取到帧，改用 SDK 序列号后取帧成功。
+35 组 640×480 数据中彩色、深度分别有 35、34 个不同帧号，末 30 组平均非零深度 66.24%。
+
+复测命令（从 doosan_contact_learning 运行，包含额外的 IMU 检查）
+timeout -k 3s 35s <python> -Bu tools/check_connections.py
+退出码 1，仅 IMU 数据流未通过。以下为现场输出。
+
+2026-12-27T16:55:16+08:00 arm
+<controller> dev <ethernet> src <workstation>
+Connecting to <controller>:12345 ...
+DRFL library: GL010118
+Controller version: GF02100000
+Robot model: M0609
+Robot state: SAFE_OFF (3)
+Robot mode: MANUAL (0)
+Note: check state and mode on the teach pendant as well.
+doosan_joints: 23 samples
+t=0.000 s  J1=86.552  J2=-8.051  J3=83.124  J4=2.862  J5=105.639  J6=-137.309 deg
+t=2.208 s  J1=86.552  J2=-8.051  J3=83.124  J4=2.862  J5=105.639  J6=-137.309 deg
+arm communication OK
+2026-12-27T16:55:20+08:00 xjc
+/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_<adapter_serial>-if00-port0 -> /dev/ttyUSB1 115200 8N1, Modbus FC04, raw
+xjc_force: 12 samples
+t=0.016 s  Fx=3.840  Fy=34.490  Fz=-167.150  Mx=-0.864  My=-0.146  Mz=0.310
+t=1.102 s  Fx=3.840  Fy=34.490  Fz=-167.140  Mx=-0.864  My=-0.145  Mz=0.310
+xjc communication OK
+2026-12-27T16:55:21+08:00 gripper
+/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> /dev/ttyUSB0 115200 8N1, ID 1
+eb 90 01 01 41 43 -> ee 16 01 08 41 01 00 1e eb 03 e8 03 42
+eb 90 01 01 d9 db -> ee 16 01 03 d9 eb 03 cb
+state=1 fault=0 temperature=30 C opening_raw= 1003 1003
+gripper communication OK
+2026-12-27T16:55:21+08:00 camera
+Intel RealSense D435I <camera_serial> USB 3.2 firmware 5.17.0.10
+640x480 distinct depth=33 color=35 nonzero depth (last 30 pairs)=64.16%
+camera communication OK
+2026-12-27T16:55:25+08:00 imu
+Intel RealSense D435I <camera_serial> USB 3.2 firmware 5.17.0.10
+imu FAILED Failed to open scan_element /sys/bus/iio/devices/iio:device1/scan_elements/in_anglvel_x_en Last Error: Permission denied
+2026-12-27T16:55:26+08:00
+
+补充核对 IIO 权限与两个单次原始值。单次返回零不能证明连续采样可用。
+2026-12-27T16:56:24+08:00
+crw------- 1 root root 506, 0 Dec 27 16:29 /dev/iio:device0
+crw------- 1 root root 506, 1 Dec 27 16:29 /dev/iio:device1
+-rw-r--r-- 1 root root   4096 Dec 27 16:29 /sys/bus/iio/devices/iio:device0/scan_elements/in_accel_x_en
+-rw-r--r-- 1 root root   4096 Dec 27 16:55 /sys/bus/iio/devices/iio:device1/scan_elements/in_anglvel_x_en
+/sys/bus/iio/devices/iio:device1/in_anglvel_x_raw exit=0 raw=0
+/sys/bus/iio/devices/iio:device0/in_accel_z_raw exit=0 raw=0
+2026-12-27T16:56:29+08:00
+
+说明
+- XJC 只读取 FC04 寄存器。Fz 与此前不同条件下标定的原始记录差异较大，未确认当前负载、零点或补偿。不得据此认定实际接触力。
+- 夹爪对 0x41 和 0xD9 的回复均符合因时 EG2-4XX 协议。开口值 1003 超出手册标称 0–1000，保留原读数，未确认具体型号和实际行程。
+- 参考因时 EG2-4XX 手册 2.4.10–2.4.11
+https://inspire-robots.com/d/file/p/2023/08-24/因时机器人伺服电动夹爪--用户手册V1.06cn.pdf#page=15
+- 参考 Doosan 状态枚举
+https://manual.doosanrobotics.com/en/api/1.29/publish/enum-robot_state
+- 参考 RealSense Linux 权限说明
+https://github.com/realsenseai/librealsense/blob/master/doc/installation.md

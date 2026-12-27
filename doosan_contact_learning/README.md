@@ -1,5 +1,7 @@
 # Doosan 视觉力觉接触操作研究
 
+**2026-12-27 · [硬件通信检查](docs/evidence/connectivity/20261227.md)**　M0609、D435i 彩色与深度、XJC 和因时夹爪均返回数据。IMU 流受 IIO 权限限制。[现场日志（已脱敏）](docs/evidence/connectivity/20261227_public.txt) · [手册第 133 页](docs/operation_manual.pdf#page=133)
+
 **2026-12-26 · [D16 等待期的连续动作诊断](docs/V70/work/diagnosis/README.md)**　7 条受孔柱限制，11 条受联合约束限制。18 条退出均无法靠动作加密消除。实测仍待证。手册第 132 页。
 
 **2026-12-26 · [D15 无发令回放与独立验收](docs/V70/work/shadow/README.md)**　正常选择 48/48 一致，480 条注入故障全部拒绝。现场 H01–H05 证据未齐，D16 校准未启用。手册第 131 页。
