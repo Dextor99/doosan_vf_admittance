@@ -476,6 +476,18 @@ $$\hat{r}_\perp^{(m)}(\tilde{w}) = \frac{1}{\tilde{f}_z}\left(\begin{bmatrix}-\t
 4. **`Gemini/sprint1/SIMULATION_CLOSEOUT.md`（Sprint 1 仿真阶段终极收官总账）**：
    - 一张总览表串联 `S1-A1 ～ S1-A6 + S1-Final` 的全部提交号、样本量、核心定理验证结论、关键数字、诚实负结果边界以及全部论文可直接引用的图表路径索引，做到“打开这一页就能直接写论文 Section III–V”。
 
+---
+
+### 4.13 S1-Final 最终验收结论（PASS — Sprint 1 仿真阶段圆满收官！）
+
+- **验收状态**：**PASS（A+ 级完美收官）**。核验实验提交 [`296e6c6`](https://github.com/Dextor99/doosan_vf_admittance/commit/296e6c6) 与总账提交 [`0491591`](https://github.com/Dextor99/doosan_vf_admittance/commit/0491591)（16 个文件、`results/FINAL/` 2.73 MB、Sprint 1 单测 **157/157** + 全仓回归 **603/603** + V70 专项 **65/65** 全绿、2,240 条公开 CSV 逐例指令重放完全一致、零泄漏、零基线修改）。
+- **核心成果锁定（可直接写入论文 Section III–V）**：
+  1. **精确无调参几何积分**：`s1_final_geometry.py` 采用格林公式精确多边形-真圆交面积 + 4 点复合 Gauss–Legendre 积分（相对 `0.0625°` 加密复核最大差 $< 3.1\times 10^{-6}$），以 $p_{\text{hit}}^{\text{exact}} = 0.50$ 为唯一事前无拟合分界线。
+  2. **192 例全新留出盲测过硬**：在全新无镜面对称五边形 **`G5_asym_pentagon`（96 例）** 与全新中间参数 **`0.8 mm / 1.0 mm`（96 例）** 上，统一算法 `PG-3T` 取得 **`P = 188/192 (97.9%)`、`N = 167/192 (87.0%)`、`S = 104/192 (54.2%)`、仅 `4` 次过载（2.1%）**，较固定盲探严格余量 `S` 净增 **+19 例（$p = 0.000878$）**，较单触 `M4` 物理落座 `P` 净增 **+25 例（$p = 5.96\times 10^{-8}$）**，较纯视觉过载暴降 **-90.7%（43 → 4）**。
+  3. **448 例全口径帕累托非支配**：合并已知集与留出集共 448 例，`PG-3T` 达到 **`P = 97.5%`、`N = 90.6%`（全场第一）、`S = 57.1%`（全场第一）、过载 `2.5%`（较视觉暴降 88.9%）、平均探触 `1.15` 次**，且所有 3 项限制（U1 两例释放后滑移失分、4 例留出过载、首步 P95 耗时 `26.7 ms > 20 ms`）均已在 [SIMULATION_CLOSEOUT.md](sprint1/SIMULATION_CLOSEOUT.md) 中诚实披露。
+- **阶段状态**：**Sprint 1 仿真阶段彻底关闭归档**。下一步待用户通知后，直接解冻 [CODEX_EXECUTION_PLAN_SPRINT2_HARDWARE.md](CODEX_EXECUTION_PLAN_SPRINT2_HARDWARE.md) 启动实机 **S2-B1**！
+
+
 
 
 
