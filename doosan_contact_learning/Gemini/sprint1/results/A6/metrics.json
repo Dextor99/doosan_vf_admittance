@@ -1,0 +1,7892 @@
+{
+  "versions": {
+    "python": "3.10.15",
+    "mujoco": "3.3.7",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3"
+  },
+  "seed": 270216,
+  "endpoint_order": [
+    "physically_seated",
+    "no_side_load_seated",
+    "fixture_strict_ok"
+  ],
+  "n": 1792,
+  "probe_records": 2444,
+  "distinct_trajectories": 1358,
+  "conditions": {
+    "C0/M1_vision_only": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        64
+      ],
+      "with_fallback": [
+        64,
+        64,
+        64
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 64
+      },
+      "reasons": {
+        "ok": 64
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.3501852940746666,
+        "p95": 3.8419234866832204,
+        "p99": 3.8797144116226376,
+        "max": 3.9439368922064184
+      },
+      "peak_moment_Nm": {
+        "p50": 0.04979849219694051,
+        "p95": 0.10369219511760393,
+        "p99": 0.10371711537066773,
+        "max": 0.10374889574624264
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0707655,
+        "p95": 0.17793919999999985,
+        "p99": 0.21093076999999993,
+        "max": 0.226127
+      }
+    },
+    "C0/M1_prior_clipped": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        64
+      ],
+      "with_fallback": [
+        64,
+        64,
+        64
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 64
+      },
+      "reasons": {
+        "ok": 64
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.3502104530517824,
+        "p95": 3.841923486683306,
+        "p99": 3.879714412006386,
+        "max": 3.9439368922064717
+      },
+      "peak_moment_Nm": {
+        "p50": 0.04979835634933921,
+        "p95": 0.10369219511760165,
+        "p99": 0.10371711537066931,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 18.352507,
+        "p95": 22.937058349999997,
+        "p99": 23.54556296,
+        "max": 23.647439
+      }
+    },
+    "C0/M4_adaptive_conf_fusion": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        63
+      ],
+      "with_fallback": [
+        64,
+        64,
+        63
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 1,
+      "certification_rate": 0.015625,
+      "certified_success": [
+        1,
+        1,
+        1
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.015625
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 63,
+        "entered": 1
+      },
+      "reasons": {
+        "ok": 63,
+        "rim": 1
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        64,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7710.0,
+        "p95": 7840.0,
+        "p99": 7847.4,
+        "max": 7860.0
+      },
+      "peak_force_N": {
+        "p50": 3.447575089917332,
+        "p95": 3.837384586809045,
+        "p99": 3.8420384381664983,
+        "max": 3.842069318603772
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09226447612002593,
+        "p95": 0.10370084861827737,
+        "p99": 0.10479639815330023,
+        "max": 0.10641643547616442
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.007476,
+        "p95": 0.30166009999999993,
+        "p99": 0.43133225000000003,
+        "max": 0.451279
+      }
+    },
+    "C0/B_fixed_probe": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        64
+      ],
+      "with_fallback": [
+        64,
+        64,
+        64
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 64,
+      "certification_rate": 1.0,
+      "certified_success": [
+        64,
+        64,
+        64
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 64
+      },
+      "reasons": {
+        "ok": 64
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        64,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7120.0,
+        "p95": 7120.0,
+        "p99": 7120.0,
+        "max": 7120.0
+      },
+      "peak_force_N": {
+        "p50": 3.3197010411259527,
+        "p95": 3.841922193872536,
+        "p99": 3.8790048465061497,
+        "max": 3.9421175748278396
+      },
+      "peak_moment_Nm": {
+        "p50": 0.04883386071417669,
+        "p95": 0.10369550471322433,
+        "p99": 0.10377351112949268,
+        "max": 0.10379376553969537
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 5.2474925,
+        "p95": 20.80779445,
+        "p99": 22.623068910000004,
+        "max": 27.077087
+      }
+    },
+    "C0/F1_GSP": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        64
+      ],
+      "with_fallback": [
+        64,
+        64,
+        64
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 64,
+      "certification_rate": 1.0,
+      "certified_success": [
+        64,
+        64,
+        64
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 64
+      },
+      "reasons": {
+        "ok": 64
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.3502104530517824,
+        "p95": 3.841923486683306,
+        "p99": 3.879714412006386,
+        "max": 3.9439368922064717
+      },
+      "peak_moment_Nm": {
+        "p50": 0.04979835634933921,
+        "p95": 0.10369219511760165,
+        "p99": 0.10371711537066931,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": 64,
+      "step_ms": {
+        "p50": 17.6046065,
+        "p95": 20.61762775,
+        "p99": 21.635158609999998,
+        "max": 22.098809
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 1,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 2,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 3,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 4,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        }
+      ]
+    },
+    "C0/F2_GSP": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        64
+      ],
+      "with_fallback": [
+        64,
+        64,
+        64
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 64,
+      "certification_rate": 1.0,
+      "certified_success": [
+        64,
+        64,
+        64
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 64
+      },
+      "reasons": {
+        "ok": 64
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.3502104530517434,
+        "p95": 3.841923486683306,
+        "p99": 3.879714412006316,
+        "max": 3.943936892206283
+      },
+      "peak_moment_Nm": {
+        "p50": 0.04979835634933993,
+        "p95": 0.10369219511760165,
+        "p99": 0.10371711537066931,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": 64,
+      "step_ms": {
+        "p50": 31.9286745,
+        "p95": 37.95917305,
+        "p99": 39.68981914,
+        "max": 41.103868
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 1,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 2,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 3,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 4,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        }
+      ]
+    },
+    "C0/F2_GSP_no_cone": {
+      "n": 64,
+      "strict": [
+        64,
+        64,
+        64
+      ],
+      "with_fallback": [
+        64,
+        64,
+        64
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 64,
+      "certification_rate": 1.0,
+      "certified_success": [
+        64,
+        64,
+        64
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 64
+      },
+      "reasons": {
+        "ok": 64
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.3502104530517434,
+        "p95": 3.841923486683306,
+        "p99": 3.879714412006316,
+        "max": 3.943936892206283
+      },
+      "peak_moment_Nm": {
+        "p50": 0.04979835634933993,
+        "p95": 0.10369219511760165,
+        "p99": 0.10371711537066931,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": 64,
+      "step_ms": {
+        "p50": 32.2397505,
+        "p95": 38.47416655,
+        "p99": 44.656384309999964,
+        "max": 52.192295
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 1,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 2,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 3,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        },
+        {
+          "k": 4,
+          "n": 64,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 64
+        }
+      ]
+    },
+    "H1/M1_vision_only": {
+      "n": 128,
+      "strict": [
+        107,
+        102,
+        58
+      ],
+      "with_fallback": [
+        107,
+        102,
+        58
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 128,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.1640625,
+        0.203125,
+        0.546875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 21,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 128
+      },
+      "reasons": {
+        "rim": 49,
+        "ok": 58,
+        "load": 21
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 4.484773842771586,
+        "p95": 12.430424631585666,
+        "p99": 12.936421622898294,
+        "max": 14.510880042262745
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10369183037563398,
+        "p95": 0.3625368833001142,
+        "p99": 0.4874389080918515,
+        "max": 0.5000995909990805
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.065552,
+        "p95": 0.09940309999999994,
+        "p99": 0.14452771000000006,
+        "max": 0.159051
+      }
+    },
+    "H1/M1_prior_clipped": {
+      "n": 128,
+      "strict": [
+        108,
+        102,
+        55
+      ],
+      "with_fallback": [
+        108,
+        102,
+        55
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 128,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.15625,
+        0.203125,
+        0.5703125
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 20,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 128
+      },
+      "reasons": {
+        "ok": 55,
+        "rim": 53,
+        "load": 20
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 4.2365824296485375,
+        "p95": 12.085675811438696,
+        "p99": 12.40697623877933,
+        "max": 12.642225065405224
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10297816697578516,
+        "p95": 0.3523033058692742,
+        "p99": 0.4621969639310447,
+        "max": 0.5001041888062301
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 12.605435,
+        "p95": 16.698603549999998,
+        "p99": 19.999383950000006,
+        "max": 21.34661
+      }
+    },
+    "H1/M4_adaptive_conf_fusion": {
+      "n": 128,
+      "strict": [
+        126,
+        120,
+        65
+      ],
+      "with_fallback": [
+        126,
+        120,
+        65
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 128,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.015625,
+        0.0625,
+        0.4921875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 2,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 128
+      },
+      "reasons": {
+        "ok": 65,
+        "rim": 61,
+        "load": 2
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        128,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7710.0,
+        "p95": 7826.5,
+        "p99": 7840.0,
+        "max": 7850.0
+      },
+      "peak_force_N": {
+        "p50": 3.841892865637332,
+        "p95": 6.371417944711404,
+        "p99": 11.323221807358877,
+        "max": 13.581292719269701
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09783905137824961,
+        "p95": 0.1403366420866539,
+        "p99": 0.2692822492049085,
+        "max": 0.32524495329439795
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.058515500000000005,
+        "p95": 0.27296299999999996,
+        "p99": 0.4061114499999999,
+        "max": 0.46191
+      }
+    },
+    "H1/B_fixed_probe": {
+      "n": 128,
+      "strict": [
+        128,
+        105,
+        21
+      ],
+      "with_fallback": [
+        128,
+        105,
+        21
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 128,
+      "certified": 19,
+      "certification_rate": 0.1484375,
+      "certified_success": [
+        19,
+        17,
+        10
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.1796875,
+        0.8359375
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.10526315789473684,
+        0.47368421052631576
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "blind_bevel": 109,
+        "entered": 19
+      },
+      "reasons": {
+        "rim": 107,
+        "ok": 21
+      },
+      "probes_mean": 1.4296875,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        102,
+        7,
+        9,
+        10
+      ],
+      "assembly_ms": {
+        "p50": 7110.0,
+        "p95": 15293.0,
+        "p99": 15361.9,
+        "max": 15390.0
+      },
+      "peak_force_N": {
+        "p50": 3.5150108578844685,
+        "p95": 3.931157841556748,
+        "p99": 4.123900538750615,
+        "max": 5.318253831212776
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09284154710561417,
+        "p95": 0.10371172075032566,
+        "p99": 0.11266802807973302,
+        "max": 0.11572119357156596
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.011831,
+        "p95": 15.130424,
+        "p99": 16.882850199999996,
+        "max": 28.687884
+      }
+    },
+    "H1/F1_GSP": {
+      "n": 128,
+      "strict": [
+        112,
+        97,
+        51
+      ],
+      "with_fallback": [
+        126,
+        108,
+        57
+      ],
+      "fallback_only": [
+        14,
+        11,
+        6
+      ],
+      "issued": 112,
+      "certified": 112,
+      "certification_rate": 0.875,
+      "certified_success": [
+        112,
+        97,
+        51
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.13392857142857142,
+        0.5446428571428571
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.13392857142857142,
+        0.5446428571428571
+      ],
+      "abstained": 16,
+      "load": 2,
+      "fallback_load": 2,
+      "decisions": {
+        "entered": 112,
+        "abstain_phase_V": 16
+      },
+      "reasons": {
+        "rim": 69,
+        "ok": 57,
+        "load": 2
+      },
+      "probes_mean": 2.96875,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        13,
+        29,
+        35,
+        51
+      ],
+      "assembly_ms": {
+        "p50": 12750.0,
+        "p95": 16145.5,
+        "p99": 16337.3,
+        "max": 16410.0
+      },
+      "peak_force_N": {
+        "p50": 3.5989151320745094,
+        "p95": 4.52343343898582,
+        "p99": 10.958300218006235,
+        "max": 12.728179315090651
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09607235572151032,
+        "p95": 0.11136053361885288,
+        "p99": 0.2236961623644581,
+        "max": 0.28206167429669904
+      },
+      "truth_retained_all_steps": 112,
+      "step_ms": {
+        "p50": 12.352414,
+        "p95": 18.867852599999996,
+        "p99": 23.68861163,
+        "max": 34.386865
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 128,
+          "observed": 128,
+          "retained": 128,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 128,
+          "observed": 128,
+          "retained": 118,
+          "area_mean": 0.4738023500965958,
+          "certified": 13
+        },
+        {
+          "k": 2,
+          "n": 128,
+          "observed": 115,
+          "retained": 102,
+          "area_mean": 0.3309848158301657,
+          "certified": 42
+        },
+        {
+          "k": 3,
+          "n": 128,
+          "observed": 86,
+          "retained": 77,
+          "area_mean": 0.28491873345518615,
+          "certified": 77
+        },
+        {
+          "k": 4,
+          "n": 128,
+          "observed": 51,
+          "retained": 47,
+          "area_mean": 0.272253712867442,
+          "certified": 112
+        }
+      ]
+    },
+    "H1/F2_GSP": {
+      "n": 128,
+      "strict": [
+        112,
+        97,
+        52
+      ],
+      "with_fallback": [
+        125,
+        107,
+        57
+      ],
+      "fallback_only": [
+        13,
+        10,
+        5
+      ],
+      "issued": 112,
+      "certified": 112,
+      "certification_rate": 0.875,
+      "certified_success": [
+        112,
+        97,
+        52
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.13392857142857142,
+        0.5357142857142857
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.13392857142857142,
+        0.5357142857142857
+      ],
+      "abstained": 16,
+      "load": 3,
+      "fallback_load": 3,
+      "decisions": {
+        "entered": 110,
+        "abstain_phase_V": 16,
+        "phase_IV": 2
+      },
+      "reasons": {
+        "rim": 68,
+        "ok": 57,
+        "load": 3
+      },
+      "probes_mean": 2.953125,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        13,
+        30,
+        35,
+        50
+      ],
+      "assembly_ms": {
+        "p50": 12750.0,
+        "p95": 16145.5,
+        "p99": 16337.3,
+        "max": 16410.0
+      },
+      "peak_force_N": {
+        "p50": 3.590122089798943,
+        "p95": 4.120220797410557,
+        "p99": 12.029026646469868,
+        "max": 13.433933754450791
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09557189191707671,
+        "p95": 0.11060713087452853,
+        "p99": 0.2737919503771939,
+        "max": 0.2882840019820508
+      },
+      "truth_retained_all_steps": 112,
+      "step_ms": {
+        "p50": 14.5988445,
+        "p95": 26.60736825,
+        "p99": 31.813042949999993,
+        "max": 35.4843
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 128,
+          "observed": 128,
+          "retained": 128,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 128,
+          "observed": 128,
+          "retained": 118,
+          "area_mean": 0.4738023500965958,
+          "certified": 13
+        },
+        {
+          "k": 2,
+          "n": 128,
+          "observed": 115,
+          "retained": 102,
+          "area_mean": 0.3309848158301657,
+          "certified": 43
+        },
+        {
+          "k": 3,
+          "n": 128,
+          "observed": 85,
+          "retained": 76,
+          "area_mean": 0.28491873345518615,
+          "certified": 78
+        },
+        {
+          "k": 4,
+          "n": 128,
+          "observed": 50,
+          "retained": 46,
+          "area_mean": 0.272253712867442,
+          "certified": 112
+        }
+      ]
+    },
+    "H1/F2_GSP_no_cone": {
+      "n": 128,
+      "strict": [
+        29,
+        25,
+        12
+      ],
+      "with_fallback": [
+        123,
+        111,
+        55
+      ],
+      "fallback_only": [
+        94,
+        86,
+        43
+      ],
+      "issued": 29,
+      "certified": 29,
+      "certification_rate": 0.2265625,
+      "certified_success": [
+        29,
+        25,
+        12
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.13793103448275862,
+        0.5862068965517241
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.13793103448275862,
+        0.5862068965517241
+      ],
+      "abstained": 99,
+      "load": 5,
+      "fallback_load": 5,
+      "decisions": {
+        "abstain_phase_V": 99,
+        "entered": 29
+      },
+      "reasons": {
+        "ok": 55,
+        "rim": 68,
+        "load": 5
+      },
+      "probes_mean": 3.5625,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        13,
+        7,
+        3,
+        105
+      ],
+      "assembly_ms": {
+        "p50": 16185.0,
+        "p95": 16506.5,
+        "p99": 16520.0,
+        "max": 16590.0
+      },
+      "peak_force_N": {
+        "p50": 3.825394302648686,
+        "p95": 6.381603395906767,
+        "p99": 12.106637303279937,
+        "max": 13.433933754450791
+      },
+      "peak_moment_Nm": {
+        "p50": 0.0993491090595876,
+        "p95": 0.13635732418551036,
+        "p99": 0.2867639253800662,
+        "max": 0.3165651232018192
+      },
+      "truth_retained_all_steps": 114,
+      "step_ms": {
+        "p50": 13.548580000000001,
+        "p95": 26.063443250000002,
+        "p99": 30.63945385999998,
+        "max": 36.236513
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 128,
+          "observed": 128,
+          "retained": 128,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 128,
+          "observed": 128,
+          "retained": 118,
+          "area_mean": 0.6096504454108918,
+          "certified": 13
+        },
+        {
+          "k": 2,
+          "n": 128,
+          "observed": 115,
+          "retained": 102,
+          "area_mean": 0.5203756323783468,
+          "certified": 20
+        },
+        {
+          "k": 3,
+          "n": 128,
+          "observed": 108,
+          "retained": 96,
+          "area_mean": 0.49403172459633515,
+          "certified": 23
+        },
+        {
+          "k": 4,
+          "n": 128,
+          "observed": 105,
+          "retained": 92,
+          "area_mean": 0.48117631097900765,
+          "certified": 29
+        }
+      ]
+    },
+    "H2/M1_vision_only": {
+      "n": 64,
+      "strict": [
+        29,
+        28,
+        16
+      ],
+      "with_fallback": [
+        29,
+        28,
+        16
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.546875,
+        0.5625,
+        0.75
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 35,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 64
+      },
+      "reasons": {
+        "ok": 16,
+        "load": 35,
+        "rim": 13
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 2923.75,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 12.00532216481287,
+        "p95": 13.231382194324029,
+        "p99": 17.652224319711543,
+        "max": 18.013045227248398
+      },
+      "peak_moment_Nm": {
+        "p50": 0.18282792555985766,
+        "p95": 0.39773948886745664,
+        "p99": 0.42568343590284463,
+        "max": 0.466090467114648
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.063614,
+        "p95": 0.08812229999999997,
+        "p99": 0.14996037999999962,
+        "max": 0.240349
+      }
+    },
+    "H2/M1_prior_clipped": {
+      "n": 64,
+      "strict": [
+        30,
+        29,
+        15
+      ],
+      "with_fallback": [
+        30,
+        29,
+        15
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.53125,
+        0.546875,
+        0.765625
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 34,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 64
+      },
+      "reasons": {
+        "ok": 15,
+        "load": 34,
+        "rim": 15
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 2923.25,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 12.004578977860657,
+        "p95": 12.725014624215735,
+        "p99": 14.937575664177464,
+        "max": 18.013045248555827
+      },
+      "peak_moment_Nm": {
+        "p50": 0.17108924632737654,
+        "p95": 0.3954393237218348,
+        "p99": 0.3990168591135011,
+        "max": 0.401737511586971
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 10.918280500000002,
+        "p95": 14.088972899999991,
+        "p99": 14.66715516,
+        "max": 14.715456
+      }
+    },
+    "H2/M4_adaptive_conf_fusion": {
+      "n": 64,
+      "strict": [
+        39,
+        36,
+        15
+      ],
+      "with_fallback": [
+        39,
+        36,
+        15
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.390625,
+        0.4375,
+        0.765625
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 25,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 64
+      },
+      "reasons": {
+        "load": 25,
+        "rim": 24,
+        "ok": 15
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        64,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7690.0,
+        "p95": 7710.0,
+        "p99": 7710.0,
+        "max": 7710.0
+      },
+      "peak_force_N": {
+        "p50": 8.978552909373779,
+        "p95": 14.146763561766171,
+        "p99": 16.6836555356034,
+        "max": 17.39811244043035
+      },
+      "peak_moment_Nm": {
+        "p50": 0.22499245142744223,
+        "p95": 0.3988947595991322,
+        "p99": 0.4381585352136326,
+        "max": 0.5026474181957181
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.044761999999999996,
+        "p95": 0.17296655,
+        "p99": 0.18874077,
+        "max": 0.206929
+      }
+    },
+    "H2/B_fixed_probe": {
+      "n": 64,
+      "strict": [
+        59,
+        55,
+        23
+      ],
+      "with_fallback": [
+        59,
+        55,
+        23
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 64,
+      "certified": 45,
+      "certification_rate": 0.703125,
+      "certified_success": [
+        45,
+        41,
+        19
+      ],
+      "conditional_error_rate": [
+        0.078125,
+        0.140625,
+        0.640625
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.08888888888888889,
+        0.5777777777777777
+      ],
+      "abstained": 0,
+      "load": 5,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 45,
+        "blind_bevel": 10,
+        "blind_deepest": 9
+      },
+      "reasons": {
+        "ok": 23,
+        "rim": 36,
+        "load": 5
+      },
+      "probes_mean": 2.640625,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        18,
+        9,
+        15,
+        22
+      ],
+      "assembly_ms": {
+        "p50": 12485.0,
+        "p95": 15793.999999999996,
+        "p99": 15940.0,
+        "max": 15940.0
+      },
+      "peak_force_N": {
+        "p50": 3.536808998761156,
+        "p95": 12.24464085233651,
+        "p99": 13.438329302169988,
+        "max": 13.532876935836796
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09623833119054963,
+        "p95": 0.329860913226608,
+        "p99": 0.3851555288521065,
+        "max": 0.38942596445136873
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.011005,
+        "p95": 12.4381326,
+        "p99": 14.0287054,
+        "max": 15.19433
+      }
+    },
+    "H2/F1_GSP": {
+      "n": 64,
+      "strict": [
+        40,
+        37,
+        13
+      ],
+      "with_fallback": [
+        48,
+        44,
+        17
+      ],
+      "fallback_only": [
+        8,
+        7,
+        4
+      ],
+      "issued": 40,
+      "certified": 40,
+      "certification_rate": 0.625,
+      "certified_success": [
+        40,
+        37,
+        13
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.075,
+        0.675
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.075,
+        0.675
+      ],
+      "abstained": 24,
+      "load": 16,
+      "fallback_load": 16,
+      "decisions": {
+        "entered": 40,
+        "abstain_phase_V": 24
+      },
+      "reasons": {
+        "rim": 31,
+        "ok": 17,
+        "load": 16
+      },
+      "probes_mean": 2.875,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        11,
+        15,
+        9,
+        29
+      ],
+      "assembly_ms": {
+        "p50": 12500.0,
+        "p95": 15958.5,
+        "p99": 15987.4,
+        "max": 16000.0
+      },
+      "peak_force_N": {
+        "p50": 3.8242690010516482,
+        "p95": 12.287585297816577,
+        "p99": 12.540798607236189,
+        "max": 12.678158216864988
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09780576238368124,
+        "p95": 0.35822760077626536,
+        "p99": 0.3774433997489098,
+        "max": 0.38860853014972324
+      },
+      "truth_retained_all_steps": 64,
+      "step_ms": {
+        "p50": 11.583120000000001,
+        "p95": 19.01283109999999,
+        "p99": 21.54533805,
+        "max": 25.649763
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 0.9219042020239918,
+          "certified": 11
+        },
+        {
+          "k": 2,
+          "n": 64,
+          "observed": 53,
+          "retained": 53,
+          "area_mean": 0.8783584093522958,
+          "certified": 26
+        },
+        {
+          "k": 3,
+          "n": 64,
+          "observed": 38,
+          "retained": 38,
+          "area_mean": 0.8207787240338208,
+          "certified": 35
+        },
+        {
+          "k": 4,
+          "n": 64,
+          "observed": 29,
+          "retained": 29,
+          "area_mean": 0.7832601060401354,
+          "certified": 40
+        }
+      ]
+    },
+    "H2/F2_GSP": {
+      "n": 64,
+      "strict": [
+        40,
+        37,
+        13
+      ],
+      "with_fallback": [
+        48,
+        44,
+        18
+      ],
+      "fallback_only": [
+        8,
+        7,
+        5
+      ],
+      "issued": 40,
+      "certified": 40,
+      "certification_rate": 0.625,
+      "certified_success": [
+        40,
+        37,
+        13
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.075,
+        0.675
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.075,
+        0.675
+      ],
+      "abstained": 24,
+      "load": 16,
+      "fallback_load": 16,
+      "decisions": {
+        "entered": 40,
+        "abstain_phase_V": 24
+      },
+      "reasons": {
+        "rim": 30,
+        "ok": 18,
+        "load": 16
+      },
+      "probes_mean": 2.875,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        11,
+        15,
+        9,
+        29
+      ],
+      "assembly_ms": {
+        "p50": 12500.0,
+        "p95": 15958.5,
+        "p99": 15987.4,
+        "max": 16000.0
+      },
+      "peak_force_N": {
+        "p50": 3.7897568383303915,
+        "p95": 12.287585297816577,
+        "p99": 12.540798607236189,
+        "max": 12.678158216864988
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09780576238368069,
+        "p95": 0.35811758208450717,
+        "p99": 0.3774433997489098,
+        "max": 0.38860853014972324
+      },
+      "truth_retained_all_steps": 64,
+      "step_ms": {
+        "p50": 13.32964,
+        "p95": 22.15088385,
+        "p99": 25.69558348,
+        "max": 27.272744
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 0.9219042020239918,
+          "certified": 11
+        },
+        {
+          "k": 2,
+          "n": 64,
+          "observed": 53,
+          "retained": 53,
+          "area_mean": 0.8783584093522958,
+          "certified": 26
+        },
+        {
+          "k": 3,
+          "n": 64,
+          "observed": 38,
+          "retained": 38,
+          "area_mean": 0.8207787240338208,
+          "certified": 35
+        },
+        {
+          "k": 4,
+          "n": 64,
+          "observed": 29,
+          "retained": 29,
+          "area_mean": 0.7832601060401354,
+          "certified": 40
+        }
+      ]
+    },
+    "H2/F2_GSP_no_cone": {
+      "n": 64,
+      "strict": [
+        31,
+        30,
+        12
+      ],
+      "with_fallback": [
+        48,
+        44,
+        17
+      ],
+      "fallback_only": [
+        17,
+        14,
+        5
+      ],
+      "issued": 31,
+      "certified": 31,
+      "certification_rate": 0.484375,
+      "certified_success": [
+        31,
+        30,
+        12
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.03225806451612903,
+        0.6129032258064516
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.03225806451612903,
+        0.6129032258064516
+      ],
+      "abstained": 33,
+      "load": 16,
+      "fallback_load": 16,
+      "decisions": {
+        "entered": 31,
+        "abstain_phase_V": 33
+      },
+      "reasons": {
+        "rim": 31,
+        "ok": 17,
+        "load": 16
+      },
+      "probes_mean": 2.96875,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        11,
+        13,
+        7,
+        33
+      ],
+      "assembly_ms": {
+        "p50": 13788.75,
+        "p95": 16065.5,
+        "p99": 16080.0,
+        "max": 16080.0
+      },
+      "peak_force_N": {
+        "p50": 3.832273166288253,
+        "p95": 12.287585297816577,
+        "p99": 12.540798607236189,
+        "max": 12.678158216864988
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09953448655809884,
+        "p95": 0.35811758208450717,
+        "p99": 0.3774433997489098,
+        "max": 0.38860853014972324
+      },
+      "truth_retained_all_steps": 64,
+      "step_ms": {
+        "p50": 12.171022,
+        "p95": 22.07899755,
+        "p99": 25.14741058,
+        "max": 26.265183
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 64,
+          "observed": 64,
+          "retained": 64,
+          "area_mean": 0.925783545826506,
+          "certified": 11
+        },
+        {
+          "k": 2,
+          "n": 64,
+          "observed": 53,
+          "retained": 53,
+          "area_mean": 0.8828665645089515,
+          "certified": 24
+        },
+        {
+          "k": 3,
+          "n": 64,
+          "observed": 40,
+          "retained": 40,
+          "area_mean": 0.8295700551000827,
+          "certified": 31
+        },
+        {
+          "k": 4,
+          "n": 64,
+          "observed": 33,
+          "retained": 33,
+          "area_mean": 0.7943008662670171,
+          "certified": 31
+        }
+      ]
+    }
+  },
+  "fixtures": {
+    "C0/G2-in0-out1.2/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.2276822669107847,
+        "p95": 3.227822598097377,
+        "p99": 3.2278319420070005,
+        "max": 3.2278355142378197
+      },
+      "peak_moment_Nm": {
+        "p50": 0.006680293011087661,
+        "p95": 0.006685058407352811,
+        "p99": 0.006685785125608486,
+        "max": 0.00668579298997825
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0736375,
+        "p95": 0.20099345,
+        "p99": 0.21864949000000003,
+        "max": 0.226127
+      }
+    },
+    "C0/G2-in0-out1.2/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.227702641544882,
+        "p95": 3.22783751437028,
+        "p99": 3.2278727186663474,
+        "max": 3.2278858321918262
+      },
+      "peak_moment_Nm": {
+        "p50": 0.006678482336749078,
+        "p95": 0.006685202902511676,
+        "p99": 0.006685461530808417,
+        "max": 0.006685521294774872
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 16.9367805,
+        "p95": 19.6198242,
+        "p99": 19.79259076,
+        "max": 19.841696
+      }
+    },
+    "C0/G2-in0-out1.2/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7705.0,
+        "p95": 7834.5,
+        "p99": 7853.8,
+        "max": 7860.0
+      },
+      "peak_force_N": {
+        "p50": 3.227688369157332,
+        "p95": 3.4907359374026754,
+        "p99": 3.565502421248409,
+        "max": 3.568005510186839
+      },
+      "peak_moment_Nm": {
+        "p50": 0.06705260335797866,
+        "p95": 0.09128347147479952,
+        "p99": 0.09260115425416253,
+        "max": 0.09272502515757329
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.060044,
+        "p95": 0.42471464999999997,
+        "p99": 0.4396523499999999,
+        "max": 0.451279
+      }
+    },
+    "C0/G2-in0-out1.2/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7120.0,
+        "p95": 7120.0,
+        "p99": 7120.0,
+        "max": 7120.0
+      },
+      "peak_force_N": {
+        "p50": 3.2276561839769196,
+        "p95": 3.2277969087293097,
+        "p99": 3.2278472043529924,
+        "max": 3.2278650009129026
+      },
+      "peak_moment_Nm": {
+        "p50": 0.006682192895861886,
+        "p95": 0.006685476144042083,
+        "p99": 0.006685695092419992,
+        "max": 0.006685732185615497
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 5.2474455,
+        "p95": 19.17577965,
+        "p99": 22.120576590000002,
+        "max": 22.143702
+      }
+    },
+    "C0/G2-in0-out1.2/F1_GSP": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.227702641544882,
+        "p95": 3.22783751437028,
+        "p99": 3.2278727186663474,
+        "max": 3.2278858321918262
+      },
+      "peak_moment_Nm": {
+        "p50": 0.006678482336749078,
+        "p95": 0.006685202902511676,
+        "p99": 0.006685461530808417,
+        "max": 0.006685521294774872
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 16.8898085,
+        "p95": 19.5411697,
+        "p99": 20.44258271,
+        "max": 20.541336
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        }
+      ]
+    },
+    "C0/G2-in0-out1.2/F2_GSP": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.2276799451340175,
+        "p95": 3.22781763631166,
+        "p99": 3.22786932775871,
+        "max": 3.2278858321918262
+      },
+      "peak_moment_Nm": {
+        "p50": 0.006682757304622847,
+        "p95": 0.006685337839834588,
+        "p99": 0.006685466372665437,
+        "max": 0.006685521294774872
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 31.1007405,
+        "p95": 35.1987877,
+        "p99": 35.31435026,
+        "max": 35.334145
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        }
+      ]
+    },
+    "C0/G2-in0-out1.2/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.2276799451340175,
+        "p95": 3.22781763631166,
+        "p99": 3.22786932775871,
+        "max": 3.2278858321918262
+      },
+      "peak_moment_Nm": {
+        "p50": 0.006682757304622847,
+        "p95": 0.006685337839834588,
+        "p99": 0.006685466372665437,
+        "max": 0.006685521294774872
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 31.218246,
+        "p95": 36.3621658,
+        "p99": 38.04097276,
+        "max": 38.558767
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        }
+      ]
+    },
+    "C0/G4-in0-out1.2/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.829373834432037,
+        "p95": 3.8419645114618635,
+        "p99": 3.912335354141384,
+        "max": 3.9439368922064184
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256528789342298,
+        "p95": 0.1036950104576212,
+        "p99": 0.10373325778365816,
+        "max": 0.10374889574624264
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0686885,
+        "p95": 0.08849275,
+        "p99": 0.10468282000000002,
+        "max": 0.11007
+      }
+    },
+    "C0/G4-in0-out1.2/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.8293738344319395,
+        "p95": 3.841964511735979,
+        "p99": 3.9123353543302395,
+        "max": 3.9439368922064717
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256528789260443,
+        "p95": 0.10369501045762453,
+        "p99": 0.103733257783659,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 18.7965065,
+        "p95": 23.30435035,
+        "p99": 23.59730952,
+        "max": 23.647439
+      }
+    },
+    "C0/G4-in0-out1.2/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        31
+      ],
+      "with_fallback": [
+        32,
+        32,
+        31
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 1,
+      "certification_rate": 0.03125,
+      "certified_success": [
+        1,
+        1,
+        1
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.03125
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 31,
+        "entered": 1
+      },
+      "reasons": {
+        "ok": 31,
+        "rim": 1
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7710.0,
+        "p95": 7840.0,
+        "p99": 7840.0,
+        "max": 7840.0
+      },
+      "peak_force_N": {
+        "p50": 3.6856480412963926,
+        "p95": 3.841975208322583,
+        "p99": 3.842054123467971,
+        "max": 3.842069318603772
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09893328433652751,
+        "p95": 0.10378991229720615,
+        "p99": 0.10561927425380269,
+        "max": 0.10641643547616442
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0073685,
+        "p95": 0.27411845,
+        "p99": 0.2913740899999999,
+        "max": 0.319823
+      }
+    },
+    "C0/G4-in0-out1.2/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7120.0,
+        "p95": 7120.0,
+        "p99": 7120.0,
+        "max": 7120.0
+      },
+      "peak_force_N": {
+        "p50": 3.76683412148667,
+        "p95": 3.8419386388750407,
+        "p99": 3.9110621053362147,
+        "max": 3.9421175748278396
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09921608691439256,
+        "p95": 0.10373173991516821,
+        "p99": 0.10378379908388134,
+        "max": 0.10379376553969537
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 6.002237999999999,
+        "p95": 20.93292615,
+        "p99": 24.38275465999999,
+        "max": 27.077087
+      }
+    },
+    "C0/G4-in0-out1.2/F1_GSP": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.8293738344319395,
+        "p95": 3.841964511735979,
+        "p99": 3.9123353543302395,
+        "max": 3.9439368922064717
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256528789260443,
+        "p95": 0.10369501045762453,
+        "p99": 0.103733257783659,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 18.5685945,
+        "p95": 20.9957057,
+        "p99": 21.87066357,
+        "max": 22.098809
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        }
+      ]
+    },
+    "C0/G4-in0-out1.2/F2_GSP": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.8293738344319395,
+        "p95": 3.841964511735979,
+        "p99": 3.912335354330109,
+        "max": 3.943936892206283
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256528789260443,
+        "p95": 0.1036950104576247,
+        "p99": 0.103733257783659,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 34.9006655,
+        "p95": 38.38368785,
+        "p99": 40.408066180000006,
+        "max": 41.103868
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        }
+      ]
+    },
+    "C0/G4-in0-out1.2/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        32
+      ],
+      "with_fallback": [
+        32,
+        32,
+        32
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        32,
+        32
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "phase_II": 32
+      },
+      "reasons": {
+        "ok": 32
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.8293738344319395,
+        "p95": 3.841964511735979,
+        "p99": 3.912335354330109,
+        "max": 3.943936892206283
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256528789260443,
+        "p95": 0.1036950104576247,
+        "p99": 0.103733257783659,
+        "max": 0.10374889574624276
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 35.152148499999996,
+        "p95": 39.67368945,
+        "p99": 48.484148470000015,
+        "max": 52.192295
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 0,
+          "retained": 0,
+          "area_mean": 1.0,
+          "certified": 32
+        }
+      ]
+    },
+    "H1/G2-in0-out1.2/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        27,
+        26,
+        17
+      ],
+      "with_fallback": [
+        27,
+        26,
+        17
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.15625,
+        0.1875,
+        0.46875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 5,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 10,
+        "ok": 17,
+        "load": 5
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 4.171124566548302,
+        "p95": 12.125798467074876,
+        "p99": 12.334293034986683,
+        "max": 12.390484443509024
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10493656074081743,
+        "p95": 0.4845566675364137,
+        "p99": 0.49703636334959,
+        "max": 0.5000995909990805
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0652665,
+        "p95": 0.09685579999999999,
+        "p99": 0.14351876000000005,
+        "max": 0.159051
+      }
+    },
+    "H1/G2-in0-out1.2/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        26,
+        25,
+        16
+      ],
+      "with_fallback": [
+        26,
+        25,
+        16
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.1875,
+        0.21875,
+        0.5
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 6,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 16,
+        "rim": 10,
+        "load": 6
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.8226924099511175,
+        "p95": 12.024120004631996,
+        "p99": 12.09383290472819,
+        "max": 12.122073116293615
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10441471700469315,
+        "p95": 0.4348824340375603,
+        "p99": 0.4965180424952247,
+        "max": 0.5001041888062301
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 13.0258435,
+        "p95": 14.5681836,
+        "p99": 14.87927141,
+        "max": 14.963154
+      }
+    },
+    "H1/G2-in0-out1.2/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        32,
+        32,
+        21
+      ],
+      "with_fallback": [
+        32,
+        32,
+        21
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.34375
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 21,
+        "rim": 11
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7700.0,
+        "p95": 7834.5,
+        "p99": 7846.9,
+        "max": 7850.0
+      },
+      "peak_force_N": {
+        "p50": 3.355949400458838,
+        "p95": 4.798506461533433,
+        "p99": 5.417401762767222,
+        "max": 5.4926804618577725
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09637841737664482,
+        "p95": 0.13141879350884275,
+        "p99": 0.1427643956919843,
+        "max": 0.14462733341175274
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.059524,
+        "p95": 0.17820964999999997,
+        "p99": 0.19276937,
+        "max": 0.19466
+      }
+    },
+    "H1/G2-in0-out1.2/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        30,
+        7
+      ],
+      "with_fallback": [
+        32,
+        30,
+        7
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 6,
+      "certification_rate": 0.1875,
+      "certified_success": [
+        6,
+        5,
+        3
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0625,
+        0.78125
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.16666666666666666,
+        0.5
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "blind_bevel": 26,
+        "entered": 6
+      },
+      "reasons": {
+        "rim": 25,
+        "ok": 7
+      },
+      "probes_mean": 1.40625,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        27,
+        0,
+        2,
+        3
+      ],
+      "assembly_ms": {
+        "p50": 7115.0,
+        "p95": 15293.5,
+        "p99": 15365.2,
+        "max": 15390.0
+      },
+      "peak_force_N": {
+        "p50": 3.227760355309246,
+        "p95": 3.520995582219294,
+        "p99": 3.5543056817984042,
+        "max": 3.559693130600254
+      },
+      "peak_moment_Nm": {
+        "p50": 0.08198500203062317,
+        "p95": 0.10434816638578477,
+        "p99": 0.11512343320341918,
+        "max": 0.11572119357156596
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.013271,
+        "p95": 14.6597364,
+        "p99": 15.315621399999989,
+        "max": 16.903782
+      }
+    },
+    "H1/G2-in0-out1.2/F1_GSP": {
+      "n": 32,
+      "strict": [
+        30,
+        28,
+        19
+      ],
+      "with_fallback": [
+        32,
+        30,
+        20
+      ],
+      "fallback_only": [
+        2,
+        2,
+        1
+      ],
+      "issued": 30,
+      "certified": 30,
+      "certification_rate": 0.9375,
+      "certified_success": [
+        30,
+        28,
+        19
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.06666666666666667,
+        0.36666666666666664
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.06666666666666667,
+        0.36666666666666664
+      ],
+      "abstained": 2,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 30,
+        "abstain_phase_V": 2
+      },
+      "reasons": {
+        "rim": 12,
+        "ok": 20
+      },
+      "probes_mean": 2.8125,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        5,
+        7,
+        9,
+        11
+      ],
+      "assembly_ms": {
+        "p50": 12725.0,
+        "p95": 15804.0,
+        "p99": 16221.5,
+        "max": 16330.0
+      },
+      "peak_force_N": {
+        "p50": 3.2277799820583652,
+        "p95": 3.520995582219294,
+        "p99": 3.5543056817984042,
+        "max": 3.559693130600254
+      },
+      "peak_moment_Nm": {
+        "p50": 0.08660111455347111,
+        "p95": 0.11531089285734912,
+        "p99": 0.1273386133161463,
+        "max": 0.13255803378110265
+      },
+      "truth_retained_all_steps": 29,
+      "step_ms": {
+        "p50": 13.147113000000001,
+        "p95": 20.233249150000002,
+        "p99": 23.505498019999997,
+        "max": 23.691334
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.4679640878217204,
+          "certified": 5
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 27,
+          "retained": 26,
+          "area_mean": 0.3549995055726747,
+          "certified": 12
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 20,
+          "retained": 18,
+          "area_mean": 0.31642417100007514,
+          "certified": 21
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 11,
+          "retained": 9,
+          "area_mean": 0.3087321443930977,
+          "certified": 30
+        }
+      ]
+    },
+    "H1/G2-in0-out1.2/F2_GSP": {
+      "n": 32,
+      "strict": [
+        30,
+        28,
+        19
+      ],
+      "with_fallback": [
+        32,
+        30,
+        20
+      ],
+      "fallback_only": [
+        2,
+        2,
+        1
+      ],
+      "issued": 30,
+      "certified": 30,
+      "certification_rate": 0.9375,
+      "certified_success": [
+        30,
+        28,
+        19
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.06666666666666667,
+        0.36666666666666664
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.06666666666666667,
+        0.36666666666666664
+      ],
+      "abstained": 2,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 29,
+        "abstain_phase_V": 2,
+        "phase_IV": 1
+      },
+      "reasons": {
+        "rim": 12,
+        "ok": 20
+      },
+      "probes_mean": 2.78125,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        5,
+        7,
+        10,
+        10
+      ],
+      "assembly_ms": {
+        "p50": 12725.0,
+        "p95": 15804.0,
+        "p99": 16221.5,
+        "max": 16330.0
+      },
+      "peak_force_N": {
+        "p50": 3.227780045929678,
+        "p95": 3.520995582219294,
+        "p99": 3.5543056817984042,
+        "max": 3.559693130600254
+      },
+      "peak_moment_Nm": {
+        "p50": 0.08660111455347111,
+        "p95": 0.11531089285734912,
+        "p99": 0.1273386133161463,
+        "max": 0.13255803378110265
+      },
+      "truth_retained_all_steps": 29,
+      "step_ms": {
+        "p50": 16.672355,
+        "p95": 27.005133,
+        "p99": 28.420352,
+        "max": 32.062419
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.4679640878217204,
+          "certified": 5
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 27,
+          "retained": 26,
+          "area_mean": 0.3549995055726747,
+          "certified": 12
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 20,
+          "retained": 18,
+          "area_mean": 0.31642417100007514,
+          "certified": 22
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 10,
+          "retained": 8,
+          "area_mean": 0.3087321443930977,
+          "certified": 30
+        }
+      ]
+    },
+    "H1/G2-in0-out1.2/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        11,
+        10,
+        6
+      ],
+      "with_fallback": [
+        32,
+        31,
+        20
+      ],
+      "fallback_only": [
+        21,
+        21,
+        14
+      ],
+      "issued": 11,
+      "certified": 11,
+      "certification_rate": 0.34375,
+      "certified_success": [
+        11,
+        10,
+        6
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.09090909090909091,
+        0.45454545454545453
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.09090909090909091,
+        0.45454545454545453
+      ],
+      "abstained": 21,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "abstain_phase_V": 21,
+        "entered": 11
+      },
+      "reasons": {
+        "ok": 20,
+        "rim": 12
+      },
+      "probes_mean": 3.34375,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        5,
+        2,
+        2,
+        23
+      ],
+      "assembly_ms": {
+        "p50": 16170.0,
+        "p95": 16454.0,
+        "p99": 16568.3,
+        "max": 16590.0
+      },
+      "peak_force_N": {
+        "p50": 3.4276015017976076,
+        "p95": 4.512636448842668,
+        "p99": 5.1850415336758084,
+        "max": 5.44586152146159
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09056997802169606,
+        "p95": 0.12036854979441902,
+        "p99": 0.12487259357292409,
+        "max": 0.12563423272961763
+      },
+      "truth_retained_all_steps": 31,
+      "step_ms": {
+        "p50": 14.118571,
+        "p95": 26.665538599999998,
+        "p99": 30.216843280000003,
+        "max": 32.597164
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.6321220487810568,
+          "certified": 5
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 27,
+          "retained": 26,
+          "area_mean": 0.5581790634086019,
+          "certified": 7
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 25,
+          "retained": 24,
+          "area_mean": 0.5409088584538349,
+          "certified": 9
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 23,
+          "retained": 22,
+          "area_mean": 0.5361245890632438,
+          "certified": 11
+        }
+      ]
+    },
+    "H1/G2-in0-out0.6/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        25,
+        25,
+        24
+      ],
+      "with_fallback": [
+        25,
+        25,
+        24
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.21875,
+        0.21875,
+        0.25
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 7,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 24,
+        "load": 7,
+        "rim": 1
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 5.345790196499377,
+        "p95": 12.772225598313229,
+        "p99": 14.028583393383185,
+        "max": 14.510880042262745
+      },
+      "peak_moment_Nm": {
+        "p50": 0.12157553446230993,
+        "p95": 0.3599207059699291,
+        "p99": 0.38262941642215936,
+        "max": 0.3895995744891282
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0650455,
+        "p95": 0.10411689999999998,
+        "p99": 0.13907628000000005,
+        "max": 0.149341
+      }
+    },
+    "H1/G2-in0-out0.6/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        26,
+        26,
+        20
+      ],
+      "with_fallback": [
+        26,
+        26,
+        20
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.1875,
+        0.1875,
+        0.375
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 6,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 20,
+        "load": 6,
+        "rim": 6
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 5.097553244633872,
+        "p95": 12.0739716424876,
+        "p99": 12.112583284209611,
+        "max": 12.123668994876155
+      },
+      "peak_moment_Nm": {
+        "p50": 0.11837555947748926,
+        "p95": 0.35557779192643374,
+        "p99": 0.3667749219166139,
+        "max": 0.3689165489312579
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 11.7701955,
+        "p95": 13.890963699999999,
+        "p99": 14.31303216,
+        "max": 14.348578
+      }
+    },
+    "H1/G2-in0-out0.6/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        31,
+        30,
+        25
+      ],
+      "with_fallback": [
+        31,
+        30,
+        25
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.03125,
+        0.0625,
+        0.21875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 1,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 25,
+        "load": 1,
+        "rim": 6
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7700.0,
+        "p95": 7784.5,
+        "p99": 7803.8,
+        "max": 7810.0
+      },
+      "peak_force_N": {
+        "p50": 4.140853136418011,
+        "p95": 6.711441635687796,
+        "p99": 11.090600639371663,
+        "max": 12.893414691272445
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09304192410765588,
+        "p95": 0.14977148033752488,
+        "p99": 0.2583749872390054,
+        "max": 0.30668952640092684
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.059929,
+        "p95": 0.40011984999999994,
+        "p99": 0.4481501699999999,
+        "max": 0.46191
+      }
+    },
+    "H1/G2-in0-out0.6/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        30,
+        7
+      ],
+      "with_fallback": [
+        32,
+        30,
+        7
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 5,
+      "certification_rate": 0.15625,
+      "certified_success": [
+        5,
+        5,
+        3
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0625,
+        0.78125
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "blind_bevel": 27,
+        "entered": 5
+      },
+      "reasons": {
+        "rim": 25,
+        "ok": 7
+      },
+      "probes_mean": 1.59375,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        23,
+        2,
+        4,
+        3
+      ],
+      "assembly_ms": {
+        "p50": 7110.0,
+        "p95": 15285.0,
+        "p99": 15360.7,
+        "max": 15370.0
+      },
+      "peak_force_N": {
+        "p50": 3.227764915940464,
+        "p95": 3.4949299350696914,
+        "p99": 3.5687280286841685,
+        "max": 3.5877141079519554
+      },
+      "peak_moment_Nm": {
+        "p50": 0.08087537147605695,
+        "p95": 0.092641819938066,
+        "p99": 0.09534663759928355,
+        "max": 0.09603617753144013
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.011888,
+        "p95": 12.7543764,
+        "p99": 16.100139439999886,
+        "max": 28.687884
+      }
+    },
+    "H1/G2-in0-out0.6/F1_GSP": {
+      "n": 32,
+      "strict": [
+        24,
+        22,
+        8
+      ],
+      "with_fallback": [
+        31,
+        29,
+        13
+      ],
+      "fallback_only": [
+        7,
+        7,
+        5
+      ],
+      "issued": 24,
+      "certified": 24,
+      "certification_rate": 0.75,
+      "certified_success": [
+        24,
+        22,
+        8
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.08333333333333333,
+        0.6666666666666666
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.08333333333333333,
+        0.6666666666666666
+      ],
+      "abstained": 8,
+      "load": 1,
+      "fallback_load": 1,
+      "decisions": {
+        "entered": 24,
+        "abstain_phase_V": 8
+      },
+      "reasons": {
+        "rim": 18,
+        "ok": 13,
+        "load": 1
+      },
+      "probes_mean": 3.28125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        2,
+        4,
+        9,
+        17
+      ],
+      "assembly_ms": {
+        "p50": 14583.0,
+        "p95": 16297.0,
+        "p99": 16336.9,
+        "max": 16340.0
+      },
+      "peak_force_N": {
+        "p50": 3.3753050925397248,
+        "p95": 6.210068874802935,
+        "p99": 10.799531786138896,
+        "max": 12.029987133110685
+      },
+      "peak_moment_Nm": {
+        "p50": 0.0890373127539186,
+        "p95": 0.14740105377446766,
+        "p99": 0.25424744276826317,
+        "max": 0.28206167429669904
+      },
+      "truth_retained_all_steps": 31,
+      "step_ms": {
+        "p50": 11.897643,
+        "p95": 17.765480999999998,
+        "p99": 18.735234159999997,
+        "max": 19.975905
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.4976832339002042,
+          "certified": 2
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 30,
+          "retained": 29,
+          "area_mean": 0.31252777866613934,
+          "certified": 6
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 26,
+          "retained": 25,
+          "area_mean": 0.2488760796151624,
+          "certified": 15
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 17,
+          "retained": 17,
+          "area_mean": 0.23069428656763902,
+          "certified": 24
+        }
+      ]
+    },
+    "H1/G2-in0-out0.6/F2_GSP": {
+      "n": 32,
+      "strict": [
+        24,
+        22,
+        8
+      ],
+      "with_fallback": [
+        30,
+        28,
+        12
+      ],
+      "fallback_only": [
+        6,
+        6,
+        4
+      ],
+      "issued": 24,
+      "certified": 24,
+      "certification_rate": 0.75,
+      "certified_success": [
+        24,
+        22,
+        8
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.08333333333333333,
+        0.6666666666666666
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.08333333333333333,
+        0.6666666666666666
+      ],
+      "abstained": 8,
+      "load": 2,
+      "fallback_load": 2,
+      "decisions": {
+        "entered": 24,
+        "abstain_phase_V": 8
+      },
+      "reasons": {
+        "rim": 18,
+        "ok": 12,
+        "load": 2
+      },
+      "probes_mean": 3.28125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        2,
+        4,
+        9,
+        17
+      ],
+      "assembly_ms": {
+        "p50": 13846.25,
+        "p95": 16297.0,
+        "p99": 16336.9,
+        "max": 16340.0
+      },
+      "peak_force_N": {
+        "p50": 3.3753050925397248,
+        "p95": 7.6797215798651965,
+        "p99": 12.028529783523181,
+        "max": 12.032380471359998
+      },
+      "peak_moment_Nm": {
+        "p50": 0.08678924970147703,
+        "p95": 0.18553671115837883,
+        "p99": 0.28562766788107113,
+        "max": 0.2882840019820508
+      },
+      "truth_retained_all_steps": 31,
+      "step_ms": {
+        "p50": 14.506316,
+        "p95": 22.916124399999998,
+        "p99": 23.935284439999997,
+        "max": 24.573511
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.4976832339002042,
+          "certified": 2
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 30,
+          "retained": 29,
+          "area_mean": 0.31252777866613934,
+          "certified": 6
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 26,
+          "retained": 25,
+          "area_mean": 0.2488760796151624,
+          "certified": 15
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 17,
+          "retained": 17,
+          "area_mean": 0.23069428656763902,
+          "certified": 24
+        }
+      ]
+    },
+    "H1/G2-in0-out0.6/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        5,
+        4,
+        1
+      ],
+      "with_fallback": [
+        28,
+        26,
+        19
+      ],
+      "fallback_only": [
+        23,
+        22,
+        18
+      ],
+      "issued": 5,
+      "certified": 5,
+      "certification_rate": 0.15625,
+      "certified_success": [
+        5,
+        4,
+        1
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "abstained": 27,
+      "load": 4,
+      "fallback_load": 4,
+      "decisions": {
+        "abstain_phase_V": 27,
+        "entered": 5
+      },
+      "reasons": {
+        "ok": 19,
+        "rim": 9,
+        "load": 4
+      },
+      "probes_mean": 3.71875,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        2,
+        1,
+        1,
+        28
+      ],
+      "assembly_ms": {
+        "p50": 16160.0,
+        "p95": 16460.5,
+        "p99": 16510.0,
+        "max": 16510.0
+      },
+      "peak_force_N": {
+        "p50": 3.8420796128673933,
+        "p95": 12.025548605843065,
+        "p99": 12.102568435777474,
+        "max": 12.134102158921559
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09448913079608778,
+        "p95": 0.28518754964467463,
+        "p99": 0.307797975623691,
+        "max": 0.3165651232018192
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 12.734309,
+        "p95": 22.4440015,
+        "p99": 23.9254635,
+        "max": 25.348036
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.5860939024068695,
+          "certified": 2
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 30,
+          "retained": 30,
+          "area_mean": 0.4770474854096104,
+          "certified": 3
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 29,
+          "retained": 29,
+          "area_mean": 0.4311443736747343,
+          "certified": 4
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 28,
+          "retained": 28,
+          "area_mean": 0.41004440781889007,
+          "certified": 5
+        }
+      ]
+    },
+    "H1/G4-in0-out1.2/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        31,
+        27,
+        9
+      ],
+      "with_fallback": [
+        31,
+        27,
+        9
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.03125,
+        0.15625,
+        0.71875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 1,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 22,
+        "load": 1,
+        "ok": 9
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.846963465131867,
+        "p95": 5.893585936940308,
+        "p99": 10.195147305873876,
+        "max": 12.016284644203866
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10199537302172153,
+        "p95": 0.12554727507134908,
+        "p99": 0.2642572545796337,
+        "max": 0.3256916741947017
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.06625349999999999,
+        "p95": 0.09442524999999999,
+        "p99": 0.12244526000000003,
+        "max": 0.131514
+      }
+    },
+    "H1/G4-in0-out1.2/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        31,
+        27,
+        10
+      ],
+      "with_fallback": [
+        31,
+        27,
+        10
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.03125,
+        0.15625,
+        0.6875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 1,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 21,
+        "load": 1,
+        "ok": 10
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 3.841770448704297,
+        "p95": 5.835882129971705,
+        "p99": 10.177602227576175,
+        "max": 12.016284644203877
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10188959076611678,
+        "p95": 0.10935348764781144,
+        "p99": 0.25867921826412116,
+        "max": 0.32569167419470285
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 15.48845,
+        "p95": 19.602255749999998,
+        "p99": 21.04768289,
+        "max": 21.34661
+      }
+    },
+    "H1/G4-in0-out1.2/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        32,
+        30,
+        10
+      ],
+      "with_fallback": [
+        32,
+        30,
+        10
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0625,
+        0.6875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 22,
+        "ok": 10
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7710.0,
+        "p95": 7834.5,
+        "p99": 7840.0,
+        "max": 7840.0
+      },
+      "peak_force_N": {
+        "p50": 3.799032184490108,
+        "p95": 4.831064015044228,
+        "p99": 4.917179308134952,
+        "max": 4.9274296073225266
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09980183654466877,
+        "p95": 0.10494720280653509,
+        "p99": 0.10797170372581526,
+        "max": 0.10867043092661488
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.058091500000000004,
+        "p95": 0.1781989,
+        "p99": 0.23579743999999983,
+        "max": 0.272786
+      }
+    },
+    "H1/G4-in0-out1.2/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        27,
+        4
+      ],
+      "with_fallback": [
+        32,
+        27,
+        4
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 7,
+      "certification_rate": 0.21875,
+      "certified_success": [
+        7,
+        7,
+        4
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.15625,
+        0.875
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.42857142857142855
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "blind_bevel": 25,
+        "entered": 7
+      },
+      "reasons": {
+        "rim": 28,
+        "ok": 4
+      },
+      "probes_mean": 1.09375,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 3.070000000000004,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        31,
+        0,
+        0,
+        1
+      ],
+      "assembly_ms": {
+        "p50": 7110.0,
+        "p95": 7150.0,
+        "p99": 12801.10000000001,
+        "max": 15340.0
+      },
+      "peak_force_N": {
+        "p50": 3.766836849372395,
+        "p95": 3.910173050153286,
+        "p99": 4.034053254810865,
+        "max": 4.052256960677003
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10219222074388884,
+        "p95": 0.10490953442142141,
+        "p99": 0.10861735200044083,
+        "max": 0.10962661491301078
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.020269,
+        "p95": 16.2932541,
+        "p99": 17.539071700000004,
+        "max": 18.321043
+      }
+    },
+    "H1/G4-in0-out1.2/F1_GSP": {
+      "n": 32,
+      "strict": [
+        32,
+        30,
+        18
+      ],
+      "with_fallback": [
+        32,
+        30,
+        18
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        30,
+        18
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0625,
+        0.4375
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0625,
+        0.4375
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 32
+      },
+      "reasons": {
+        "ok": 18,
+        "rim": 14
+      },
+      "probes_mean": 2.5,
+      "probes_used": {
+        "p50": 2.5,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        6,
+        10,
+        10,
+        6
+      ],
+      "assembly_ms": {
+        "p50": 11350.0,
+        "p95": 15584.5,
+        "p99": 15693.5,
+        "max": 15740.0
+      },
+      "peak_force_N": {
+        "p50": 3.8151326675704147,
+        "p95": 4.035378247499194,
+        "p99": 4.172658724724359,
+        "max": 4.203224421949771
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256553015554659,
+        "p95": 0.10370193606593105,
+        "p99": 0.1037551209948419,
+        "max": 0.10377787588237326
+      },
+      "truth_retained_all_steps": 30,
+      "step_ms": {
+        "p50": 14.9140145,
+        "p95": 21.76703819999999,
+        "p99": 29.836734100000005,
+        "max": 34.386865
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 30,
+          "area_mean": 0.4911290578366223,
+          "certified": 6
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 26,
+          "retained": 24,
+          "area_mean": 0.38869307771638517,
+          "certified": 16
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 16,
+          "retained": 14,
+          "area_mean": 0.36299039573627234,
+          "certified": 26
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 6,
+          "retained": 6,
+          "area_mean": 0.36299039573627234,
+          "certified": 32
+        }
+      ]
+    },
+    "H1/G4-in0-out1.2/F2_GSP": {
+      "n": 32,
+      "strict": [
+        32,
+        30,
+        19
+      ],
+      "with_fallback": [
+        32,
+        30,
+        19
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 32,
+      "certification_rate": 1.0,
+      "certified_success": [
+        32,
+        30,
+        19
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0625,
+        0.40625
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0625,
+        0.40625
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 31,
+        "phase_IV": 1
+      },
+      "reasons": {
+        "ok": 19,
+        "rim": 13
+      },
+      "probes_mean": 2.46875,
+      "probes_used": {
+        "p50": 2.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        6,
+        11,
+        9,
+        6
+      ],
+      "assembly_ms": {
+        "p50": 10315.0,
+        "p95": 15584.5,
+        "p99": 15693.5,
+        "max": 15740.0
+      },
+      "peak_force_N": {
+        "p50": 3.8151326675704147,
+        "p95": 4.035378247499194,
+        "p99": 4.172658724724359,
+        "max": 4.203224421949771
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10242686908292925,
+        "p95": 0.10370193606593105,
+        "p99": 0.1037551209948419,
+        "max": 0.10377787588237326
+      },
+      "truth_retained_all_steps": 30,
+      "step_ms": {
+        "p50": 18.244243,
+        "p95": 30.702331,
+        "p99": 35.248906600000005,
+        "max": 35.4843
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 30,
+          "area_mean": 0.4911290578366223,
+          "certified": 6
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 26,
+          "retained": 24,
+          "area_mean": 0.38869307771638517,
+          "certified": 17
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 15,
+          "retained": 13,
+          "area_mean": 0.36299039573627234,
+          "certified": 26
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 6,
+          "retained": 6,
+          "area_mean": 0.36299039573627234,
+          "certified": 32
+        }
+      ]
+    },
+    "H1/G4-in0-out1.2/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        7,
+        7,
+        5
+      ],
+      "with_fallback": [
+        32,
+        29,
+        10
+      ],
+      "fallback_only": [
+        25,
+        22,
+        5
+      ],
+      "issued": 7,
+      "certified": 7,
+      "certification_rate": 0.21875,
+      "certified_success": [
+        7,
+        7,
+        5
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.2857142857142857
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.2857142857142857
+      ],
+      "abstained": 25,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "abstain_phase_V": 25,
+        "entered": 7
+      },
+      "reasons": {
+        "rim": 22,
+        "ok": 10
+      },
+      "probes_mean": 3.375,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        6,
+        1,
+        0,
+        25
+      ],
+      "assembly_ms": {
+        "p50": 16275.0,
+        "p95": 16509.0,
+        "p99": 16520.0,
+        "max": 16520.0
+      },
+      "peak_force_N": {
+        "p50": 3.8323331780681062,
+        "p95": 5.360032912461309,
+        "p99": 5.6413635863307094,
+        "max": 5.643066775555046
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10127233787481663,
+        "p95": 0.10369252279393937,
+        "p99": 0.10373138729637923,
+        "max": 0.10374867131776487
+      },
+      "truth_retained_all_steps": 30,
+      "step_ms": {
+        "p50": 16.282210499999998,
+        "p95": 29.933568649999994,
+        "p99": 33.92163177999998,
+        "max": 36.236513
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 30,
+          "area_mean": 0.6919466763544981,
+          "certified": 6
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 26,
+          "retained": 24,
+          "area_mean": 0.6372411874612963,
+          "certified": 7
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 25,
+          "retained": 23,
+          "area_mean": 0.6287114927936059,
+          "certified": 7
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 25,
+          "retained": 23,
+          "area_mean": 0.6271068162212035,
+          "certified": 7
+        }
+      ]
+    },
+    "H1/G4-in0-out0.6/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        24,
+        24,
+        8
+      ],
+      "with_fallback": [
+        24,
+        24,
+        8
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.25,
+        0.25,
+        0.75
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 8,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 16,
+        "ok": 8,
+        "load": 8
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 6.250348588379583,
+        "p95": 12.54939082705298,
+        "p99": 12.81040427310683,
+        "max": 12.885963001391788
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10369293306585933,
+        "p95": 0.3255021193879496,
+        "p99": 0.3305927976948503,
+        "max": 0.33125481319109795
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.06555649999999999,
+        "p95": 0.09053934999999999,
+        "p99": 0.09861709000000002,
+        "max": 0.102201
+      }
+    },
+    "H1/G4-in0-out0.6/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        25,
+        24,
+        9
+      ],
+      "with_fallback": [
+        25,
+        24,
+        9
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.21875,
+        0.25,
+        0.71875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 7,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 16,
+        "ok": 9,
+        "load": 7
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 4960.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 5.44112542763135,
+        "p95": 12.338055648720983,
+        "p99": 12.589900262679352,
+        "max": 12.642225065405224
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10347647224001341,
+        "p95": 0.32552504226699225,
+        "p99": 0.33059279767944144,
+        "max": 0.33125481315198674
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 11.8061955,
+        "p95": 14.68888925,
+        "p99": 15.09319084,
+        "max": 15.244513
+      }
+    },
+    "H1/G4-in0-out0.6/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        31,
+        28,
+        9
+      ],
+      "with_fallback": [
+        31,
+        28,
+        9
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.03125,
+        0.125,
+        0.71875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 1,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 22,
+        "ok": 9,
+        "load": 1
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7710.0,
+        "p95": 7794.5,
+        "p99": 7813.8,
+        "max": 7820.0
+      },
+      "peak_force_N": {
+        "p50": 4.124489446393609,
+        "p95": 7.043372627493288,
+        "p99": 11.564768559390822,
+        "max": 13.581292719269701
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09801576393870133,
+        "p95": 0.13270680290594342,
+        "p99": 0.2765436749175486,
+        "max": 0.32524495329439795
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.05909,
+        "p95": 0.27332555000000003,
+        "p99": 0.3175581999999998,
+        "max": 0.367051
+      }
+    },
+    "H1/G4-in0-out0.6/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        18,
+        3
+      ],
+      "with_fallback": [
+        32,
+        18,
+        3
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 1,
+      "certification_rate": 0.03125,
+      "certified_success": [
+        1,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.4375,
+        0.90625
+      ],
+      "certified_error_rate": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "blind_bevel": 31,
+        "entered": 1
+      },
+      "reasons": {
+        "rim": 29,
+        "ok": 3
+      },
+      "probes_mean": 1.625,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        21,
+        5,
+        3,
+        3
+      ],
+      "assembly_ms": {
+        "p50": 7110.0,
+        "p95": 15289.0,
+        "p99": 15327.6,
+        "max": 15340.0
+      },
+      "peak_force_N": {
+        "p50": 3.8310233524790513,
+        "p95": 4.077184220820576,
+        "p99": 4.95621878655603,
+        "max": 5.318253831212776
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09931967531890717,
+        "p95": 0.10372277022681313,
+        "p99": 0.10377315600281213,
+        "max": 0.10378755563062653
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.011268,
+        "p95": 13.64374,
+        "p99": 15.007814610000002,
+        "max": 16.016209
+      }
+    },
+    "H1/G4-in0-out0.6/F1_GSP": {
+      "n": 32,
+      "strict": [
+        26,
+        17,
+        6
+      ],
+      "with_fallback": [
+        31,
+        19,
+        6
+      ],
+      "fallback_only": [
+        5,
+        2,
+        0
+      ],
+      "issued": 26,
+      "certified": 26,
+      "certification_rate": 0.8125,
+      "certified_success": [
+        26,
+        17,
+        6
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.34615384615384615,
+        0.7692307692307693
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.34615384615384615,
+        0.7692307692307693
+      ],
+      "abstained": 6,
+      "load": 1,
+      "fallback_load": 1,
+      "decisions": {
+        "entered": 26,
+        "abstain_phase_V": 6
+      },
+      "reasons": {
+        "rim": 25,
+        "ok": 6,
+        "load": 1
+      },
+      "probes_mean": 3.28125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        0,
+        8,
+        7,
+        17
+      ],
+      "assembly_ms": {
+        "p50": 14565.5,
+        "p95": 16156.5,
+        "p99": 16360.4,
+        "max": 16410.0
+      },
+      "peak_force_N": {
+        "p50": 3.8292137619508777,
+        "p95": 5.130967441985144,
+        "p99": 10.43110241508852,
+        "max": 12.728179315090651
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09767783546267103,
+        "p95": 0.10379090497183747,
+        "p99": 0.19456540203634876,
+        "max": 0.23529425853745453
+      },
+      "truth_retained_all_steps": 22,
+      "step_ms": {
+        "p50": 11.814111,
+        "p95": 15.687980799999998,
+        "p99": 16.91596487999999,
+        "max": 18.346516
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 24,
+          "area_mean": 0.43843302082783636,
+          "certified": 0
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 32,
+          "retained": 23,
+          "area_mean": 0.2677189013654636,
+          "certified": 8
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 24,
+          "retained": 20,
+          "area_mean": 0.21138428746923477,
+          "certified": 15
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 17,
+          "retained": 15,
+          "area_mean": 0.1865980247727588,
+          "certified": 26
+        }
+      ]
+    },
+    "H1/G4-in0-out0.6/F2_GSP": {
+      "n": 32,
+      "strict": [
+        26,
+        17,
+        6
+      ],
+      "with_fallback": [
+        31,
+        19,
+        6
+      ],
+      "fallback_only": [
+        5,
+        2,
+        0
+      ],
+      "issued": 26,
+      "certified": 26,
+      "certification_rate": 0.8125,
+      "certified_success": [
+        26,
+        17,
+        6
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.34615384615384615,
+        0.7692307692307693
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.34615384615384615,
+        0.7692307692307693
+      ],
+      "abstained": 6,
+      "load": 1,
+      "fallback_load": 1,
+      "decisions": {
+        "entered": 26,
+        "abstain_phase_V": 6
+      },
+      "reasons": {
+        "rim": 25,
+        "ok": 6,
+        "load": 1
+      },
+      "probes_mean": 3.28125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        0,
+        8,
+        7,
+        17
+      ],
+      "assembly_ms": {
+        "p50": 14572.25,
+        "p95": 16156.5,
+        "p99": 16360.4,
+        "max": 16410.0
+      },
+      "peak_force_N": {
+        "p50": 3.819702148465028,
+        "p95": 5.130967441985144,
+        "p99": 10.918072978247016,
+        "max": 13.433933754450791
+      },
+      "peak_moment_Nm": {
+        "p50": 0.09780664890006557,
+        "p95": 0.10379090497183747,
+        "p99": 0.21007869118258898,
+        "max": 0.25777728628562874
+      },
+      "truth_retained_all_steps": 22,
+      "step_ms": {
+        "p50": 13.159686,
+        "p95": 23.670047399999994,
+        "p99": 26.057667679999998,
+        "max": 27.01147
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 24,
+          "area_mean": 0.43843302082783636,
+          "certified": 0
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 32,
+          "retained": 23,
+          "area_mean": 0.2677189013654636,
+          "certified": 8
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 24,
+          "retained": 20,
+          "area_mean": 0.21138428746923477,
+          "certified": 15
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 17,
+          "retained": 15,
+          "area_mean": 0.1865980247727588,
+          "certified": 26
+        }
+      ]
+    },
+    "H1/G4-in0-out0.6/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        6,
+        4,
+        0
+      ],
+      "with_fallback": [
+        31,
+        25,
+        6
+      ],
+      "fallback_only": [
+        25,
+        21,
+        6
+      ],
+      "issued": 6,
+      "certified": 6,
+      "certification_rate": 0.1875,
+      "certified_success": [
+        6,
+        4,
+        0
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "abstained": 26,
+      "load": 1,
+      "fallback_load": 1,
+      "decisions": {
+        "abstain_phase_V": 26,
+        "entered": 6
+      },
+      "reasons": {
+        "rim": 25,
+        "ok": 6,
+        "load": 1
+      },
+      "probes_mean": 3.8125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        0,
+        3,
+        0,
+        29
+      ],
+      "assembly_ms": {
+        "p50": 16170.0,
+        "p95": 16467.0,
+        "p99": 16513.8,
+        "max": 16520.0
+      },
+      "peak_force_N": {
+        "p50": 3.833508284079324,
+        "p95": 6.310444948141574,
+        "p99": 11.253920189667866,
+        "max": 13.433933754450791
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10167241995918999,
+        "p95": 0.10381807228585366,
+        "p99": 0.21007869118258898,
+        "max": 0.25777728628562874
+      },
+      "truth_retained_all_steps": 21,
+      "step_ms": {
+        "p50": 12.452931,
+        "p95": 22.825373899999995,
+        "p99": 26.09969963,
+        "max": 26.505037
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 24,
+          "area_mean": 0.5284391541011423,
+          "certified": 0
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 32,
+          "retained": 22,
+          "area_mean": 0.40903479323387854,
+          "certified": 3
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 29,
+          "retained": 20,
+          "area_mean": 0.3753621734631657,
+          "certified": 3
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 29,
+          "retained": 19,
+          "area_mean": 0.35142943081269334,
+          "certified": 6
+        }
+      ]
+    },
+    "H2/G2-in0-out0.6/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        15,
+        15,
+        15
+      ],
+      "with_fallback": [
+        15,
+        15,
+        15
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.53125,
+        0.53125,
+        0.53125
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 17,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 15,
+        "load": 17
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 2926.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 12.002801947296351,
+        "p95": 12.031097397396588,
+        "p99": 12.478998245355417,
+        "max": 12.678904746955583
+      },
+      "peak_moment_Nm": {
+        "p50": 0.2803884921378953,
+        "p95": 0.40151960917980767,
+        "p99": 0.4462076422326497,
+        "max": 0.466090467114648
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.0639615,
+        "p95": 0.08184125,
+        "p99": 0.08417221,
+        "max": 0.084299
+      }
+    },
+    "H2/G2-in0-out0.6/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        14,
+        14,
+        14
+      ],
+      "with_fallback": [
+        14,
+        14,
+        14
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.5625,
+        0.5625,
+        0.5625
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 18,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "ok": 14,
+        "load": 18
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 2923.25,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 12.005123534364035,
+        "p95": 12.035250967568013,
+        "p99": 12.188072739697978,
+        "max": 12.2547365331115
+      },
+      "peak_moment_Nm": {
+        "p50": 0.327010707858434,
+        "p95": 0.3969631985701618,
+        "p99": 0.40039877783018424,
+        "max": 0.401737511586971
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 10.692662,
+        "p95": 12.58884255,
+        "p99": 14.029548100000003,
+        "max": 14.638788
+      }
+    },
+    "H2/G2-in0-out0.6/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        17,
+        17,
+        12
+      ],
+      "with_fallback": [
+        17,
+        17,
+        12
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.46875,
+        0.46875,
+        0.625
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 15,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "load": 15,
+        "rim": 5,
+        "ok": 12
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7690.0,
+        "p95": 7700.0,
+        "p99": 7706.9,
+        "max": 7710.0
+      },
+      "peak_force_N": {
+        "p50": 11.225694396889235,
+        "p95": 12.595929147912756,
+        "p99": 15.280265128083125,
+        "max": 16.26405386133996
+      },
+      "peak_moment_Nm": {
+        "p50": 0.3053439830632516,
+        "p95": 0.4000445359082979,
+        "p99": 0.4709147932362795,
+        "max": 0.5026474181957181
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.059201,
+        "p95": 0.16490269999999999,
+        "p99": 0.17883203999999997,
+        "max": 0.189159
+      }
+    },
+    "H2/G2-in0-out0.6/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        32,
+        30,
+        18
+      ],
+      "with_fallback": [
+        32,
+        30,
+        18
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 26,
+      "certification_rate": 0.8125,
+      "certified_success": [
+        26,
+        24,
+        15
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0625,
+        0.4375
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.07692307692307693,
+        0.4230769230769231
+      ],
+      "abstained": 0,
+      "load": 0,
+      "fallback_load": 0,
+      "decisions": {
+        "entered": 26,
+        "blind_bevel": 4,
+        "blind_deepest": 2
+      },
+      "reasons": {
+        "ok": 18,
+        "rim": 14
+      },
+      "probes_mean": 2.65625,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        6,
+        7,
+        11,
+        8
+      ],
+      "assembly_ms": {
+        "p50": 12480.0,
+        "p95": 15538.0,
+        "p99": 15890.0,
+        "max": 15890.0
+      },
+      "peak_force_N": {
+        "p50": 3.2278028464105346,
+        "p95": 3.948807230974928,
+        "p99": 6.25717492276083,
+        "max": 7.063859473218099
+      },
+      "peak_moment_Nm": {
+        "p50": 0.07121136497748176,
+        "p95": 0.1174527045516511,
+        "p99": 0.17030780550773805,
+        "max": 0.18295449535924813
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.010963,
+        "p95": 12.3161468,
+        "p99": 12.652540160000001,
+        "max": 13.116587
+      }
+    },
+    "H2/G2-in0-out0.6/F1_GSP": {
+      "n": 32,
+      "strict": [
+        16,
+        16,
+        10
+      ],
+      "with_fallback": [
+        22,
+        22,
+        14
+      ],
+      "fallback_only": [
+        6,
+        6,
+        4
+      ],
+      "issued": 16,
+      "certified": 16,
+      "certification_rate": 0.5,
+      "certified_success": [
+        16,
+        16,
+        10
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "abstained": 16,
+      "load": 10,
+      "fallback_load": 10,
+      "decisions": {
+        "entered": 16,
+        "abstain_phase_V": 16
+      },
+      "reasons": {
+        "rim": 8,
+        "ok": 14,
+        "load": 10
+      },
+      "probes_mean": 3.03125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        4,
+        8,
+        3,
+        17
+      ],
+      "assembly_ms": {
+        "p50": 13797.75,
+        "p95": 15974.5,
+        "p99": 15993.8,
+        "max": 16000.0
+      },
+      "peak_force_N": {
+        "p50": 3.3178184057727833,
+        "p95": 12.02846686308518,
+        "p99": 12.123405607495112,
+        "max": 12.165352166975431
+      },
+      "peak_moment_Nm": {
+        "p50": 0.07961645832846592,
+        "p95": 0.3699868577355226,
+        "p99": 0.38311457709535474,
+        "max": 0.38860853014972324
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 11.645056,
+        "p95": 19.515744199999997,
+        "p99": 22.89260564,
+        "max": 25.649763
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.9570020815850853,
+          "certified": 4
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 28,
+          "retained": 28,
+          "area_mean": 0.9020973107011255,
+          "certified": 12
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 20,
+          "retained": 20,
+          "area_mean": 0.8748001101760234,
+          "certified": 15
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 17,
+          "retained": 17,
+          "area_mean": 0.8049549363185832,
+          "certified": 16
+        }
+      ]
+    },
+    "H2/G2-in0-out0.6/F2_GSP": {
+      "n": 32,
+      "strict": [
+        16,
+        16,
+        10
+      ],
+      "with_fallback": [
+        22,
+        22,
+        15
+      ],
+      "fallback_only": [
+        6,
+        6,
+        5
+      ],
+      "issued": 16,
+      "certified": 16,
+      "certification_rate": 0.5,
+      "certified_success": [
+        16,
+        16,
+        10
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.375
+      ],
+      "abstained": 16,
+      "load": 10,
+      "fallback_load": 10,
+      "decisions": {
+        "entered": 16,
+        "abstain_phase_V": 16
+      },
+      "reasons": {
+        "rim": 7,
+        "ok": 15,
+        "load": 10
+      },
+      "probes_mean": 3.03125,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        4,
+        8,
+        3,
+        17
+      ],
+      "assembly_ms": {
+        "p50": 13797.75,
+        "p95": 15974.5,
+        "p99": 15993.8,
+        "max": 16000.0
+      },
+      "peak_force_N": {
+        "p50": 3.3178184057727833,
+        "p95": 12.028995505334153,
+        "p99": 12.123405607495112,
+        "max": 12.165352166975431
+      },
+      "peak_moment_Nm": {
+        "p50": 0.07961645832846592,
+        "p95": 0.3699868577352572,
+        "p99": 0.38311457709535474,
+        "max": 0.38860853014972324
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 13.700831,
+        "p95": 21.5724528,
+        "p99": 23.92206628,
+        "max": 27.272744
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.9570020815850853,
+          "certified": 4
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 28,
+          "retained": 28,
+          "area_mean": 0.9020973107011255,
+          "certified": 12
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 20,
+          "retained": 20,
+          "area_mean": 0.8748001101760234,
+          "certified": 15
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 17,
+          "retained": 17,
+          "area_mean": 0.8049549363185832,
+          "certified": 16
+        }
+      ]
+    },
+    "H2/G2-in0-out0.6/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        14,
+        14,
+        9
+      ],
+      "with_fallback": [
+        22,
+        22,
+        14
+      ],
+      "fallback_only": [
+        8,
+        8,
+        5
+      ],
+      "issued": 14,
+      "certified": 14,
+      "certification_rate": 0.4375,
+      "certified_success": [
+        14,
+        14,
+        9
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.0,
+        0.35714285714285715
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.0,
+        0.35714285714285715
+      ],
+      "abstained": 18,
+      "load": 10,
+      "fallback_load": 10,
+      "decisions": {
+        "entered": 14,
+        "abstain_phase_V": 18
+      },
+      "reasons": {
+        "rim": 8,
+        "ok": 14,
+        "load": 10
+      },
+      "probes_mean": 3.09375,
+      "probes_used": {
+        "p50": 4.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        4,
+        7,
+        3,
+        18
+      ],
+      "assembly_ms": {
+        "p50": 13823.25,
+        "p95": 16037.0,
+        "p99": 16076.9,
+        "max": 16080.0
+      },
+      "peak_force_N": {
+        "p50": 3.3147418130781836,
+        "p95": 12.028995505334153,
+        "p99": 12.123405607495112,
+        "max": 12.165352166975431
+      },
+      "peak_moment_Nm": {
+        "p50": 0.07346192231570875,
+        "p95": 0.3699868577352572,
+        "p99": 0.38311457709535474,
+        "max": 0.38860853014972324
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 12.664652,
+        "p95": 21.670054,
+        "p99": 22.6063549,
+        "max": 25.089641
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.9575350633438066,
+          "certified": 4
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 28,
+          "retained": 28,
+          "area_mean": 0.902502083505708,
+          "certified": 11
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 21,
+          "retained": 21,
+          "area_mean": 0.8783873810558084,
+          "certified": 14
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 18,
+          "retained": 18,
+          "area_mean": 0.8116284235694896,
+          "certified": 14
+        }
+      ]
+    },
+    "H2/G4-in0-out0.6/M1_vision_only": {
+      "n": 32,
+      "strict": [
+        14,
+        13,
+        1
+      ],
+      "with_fallback": [
+        14,
+        13,
+        1
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.5625,
+        0.59375,
+        0.96875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 18,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 13,
+        "load": 18,
+        "ok": 1
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 2903.25,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 12.00532216481287,
+        "p95": 15.460064168384289,
+        "p99": 17.835498431476296,
+        "max": 18.013045227248398
+      },
+      "peak_moment_Nm": {
+        "p50": 0.14865525663940538,
+        "p95": 0.33712077730853063,
+        "p99": 0.36030687575792253,
+        "max": 0.36733404411513715
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.063223,
+        "p95": 0.09329944999999999,
+        "p99": 0.19587206000000018,
+        "max": 0.240349
+      }
+    },
+    "H2/G4-in0-out0.6/M1_prior_clipped": {
+      "n": 32,
+      "strict": [
+        16,
+        15,
+        1
+      ],
+      "with_fallback": [
+        16,
+        15,
+        1
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.5,
+        0.53125,
+        0.96875
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 16,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 15,
+        "load": 16,
+        "ok": 1
+      },
+      "probes_mean": 0.0,
+      "probes_used": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "probe_histogram": [
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 3933.0,
+        "p95": 4960.0,
+        "p99": 4960.0,
+        "max": 4960.0
+      },
+      "peak_force_N": {
+        "p50": 11.188741750193628,
+        "p95": 13.036517266549266,
+        "p99": 16.499718945131566,
+        "max": 18.013045248555827
+      },
+      "peak_moment_Nm": {
+        "p50": 0.1486801975540586,
+        "p95": 0.32856403720360466,
+        "p99": 0.35605425000551083,
+        "max": 0.36733404462360825
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 11.3216185,
+        "p95": 14.4319383,
+        "p99": 14.66410946,
+        "max": 14.715456
+      }
+    },
+    "H2/G4-in0-out0.6/M4_adaptive_conf_fusion": {
+      "n": 32,
+      "strict": [
+        22,
+        19,
+        3
+      ],
+      "with_fallback": [
+        22,
+        19,
+        3
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 0,
+      "certification_rate": 0.0,
+      "certified_success": [
+        0,
+        0,
+        0
+      ],
+      "conditional_error_rate": [
+        0.3125,
+        0.40625,
+        0.90625
+      ],
+      "certified_error_rate": null,
+      "abstained": 0,
+      "load": 10,
+      "fallback_load": 0,
+      "decisions": {
+        "baseline": 32
+      },
+      "reasons": {
+        "rim": 19,
+        "load": 10,
+        "ok": 3
+      },
+      "probes_mean": 1.0,
+      "probes_used": {
+        "p50": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+      },
+      "probe_histogram": [
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "assembly_ms": {
+        "p50": 7690.0,
+        "p95": 7710.0,
+        "p99": 7710.0,
+        "max": 7710.0
+      },
+      "peak_force_N": {
+        "p50": 4.043394299913661,
+        "p95": 14.430712290258223,
+        "p99": 16.51659633081062,
+        "max": 17.39811244043035
+      },
+      "peak_moment_Nm": {
+        "p50": 0.1031326595954506,
+        "p95": 0.30670391406673625,
+        "p99": 0.3710755589024588,
+        "max": 0.3910426189444324
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.043712999999999995,
+        "p95": 0.18293944999999998,
+        "p99": 0.19475802999999994,
+        "max": 0.206929
+      }
+    },
+    "H2/G4-in0-out0.6/B_fixed_probe": {
+      "n": 32,
+      "strict": [
+        27,
+        25,
+        5
+      ],
+      "with_fallback": [
+        27,
+        25,
+        5
+      ],
+      "fallback_only": [
+        0,
+        0,
+        0
+      ],
+      "issued": 32,
+      "certified": 19,
+      "certification_rate": 0.59375,
+      "certified_success": [
+        19,
+        17,
+        4
+      ],
+      "conditional_error_rate": [
+        0.15625,
+        0.21875,
+        0.84375
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.10526315789473684,
+        0.7894736842105263
+      ],
+      "abstained": 0,
+      "load": 5,
+      "fallback_load": 0,
+      "decisions": {
+        "blind_bevel": 6,
+        "entered": 19,
+        "blind_deepest": 7
+      },
+      "reasons": {
+        "rim": 22,
+        "ok": 5,
+        "load": 5
+      },
+      "probes_mean": 2.625,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        12,
+        2,
+        4,
+        14
+      ],
+      "assembly_ms": {
+        "p50": 12505.0,
+        "p95": 15549.5,
+        "p99": 15940.0,
+        "max": 15940.0
+      },
+      "peak_force_N": {
+        "p50": 3.8419369684317664,
+        "p95": 12.777272764031293,
+        "p99": 13.486353497048368,
+        "max": 13.532876935836796
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256592874207945,
+        "p95": 0.3594999915327122,
+        "p99": 0.38732463899776354,
+        "max": 0.38942596445136873
+      },
+      "truth_retained_all_steps": null,
+      "step_ms": {
+        "p50": 0.011220500000000001,
+        "p95": 12.6469525,
+        "p99": 14.316539899999999,
+        "max": 15.19433
+      }
+    },
+    "H2/G4-in0-out0.6/F1_GSP": {
+      "n": 32,
+      "strict": [
+        24,
+        21,
+        3
+      ],
+      "with_fallback": [
+        26,
+        22,
+        3
+      ],
+      "fallback_only": [
+        2,
+        1,
+        0
+      ],
+      "issued": 24,
+      "certified": 24,
+      "certification_rate": 0.75,
+      "certified_success": [
+        24,
+        21,
+        3
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.125,
+        0.875
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.125,
+        0.875
+      ],
+      "abstained": 8,
+      "load": 6,
+      "fallback_load": 6,
+      "decisions": {
+        "entered": 24,
+        "abstain_phase_V": 8
+      },
+      "reasons": {
+        "rim": 23,
+        "ok": 3,
+        "load": 6
+      },
+      "probes_mean": 2.71875,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        7,
+        7,
+        6,
+        12
+      ],
+      "assembly_ms": {
+        "p50": 12480.0,
+        "p95": 15576.0,
+        "p99": 15950.0,
+        "max": 15950.0
+      },
+      "peak_force_N": {
+        "p50": 3.841938377984036,
+        "p95": 12.426220536085475,
+        "p99": 12.610568567682565,
+        "max": 12.678158216864988
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256565165408363,
+        "p95": 0.23005618620706011,
+        "p99": 0.27681045029463597,
+        "max": 0.29649163727015126
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 11.200018,
+        "p95": 18.4196274,
+        "p99": 21.168696019999988,
+        "max": 21.559807
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.8868063224628984,
+          "certified": 7
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 25,
+          "retained": 25,
+          "area_mean": 0.8546195080034659,
+          "certified": 14
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 18,
+          "retained": 18,
+          "area_mean": 0.7667573378916182,
+          "certified": 20
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 12,
+          "retained": 12,
+          "area_mean": 0.7615652757616878,
+          "certified": 24
+        }
+      ]
+    },
+    "H2/G4-in0-out0.6/F2_GSP": {
+      "n": 32,
+      "strict": [
+        24,
+        21,
+        3
+      ],
+      "with_fallback": [
+        26,
+        22,
+        3
+      ],
+      "fallback_only": [
+        2,
+        1,
+        0
+      ],
+      "issued": 24,
+      "certified": 24,
+      "certification_rate": 0.75,
+      "certified_success": [
+        24,
+        21,
+        3
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.125,
+        0.875
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.125,
+        0.875
+      ],
+      "abstained": 8,
+      "load": 6,
+      "fallback_load": 6,
+      "decisions": {
+        "entered": 24,
+        "abstain_phase_V": 8
+      },
+      "reasons": {
+        "rim": 23,
+        "ok": 3,
+        "load": 6
+      },
+      "probes_mean": 2.71875,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        7,
+        7,
+        6,
+        12
+      ],
+      "assembly_ms": {
+        "p50": 12480.0,
+        "p95": 15576.0,
+        "p99": 15950.0,
+        "max": 15950.0
+      },
+      "peak_force_N": {
+        "p50": 3.841938377984036,
+        "p95": 12.426220536085475,
+        "p99": 12.610568567682565,
+        "max": 12.678158216864988
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256565165408363,
+        "p95": 0.23005618620706011,
+        "p99": 0.27681045029463597,
+        "max": 0.29649163727015126
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 13.147407,
+        "p95": 22.8334117,
+        "p99": 25.69709612,
+        "max": 25.945159
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.8868063224628984,
+          "certified": 7
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 25,
+          "retained": 25,
+          "area_mean": 0.8546195080034659,
+          "certified": 14
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 18,
+          "retained": 18,
+          "area_mean": 0.7667573378916182,
+          "certified": 20
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 12,
+          "retained": 12,
+          "area_mean": 0.7615652757616878,
+          "certified": 24
+        }
+      ]
+    },
+    "H2/G4-in0-out0.6/F2_GSP_no_cone": {
+      "n": 32,
+      "strict": [
+        17,
+        16,
+        3
+      ],
+      "with_fallback": [
+        26,
+        22,
+        3
+      ],
+      "fallback_only": [
+        9,
+        6,
+        0
+      ],
+      "issued": 17,
+      "certified": 17,
+      "certification_rate": 0.53125,
+      "certified_success": [
+        17,
+        16,
+        3
+      ],
+      "conditional_error_rate": [
+        0.0,
+        0.058823529411764705,
+        0.8235294117647058
+      ],
+      "certified_error_rate": [
+        0.0,
+        0.058823529411764705,
+        0.8235294117647058
+      ],
+      "abstained": 15,
+      "load": 6,
+      "fallback_load": 6,
+      "decisions": {
+        "abstain_phase_V": 15,
+        "entered": 17
+      },
+      "reasons": {
+        "rim": 23,
+        "ok": 3,
+        "load": 6
+      },
+      "probes_mean": 2.84375,
+      "probes_used": {
+        "p50": 3.0,
+        "p95": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "probe_histogram": [
+        0,
+        7,
+        6,
+        4,
+        15
+      ],
+      "assembly_ms": {
+        "p50": 12480.0,
+        "p95": 16053.5,
+        "p99": 16076.9,
+        "max": 16080.0
+      },
+      "peak_force_N": {
+        "p50": 3.841926566128947,
+        "p95": 12.426220536085475,
+        "p99": 12.610568567682565,
+        "max": 12.678158216864988
+      },
+      "peak_moment_Nm": {
+        "p50": 0.10256565167404129,
+        "p95": 0.23928784871372397,
+        "p99": 0.2811393670124646,
+        "max": 0.29649163727015126
+      },
+      "truth_retained_all_steps": 32,
+      "step_ms": {
+        "p50": 11.99784,
+        "p95": 22.5691104,
+        "p99": 25.777250040000002,
+        "max": 26.265183
+      },
+      "progress": [
+        {
+          "k": 0,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 1.0,
+          "certified": 0
+        },
+        {
+          "k": 1,
+          "n": 32,
+          "observed": 32,
+          "retained": 32,
+          "area_mean": 0.8940320283092055,
+          "certified": 7
+        },
+        {
+          "k": 2,
+          "n": 32,
+          "observed": 25,
+          "retained": 25,
+          "area_mean": 0.863231045512195,
+          "certified": 13
+        },
+        {
+          "k": 3,
+          "n": 32,
+          "observed": 19,
+          "retained": 19,
+          "area_mean": 0.7807527291443572,
+          "certified": 17
+        },
+        {
+          "k": 4,
+          "n": 32,
+          "observed": 15,
+          "retained": 15,
+          "area_mean": 0.7769733089645448,
+          "certified": 17
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "pairs.csv": "63417d98f8f7f9f3181493181ce31e27b71bb875984ed96b383f94cec9338bfc",
+    "probe_trace.csv": "26b258bdf6830297ed20bb9fed73a8b56631d7f3fcd7fbdc5134cdce0b6a0b99",
+    "summary.csv": "e5a4a321e5a2fa58085d341946aa1c81e9995dfaed25403cc6fc2ea80f70a0ca"
+  }
+}
