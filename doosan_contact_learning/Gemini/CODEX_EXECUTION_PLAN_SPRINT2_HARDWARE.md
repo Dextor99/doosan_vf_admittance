@@ -1,9 +1,9 @@
 # Codex 实机执行规范（Sprint 2：Doosan M0609 + XJC + D435i 安全摸底 B1–B3）
 
-> **✅ 当前状态：已正式解冻激活（仅激活 `S2-B1`，完成后停在 B1 等待验收，严禁自动连跑 B2/B3！）**  
-> Sprint 1 仿真阶段已于 `8acc889` 完美收官；`docs/datasheet/` 下 Doosan、XJC 与因时夹爪官方手册已核验完毕。
+> **✅ 当前状态：已正式解冻激活（2026-12-28 切换至 Windows 实机工作站，当前仅激活 `S2-B1.2`，完成后停在 B1 等待验收，严禁自动连跑 B2/B3！）**  
+> Sprint 1 仿真阶段已于 `425318a` 封板，Windows 迁移复核已于 `dd865dd` / `2013317` 验收通过；`S2-B1` 六通道硬件清零与单姿偏置更新已于 `62962ec` 获大脑验收；`docs/datasheet/` 下 Doosan、XJC 与因时夹爪官方手册已核验完毕。
 
-> **角色分工**：大脑（Gemini）负责方案设计、安全红线与验收；执行端（Ubuntu Linux 侧 Codex + 现场操作员）负责在实机工作站逐项执行、记录原始与脱敏证据、提交推送至 `origin/main` 等待验收。  
+> **角色分工**：大脑（Gemini）负责方案设计、安全红线与验收；执行端（原 Ubuntu Linux 侧现迁移至 Windows 实机工作站 Codex + 现场操作员）负责在实机工作站逐项执行、记录原始与脱敏证据、提交推送至 `origin/main` 等待验收。  
 > **前置完成状态**：
 > - Sprint 1 仿真线（S1-A1 ～ S1-A6）已在 [`73756db`](https://github.com/Dextor99/doosan_vf_admittance/commit/73756db9b554abfff545fb9b2ac89e9e6f356414) 正式收官（135 项 Sprint 1 单测 + 603 项全仓回归全绿），确立**引理 1 + 定理 1/1b + 定理 2 二维相图 + 相图驱动三层执行架构**。
 > - 四台实机硬件基础通信已在 [`235fe6f`](https://github.com/Dextor99/doosan_vf_admittance/commit/235fe6f8338cc81c7e8211282a5ff35de1c03d4d) 验证通过（Doosan M0609 有线延迟 `0.472 ms`、D435i RGB+Depth 30 FPS 正常、XJC `/dev/ttyUSB1` Modbus FC04 正常、因时夹爪 `/dev/ttyUSB0` 正常）。
@@ -114,3 +114,43 @@
 
 ### 3.2 S2-B3 交付物清单（`Gemini/sprint2/results/B3/`）
 - `REPORT.md`、`b3_vision_errors.csv`、`b3_metrics.json`、`figures/b3_vision_on_phase_diagram.png`、`tests.log`（含位姿误差统计与脱敏检查单测）。
+
+---
+
+## 4. 【2026-12-28 补充】Windows 实机执行适配规范与 `S2-B1.2` 指令
+
+> **背景**：项目已于 `dd865dd` / `2013317` 完成 Windows 离线迁移复核验收（752/752 冻结观测回放一致、960 条独立复算核心严格达标净增稳健成立）。鉴于 Windows 侧具备成熟的 Doosan M0609 DRFL 工程与硬件联调条件，Sprint 2 后续实机执行（`S2-B1.2` → `S2-B2` → `S2-B3`）统一在 Windows 实机工作站推进，**第 0 节全部 7 条强制安全红线继续零妥协执行**。
+
+### 4.1 参考工程与安全禁用红线（审查自 `Camera_calibrate/robot` 与 `../doosan_cpp/PY_main.cpp`）
+
+- **只读参考路径（严禁直接修改外层工程）**：
+  - Windows DRFL SDK 与连接/运动调用参考：`../BINARY_GL010118_20230324A`、`../doosan_cpp/PY_main.cpp`、`Camera_calibrate/robot/robot_test.py`、`Camera_calibrate/robot_out/build/x64-Release/`；
+  - 因时夹爪串口协议参考：`Camera_calibrate/robot/Gripper.py`、`docs/datasheet/Yinshi/inspire_gripper.py`（封装时须修正原示例 `power > 1000` 写成 `speed > 1000` 的笔误）；
+  - 既有 B1.2 离线算法与单测参考：`.tmp/sprint/doosan_contact_learning/Gemini/sprint2/src/`（`b12_arm.cpp`、`b12_run.py`、`b12_export.py`、`b12_transfer.py`、`test_b12.py`）。
+- **明确禁止直接裸调旧 `cdrflex*.pyd` 的 `tmain()` 与 `stop()`**：
+  1. 旧源码 `PY_main.cpp` 在回调中存在**自动强抢控制权**（`MANAGE_ACCESS_CONTROL_FORCE_REQUEST`）、**自动复位安全停机**（`STATE_SAFE_STOP` / `SAFE_STOP2` / `SAFE_OFF2`）及**自动上伺服**（`CONTROL_SERVO_ON`），无法执行安全只读连接；
+  2. 旧源码 `stop(mod)` 的 `switch (mod)` 全部缺少 `break`，调用软停会穿透触发 `STOP_TYPE_EMERGENCY`；
+  3. 旧封装缺少 `get_robot_state()`、`get_robot_mode()`、`close_connection()` 与后续 B2 所需的 `servol()`，且 `get_current_posx()` 存在内存泄漏与硬编码内网 IP。
+
+### 4.2 Windows 驱动与环境适配要求
+
+1. **Python 硬件依赖隔离**：在不改动 `.venv-win` 既有仿真锁定版本（`numpy 1.26.4`、`mujoco 3.3.7`、`scipy 1.15.3`）的前提下准备 `pyserial`（B3 阶段再补充 `pyrealsense2` / `opencv-python`），记录于独立依赖清单，确保不破坏既有仿真回归。
+2. **新建 Windows 安全 DRFL 封装（`Gemini/sprint2/src/b12_arm_win.cpp`，编译产物输出至 `outputs/gemini_sprint2/B1/`）**：
+   - 链接 `BINARY_GL010118_20230324A` 对应 Windows `DRFLWin64.dll`、`PocoFoundation64.dll`、`PocoNet64.dll`；
+   - 默认纯只读模式：绝不自动强抢控制权、不自动复位安全停机、不自动上伺服；IP 由命令行参数传入，禁止硬编码进公开源码；
+   - 显式导出：`open_connection(ip)`、`close_connection()`、`get_robot_state()`、`get_robot_mode()`、`get_current_posj()`、`get_current_posx()`、`request_control()`、`servo_on()`、`movej_safe(...)`、`stop_safe(mode)`（修复 `break`），并为后续 `S2-B2` 预留 `servol` 与高精度单调时间戳读取接口；
+   - 异常 / `Ctrl+C` / 退出保护：仅在控制权、实时反馈、安全状态与路径均允许时低速平滑返回本轮实测 `park_pose`；急停、保护停机或失联禁止自动复位或重发运动。
+3. **新建 Windows XJC 与夹爪串口封装（`Gemini/sprint2/src/b1_xjc_win.py`）**：
+   - 基于 `pyserial` 按 FTDI / CH340 硬件 VID/PID 与描述自动发现唯一 `COMx`（替代 Linux `/dev/serial/by-id/`），支持 `--port` 显式覆写，单进程独占打开；
+   - XJC 仅发 `FC04` 只读帧，复用 `b1_xjc.py` 全部 CRC、量程与有限性校验，**严禁再次发送硬件清零写寄存器命令**；因时夹爪本阶段仅提供只读状态查询，不做夹紧动作。
+
+### 4.3 `S2-B1.2` 两阶段执行与验收门槛
+
+- **阶段 1（离线单测 + 零运动只读体检）**：
+  - 移植整合 B1.2 逻辑（`b12_run.py`、`b12_export.py`、`test_b12.py`），先在 Windows 跑通全部 Sprint 2 离线单测（含原有 `test_b1`、`test_b1_tare` 与新增 Windows/B1.2 单测）；
+  - 现场先做零运动只读体检：确认 M0609 实时状态与关节角、核查 XJC 在 `62962ec` 硬件清零并历经断电/重启后的当前静态零点是否漂移、核对夹爪只读状态，并打印 10 姿态规划轨迹边界与最大法兰/工具位移。
+- **阶段 2（现场交互确认后执行 `S2-B1.2` 采数）**：
+  - 仅在传入 `--allow-motion`、打印轨迹边界且现场操作员交互确认净空/线缆/急停后启动；关节速度硬限 `≤ 0.25 rad/s`（起步 `2 °/s`、`3 °/s²`），仅单轴小幅摆动 J4/J5（`±25°` 以内，换轴回原位）；
+  - 采 **10 个安全姿态**（7 训 + 3 留出，每姿静置 2 s + 采 2 s），重点核查此前静止无变化的 **`Mx` 通道是否随姿态正常响应**，拟合 10 参数重力模型并报告六轴训练/留出 RMSE 与最大绝对误差；
+  - 在确认的装配工作高度伺服上电悬空连续采 **60 s** XJC 噪声流，计算单帧与 10/25/50 帧滑窗均值范数分位数（P50/P95/P99.5/Max）、采样率、抖动、一阶自相关与慢漂移，并代入理论 V1.5 定理 1b 计算 `0.5 / 2.0 / 3.5 / 5.0 N` 四档预载反演半径 $\rho^{\text{mp}}$（未测实机接触力臂时须显式标注条件假设；若现场具备已知质量参考则可一并补测 B1.1 线性度，无参考则继续如实标注待补项）。
+- **归档与停点**：脱敏发布至 `Gemini/sprint2/results/B1/`（不公开内网 IP、设备序列号、COM 硬件 ID、本机用户名路径及原始大流），全部离线单测通过后推送 `origin/main` 并**停在 B1 等待大脑验收**，严禁自动启动 B2/B3。
