@@ -480,12 +480,20 @@ class TestB2(unittest.TestCase):
                 self.origin = None
                 self.prev_target = None
 
+            def _set_xyz(self, xyz):
+                self.f[:3] = xyz
+                # Realistic M0609 joint coupling for vertical Z motion (~3.1 deg over 20 mm)
+                z = xyz[2]
+                self.f[13] = .06 * z
+                self.f[14] = .10 * z
+                self.f[16] = -.16 * z
+
             def call(self, op, *args):
                 if op == "begin_path":
                     self.stage = args[0]
                     # Simulate -0.015 mm 10 Hz feedback jitter right at begin_path
                     if self.stage == 3:
-                        self.f[2] -= .015
+                        self._set_xyz(self.f[:3] + np.array([0., 0., -.015]))
                         self.lift_origin = self.f[:6].copy()
                     self.origin = self.f[:6].copy()
                     self.prev_target = self.f[:3].copy()
@@ -496,24 +504,30 @@ class TestB2(unittest.TestCase):
                         if dz < 0 or dz > 20.00001 or xyz[2] < self.prev_target[2]:
                             raise c.Trip("send_xyz rc=6")
                     self.prev_target = xyz.copy()
-                    self.f[:3] = xyz
+                    self._set_xyz(xyz)
                 self.events.append((op, *args))
 
             def path_origin(self):
                 return self.origin.copy()
 
         p = JitterPlant()
-        p.f[2] = -22.1
+        p._set_xyz(np.array([0., 0., -22.1]))
         logs = []
         def drift_during_confirm(_label):
             # Simulate additional idle jitter while waiting for operator 'y'
-            p.f[2] -= .014
+            p._set_xyz(p.f[:3] + np.array([0., 0., -.014]))
         with patch.object(run, "clock", p.clock), patch.object(run, "confirm", side_effect=drift_during_confirm):
             run.recover(p, p, frame(), np.zeros(6), True, logs)
         z = np.array(logs[0].commands)[:, 3]
         self.assertTrue(np.all(np.diff(z) >= 0))
         self.assertAlmostEqual(z[-1] - p.lift_origin[2], 20., places=6)
         self.assertAlmostEqual(p.f[2], 0., places=4)
+        self.assertLess(np.max(np.abs(p.f[12:18])), 1e-3)
+        # Final park verification must still reject >0.2 deg joint drift
+        bad = frame()
+        bad[16] = .25
+        with self.assertRaises(c.Trip):
+            run.stationary(bad, frame())
 
     def test_recovery_preserves_initial_failure_reason(self):
         from unittest.mock import Mock

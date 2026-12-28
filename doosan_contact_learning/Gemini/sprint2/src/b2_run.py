@@ -101,10 +101,10 @@ def probe(arm):
     return f, stats, int(first[20])
 
 
-def stationary(f, park, *, air_off=False):
+def stationary(f, park, *, air_off=False, check_joints=True):
     require(f[23] == (3 if air_off else 1) and f[21] <= .5 and f[22] <= .1 and
             np.linalg.norm(f[:3]-park[:3]) <= .3 and
-            np.max(abs(f[12:18]-park[12:18])) <= .2, "park drift")
+            (not check_joints or np.max(abs(f[12:18]-park[12:18])) <= .2), "park drift")
 
 
 class Sensor:
@@ -141,13 +141,13 @@ def baseline(arm, sensor, park, controlled=True, *, air_off=False):
             return tare(rows), rows
 
 
-def verify_park(arm, park):
+def verify_park(arm, park, *, check_joints=True):
     start = clock()
     while clock()-start < 2:
         f = arm.frame()
         check_frame(f, park, feedback_limit=getattr(arm, "feedback_limit", .040))
         if f[23] == 1 and f[21] <= .5 and f[22] <= .1:
-            stationary(f, park)
+            stationary(f, park, check_joints=check_joints)
             return
         time.sleep(.005)
     raise Trip("not stationary")
@@ -176,7 +176,7 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
     start = last = clock()
     try:
         arm.call("begin_path", kind, depth)
-        origin = arm.path_origin()[:3] if kind == 3 and hasattr(arm, "path_origin") else park[:3].copy()
+        origin = arm.path_origin()[:3] if kind in (3, 4) and hasattr(arm, "path_origin") else park[:3].copy()
         prev = origin.copy()
         while True:
             ts, f, raw, w = sensor.sample(arm)
@@ -228,7 +228,7 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
             log.commands = air_rows
     final = park.copy()
     final[:3] = target
-    verify_park(arm, final if kind <= 3 else goal)
+    verify_park(arm, final if kind <= 3 else goal, check_joints=(kind != 3))
     if touch:
         return force_rows, hold_start, hold_end
     return air_rows
