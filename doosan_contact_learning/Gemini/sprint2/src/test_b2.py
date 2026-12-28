@@ -284,7 +284,7 @@ class TestB2(unittest.TestCase):
         if run.os.name == "nt":
             ro = run.Arm(False).dll
             rw = run.Arm(True).dll
-            for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "force_pulse", "configure_feedback",
+            for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "path_origin", "force_pulse", "configure_feedback",
                          "enable_after_grant", "enter_autonomous", "request_air_off"):
                 self.assertFalse(hasattr(ro, name))
                 self.assertTrue(hasattr(rw, name))
@@ -471,3 +471,67 @@ class TestB2(unittest.TestCase):
             self.assertEqual(set(json.loads(raw)["air"]), {"X", "Z", "dt_ms"})
             with self.assertRaises(ValueError):
                 m.export(out, trials=[])
+
+    def test_recovery_origin_sync_under_feedback_jitter(self):
+        class JitterPlant(Plant):
+            def __init__(self):
+                super().__init__()
+                self.stage = 0
+                self.origin = None
+                self.prev_target = None
+
+            def call(self, op, *args):
+                if op == "begin_path":
+                    self.stage = args[0]
+                    # Simulate -0.015 mm 10 Hz feedback jitter right at begin_path
+                    if self.stage == 3:
+                        self.f[2] -= .015
+                        self.lift_origin = self.f[:6].copy()
+                    self.origin = self.f[:6].copy()
+                    self.prev_target = self.f[:3].copy()
+                elif op == "send_xyz":
+                    xyz = np.array([args[0][0], args[0][1], args[0][2]], float)
+                    if self.stage == 3:
+                        dz = xyz[2] - self.origin[2]
+                        if dz < 0 or dz > 20.00001 or xyz[2] < self.prev_target[2]:
+                            raise c.Trip("send_xyz rc=6")
+                    self.prev_target = xyz.copy()
+                    self.f[:3] = xyz
+                self.events.append((op, *args))
+
+            def path_origin(self):
+                return self.origin.copy()
+
+        p = JitterPlant()
+        p.f[2] = -22.1
+        logs = []
+        def drift_during_confirm(_label):
+            # Simulate additional idle jitter while waiting for operator 'y'
+            p.f[2] -= .014
+        with patch.object(run, "clock", p.clock), patch.object(run, "confirm", side_effect=drift_during_confirm):
+            run.recover(p, p, frame(), np.zeros(6), True, logs)
+        z = np.array(logs[0].commands)[:, 3]
+        self.assertTrue(np.all(np.diff(z) >= 0))
+        self.assertAlmostEqual(z[-1] - p.lift_origin[2], 20., places=6)
+        self.assertAlmostEqual(p.f[2], 0., places=4)
+
+    def test_recovery_preserves_initial_failure_reason(self):
+        from unittest.mock import Mock
+        args = Mock(stage="touch", gap_mm=25.)
+        arm, sensor = self.handover(0, 1)
+        progress = ["start"]
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            with patch.object(run, "confirm"), \
+                    patch.object(run, "baseline", return_value=(np.zeros(6), np.zeros((26, 7)))), \
+                    patch.object(run, "drive", side_effect=c.Trip("contact range")), \
+                    patch.object(run, "recover", side_effect=c.Trip("send_xyz rc=6")):
+                try:
+                    run.run_stage(args, arm, sensor, frame(), folder, progress)
+                except c.Trip as exc:
+                    run.record_failure(folder, progress[0], exc, initial=getattr(exc, "_b2_initial", None))
+            self.assertEqual(json.loads((folder/"stop_reason.json").read_text()),
+                             {"phase": "drive", "error": "contact range"})
+            self.assertEqual(json.loads((folder/"failure.json").read_text()),
+                             {"phase": "recover", "error": "send_xyz rc=6",
+                              "initial_phase": "drive", "initial_error": "contact range"})

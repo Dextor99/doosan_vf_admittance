@@ -303,6 +303,12 @@ API begin_path(int kind,double travel){
     {std::lock_guard<std::mutex> g(lock_data);axes=f.tcp;}
     last_send=now();active=true;return 0;
 }
+API path_origin(double* out){
+    std::lock_guard<std::mutex> l(lock_cmd);
+    if(!opened || !active || !out) return 1;
+    std::copy_n(origin.begin(),6,out);
+    return 0;
+}
 API send_xyz(const double* xyz) try {
     std::lock_guard<std::mutex> l(lock_cmd);
     if(!active || !xyz || !safe() || now()-last_send.load()>.040) return 1;

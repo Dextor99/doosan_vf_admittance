@@ -31,6 +31,7 @@ class Arm:
         self.dll.open_connection.argtypes = [ct.c_char_p]
         if motion:
             self.dll.begin_path.argtypes = [ct.c_int, ct.c_double]
+            self.dll.path_origin.argtypes = [PTR]
             self.dll.force_pulse.argtypes = [ct.c_double, ct.c_double]
             self.dll.send_xyz.argtypes = [PTR]
             self.dll.stop_safe.argtypes = [ct.c_int]
@@ -50,6 +51,11 @@ class Arm:
     def frame(self):
         data = np.zeros(28)
         self.call("feedback", data.ctypes.data_as(PTR))
+        return data
+
+    def path_origin(self):
+        data = np.zeros(6)
+        self.call("path_origin", data.ctypes.data_as(PTR))
         return data
 
 
@@ -170,6 +176,8 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
     start = last = clock()
     try:
         arm.call("begin_path", kind, depth)
+        origin = arm.path_origin()[:3] if kind == 3 and hasattr(arm, "path_origin") else park[:3].copy()
+        prev = origin.copy()
         while True:
             ts, f, raw, w = sensor.sample(arm)
             log.append((ts, *raw, *w, *f))
@@ -185,7 +193,7 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
             tick = clock()
             dt, t = tick-last, tick-start
             interval(dt)
-            target = park[:3].copy()
+            target = origin.copy()
             if kind == 1:
                 target += air(min(t, 30))
                 done = t >= 30
@@ -220,7 +228,7 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
             log.commands = air_rows
     final = park.copy()
     final[:3] = target
-    verify_park(arm, final if kind <= 2 else goal)
+    verify_park(arm, final if kind <= 3 else goal)
     if touch:
         return force_rows, hold_start, hold_end
     return air_rows
@@ -253,6 +261,8 @@ def recover(arm, sensor, park, bias, contact, logs):
         print("Vertical +20 mm to", f[2]+20, "then park")
     confirm("RECOVER")
     if contact:
+        f = arm.frame()
+        check_frame(f, park, feedback_limit=getattr(arm, "feedback_limit", .040))
         up = f.copy()
         up[2] += 20
         logs.append(Record())
@@ -289,9 +299,7 @@ def acquire(arm, sensor, park, contact):
     arm.call("enter_autonomous")
 
 
-def record_failure(folder, phase, exc):
-    # Only static labels and validated SDK codes. Never persist console input,
-    # device paths or raw exception text from the OS or serial driver.
+def _failure_label(exc):
     import re
     label = type(exc).__name__
     if isinstance(exc, Trip):
@@ -299,21 +307,38 @@ def record_failure(folder, phase, exc):
         if reason in {"cancelled", "live console required", "cycle gap", "feedback",
                       "park drift", "unloaded check", "load limit", "tilt",
                       "tare duration", "tare samples", "not unloaded", "control lost",
-                      "handover veto", "handover drift", "handover load", "tracking"}:
+                      "handover veto", "handover drift", "handover load", "tracking",
+                      "contact range", "unexpected contact height", "missing surface",
+                      "bounce or load timeout", "penetration", "review touch",
+                      "recovery drift", "stop not confirmed", "off corridor",
+                      "off vertical", "off air path", "return bounds", "return length"}:
             label = reason
         elif re.fullmatch(r"[a-z_]+ rc=[0-9]+", reason):
             label = reason
+    return label
+
+
+def record_failure(folder, phase, exc, *, initial=None):
+    # Only static labels and validated SDK codes. Never persist console input,
+    # device paths or raw exception text from the OS or serial driver.
+    label = _failure_label(exc)
     stages = {"serial_open":"串口独占打开", "sensor_model":"重力模型加载",
               "operator_confirmation":"现场确认", "pre_grant_baseline":"授权前空载检查",
               "handover":"控制权、使能与自主模式交接", "post_grant_baseline":"使能后空载检查",
-              "drive":"轨迹执行及回停检查", "analysis":"离线统计"}
+              "drive":"轨迹执行及回停检查", "recover":"异常回提与归位", "analysis":"离线统计"}
     reasons = {"cancelled":"操作员取消或未输入 y", "cycle gap":"采样或发令间隔非正或超过 40 ms",
                "feedback":"反馈超时、故障锁存或机器人状态不符", "park drift":"未静止或偏离停放位",
                "unloaded check":"空载力达到 1 N，请核实接触情况和 XJC 供电清零记录",
                "load limit":"力或力矩达到保护阈值", "tilt":"姿态偏差超过 2 度",
                "control lost":"未持权或安全模式未就绪", "handover veto":"交接状态或反馈不合格",
                "handover load":"上电前空载力达到 1 N", "handover drift":"交接时姿态漂移",
+               "contact range":"接触力超出 [-1, 10) N 允许区间（请核实 --fz-sign 方向）",
+               "unexpected contact height":"接触高度超出设定间隙 ±4 mm",
+               "missing surface":"下探到底仍未检测到接触面",
+               "bounce or load timeout":"接触跳动或加载超时",
+               "penetration":"下探压入量超出保护上限",
                "request_control rc=3":"未获授权或交接后状态不稳定",
+               "send_xyz rc=6":"Z 轴行程或单调回提边界触发",
                "send_xyz rc=8":"servol 返回失败，须核查控制器记录",
                "send_xyz rc=11":"servol 调用耗时超过 40 ms",
                "KeyboardInterrupt":"现场中断", "EOFError":"控制台输入已关闭"}
@@ -323,10 +348,18 @@ def record_failure(folder, phase, exc):
                   else "串口打开失败，检查占用、驱动和权限")
     elif isinstance(exc, OSError):
         detail = "读取失败，检查 XJC 供电及串口响应"
+    record = dict(phase=phase, error=label)
+    if initial is not None:
+        init_phase, init_exc = initial
+        record["initial_phase"] = init_phase
+        record["initial_error"] = _failure_label(init_exc)
+        print("B2 首次停止原因", stages.get(init_phase, init_phase),
+              reasons.get(record["initial_error"], record["initial_error"]),
+              record["initial_error"], flush=True)
     print("B2 中止", stages.get(phase, phase), detail, label, flush=True)
     try:
         (folder/"failure.json").write_text(
-            json.dumps(dict(phase=phase, error=label)), encoding="utf8")
+            json.dumps(record), encoding="utf8")
     except OSError:
         print("Could not save failure record")
 
@@ -376,7 +409,19 @@ def run_stage(args, arm, sensor, park, folder, progress):
                         "load limit", "contact range", "unexpected contact height",
                         "missing surface", "bounce or load timeout", "penetration"}:
                     raise
-                recover(arm, sensor, park, bias if contact else np.zeros(6), contact, logs)
+                print("触发停止原因：", _failure_label(exc), flush=True)
+                try:
+                    (folder/"stop_reason.json").write_text(
+                        json.dumps(dict(phase="drive", error=_failure_label(exc))), encoding="utf8")
+                except OSError:
+                    pass
+                progress[0] = "recover"
+                try:
+                    recover(arm, sensor, park, bias if contact else np.zeros(6), contact, logs)
+                except BaseException as rec_exc:
+                    rec_exc._b2_initial = ("drive", exc)
+                    raise
+                progress[0] = "drive"
                 raise
             finally:
                 np.save(folder/f"baseline{i}.npy", samples)
@@ -443,7 +488,7 @@ def main(argv=None):
                 sensor = Sensor(dev, args.fz_sign or 1)
                 run_stage(args, arm, sensor, park, folder, progress)
         except BaseException as exc:
-            record_failure(folder, progress[0], exc)
+            record_failure(folder, progress[0], exc, initial=getattr(exc, "_b2_initial", None))
             raise
     finally:
         arm.call("close_connection")
