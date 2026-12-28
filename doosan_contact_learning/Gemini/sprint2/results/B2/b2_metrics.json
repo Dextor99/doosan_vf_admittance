@@ -1,6 +1,6 @@
 {
   "stage": "B2.1",
-  "status": "blocked_before_motion_safe_off_after_grant",
+  "status": "preflight_blocked_safe_off_vd_sto",
   "drfl_callbacks": {
     "read_only_initial": {
       "packets": 80,
@@ -91,6 +91,24 @@
       "safety": 4,
       "grant": 0,
       "fault": 0
+    },
+    "ff30aef_preflight": {
+      "packets": 80,
+      "span_s": 7.900448000000324,
+      "dt_ms": {
+        "p50": 100.01640004338697,
+        "p95": 100.42340999934822,
+        "p99": 100.50303997821175,
+        "max": 100.50460003549233,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.99943294354912,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 3,
+      "safety": 2,
+      "grant": 0,
+      "fault": 1
     }
   },
   "air": {
@@ -108,12 +126,22 @@
     "grant": 0,
     "fault": 0
   },
-  "request_control": {
+  "request_control": null,
+  "previous_request_control": {
     "rc": 3,
     "mode": 0,
     "state": 3,
     "safety": 4,
     "grant": 1,
     "fault": 0
+  },
+  "latest_attempt": {
+    "revision": "ff30aef",
+    "exit_code": 1,
+    "diagnostic": "feedback",
+    "request_sent": false,
+    "servo_enable_sent": false,
+    "servol_commands": 0,
+    "xjc_opened": false
   }
 }
