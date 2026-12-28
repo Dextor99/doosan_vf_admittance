@@ -89,13 +89,19 @@ def touch(samples,hold_start,hold_end):
                                                       for v in (avg[:,:3],avg[:,3:])])
 
 
-def export(path,*,air_rows=None,trials=None):
+def export(path,*,air_rows=None,trials=None,base_wrench=None):
     """Recompute only numeric aggregate fields, never copy metadata or filenames."""
     if (air_rows is None)==(trials is None):
         raise ValueError("one separately approved stage only")
     if trials is not None and len(trials)!=3:
         raise ValueError("three touches required")
     result={"air":air(air_rows)} if air_rows is not None else {"touch":[touch(*r) for r in trials]}
+    if base_wrench is not None:
+        w = np.asarray(base_wrench, float)
+        if air_rows is None or w.shape != (len(air_rows), 6) or not np.isfinite(w).all():
+            raise ValueError("invalid air force log")
+        result["air"]["force_peak_N"] = float(np.linalg.norm(w[:, :3], axis=1).max())
+        result["air"]["torque_peak_Nm"] = float(np.linalg.norm(w[:, 3:], axis=1).max())
     with Path(path).open("x",encoding="utf8") as f:
         f.write(json.dumps(result,allow_nan=False,indent=2)+"\n")
     return result

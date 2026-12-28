@@ -1,4 +1,4 @@
-Windows x64 Python 3.10.15 | B2.0 offline | indexed suite
+Windows x64 Python 3.10.15 | B2.1 offline | indexed suite
 test_fails_on_repeated_orientation_and_bad_mount (test_b1.Gravity) ... ok
 test_historical_15_5 (test_b1.Gravity) ... ok
 test_moment_units_and_undefined_bound (test_b1.Gravity) ... ok
@@ -85,13 +85,17 @@ test_recheck_rejects_changed_home (test_b1_tare_win.HomeCycle) ... ok
 test_reject_bad_post_tare_frame (test_b1_tare_win.HomeCycle) ... ok
 test_wrong_id_no_unlock (test_b1_tare_win.HomeCycle) ... ok
 test_air_drive (test_b2.TestB2) ... ok
+test_air_force_output (test_b2.TestB2) ... ok
+test_air_tracking_only (test_b2.TestB2) ... ok
 test_bad_feedback (test_b2.TestB2) ... ok
+test_callback_profiles (test_b2.TestB2) ... ok
 test_clearance (test_b2.TestB2) ... ok
 test_console (test_b2.TestB2) ... ok
 test_contact_requires_review (test_b2.TestB2) ... ok
 test_default_never_connects (test_b2.TestB2) ... ok
 test_delay (test_b2.TestB2) ... ok
 test_early_contact (test_b2.TestB2) ... ok
+test_feedback_budget_only (test_b2.TestB2) ... ok
 test_gap (test_b2.TestB2) ... ok
 test_interrupted (test_b2.TestB2) ... ok
 test_limits_before_and_after_tare (test_b2.TestB2) ... ok
@@ -100,14 +104,18 @@ test_never_recover_lost (test_b2.TestB2) ... ok
 test_oscillation (test_b2.TestB2) ... ok
 test_overrun_stops_before_next_command (test_b2.TestB2) ... ok
 test_recovery (test_b2.TestB2) ... ok
+test_recovery_corridor (test_b2.TestB2) ... ok
 test_rotation (test_b2.TestB2) ... ok
+test_safe_off_veto (test_b2.TestB2) ... ok
 test_sanitized (test_b2.TestB2) ... ok
 test_stop_each_channel (test_b2.TestB2) ... ok
 test_symbols (test_b2.TestB2) ... ok
 test_tare (test_b2.TestB2) ... ok
 test_three_contacts (test_b2.TestB2) ... ok
 test_timing (test_b2.TestB2) ... ok
+test_touch_height_and_deceleration (test_b2.TestB2) ... ok
 test_trajectory (test_b2.TestB2) ... ok
+test_watchdog_preserves_error (test_b2.TestB2) ... ok
 test_archive_previous_figure_and_report_in_sandbox (test_cdr_export.CdrExport) ... ok
 test_legacy_session_cannot_publish_without_cycle_evidence (test_cdr_export.CdrExport) ... ok
 test_reject_bad_home_joint_samples (test_cdr_export.CdrExport) ... ok
@@ -131,6 +139,6 @@ test_status_only (test_windows_b12.SerialTests) ... ok
 test_unique_adapter_or_explicit_match (test_windows_b12.SerialTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 130 tests in 14.476s
+Ran 138 tests in 15.647s
 
 OK

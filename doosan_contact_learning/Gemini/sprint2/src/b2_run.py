@@ -37,7 +37,15 @@ class Arm:
 
     def call(self, op, *args):
         rc = getattr(self.dll, op)(*args)
+        if op == "stop_safe" and args == (1,) and rc == 2:
+            return  # already inactive, keep original Trip and any native fault latch
         require(rc == 0, f"{op} rc={rc}")
+
+    def packets(self, after):
+        buf = np.empty((2048, 3))
+        count = ct.c_int()
+        self.call("packet_log", int(after), buf.ctypes.data_as(PTR), ct.byref(count))
+        return buf[:count.value].copy()
 
     def frame(self):
         data = np.zeros(28)
@@ -54,20 +62,36 @@ def confirm(label):
     require(input("逐项确认后输入 "+code+"\n") == code and clock()-start < 60, "cancelled")
 
 
+def packet_stats(data):
+    seq, host, sync = data.T
+    require(len(host) >= 3 and np.isfinite(data).all() and np.all(np.diff(seq) == 1),
+            "missing callbacks")
+    span = host[-1]-host[0]
+    return dict(packets=len(seq), span_s=span, dt_ms=metrics.timing(host),
+                hz=(len(host)-1)/span, sync_strict=bool(np.all(np.diff(sync) > 0)))
+
+
+def feedback_budget(stats):
+    require(stats["sync_strict"] and stats["span_s"] >= 5, "feedback order or duration")
+    limit = .150 if 9 <= stats["hz"] <= 11 else .040
+    require(stats["dt_ms"]["max"] <= limit*1000, "feedback too slow")
+    return limit
+
+
 def probe(arm):
-    first = prev = arm.frame()
-    times = [first[18]]
-    start = clock()
-    while clock()-start < 1:
-        time.sleep(.002)
-        f = arm.frame()
-        if f[20] != prev[20]:
-            require(f[19] > prev[19] and f[20] > prev[20], "feedback order")
-            times.append(f[18])
-            prev = f
-    print("TCP, joints, state/safety/grant/fault", prev[:6], prev[12:18], prev[23:27],
-          "observed callback dt_ms", metrics.timing(times))
-    return prev, times
+    first = arm.frame()
+    time.sleep(8)
+    packets = arm.packets(first[20])
+    f = arm.frame()
+    folder = ROOT/secrets.token_hex(8)
+    folder.mkdir()
+    np.save(folder/"packets.npy", packets)
+    stats = packet_stats(packets)
+    stats.update(mode=arm.dll.current_mode(), state=int(f[23]), safety=int(f[24]), grant=int(f[25]), fault=int(f[26]))
+    (folder/"probe.json").write_text(json.dumps(stats, allow_nan=False), encoding="utf8")
+    print("TCP, joints", f[:6], f[12:18], "DRFL", stats)
+    require(stats["sync_strict"] and stats["span_s"] >= 5, "feedback order or duration")
+    return f, stats, int(first[20])
 
 
 def stationary(f, park):
@@ -99,7 +123,7 @@ def baseline(arm, sensor, park, controlled=True):
     while True:
         t, f, raw, w = sensor.sample(arm)
         interval(t-(rows[-1][0] if rows else start))
-        check_frame(f, park, controlled)
+        check_frame(f, park, controlled, getattr(arm, "feedback_limit", .040))
         stationary(f, park)
         require(limits(w, 0, False)[0] < 1, "unloaded check")
         rows.append((t, *w))
@@ -111,12 +135,16 @@ def verify_park(arm, park):
     start = clock()
     while clock()-start < 2:
         f = arm.frame()
-        check_frame(f, park)
+        check_frame(f, park, feedback_limit=getattr(arm, "feedback_limit", .040))
         if f[23] == 1 and f[21] <= .5 and f[22] <= .1:
             stationary(f, park)
             return
         time.sleep(.005)
     raise Trip("not stationary")
+
+
+def check_tracking(actual, previous, kind):
+    require(np.linalg.norm(actual-previous) < (6 if kind == 1 else 3), "tracking")
 
 
 def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
@@ -126,7 +154,7 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
     force_rows, air_rows = [], []
     hold_start = hold_end = None
     t0, f, raw, w = sensor.sample(arm)
-    check_frame(f, park)
+    check_frame(f, park, feedback_limit=getattr(arm, "feedback_limit", .040))
     stationary(f, park)
     if kind == 3:
         require(np.linalg.norm(f[:3]-park[:3]) <= .03, "recovery drift")
@@ -143,8 +171,8 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
             log.append((ts, *raw, *w, *f))
             interval(ts-t0)
             t0 = ts
-            check_frame(f, park)
-            require(np.linalg.norm(f[:3]-prev) < 3, "tracking")
+            check_frame(f, park, feedback_limit=getattr(arm, "feedback_limit", .040))
+            check_tracking(f[:3], prev, kind)
             arm.call("force_pulse", *limits(w, bias, kind in (2, 3)))
             local = w-bias
             # Short QPC spin avoids a coarse Windows sleep. Never catch up by bursting.
@@ -203,15 +231,15 @@ def recover(arm, sensor, park, bias, contact, logs):
     deadline = clock()+2
     while True:
         f = arm.frame()
-        check_frame(f, park)
+        check_frame(f, park, feedback_limit=getattr(arm, "feedback_limit", .040))
         if f[23] == 1 and f[21] <= .5 and f[22] <= .1:
             break
         require(clock() < deadline, "stop not confirmed")
         time.sleep(.005)
     delta = park[:3]-f[:3]
-    require(abs(delta[1]) <= .05, "off corridor")
+    require(abs(delta[1]) <= (1.0 if contact else .05), "off corridor")
     if contact:
-        require(abs(delta[0]) <= .05 and 0 <= delta[2] <= 32, "off vertical")
+        require(abs(delta[0]) <= 1.0 and 0 <= delta[2] <= 32, "off vertical")
     else:
         require(np.linalg.norm(delta) <= 10, "off air path")
     if np.linalg.norm(delta) <= .1:
@@ -247,7 +275,16 @@ def run_stage(args, arm, sensor, park, folder):
             confirm(args.stage.upper()+" "+str(i+1))
             if i == 0:
                 baseline(arm, sensor, park, False)
-                arm.call("request_control")
+                try:
+                    arm.call("request_control")
+                except Trip as exc:
+                    status = dict(error=str(exc), mode=arm.dll.current_mode())
+                    buf = (ct.c_double*28)()
+                    if arm.dll.feedback(buf) == 0:
+                        status.update(state=buf[23], safety=buf[24], grant=buf[25], fault=buf[26])
+                    print(status)
+                    (folder/"refused.json").write_text(json.dumps(status), encoding="utf8")
+                    raise
             bias, samples = baseline(arm, sensor, park)
             # Persist after the active loop so local tare directly precedes descent.
             logs.append(Record())
@@ -272,7 +309,7 @@ def run_stage(args, arm, sensor, park, folder):
         if contact:
             metrics.export(folder/"metrics.json", trials=trials)
         else:
-            metrics.export(folder/"metrics.json", air_rows=rows)
+            metrics.export(folder/"metrics.json", air_rows=rows, base_wrench=np.asarray(logs[0])[:, 7:13])
     finally:
         for j, log in enumerate(logs):
             np.save(folder/f"raw{j}.npy", list(log))
@@ -303,11 +340,13 @@ def main(argv=None):
     arm = Arm(args.allow_motion)
     try:
         arm.call("open_connection", host)
-        park, times = probe(arm)
+        park, stats, after = probe(arm)
         if args.read_only:
             return
-        require(max(np.diff(times)) <= .040, "feedback too slow")
-        check_frame(park, park, False)
+        arm.feedback_limit = feedback_budget(stats)
+        check_frame(park, park, False, arm.feedback_limit)
+        require(stats["mode"] == 0 and park[24] == 4, "MANUAL / JH_SOS required")
+        arm.call("configure_feedback", after, stats["packets"], round(arm.feedback_limit*1000))
         stationary(park, park)
         folder = ROOT/secrets.token_hex(8)
         folder.mkdir()

@@ -55,6 +55,92 @@ def air_log():
 
 
 class TestB2(unittest.TestCase):
+    def test_callback_profiles(self):
+        for hz, limit in ((10, .150), (50, .040), (100, .040)):
+            n = np.arange(8*hz)
+            data = np.column_stack((n, n/hz, n/hz))
+            stats = run.packet_stats(data)
+            self.assertAlmostEqual(stats["hz"], hz)
+            self.assertEqual(run.feedback_budget(stats), limit)
+            data[-1, 2] = data[-2, 2]
+            with self.assertRaises(c.Trip):
+                run.feedback_budget(run.packet_stats(data))
+            data[-1, 0] += 1
+            with self.assertRaises(c.Trip):
+                run.packet_stats(data)
+
+    def test_feedback_budget_only(self):
+        f = frame()
+        f[27] = .15
+        c.check_frame(f, f, feedback_limit=.150)
+        with self.assertRaises(c.Trip):
+            c.interval(.041)
+        f[27] += .000001
+        with self.assertRaises(c.Trip):
+            c.check_frame(f, f, feedback_limit=.150)
+        for hz, gap in ((10, 151), (50, 41), (20, 50)):
+            with self.assertRaises(c.Trip):
+                run.feedback_budget(dict(sync_strict=True, span_s=7, hz=hz, dt_ms={"max":gap}))
+
+    def test_watchdog_preserves_error(self):
+        from unittest.mock import Mock
+        arm = object.__new__(run.Arm)
+        arm.dll = Mock()
+        for rc in (0, 2):
+            arm.dll.stop_safe.return_value = rc
+            with self.assertRaisesRegex(c.Trip, "original"):
+                try:
+                    raise c.Trip("original")
+                except c.Trip:
+                    arm.call("stop_safe", 1)
+                    raise
+        for rc in (1, 3, 4, 5):
+            arm.dll.stop_safe.return_value = rc
+            with self.assertRaises(c.Trip):
+                arm.call("stop_safe", 1)
+
+    def test_air_tracking_only(self):
+        run.check_tracking(np.array([5.99, 0, 0]), np.zeros(3), 1)
+        for kind, mm in ((1, 6), (2, 3), (3, 3), (4, 3)):
+            with self.assertRaises(c.Trip):
+                run.check_tracking(np.array([0, 0, mm]), np.zeros(3), kind)
+
+    def test_safe_off_veto(self):
+        f = frame()
+        f[23:27] = [3, 2, 0, 1]
+        with self.assertRaises(c.Trip):
+            c.check_frame(f, f, False, .150)
+
+    def test_touch_height_and_deceleration(self):
+        law = c.Touch(25)
+        law.z, law.v = -20, -6
+        law.step(4, .02, 0)
+        self.assertAlmostEqual(law.v, -.4)
+        law.z = -21
+        law.step(5, .02, 2)
+        self.assertEqual(law.phase, "load")
+        law = c.Touch(25)
+        law.z = -20.99
+        with self.assertRaises(c.Trip):
+            law.step(5, .02, 2)
+
+    def test_recovery_corridor(self):
+        p = Plant()
+        p.f[:3] = [.6, .6, -21]
+        with patch.object(run, "clock", p.clock), patch.object(run, "confirm"):
+            run.recover(p, p, frame(), np.zeros(6), True, [])
+        p.f[:3] = [1.01, 0, -21]
+        with self.assertRaises(c.Trip):
+            run.recover(p, p, frame(), np.zeros(6), True, [])
+
+    def test_air_force_output(self):
+        data = air_log()
+        w = np.zeros((len(data), 6))
+        w[0, :2] = [.3, .4]
+        with tempfile.TemporaryDirectory() as d:
+            a = m.export(Path(d)/"air.json", air_rows=data, base_wrench=w)
+            self.assertAlmostEqual(a["air"]["force_peak_N"], .5)
+
     def test_default_never_connects(self):
         with patch.object(run, "Arm") as arm:
             run.main([])
@@ -75,10 +161,10 @@ class TestB2(unittest.TestCase):
         if run.os.name == "nt":
             ro = run.Arm(False).dll
             rw = run.Arm(True).dll
-            for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "force_pulse"):
+            for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "force_pulse", "configure_feedback"):
                 self.assertFalse(hasattr(ro, name))
                 self.assertTrue(hasattr(rw, name))
-            for name in ("feedback", "open_connection", "close_connection"):
+            for name in ("feedback", "open_connection", "close_connection", "packet_log", "current_mode"):
                 self.assertTrue(hasattr(ro, name))
 
     def test_native_constraints(self):

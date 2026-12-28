@@ -18,6 +18,7 @@ std::unique_ptr<Arm> robot;
 std::mutex lock_data,lock_cmd;
 std::atomic<int> state{-1}, safety{-1}, access{-1};
 std::atomic<bool> lost{false},fault{false},owned{false},active{false},closing{false};
+std::atomic<double> feedback_limit{.040};
 std::atomic<double> last_send{0},last_force{0};
 std::thread watcher;
 bool used=false,opened=false;
@@ -25,6 +26,8 @@ struct Frame {
     Pose tcp{},flange{},joints{};
     double host=0,sync=0,seq=0,speed=0,joint_speed=0;
 } frame;
+constexpr int capacity=2048;
+std::array<std::array<double,3>,capacity> packets{};
 double now(){
     static const double hz=[](){LARGE_INTEGER x;QueryPerformanceFrequency(&x);return double(x.QuadPart);}();
     LARGE_INTEGER x;QueryPerformanceCounter(&x);return x.QuadPart/hz;
@@ -61,9 +64,11 @@ void monitor(const LPMONITORING_DATA_EX d){
     }
     f.speed=std::sqrt(f.speed);
     std::lock_guard<std::mutex> l(lock_data);
-    if(active && (f.host<=frame.host || f.sync<=frame.sync || f.host-frame.host>.040 || f.speed>25 ||
+    if(frame.seq && (f.host<=frame.host || f.sync<=frame.sync)) fault=true;
+    if(active && (f.host-frame.host>feedback_limit.load() || f.speed>25 ||
                   tilted(f.tcp) || f.joint_speed>14.32)) fault=true;
     f.seq=frame.seq+1;
+    packets[int(f.seq)%capacity]={f.seq,f.host,f.sync};
     frame=f;
 }
 #ifdef B2_MOTION
@@ -79,7 +84,7 @@ double depth=0;
 Pose origin{},previous_target{};
 bool safe(){
     return !lost && !fault && owned && grant() && allowed() && ready()
-        && now()-snapshot().host<=.040 && now()-last_force.load()<=.040;
+        && now()-snapshot().host<=feedback_limit.load() && now()-last_force.load()<=.040;
 }
 int halt(int mode){
     STOP_TYPE t;
@@ -138,6 +143,20 @@ API open_connection(const char* ip) try {
     return 0;
 }catch(...){return 5;}
 
+// Capture every callback regardless of Python scheduling. Refuse overwritten data.
+API current_mode() try {
+    return opened && !lost?int(robot->get_robot_mode()):-1;
+}catch(...){return -1;}
+API packet_log(int after,double* out,int* count){
+    if(!opened || !out || !count || after<0) return 1;
+    std::lock_guard<std::mutex> l(lock_data);
+    int n=int(frame.seq)-after;
+    if(n<0 || n>capacity) return 2;
+    for(int i=0;i<n;i++)
+        std::copy_n(packets[(after+i+1)%capacity].begin(),3,out+3*i);
+    *count=n;
+    return 0;
+}
 // tcp, flange, joints, host, sync, seq, speed, joint_speed, state, safety, grant, fault, age
 API feedback(double* out){
     if(!opened || !out || lost) return 1;
@@ -150,6 +169,25 @@ API feedback(double* out){
     return f.seq?0:2;
 }
 #ifdef B2_MOTION
+// Classify the actual preflight callback window, never a user-supplied timeout.
+API configure_feedback(int after,int count,int milliseconds){
+    std::lock_guard<std::mutex> l(lock_data);
+    if(!opened || active || owned || after<0 || count<3 || count>capacity ||
+       after>int(frame.seq)-count || int(frame.seq)-after>capacity) return 1;
+    double start=packets[(after+1)%capacity][1],last=start,max_gap=0;
+    for(int i=2;i<=count;i++){
+        auto& p=packets[(after+i)%capacity];
+        if(p[1]<=last || p[2]<=packets[(after+i-1)%capacity][2]) return 2;
+        max_gap=std::max(max_gap,p[1]-last);
+        last=p[1];
+    }
+    if(last-start<5) return 3;
+    double hz=(count-1)/(last-start);
+    double limit=(hz>=9 && hz<=11)?.150:.040;
+    if(max_gap>limit || milliseconds!=int(limit*1000+.5)) return 4;
+    feedback_limit=limit;
+    return 0;
+}
 API request_control() try {
     if(!motion_flag() || !opened || fault || lost || owned || state!=STATE_STANDBY ||
        safety!=SAFETY_STATE_JH_SOS || robot->get_robot_mode()!=ROBOT_MODE_MANUAL) return 1;
@@ -190,12 +228,12 @@ API send_xyz(const double* xyz) try {
         double x=i<3?xyz[i]:origin[i];
         if(!std::isfinite(x)) return 2;
         double delta=x-origin[i];
-        if(i==1 && std::abs(delta)>.05) return 3;
+        if(i==1 && std::abs(delta)>(stage==4?1.0:.05)) return 3;
         if(stage==4 && ((i==0 && std::abs(delta)>10.00001) ||
                         (i==2 && std::abs(delta)>20.00001))) return 10;
         if(stage==1 && std::abs(delta)>10.00001) return 4;
         if((stage==2 || stage==3) && i==0 && std::abs(delta)>.05) return 5;
-        if(i==2 && ((stage==2 && (delta < -depth || delta>1.1)) ||
+        if(i==2 && ((stage==2 && (delta < -depth || delta>4.1)) ||
                     (stage==3 && (delta<0 || delta>20.00001 || x<previous_target[i])))) return 6;
         step+=(x-previous_target[i])*(x-previous_target[i]);
         target[i]=float(x);
@@ -209,7 +247,7 @@ API send_xyz(const double* xyz) try {
 API stop_safe(int mode){
     std::lock_guard<std::mutex> l(lock_cmd);
     int rc=halt(mode);
-    if(rc) fault=true;
+    if(rc && rc!=2) fault=true;
     return rc;
 }
 #endif

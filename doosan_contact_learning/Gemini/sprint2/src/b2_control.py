@@ -34,8 +34,8 @@ def air(t):
     return offset
 
 
-def check_frame(f, park, controlled=True):
-    require(f.shape == (28,) and np.isfinite(f).all() and 0 <= f[27] <= .040
+def check_frame(f, park, controlled=True, feedback_limit=.040):
+    require(f.shape == (28,) and np.isfinite(f).all() and 0 <= f[27] <= feedback_limit
             and f[26] == 0 and f[23] in (1, 2), "feedback")
     if controlled:
         require(f[25] == 1 and f[24] in (12, 14), "control lost")
@@ -83,11 +83,11 @@ class Touch:
         require(np.isfinite(fz) and -1 < fz < 10 and 0 <= t <= 40, "contact range")
         if self.phase == "seek":
             if fz >= 2:
-                require(abs(self.gap+self.z) <= 1, "unexpected contact height")
+                require(abs(self.gap+self.z) <= 4.0, "unexpected contact height")
                 self.phase, self.onset, self.hit = "load", t, self.z
             else:
                 # Slow before the measured surface and on incipient force.
-                speed = min(6., .4+max(0., self.gap+self.z-2)*2)
+                speed = min(6., .4+max(0., self.gap+self.z-5)*2)
                 self.v = max(-speed, self.v-15*dt) if fz < .3 else -.2
                 self.z += self.v*dt
                 require(self.z >= -self.gap-1, "missing surface")

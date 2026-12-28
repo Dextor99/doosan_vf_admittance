@@ -1,0 +1,75 @@
+{
+  "stage": "B2.1",
+  "status": "blocked_before_motion",
+  "drfl_callbacks": {
+    "read_only_initial": {
+      "packets": 80,
+      "span_s": 7.90032129996689,
+      "dt_ms": {
+        "p50": 100.00550001859665,
+        "p95": 100.13914003502578,
+        "p99": 100.26045798556879,
+        "max": 100.48190003726631,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999593307721685,
+      "sync_strict": true,
+      "mode": null,
+      "state": 3,
+      "safety": 2,
+      "grant": 0,
+      "fault": 1
+    },
+    "read_only_enabled": {
+      "packets": 80,
+      "span_s": 7.9001694999751635,
+      "dt_ms": {
+        "p50": 99.98739999718964,
+        "p95": 100.48393998877145,
+        "p99": 100.53914201445878,
+        "max": 100.56340001756325,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999785447672782,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
+    },
+    "air_preflight": {
+      "packets": 80,
+      "span_s": 7.900847099954262,
+      "dt_ms": {
+        "p50": 100.00630002468824,
+        "p95": 100.47247997135855,
+        "p99": 100.50718999700621,
+        "max": 100.51070002373308,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.998927836542657,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
+    }
+  },
+  "request_control": {
+    "rc": 3,
+    "mode": 0,
+    "state": 1,
+    "safety": 4,
+    "grant": 0,
+    "fault": 0
+  },
+  "air": {
+    "servol_commands": 0,
+    "dt_ms": null,
+    "force_peak_N": null,
+    "X": null,
+    "Z": null
+  }
+}
