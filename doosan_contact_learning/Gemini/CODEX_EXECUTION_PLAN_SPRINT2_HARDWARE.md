@@ -192,3 +192,21 @@
   - `REPORT.md`（脱敏版）、`b2_loop_timing.csv`、`b2_contact_touch.csv`、`b2_metrics.json`、`figures/b2_servol_and_touch.png`、`tests.log`；
   - 严禁公开内网 IP、设备序列号、COM 硬件 ID、本机用户名绝对路径与原始大流；不得修改基线、Sprint 1 或外层工程；
   - **完成后立即推送 `origin/main` 并停在 B2 等待 Gemini 验收，严禁自动启动 B3。**
+
+### 5.3 【2026-12-28 流程精简授权】参考 `Camera_calibrate/robot` 的自动控制权与自动上伺服策略
+
+> **背景**：实机联调表明，多轮 6 位随机十六进制安全码、60 s 确认倒计时、手动去示教器点授权/开伺服以及将正常关伺服 `SAFE_OFF / VD_STO` 视为故障锁死，会导致启动状态频繁中断，严重阻碍实验推进。经现场负责人明确要求，大脑现正式授权 **Windows 侧 B2（及后续经批复的实机实验）简化启动与接管流程**，同时**完整保留全部真实物理安全护栏**：
+
+1. **简化交互确认（彻底取消多段随机安全码与 60 s 倒计时）**：
+   - 程序连接并打印当前实测位姿、轨迹边界与速度/力限值后，**只需现场操作员单次确认**（按 `Enter` 或输入 `y` 开始，输入 `q` 取消），取消所有 `AIR 1 <随机码>` / `SERVO <随机码>` / `AIR READY <随机码>` 等多段随机安全码和 60 s 倒计时。
+2. **参考 `Camera_calibrate/robot`（`PY_main.cpp`）自动获取控制权与自动上伺服（仅限正常关伺服）**：
+   - 正常关伺服状态 `STATE_SAFE_OFF`（无论当前安全码为 `JH_SOS` 还是开机关伺服 `VD_STO`）**不再**触发 `fault=1` 锁死；**但真正危险状态（`STATE_EMERGENCY_STOP`、`STATE_SAFE_STOP`、`STATE_SAFE_STOP2`、`STATE_SAFE_OFF2` 及 `LOG_LEVEL_SYSWARN` 及以上报警）仍必须严格锁死，严禁自动复位急停或保护停机**；
+   - 操作员单次确认启动后，程序在连接内自动执行：
+     1. 自动调用 `MANAGE_ACCESS_CONTROL_FORCE_REQUEST` 接管控制权并等待 `GRANT`（无需操作员在示教器点击弹窗）；
+     2. 若当前处于 `STATE_SAFE_OFF` 且无急停/无保护停机/无系统报警，自动调用 `CONTROL_SERVO_ON` 等待稳定进入 `STATE_STANDBY`（不写 `DO10`）；
+     3. 自动切至 `ROBOT_MODE_AUTONOMOUS` + `SAFETY_MODE_AUTONOMOUS / EVENT_MOVE`，等待 `SW_RUN / CW_RUN` 就绪；
+     4. 核对 0.5 s XJC 空载力 `< 1 N` 后，直接执行本阶段运动（当前仅激活 **B2.1 空场 30 s**；B2.2 仍须等 B2.1 验收后再解冻）。
+3. **保留全部真实物理安全红线（零妥协）**：
+   - 逐拍限速硬上限（空场 `≤ 15 mm/s`、接触 `≤ 8 mm/s`）、走廊限位、姿态偏角 `≤ 2°`；
+   - 50 Hz 发令与 XJC 力心跳 `≤ 40 ms`，10 Hz DRFL 反馈新鲜度 `≤ 150 ms`；
+   - 空场 `5 N`、接触 `10 N / 0.5 N·m` 硬停保护（`STOP_TYPE_QUICK` 修复 `break`）与清晰中文分阶段报错输出。
