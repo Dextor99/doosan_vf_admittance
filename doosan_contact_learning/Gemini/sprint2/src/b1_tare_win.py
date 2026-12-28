@@ -247,16 +247,56 @@ def work_height(args):
     return args.height_mm
 
 
+def prior_tare(path):
+    d = arm.load_folder(path,"program_attempt")
+    events = [line.split()[-1] for line in (d/"cycle.log").read_text().splitlines()]
+    if (events != ["home_requested","home_verified","protocol_id_3_verified",
+                   "unlock_requested","unlock_acknowledged","tare_requested",
+                   "tare_acknowledged","aborted_no_retry_OSError"]
+            or (d/"health_complete").exists() or (d/"recheck_started").exists()):
+        raise Hazard("not an eligible interrupted tare")
+    q = arm.six(np.load(d/"park.npy"))
+    if max(abs(q-HOME))>.1:
+        raise Hazard("invalid previous Home")
+    return d,q
+
+
+@contextmanager
+def baseline(job,args,previous):
+    if previous is None:
+        move_home(job,args.tool_radius_mm)
+        with tare_port(job,args.tare,args.port) as guard:
+            yield guard
+        return
+    d,q = previous
+    if max(abs(job.park-HOME))>.1 or max(abs(job.park-q))>.05:
+        raise Hazard("Home changed; no motion or tare")
+    guard = Stationary(job)
+    guard()
+    print("复核已清零的同一上电周期。不会发送 Home 或清零。核实无断电、无报警且保持原 Home 悬空。",flush=True)
+    arm.confirm("VERIFY")
+    guard()
+    (d/"recheck_started").touch(exist_ok=False)
+    journal(job.folder,"same_power_recheck_attested")
+    with exclusive(args.port) as dev:
+        job.fd = arm.FC04Counts(dev)
+        try:
+            yield guard
+        except OSError as exc:
+            link = job.fd
+            journal(job.folder,f"io_{type(exc).__name__}_attempt{link.attempts}_tx{link.sent}_rx{link.received}_pending{link.pending}")
+            raise
+
+
 def run_cycle(args):
-    # One process, one connection, no resume after loss or ambiguous tare.
+    previous = prior_tare(args.recheck) if getattr(args,"recheck",None) else None
     with arm.load_cdr(args.allow_legacy_cdrflex) as cd:
         folder = arm.create_session("b12_cdr")
         job = arm.Session(cd,None,folder)
         try:
             job.connect()
             (folder/"cdr_live").touch(exist_ok=False)
-            move_home(job,args.tool_radius_mm)
-            with tare_port(job,args.tare,args.port) as guard:
+            with baseline(job,args,previous) as guard:
                 verify_home(job,guard)
                 print("C  保持供电，逐姿复核。断电或重新连接必须立即取消，禁止重试。",flush=True)
                 model = job.calibrate(args.tool_radius_mm)
@@ -288,7 +328,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(allow_abbrev=False,description=__doc__)
     parser.add_argument("--allow-legacy-cdrflex",action="store_true")
     parser.add_argument("--allow-motion",action="store_true")
-    parser.add_argument("--tare",choices=["program","manual"])
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--tare",choices=["program","manual"])
+    action.add_argument("--recheck",type=arm.Path)
     parser.add_argument("--tool-radius-mm",type=float)
     height = parser.add_mutually_exclusive_group()
     height.add_argument("--height-mm",type=float)
@@ -298,14 +340,14 @@ def main(argv=None):
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--reference-joints",type=float,nargs=6)
     args = parser.parse_args(argv)
-    if not (args.allow_motion or args.allow_legacy_cdrflex or args.tare):
+    if not (args.allow_motion or args.allow_legacy_cdrflex or args.tare or args.recheck):
         print("Offline example only; no devices or writes.",flush=True)
         radius = 170. if args.tool_radius_mm is None else args.tool_radius_mm
         if args.reference_joints is not None:
             home_path(args.reference_joints,radius,0.)
         arm.plan(HOME,radius)
         return
-    if (not args.allow_motion or not args.allow_legacy_cdrflex or not args.tare or args.dry_run
+    if (not args.allow_motion or not args.allow_legacy_cdrflex or not (args.tare or args.recheck) or args.dry_run
             or args.reference_joints is not None or not sys.stdin.isatty()):
         parser.error("current operator, explicit motion, legacy and tare approvals required")
     if not (args.ask_height or args.defer_hover or args.height_mm is not None):
@@ -314,7 +356,7 @@ def main(argv=None):
             or (args.height_mm is not None and not np.isfinite(args.height_mm))
             or args.tool_radius_mm<170 or (121.+args.tool_radius_mm)*np.deg2rad(arm.NOMINAL_VEL)>25):
         parser.error("measured tool radius and work height required")
-    print("A Home / B",args.tare,"tare once / C 10 poses / D",
+    print("B VERIFY ONLY, NO HOME MOVE OR TARE" if args.recheck else f"A Home / B {args.tare} tare once", " / C 10 poses / D",
           "deferred" if args.defer_hover else "only after height confirmation",
           "radius mm",args.tool_radius_mm,"work Z mm",args.height_mm,flush=True)
     print("发生异常立即由现场接管。禁止断电、断线后续跑或重复清零。",flush=True)

@@ -230,3 +230,23 @@ class HomeCycle(unittest.TestCase):
         self.assertFalse((self.folder/"noise.npy").exists())
         np.testing.assert_allclose(self.cd.q,t.HOME)
         self.assertGreater(np.load(self.folder/"return_tcp_z.npy"),400.)
+
+    def test_recheck_only_fc04_no_home_no_tare(self):
+        self.cd.q=t.HOME.copy()
+        self.args.recheck=self.folder
+        self.args.tare=None
+        with patch.object(t,"prior_tare",return_value=(self.folder,t.HOME)), \
+             patch.object(t,"move_home",side_effect=AssertionError), \
+             patch.object(t,"tare_port",side_effect=AssertionError), \
+             patch.object(t.arm.Session,"calibrate",side_effect=KeyboardInterrupt),self.assertRaises(KeyboardInterrupt):
+            t.run_cycle(self.args)
+        self.assertTrue((self.folder/"health_complete").exists())
+        self.assertFalse(self.port.commands)
+        self.word.assert_not_called()
+        self.assertEqual(self.cd.events[-1],"VERIFY")
+
+    def test_recheck_rejects_changed_home(self):
+        with self.assertRaises(t.Hazard),t.baseline(self.job,self.args,(self.folder,t.HOME)):
+            self.fail()
+        self.assertFalse(self.port.commands)
+        t.exclusive.assert_not_called()
