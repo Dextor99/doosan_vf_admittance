@@ -1,0 +1,11 @@
+system,method,n,physically_seated,no_side_load_seated,fixture_strict_ok,load
+Linux,M1_vision_only,192,149,140,94,43
+Linux,M1_prior_clipped,192,152,147,96,40
+Linux,M4_adaptive_conf_fusion,192,163,149,97,29
+Linux,B_fixed_probe,192,189,163,85,3
+Linux,PG-3T,192,188,167,104,4
+Windows,M1_vision_only,192,149,139,95,43
+Windows,M1_prior_clipped,192,152,145,95,40
+Windows,M4_adaptive_conf_fusion,192,163,148,98,29
+Windows,B_fixed_probe,192,189,161,86,3
+Windows,PG-3T,192,188,164,104,4

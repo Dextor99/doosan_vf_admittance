@@ -1,0 +1,9 @@
+system,endpoint,pg_only,blind_only,both,neither,p_two_sided
+Linux,physically_seated,0,1,188,3,1.0
+Linux,no_side_load_seated,9,5,158,20,0.4239501953125
+Linux,fixture_strict_ok,25,6,79,82,0.0008779102936387062
+Linux,load,1,0,3,188,1.0
+Windows,physically_seated,0,1,188,3,1.0
+Windows,no_side_load_seated,9,6,155,22,0.6072387695312499
+Windows,fixture_strict_ok,24,6,80,82,0.0014309063553810122
+Windows,load,1,0,3,188,1.0
