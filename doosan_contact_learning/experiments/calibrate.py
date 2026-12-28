@@ -57,6 +57,8 @@ T24_PLAN_SHA256 = "8fa7d93b7aea26dafb9cac416f781f479563ded1bb711c2957a2c7cba2d9b
 def archive_groups(plan, saved):
     """Verify a hash-pinned plan against generated rows and recompute its split."""
     for generated, frozen in zip(plan["episodes"], saved["episodes"], strict=True):
+        if generated["initial_family"] != digest(generated["initial"]):
+            raise ValueError("generated family mismatch")
         for field in ("initial", "target"):
             a, b = generated[field], frozen[field]
             if len(a) != 3 or len(b) != 3 or a[2] != b[2]:
@@ -65,7 +67,7 @@ def archive_groups(plan, saved):
                 np.testing.assert_array_max_ulp(a[:2], b[:2], maxulp=2)
             except AssertionError as exc:
                 raise ValueError("diagnostic coordinate mismatch") from exc
-            generated[field] = b
+            generated[field] = list(b)
         generated["initial_family"] = digest(generated["initial"])
     groups, conflicts = partition(plan)
     if conflicts or plan != saved:

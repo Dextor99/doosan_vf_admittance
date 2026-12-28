@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-28**　辨识 106 · 装配力学 107–114 · 实验中心 115–132 · 硬件通信 133 · Windows 134–136 · 协议未冻结
+**2026-12-28**　辨识 106 · 装配 107–114 · 实验 115–132 · 通信 133 · Windows 134–138 · 协议未冻结
 
 ### 第一次打开
 
@@ -3756,3 +3756,54 @@ Gemini/sprint1/results/FINAL/summary.csv 的 B 组每法 192 个初姿。按落�
 ![Windows 接触仿真工作台](assets/windows_viewer.png)
 
 工作台按 F1 阅读当前手册。历史 Linux 命令里的 .venv/bin/python -m 可替换为 .\run_windows.cmd，仅适用于跨平台离线模块。
+
+## W2 · 历史归档与 STEP
+
+在 doosan_contact_learning 目录使用 PowerShell。第 135 页的主环境和 CadQuery 独立安装，避免两个环境的 NumPy 版本互相覆盖。本机已建好。仅在缺少 STEP 环境时执行前两行。
+
+```
+D:\miniconda3\envs\PY10\python.exe -m venv .tmp\cad-win
+.\.tmp\cad-win\Scripts\python.exe -m pip install -r requirements-windows-cad.txt
+.\.tmp\cad-win\Scripts\python.exe -m pip check
+.\run_windows.cmd pytest tests/test_assembly_lab.py -k step_import -q
+```
+
+STEP 参考件应恢复为 62 × 86 × 40 mm，仿真质量约 0.328 kg。若出现 WinError 193，核对是否误用了 Linux 的 bin/python。
+
+### 离线回归和差异诊断
+
+```
+.\run_windows.cmd pytest tests Gemini/sprint1/tests -q --tb=short
+.\run_windows.cmd pytest tests/test_windows_portability.py -q
+.\run_windows.cmd tools.windows_history
+.\run_windows.cmd tools.windows_archive
+```
+
+历史诊断依赖原工作站迁移的 outputs 目录。若缺少 calibration_data、action_domain 或 yaw_sequence 原始记录，须找回对应归档。不要新建同名空文件或改写哈希。
+
+T24 和 R2 只对已固定文件摘要的历史计划核对水平坐标，最多允许相差两个浮点间隔。深度、种子、分组、数据角色和原始摘要仍逐项核对。此处理不适用于新实验。
+
+原始回归保留 Linux 的精确比较。另查 outputs/windows_archive_audit 下的 history.json 和 replay.csv，分别记录历史数值偏差和冻结观测决策。两项诊断不替代严格回归。
+
+## W3 · 论文留出集全量复算
+
+FINAL 的 B 组含 192 个初姿，每例独立执行五个方法，共 960 条轨迹。使用项目根目录的 PowerShell。下列首行新建一批，第二行只用于意外中断后续跑，同一批使用相同名称。
+
+```
+.\run_windows.cmd tools.windows_final --name windows_final_new --workers 4
+.\run_windows.cmd tools.windows_final --name windows_final_new --resume
+```
+
+每个初姿完成后先写临时文件再改名。续跑只补缺失初姿，并核对环境和源文件记录。变更依赖或代码后另起新名称。不要并发写同一个目录。
+
+### 已有数据复查
+
+```
+.\run_windows.cmd tools.windows_final --name windows_final_20261228 --audit-only
+```
+
+复查重建公共前缀和噪声，逐条回放决策，复算各终点，对判定有差异的分支再积分一次。会刷新本机 audit 子目录和回放计时。Linux 原始结果和已完成的原始 JSON 保留。
+
+在 outputs/windows_final_20261228/audit 查看 totals.csv、paired.csv、differences.csv 和 metrics.json。若出现判定或分级差异，另有 repeated.csv。先按 case 和 method 定位对应行，再比较余量、侧载、峰值力和释放步。
+
+归档回放与新轨迹分开报告。摘要一致性、分级、终点与统计结果是不同的检查项。正式结果及差异说明见 docs/windows_reproduction/README.md。该流程不连接硬件。

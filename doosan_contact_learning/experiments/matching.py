@@ -9,7 +9,7 @@ import numpy as np
 from contact_sim.sensors import Sensors, CHANNELS
 from contact_sim.snapshot import Snapshot
 from policy.load_model import classify
-from . import action_domain, envelope, peak_data
+from . import envelope, peak_data
 from .calibration_data import independent
 from .decision_data import project
 from .identify import checked

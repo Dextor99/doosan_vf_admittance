@@ -1,5 +1,7 @@
 # Doosan 视觉力觉接触操作研究
 
+**2026-12-28 · [W2 迁移与 W3 跨平台复算](docs/windows_reproduction/README.md)**　[操作手册第 137–138 页](docs/operation_manual.pdf#page=137) 收录 STEP 环境、历史核对、全量留出集重跑与续跑命令。
+
 **2026-12-28 · [Windows 离线启动与论文复核](docs/operation_manual.pdf#page=135)**　在本目录用 PowerShell 执行 `.\run_windows.cmd assembly_lab` 或 `.\run_windows.cmd viewer`。解释器选 `.venv-win\Scripts\python.exe`。实机脚本仍依赖 Linux。
 
 **2026-12-28 · [Windows Git 工作副本核对](docs/operation_manual.pdf#page=134)**　仅检出 `doosan_contact_learning`，已配置本机 Git 环境并与 `origin/main` 同步。

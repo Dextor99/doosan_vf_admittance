@@ -1,0 +1,11 @@
+﻿FAILED Gemini/sprint1/tests/test_a1.py::ProtocolTests::test_d12_replay_includes_exact_trajectory_check
+FAILED Gemini/sprint1/tests/test_a2.py::PublishedEvidence::test_endpoints_inputs_prefixes_and_oracle
+FAILED Gemini/sprint1/tests/test_a3_audit.py::PublishedEvidence::test_accounting_and_tampering
+FAILED Gemini/sprint1/tests/test_a6_evidence.py::PublishedEvidence::test_published_exclusions_reproduce_without_trajectory_files
+FAILED Gemini/sprint1/tests/test_s1_boundary.py::Published::test_complete_six_arm_audit
+FAILED Gemini/sprint1/tests/test_s1_boundary.py::Published::test_replay_each_geometry_and_actual_route
+FAILED Gemini/sprint1/tests/test_s1_final.py::Published::test_complete_paired_matrix_and_all_endpoints
+FAILED Gemini/sprint1/tests/test_s1_final.py::Published::test_online_replay_every_geometry_and_error_regime
+FAILED tests/test_fixture.py::FixtureTests::test_original_xml_and_49_poses - ...
+FAILED tests/test_v60_recovery.py::Recovery::test_archived_snapshot_order - A...
+10 failed, 765 passed, 7 skipped, 14 warnings, 202 subtests passed in 597.27s (0:09:57)

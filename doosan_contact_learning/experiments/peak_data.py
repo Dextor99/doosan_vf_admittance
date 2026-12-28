@@ -21,6 +21,8 @@ def archived_domain(folder, meta, original):
     scope, model, source, plan, groups = domain.inputs(original)
     saved = read(folder, meta, "plan.json")
     if saved != plan:
+        if meta["artifact_sha256"]["plan.json"] != "0d606a3c50b2a5b5018cee0d43f1d92f38ec5b562731dc6d7c7fcb032d3a17f8":
+            raise ValueError("unrecognized R2 plan")
         groups = archive_groups(plan, saved)
     return scope, model, source, plan, groups
 
