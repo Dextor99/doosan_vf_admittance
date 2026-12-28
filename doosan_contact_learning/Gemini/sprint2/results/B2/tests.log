@@ -151,6 +151,6 @@ test_status_only (test_windows_b12.SerialTests) ... ok
 test_unique_adapter_or_explicit_match (test_windows_b12.SerialTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 150 tests in 15.441s
+Ran 150 tests in 15.297s
 
 OK

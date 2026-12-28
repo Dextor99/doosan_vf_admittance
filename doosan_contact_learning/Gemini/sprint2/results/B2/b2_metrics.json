@@ -1,6 +1,119 @@
 {
   "stage": "B2.1",
-  "status": "read_only_safe_off_vd_sto_motion_not_started",
+  "status": "air_completed_pending_review",
+  "air": {
+    "dt_ms": {
+      "p50": 20.034999994095415,
+      "p95": 20.072030025767162,
+      "p99": 20.865250022616237,
+      "max": 28.005699976347387,
+      "over_25_fraction": 0.0006688963210702341
+    },
+    "X": {
+      "correlation_ms": 66,
+      "d_steps": 3.3,
+      "correlation": 0.9999296709276702,
+      "half_step_ms": 75.93175675719976,
+      "half_step_steps": 3.796587837859988,
+      "boundary": false,
+      "feedback_dt_ms": {
+        "p50": 99.99295003945008,
+        "p95": 100.49914999108296,
+        "p99": 100.59450195985846,
+        "max": 100.92180001083761,
+        "over_25_fraction": 1.0
+      },
+      "half_step_crossings_ms": [
+        75.93175675719976,
+        82.63348933542147,
+        75.847786385566
+      ],
+      "common_4mm_median_ms": 73.97116126958281,
+      "actual_range_mm": [
+        -8.058391094207764,
+        8.03882110118866
+      ]
+    },
+    "Z": {
+      "correlation_ms": 75,
+      "d_steps": 3.75,
+      "correlation": 0.9998185996444069,
+      "half_step_ms": 73.35509173572063,
+      "half_step_steps": 3.6677545867860317,
+      "boundary": false,
+      "feedback_dt_ms": {
+        "p50": 99.99295003945008,
+        "p95": 100.49914999108296,
+        "p99": 100.59450195985846,
+        "max": 100.92180001083761,
+        "over_25_fraction": 1.0
+      },
+      "half_step_crossings_ms": [
+        76.70423941453919,
+        69.08876879606396,
+        73.35509173572063
+      ],
+      "common_4mm_median_ms": 67.04496213933453,
+      "actual_range_mm": [
+        -8.0186767578125,
+        8.085662841796875
+      ]
+    },
+    "force_peak_N": 0.29254917799950614,
+    "torque_peak_Nm": 0.02476789580315232,
+    "servol_commands": 1496,
+    "command_intervals": 1495,
+    "duration_s": 29.998843800043687,
+    "hz": 49.8352539839493,
+    "over_25_count": 1,
+    "over_40_count": 0,
+    "worst_interval_end_s": 19.346464000002015,
+    "drfl": {
+      "samples": 301,
+      "span_s": 30.00132979999762,
+      "hz": 9.999556752981789,
+      "over_25_count": 300,
+      "over_40_count": 300,
+      "dt_ms": {
+        "p50": 99.99295003945008,
+        "p95": 100.49914999108296,
+        "p99": 100.59450195985846,
+        "max": 100.92180001083761,
+        "over_25_fraction": 1.0
+      },
+      "sync_strict": true,
+      "sequence_gaps": 0
+    },
+    "xjc_reads": {
+      "samples": 1496,
+      "span_s": 29.99736330000451,
+      "hz": 49.837713569971505,
+      "over_25_count": 381,
+      "over_40_count": 0,
+      "dt_ms": {
+        "p50": 16.00709999911487,
+        "p95": 32.04442999558523,
+        "p99": 32.10489398334175,
+        "max": 36.14859998924658,
+        "over_25_fraction": 0.2548494983277592
+      }
+    },
+    "baseline": {
+      "samples": 33,
+      "span_s": 0.5117216999642551,
+      "peak_N": 0.16483757273681496
+    },
+    "peak_command_speed_mm_s": 10.01492093703261,
+    "peak_measured_speed_mm_s": 12.335554858265205,
+    "peak_measured_joint_speed_deg_s": 1.9192105531692505,
+    "tilt_from_first_deg": 0.07414692288396398,
+    "peak_previous_target_error_mm": 1.800129245338853,
+    "last_feedback_to_final_target_mm": 0.1044281017022944,
+    "max_feedback_age_ms": 99.92239996790886,
+    "force_recompute_abs_max": 0.0,
+    "all_samples_granted": true,
+    "latched_fault_samples": 0
+  },
   "drfl_callbacks": {
     "read_only_initial": {
       "packets": 80,
@@ -217,69 +330,83 @@
       "safety": 2,
       "grant": 0,
       "fault": 0
+    },
+    "air_20261228_preflight": {
+      "packets": 80,
+      "span_s": 7.900600099994335,
+      "dt_ms": {
+        "p50": 100.00970005057752,
+        "p95": 100.36582998582162,
+        "p99": 100.5688499880489,
+        "max": 100.5746999871917,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999240437451915,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 3,
+      "safety": 2,
+      "grant": 0,
+      "fault": 0
     }
   },
-  "air": {
-    "servol_commands": 0,
-    "dt_ms": null,
-    "force_peak_N": null,
-    "X": null,
-    "Z": null
-  },
-  "initial_request_control": {
-    "rc": 3,
-    "mode": 0,
-    "state": 1,
-    "safety": 4,
-    "grant": 0,
-    "fault": 0
-  },
-  "request_control": null,
-  "previous_request_control": {
-    "rc": 3,
-    "mode": 0,
-    "state": 3,
-    "safety": 4,
-    "grant": 1,
-    "fault": 0
-  },
-  "probe_file_time_difference_s": 53.599,
-  "previous_attempt": {
-    "revision": "47fa177",
-    "exit_code": 1,
-    "diagnostic": "VD_STO / VD_SOS: no control request or servo enable",
-    "request_sent": false,
-    "servo_enable_sent": false,
-    "servol_commands": 0,
-    "xjc_opened": false,
-    "observed_safety": 2,
-    "operator_reported_manual_servo_off": true
-  },
-  "attempt_52910d4": {
-    "revision": "52910d4",
-    "exit_code": 1,
-    "diagnostic": null,
-    "observed_safety": 4
-  },
-  "attempt_062acf6": {
-    "base_revision": "062acf6",
-    "startup": "single_y",
-    "exit_code": 1,
-    "diagnostic": "VD_STO",
-    "observed_safety": 2,
-    "request_sent": false,
-    "servo_enable_sent": false,
-    "xjc_opened": false,
-    "servol_commands": 0
-  },
-  "latest_attempt": {
-    "base_revision": "40a9395",
-    "startup": "read_only",
-    "exit_code": 0,
-    "observed_safety": 2,
-    "request_sent": false,
-    "servo_enable_sent": false,
-    "xjc_opened": false,
-    "servol_commands": 0
+  "history": {
+    "status": "read_only_safe_off_vd_sto_motion_not_started",
+    "initial_request_control": {
+      "rc": 3,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
+    },
+    "request_control": null,
+    "previous_request_control": {
+      "rc": 3,
+      "mode": 0,
+      "state": 3,
+      "safety": 4,
+      "grant": 1,
+      "fault": 0
+    },
+    "probe_file_time_difference_s": 53.599,
+    "previous_attempt": {
+      "revision": "47fa177",
+      "exit_code": 1,
+      "diagnostic": "VD_STO / VD_SOS: no control request or servo enable",
+      "request_sent": false,
+      "servo_enable_sent": false,
+      "servol_commands": 0,
+      "xjc_opened": false,
+      "observed_safety": 2,
+      "operator_reported_manual_servo_off": true
+    },
+    "attempt_52910d4": {
+      "revision": "52910d4",
+      "exit_code": 1,
+      "diagnostic": null,
+      "observed_safety": 4
+    },
+    "attempt_062acf6": {
+      "base_revision": "062acf6",
+      "startup": "single_y",
+      "exit_code": 1,
+      "diagnostic": "VD_STO",
+      "observed_safety": 2,
+      "request_sent": false,
+      "servo_enable_sent": false,
+      "xjc_opened": false,
+      "servol_commands": 0
+    },
+    "latest_attempt": {
+      "base_revision": "40a9395",
+      "startup": "read_only",
+      "exit_code": 0,
+      "observed_safety": 2,
+      "request_sent": false,
+      "servo_enable_sent": false,
+      "xjc_opened": false,
+      "servol_commands": 0
+    }
   }
 }
