@@ -1,6 +1,14 @@
 # S2-B2.1 Windows 空场测试前置检查
 
-## 最新现场结果 · 单次确认版本
+## 40a9395 只读复核
+
+8 s 只读连接正常退出。实测 MANUAL(0)、SAFE_OFF(3)、VD_STO(2)、grant=0、fault=0，TCP Z 约 424.83 mm。共 80 个独立回包，跨度 7.900758 s，9.999040 Hz。主机间隔 P50/P95/P99/Max 依次为 100.0171 / 100.3102 / 100.4201 / 100.5722 ms，同步时间严格递增。
+
+本版在取得控制权并进入自主模式前不会仅因 VD_STO 锁存 fault。上一版的 fault=1 与本次 fault=0 不能用来推断物理状态发生变化。当前控制器报告的状态和安全码均与上一版预检相同。新交接流程允许在 SAFE_OFF / VD_STO 下强制接管后上电，未核实关伺服的来源。Windows SDK 将 CONTROL_SERVO_ON 和 CONTROL_RESET_SAFE_OFF 映射到同一命令，参见 [Doosan 状态转换说明](https://manual.doosanrobotics.com/en/api/1.32/publish/robot-state-transition)。
+
+本轮离线测试仓库 150/150、本机 161/161，均无跳过。模拟测试不验证现场停机原因。只读复核后停止，未执行运动入口，未改动 40a9395 控制逻辑，未申请控制权、上伺服、打开 XJC 或清零。无 50 Hz 运动样本，周期、延迟和力峰值留空。需结合现场安全事件核实停机原因。未启动 B2.2 或 B3。
+
+## 历史现场结果 · 单次确认版本
 
 操作员同意使用普通授权。8 s 预检结束时 mode=0、state=3、safety=2、grant=0、fault=1，即 MANUAL / SAFE_OFF / VD_STO。现场事前确认的 JH_SOS 在预检时未得到验证。fault 为本地锁存值，不能据此推断示教器存在报警。入口在显示 y 提示前退出，退出码 1。未申请权限、使能、打开 XJC 或运动。没有重试。
 
