@@ -215,11 +215,15 @@ bool stable(int expected){
            robot->get_robot_state()==expected && stationary_at_grant(expected);
 }
 }
-API request_control() try {
-    if(!motion_flag() || !opened || fault || lost || owned || requested || state!=STATE_STANDBY ||
+static int acquire_control(bool start_off) try {
+    const int initial=start_off?STATE_SAFE_OFF:STATE_STANDBY;
+    if(!motion_flag() || !opened || fault || lost || owned || requested || state!=initial ||
+       (start_off && grant()) || robot->get_robot_state()!=initial ||
        safety!=SAFETY_STATE_JH_SOS || robot->get_robot_mode()!=ROBOT_MODE_MANUAL) return 1;
-    requested=true;
     parked=snapshot();
+    if(now()-parked.host>feedback_limit.load() || parked.speed>.5 || parked.joint_speed>.1 ||
+       lost || fault || state!=initial || safety!=SAFETY_STATE_JH_SOS) return 1;
+    requested=true;
     handover=true;
     const bool already=grant();
     if(!already && !robot->manage_access_control(MANAGE_ACCESS_CONTROL_REQUEST)) return 2;
@@ -242,6 +246,8 @@ API request_control() try {
     }
     return 3;
 }catch(...){return 6;}
+API request_control(){return acquire_control(false);}
+API request_air_off(){return acquire_control(true);}
 API enable_after_grant() try {
     if(!pending || enable_used || !motion_flag() || now()>expires) return 1;
     pending=false;

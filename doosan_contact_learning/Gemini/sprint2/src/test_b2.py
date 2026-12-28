@@ -91,6 +91,38 @@ class TestB2(unittest.TestCase):
                 run.acquire(arm, sensor, frame(), False)
             arm.call.assert_not_called()
 
+    def test_air_off_initial(self):
+        park = frame()
+        park[23:26] = [3, 4, 0]
+        arm, sensor = self.handover(7)
+        arm.dll.request_air_off.return_value = 7
+        with patch.object(run, "confirm"), patch.object(run, "baseline"):
+            run.acquire(arm, sensor, park, False)
+        arm.dll.request_air_off.assert_called_once()
+        arm.dll.request_control.assert_not_called()
+        self.assertEqual(arm.call.call_args_list[0].args, ("enable_after_grant",))
+
+    def test_off_does_not_override_protection(self):
+        for k, value in ((24, 2), (24, 3), (26, 1), (25, 1), (27, .16)):
+            f = frame()
+            f[23:26] = [3, 4, 0]
+            f[k] = value
+            arm, sensor = self.handover(7)
+            with self.assertRaises(c.Trip):
+                run.acquire(arm, sensor, f, False)
+            arm.dll.request_air_off.assert_not_called()
+            arm.call.assert_not_called()
+
+    def test_off_only_before_air_grant(self):
+        park = frame()
+        park[23:26] = [3, 4, 0]
+        with self.assertRaises(c.Trip):
+            c.check_frame(park, park, True, air_off=True)
+        with self.assertRaises(c.Trip):
+            run.acquire(*self.handover(7), park, True)
+        with self.assertRaises(c.Trip):
+            run.stationary(park, park)
+
     def test_grant_cancel(self):
         arm, sensor = self.handover(7)
         with patch.object(run, "confirm", side_effect=c.Trip("cancelled")), self.assertRaises(c.Trip):
@@ -218,7 +250,7 @@ class TestB2(unittest.TestCase):
             ro = run.Arm(False).dll
             rw = run.Arm(True).dll
             for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "force_pulse", "configure_feedback",
-                         "enable_after_grant", "enter_autonomous"):
+                         "enable_after_grant", "enter_autonomous", "request_air_off"):
                 self.assertFalse(hasattr(ro, name))
                 self.assertTrue(hasattr(rw, name))
             for name in ("feedback", "open_connection", "close_connection", "packet_log", "current_mode"):

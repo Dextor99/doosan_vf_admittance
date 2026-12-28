@@ -94,8 +94,8 @@ def probe(arm):
     return f, stats, int(first[20])
 
 
-def stationary(f, park):
-    require(f[23] == 1 and f[21] <= .5 and f[22] <= .1 and
+def stationary(f, park, *, air_off=False):
+    require(f[23] == (3 if air_off else 1) and f[21] <= .5 and f[22] <= .1 and
             np.linalg.norm(f[:3]-park[:3]) <= .3 and
             np.max(abs(f[12:18]-park[12:18])) <= .2, "park drift")
 
@@ -117,14 +117,14 @@ class Sensor:
         return stamp, f, raw, self.sign*w.flatten()
 
 
-def baseline(arm, sensor, park, controlled=True):
+def baseline(arm, sensor, park, controlled=True, *, air_off=False):
     rows = []
     start = clock()
     while True:
         t, f, raw, w = sensor.sample(arm)
         interval(t-(rows[-1][0] if rows else start))
-        check_frame(f, park, controlled, getattr(arm, "feedback_limit", .040))
-        stationary(f, park)
+        check_frame(f, park, controlled, getattr(arm, "feedback_limit", .040), air_off=air_off)
+        stationary(f, park, air_off=air_off)
         require(limits(w, 0, False)[0] < 1, "unloaded check")
         rows.append((t, *w))
         if t-rows[0][0] >= .5:
@@ -262,10 +262,15 @@ def recover(arm, sensor, park, bias, contact, logs):
 
 def acquire(arm, sensor, park, contact):
     print("请在示教器处理普通控制权申请，最长等待 30 秒。", flush=True)
-    rc = arm.dll.request_control()
+    if park[23] == 3:
+        require(not contact, "air only")
+        check_frame(park, park, False, arm.feedback_limit, air_off=True)
+        rc = arm.dll.request_air_off()
+    else:
+        rc = arm.dll.request_control()
     if rc == 7 and not contact:
         print("已获得授权，连接保持中。SAFE_OFF / JH_SOS。请核实交接事件，"
-              "只有确认正常移交导致伺服关闭、无报警、无保护停机、现场净空时才继续。"
+              "只有确认是正常手动关闭或授权移交关闭、无报警、无保护停机、现场净空时才继续。"
               "确认后程序将上伺服一次，未确认请取消。")
         confirm("SERVO")
         # No motion while the operator inspects the pendant. Recheck the actual
@@ -299,9 +304,11 @@ def run_stage(args, arm, sensor, park, folder):
                   park[:3]+([0, 0, 20] if contact else np.array([8, 0, 8])))
             print("50 Hz, tilt <=2 deg, 0.5 Nm",
                   "B2.1 accepted, contact 6 mm/s, 10 N, +20 mm" if contact else "30 s, 10 mm/s, 5 N")
+            if park[23] == 3:
+                print("启动时伺服关闭。确认正常关闭原因，授权后需另行确认上电。")
             confirm(args.stage.upper()+" "+str(i+1))
             if i == 0:
-                baseline(arm, sensor, park, False)
+                baseline(arm, sensor, park, False, air_off=not contact and park[23] == 3)
                 try:
                     acquire(arm, sensor, park, contact)
                 except Trip as exc:
@@ -371,10 +378,13 @@ def main(argv=None):
         if args.read_only:
             return
         arm.feedback_limit = feedback_budget(stats)
-        check_frame(park, park, False, arm.feedback_limit)
+        air_off = args.stage == "air" and park[23] == 3
+        if park[24] in (2, 3):
+            raise Trip("VD_STO / VD_SOS: no control request or servo enable")
+        check_frame(park, park, False, arm.feedback_limit, air_off=air_off)
         require(stats["mode"] == 0 and park[24] == 4, "MANUAL / JH_SOS required")
         arm.call("configure_feedback", after, stats["packets"], round(arm.feedback_limit*1000))
-        stationary(park, park)
+        stationary(park, park, air_off=air_off)
         folder = ROOT/secrets.token_hex(8)
         folder.mkdir()
         with exclusive(args.port) as dev:
