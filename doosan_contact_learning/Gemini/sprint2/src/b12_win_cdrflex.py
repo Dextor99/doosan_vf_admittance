@@ -120,9 +120,9 @@ def prediction(q,model):
 def acquire(folder, name, fd, seconds, sample):
     # Mirror partial frames in RAM. File I/O occurs only on completion or abort.
     partial = []
-    started = time.monotonic()
+    started = time.perf_counter()
     def record(w):
-        partial.append((time.monotonic()-started,*w))
+        partial.append((time.perf_counter()-started,*w))
         return sample(w)
     try:
         data = stream(fd,seconds,record)
@@ -167,9 +167,9 @@ def static_check(folder, fd, park=None, verify=None):
     last = -float("inf")
     def observe(w):
         nonlocal last
-        if verify and time.monotonic()-last>=.5:
+        if verify and time.perf_counter()-last>=.5:
             verify()
-            last=time.monotonic()
+            last=time.perf_counter()
         if expected is None:
             # Screen for a large raw offset without claiming gravity compensation.
             if np.any(abs(w[:3])>10.):
@@ -257,24 +257,24 @@ class Session:
         last, quat = -float("inf"), None
         def observe(w):
             nonlocal last,quat
-            now = time.monotonic()
+            now = time.perf_counter()
             if now-last>=.5:
                 q = self.joint(target)
                 if stage==name:
-                    self.checks.append((idx,time.monotonic()-start,*q))
+                    self.checks.append((idx,time.perf_counter()-start,*q))
                 quat = fk(q)[1].as_quat()
-                last = time.monotonic()
+                last = time.perf_counter()
             if (np.linalg.norm(w[:3])>7 or np.linalg.norm(w[3:])>.4
                     or (hover and np.any(abs(w-expected)>LIMIT))):
                 raise Hazard("unexpected suspended load")
             return quat
         for stage,seconds in (("settle_"+name,2.),(name,duration)):
-            start = time.monotonic()
+            start = time.perf_counter()
             last = -float("inf")
             data = acquire(self.folder,stage,self.fd,seconds,observe)
             q = self.joint(target)
             if stage==name:
-                self.checks.append((idx,time.monotonic()-start,*q))
+                self.checks.append((idx,time.perf_counter()-start,*q))
         prepare(data,duration)
         return data
 
@@ -444,5 +444,5 @@ if __name__=="__main__":
         main()
     except (KeyboardInterrupt,Exception) as exc:
         print("中止后续下发，不重试、不自动回位。现场由示教器或物理急停接管。",
-              type(exc).__name__,str(exc) if isinstance(exc,Hazard) else "",file=sys.stderr)
+              type(exc).__name__,str(exc) if isinstance(exc,(Hazard,OSError,ValueError)) else "",file=sys.stderr)
         raise SystemExit(1)

@@ -87,13 +87,14 @@ def read(dev):
 def stream(dev, seconds, monitor=None):
     if not np.isfinite(seconds) or seconds <= 0:
         raise ValueError("duration")
-    start = last = time.monotonic()
+    start = last = time.perf_counter()
     rows = []
     while True:
         w = read(dev)
-        now = time.monotonic()
-        if not 0 < now-last <= .25:
-            raise OSError("sample gap")
+        now = time.perf_counter()
+        dt = now-last
+        if not 0 < dt <= .25:
+            raise OSError(f"sample gap: dt={dt:.9f}s")
         last = now
         rows.append((now-start, *w, *(monitor(w) if monitor else ())))
         if now-start >= seconds:

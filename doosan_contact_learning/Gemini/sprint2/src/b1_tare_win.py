@@ -105,12 +105,12 @@ def _exchange(port,pair):
 
 def before_block(port,guard,n):
     rows = []
-    start = time.monotonic()
+    start = time.perf_counter()
     for _ in range(n):
-        now = time.monotonic()
+        now = time.perf_counter()
         w = read(port)
-        rows.append((time.monotonic()-start,*guard(),*w))
-        time.sleep(max(0.,.1-(time.monotonic()-now)))
+        rows.append((time.perf_counter()-start,*guard(),*w))
+        time.sleep(max(0.,.1-(time.perf_counter()-now)))
     data = np.asarray(rows)
     x = data[:,7:]
     if (not np.isfinite(data).all() or np.any(abs(x)>=FS) or np.any(x.std(0,ddof=1)>LIMIT)
@@ -126,15 +126,15 @@ def operator_word(word,guard,seconds):
             ctypes.c_void_p(msvcrt.get_osfhandle(sys.stdin.fileno()))):
         raise Hazard("local Windows console required")
     print("现场确认悬空无接触、装配未变、保持静止和供电。输入",word,"并回车，其他输入取消。",flush=True)
-    deadline = time.monotonic()+seconds
+    deadline = time.perf_counter()+seconds
     text = ""
-    while time.monotonic()<deadline:
+    while time.perf_counter()<deadline:
         guard()
         while msvcrt.kbhit():
             key = msvcrt.getwch()
             if key=="\r":
                 print(flush=True)
-                if text==word and time.monotonic()<deadline:
+                if text==word and time.perf_counter()<deadline:
                     guard()
                     return
                 raise Hazard("tare cancelled")
@@ -202,7 +202,7 @@ def tare_port(job,method,port):
 def verify_home(job,guard):
     """Ten seconds of absolute post-tare checks; never subtract a prior bias."""
     rows = []
-    start = time.monotonic()
+    start = time.perf_counter()
     last = -float("inf")
     quat = None
 
@@ -211,16 +211,16 @@ def verify_home(job,guard):
         if np.any(abs(w)>LIMIT) or not np.isfinite(w).all():
             print("Rejected post-tare N/Nm",w,flush=True)
             raise Hazard("post-tare limit; do not tare again")
-        if time.monotonic()-last>=.1:
+        if time.perf_counter()-last>=.1:
             q = guard()
-            last = time.monotonic()
+            last = time.perf_counter()
             rows.append((last-start,*q))
             quat = fk(q)[1].as_quat()
         return quat
 
     try:
         data = arm.acquire(job.folder,"static",job.fd,10.,observe)
-        rows.append((time.monotonic()-start,*guard()))
+        rows.append((time.perf_counter()-start,*guard()))
     finally:
         np.save(job.folder/"static_joints.npy",np.asarray(rows).reshape(-1,7))
     prepare(data,10.)
@@ -248,8 +248,20 @@ def work_height(args):
 
 
 def prior_tare(path):
-    d = arm.load_folder(path,"program_attempt")
+    d = arm.load_folder(path,"cycle.log")
     events = [line.split()[-1] for line in (d/"cycle.log").read_text().splitlines()]
+    if events==["same_power_recheck_attested","io_OSError_attempt281_tx8_rx29_pending0",
+                "aborted_no_retry_OSError"]:
+        # Single operator-approved recovery from the documented coarse-clock incident.
+        earlier = sorted(x for x in arm.LOCAL.glob("b12_cdr_*") if x.name<d.name)
+        if not earlier:
+            raise Hazard("missing prior session")
+        original = arm.load_folder(earlier[-1],"program_attempt")
+        if (not (original/"recheck_started").is_file() or (original/"health_complete").exists()
+                or (d/"health_complete").exists() or (d/"recheck_started").exists()
+                or not (d/"static_partial_raw.npy").is_file()):
+            raise Hazard("invalid interrupted verification")
+        events = [line.split()[-1] for line in (original/"cycle.log").read_text().splitlines()]
     if (events != ["home_requested","home_verified","protocol_id_3_verified",
                    "unlock_requested","unlock_acknowledged","tare_requested",
                    "tare_acknowledged","aborted_no_retry_OSError"]
@@ -370,5 +382,5 @@ if __name__=="__main__":
         main()
     except (KeyboardInterrupt,Exception) as exc:
         print("已中止，禁止自动重试、回位或再次清零。现场接管。",type(exc).__name__,
-              str(exc) if isinstance(exc,Hazard) else "",file=sys.stderr)
+              str(exc) if isinstance(exc,(Hazard,OSError,ValueError)) else "",file=sys.stderr)
         raise SystemExit(1)

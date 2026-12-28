@@ -93,7 +93,7 @@ class B12(unittest.TestCase):
         job.pose = Mock(return_value=p)
         ticks = iter(np.arange(0., 10., .016))
         with patch('b1_xjc_win.read', return_value=np.arange(6)*.01), \
-             patch('time.monotonic', side_effect=lambda: next(ticks)), patch('time.sleep'):
+             patch('time.perf_counter', side_effect=lambda: next(ticks)), patch('time.sleep'):
             data = job.collect(r.PARK, 2.)
         self.assertEqual(data.shape[1], 11)
         np.testing.assert_allclose(data[0,1:7], np.arange(6)*.01)

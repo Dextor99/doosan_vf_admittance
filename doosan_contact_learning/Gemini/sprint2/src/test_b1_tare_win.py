@@ -51,7 +51,7 @@ class HomeCycle(unittest.TestCase):
         self.raw = np.array([1.,34.,-167.,-.8,-.2,.25])
         self.word = Mock()
         for scope in (patch("builtins.print"),patch.object(t.time,"sleep",side_effect=self.tick),
-                      patch.object(t.time,"monotonic",side_effect=lambda:self.clock),
+                      patch.object(t.time,"perf_counter",side_effect=lambda:self.clock),
                       patch.object(t,"operator_word",self.word),
                       patch.object(t,"read",side_effect=lambda _:self.raw.copy()),
                       patch.object(t,"exclusive",return_value=nullcontext(self.port)),
@@ -250,3 +250,18 @@ class HomeCycle(unittest.TestCase):
             self.fail()
         self.assertFalse(self.port.commands)
         t.exclusive.assert_not_called()
+
+    def test_qpc_fractional_intervals(self):
+        import b1_xjc_win as x
+        with patch.object(x,"read",return_value=np.zeros(6)), patch.object(
+                x.time,"perf_counter",side_effect=[1.,1.0001,1.00021,1.00032]):
+            block=x.stream(None,.0003)
+        np.testing.assert_allclose(block[:,0],[.0001,.00021,.00032])
+
+    def test_gap_includes_actual_interval(self):
+        import b1_xjc_win as x
+        for dt in (0.,-.001,.251):
+            with patch.object(x,"read",return_value=np.zeros(6)), patch.object(
+                    x.time,"perf_counter",side_effect=[0.,dt]), self.assertRaises(OSError) as e:
+                x.stream(None,1.)
+            self.assertIn(f"dt={dt:.9f}s",str(e.exception))

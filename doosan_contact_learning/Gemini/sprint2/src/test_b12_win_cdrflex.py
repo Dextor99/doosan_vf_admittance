@@ -50,7 +50,7 @@ class CdrAcquisition(unittest.TestCase):
                       patch.object(c,"confirm",side_effect=self.cd.events.append),
                       patch.object(c,"read",return_value=np.zeros(6)),
                       patch.object(c,"stream",side_effect=self.frames),
-                      patch.object(c.time,"monotonic",side_effect=lambda:self.clock)):
+                      patch.object(c.time,"perf_counter",side_effect=lambda:self.clock)):
             scope.start()
             self.addCleanup(scope.stop)
 
