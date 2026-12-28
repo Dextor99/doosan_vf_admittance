@@ -1,0 +1,966 @@
+S1-Boundary / base 62c024d / seed 270219 / paired simulation only
+Python 3.10 | MuJoCo 3.3.7 | OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+Initial run hashes
+6715cb20ddb5d0d50a14ad8e468bc90d78350331caeefba843b64aa6cdf1f9a6  Gemini/sprint1/src/s1_boundary_run.py
+2153ab0244c6104db7a2d73d61f5b7391e2b8803077122f906e6162c50b8fe80  Gemini/sprint1/src/s1_final_run.py
+026f9565383243474e188a8e03ee5888950c447eac7438e8f3fdc295cf017496  Gemini/sprint1/src/s1_final_policy.py
+613624facda94f014b3b3c2120e5ef3ef191c66b4e912877f0212862b16e5ff8  Gemini/sprint1/src/s1_final_geometry.py
+$ .venv/bin/python -m Gemini.sprint1.src.s1_boundary_run --workers 7 --resume
+304 / 304 new starts, elapsed 9m27.895s. No preexisting boundary trajectories.
+The first export needed a tuple-key check and a NumPy boolean conversion fix.
+Final full replay and checks against regenerated summary, statistics and frozen code
+$ .venv/bin/python -m Gemini.sprint1.src.s1_boundary_evidence --publish
+replayed 16
+replayed 32
+replayed 48
+replayed 64
+replayed 80
+replayed 96
+replayed 112
+replayed 128
+replayed 144
+replayed 160
+replayed 176
+replayed 192
+replayed 208
+replayed 224
+replayed 240
+replayed 256
+replayed 272
+replayed 288
+replayed 304
+Audited 1824 paired method outcomes 941 integrations
+Gemini/sprint1/results/BOUNDARY/pairs.csv: OK
+Gemini/sprint1/results/BOUNDARY/summary.csv: OK
+Gemini/sprint1/results/BOUNDARY/threshold_sensitivity.csv: OK
+Gemini/sprint1/results/BOUNDARY/metrics.json: OK
+Gemini/sprint1/src/s1_boundary_run.py: OK
+Gemini/sprint1/src/s1_final_run.py: OK
+Gemini/sprint1/src/s1_final_policy.py: OK
+Gemini/sprint1/src/s1_final_geometry.py: OK
+$ .venv/bin/python -m unittest discover -s Gemini/sprint1/tests -p 'test_s1_boundary.py' -v
+test_frozen_online_controller (test_s1_boundary.Protocol) ... ok
+test_geometry_locked_before_dynamics (test_s1_boundary.Protocol) ... ok
+test_noise_streams (test_s1_boundary.Protocol) ... ok
+test_scalar_only_and_no_oracle_inputs (test_s1_boundary.Protocol) ... ok
+test_sizes_and_strata (test_s1_boundary.Protocol) ... ok
+test_comp_budget_and_size (test_s1_boundary.Published) ... ok
+test_complete_six_arm_audit (test_s1_boundary.Published) ... ok
+test_paired_counts_and_exact_test (test_s1_boundary.Published) ... ok
+test_replay_each_geometry_and_actual_route (test_s1_boundary.Published) ... ok
+test_tampering_rejected (test_s1_boundary.Published) ... ok
+test_threshold_reuse_and_yaw_clipping (test_s1_boundary.Published) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.045s
+
+OK
+$ .venv/bin/python -m unittest discover -s Gemini/sprint1/tests -p 'test*.py' -v
+test_d12_replay_includes_exact_trajectory_check (test_a1.ProtocolTests) ... ok
+test_grid_covers_residuals_without_goal_correction (test_a1.ProtocolTests) ... ok
+test_historical_denominators_and_fixed_protocol (test_a1.ProtocolTests) ... ok
+test_no_interpolation_across_failures (test_a1.ProtocolTests) ... ok
+test_csv_reconstructs_both_scores_and_all_cells (test_a1.PublishedEvidence) ... ok
+test_metrics_recomputed_and_versioned (test_a1.PublishedEvidence) ... ok
+test_no_large_or_unapproved_files (test_a1.PublishedEvidence) ... ok
+test_fourfold_distinguishes_net_change_and_gain_over_best (test_a2.ProtocolTests) ... ok
+test_matched_controls_and_full_matrix (test_a2.ProtocolTests) ... ok
+test_noise_stream_is_repeatable_correlated_and_independent_by_parent (test_a2.ProtocolTests) ... ok
+test_oracle_cannot_stitch_different_endpoints (test_a2.ProtocolTests) ... ok
+test_replay_ignores_hold_and_not_yet_arrived_samples (test_a2.ProtocolTests) ... ok
+test_strata_for_pose_and_visual_errors (test_a2.ProtocolTests) ... ok
+test_endpoints_inputs_prefixes_and_oracle (test_a2.PublishedEvidence) ... ok
+test_one_native_six_dof_replay (test_a2.PublishedEvidence) ... ok
+test_only_small_permitted_artifacts (test_a2.PublishedEvidence) ... ok
+test_recompute_metrics_and_every_fourfold (test_a2.PublishedEvidence) ... ok
+test_no_contact_native_hover_with_delayed_sensor_bias (test_a2_control.AdmittanceTests) ... ok
+test_no_contact_zero_drift_including_norm_boundary (test_a2_control.AdmittanceTests) ... ok
+test_norm_not_per_axis_and_no_subtraction_above_threshold (test_a2_control.AdmittanceTests) ... ok
+test_missing_or_weak_signal_never_substitutes_vision_xy (test_a2_control.ObservationTests) ... ok
+test_modality_firewall_and_action_budget (test_a2_control.ObservationTests) ... ok
+test_only_delayed_wrench_and_height_are_read (test_a2_control.ObservationTests) ... ok
+test_opposite_post_and_rim_with_lateral_load_and_height (test_a2_control.ObservationTests) ... ok
+test_release_cannot_use_geometry_or_floor_channel (test_a2_control.ObservationTests) ... ok
+test_no_load_and_fixture_reserve_are_separate (test_a2_geometry.Endpoints) ... ok
+test_physical_failure_blocks_both_other_endpoints (test_a2_geometry.Endpoints) ... ok
+test_pre_load_window_and_post_geometry_include_boundary_samples (test_a2_geometry.Endpoints) ... ok
+test_cut_face_is_active_and_worst_pose_wins (test_a2_geometry.Fixtures) ... ok
+test_faceted_hole_and_absent_margins (test_a2_geometry.Fixtures) ... ok
+test_native_six_dof_with_only_requested_constraints (test_a2_geometry.Fixtures) ... ok
+test_tilt_affects_bottom_depth_and_clearance (test_a2_geometry.Fixtures) ... ok
+test_yaw_bounds_respect_actual_symmetry (test_a2_geometry.Fixtures) ... ok
+test_centroid_preserves_normal_weights_including_opposing_lateral_forces (test_a3_audit.PhysicalEvidence) ... ok
+test_d12_original_estimator_no_truth_during_selection (test_a3_audit.PhysicalEvidence) ... ok
+test_g3_mode_decision_invariant_to_pose_and_contact_id_truth (test_a3_audit.PhysicalEvidence) ... ok
+test_native_snapshot_restores_pose_without_stepping (test_a3_audit.PhysicalEvidence) ... ok
+test_accounting_and_tampering (test_a3_audit.PublishedEvidence) ... ok
+test_g3_strict_vs_pointwise_and_state_misses (test_a3_audit.PublishedEvidence) ... ok
+test_metrics_and_tables_are_reproducible (test_a3_audit.PublishedEvidence) ... ok
+test_only_approved_artifacts (test_a3_audit.PublishedEvidence) ... ok
+test_single_multi_and_strict_premises_are_distinct (test_a3_audit.PublishedEvidence) ... ok
+test_undefined_angular_guarantee_has_no_finite_denominator (test_a3_audit.PublishedEvidence) ... ok
+test_worst_tilt_case_reconciles_window_and_single_frame (test_a3_audit.PublishedEvidence) ... ok
+test_low_fz_and_angular_domain (test_a3_theorem.Bounds) ... ok
+test_seeded_single_contact_inequality_under_bounded_vector_noise (test_a3_theorem.Bounds) ... ok
+test_units_sign_and_height_force_coupling (test_a3_theorem.Bounds) ... ok
+test_wrap_across_cut_and_outer_sign (test_a3_theorem.Bounds) ... ok
+test_annulus_distance_including_nonzero_height_shift (test_a3_theorem.ModesAndGeometry) ... ok
+test_clip_empty_edges_and_outside_distance (test_a3_theorem.ModesAndGeometry) ... ok
+test_separation_equality_is_not_strict (test_a3_theorem.ModesAndGeometry) ... ok
+test_state_backprojection_depends_on_translation_yaw_and_cut (test_a3_theorem.ModesAndGeometry) ... ok
+test_strict_test_both_labels_empty_and_nonseparation (test_a3_theorem.ModesAndGeometry) ... ok
+test_a2_light_controls_reproduce_slow_branches (test_a4_evidence.LedgerTests) ... ok
+test_d13_archive_reconstructs_masked_decision_for_both_budgets (test_a4_evidence.LedgerTests) ... ok
+test_detect_prefix_gate_endpoint_and_leakage_tampering (test_a4_evidence.LedgerTests) ... ok
+test_full_matrix_and_no_unpaired_abstentions (test_a4_evidence.LedgerTests) ... ok
+test_only_small_review_files (test_a4_evidence.LedgerTests) ... ok
+test_preload_windows_and_source_pairing (test_a4_evidence.LedgerTests) ... ok
+test_published_pairs_and_undefined_iv_rates (test_a4_evidence.LedgerTests) ... ok
+test_recomputed_quantiles_and_all_aggregates (test_a4_evidence.LedgerTests) ... ok
+test_strict_and_fallback_are_separate (test_a4_evidence.LedgerTests) ... ok
+test_calibration_streams_and_fixed_budget (test_a4_evidence.ProtocolTests) ... ok
+test_offline_scores_do_not_change_observation (test_a4_evidence.ProtocolTests) ... ok
+test_protocol_sizes (test_a4_evidence.ProtocolTests) ... ok
+test_sensor_input_rejects_unarrived_and_blocked_forks (test_a4_evidence.ProtocolTests) ... ok
+test_all_five_regions (test_a4_fusion.ConvexTests) ... ok
+test_compliance_can_rescue_translation_and_exact_vision_can_pass (test_a4_fusion.ConvexTests) ... ok
+test_compliance_never_repairs_impossible_yaw (test_a4_fusion.ConvexTests) ... ok
+test_conflicting_inner_witness_forbids_public_action (test_a4_fusion.ConvexTests) ... ok
+test_constructed_phase_iv_has_a_real_common_action (test_a4_fusion.ConvexTests) ... ok
+test_empty_joint_set_abstains_even_when_visual_is_feasible (test_a4_fusion.ConvexTests) ... ok
+test_infeasible_rigid_polygon_is_empty (test_a4_fusion.ConvexTests) ... ok
+test_joint_support_is_union_not_best_mode (test_a4_fusion.ConvexTests) ... ok
+test_stroke_is_enforced_and_secondary_objective_projects (test_a4_fusion.ConvexTests) ... ok
+test_baseline_permissions_weights_and_clip (test_a4_fusion.GeometryTests) ... ok
+test_height_filters_before_mode_intersection (test_a4_fusion.GeometryTests) ... ok
+test_input_boundary_has_no_truth_or_extra_frame (test_a4_fusion.GeometryTests) ... ok
+test_no_division_for_low_fz_and_no_false_precision (test_a4_fusion.GeometryTests) ... ok
+test_post_projection_does_not_exclude_constructive_contacts (test_a4_fusion.GeometryTests) ... ok
+test_rim_projection_contains_a3_boundary_witnesses (test_a4_fusion.GeometryTests) ... ok
+test_tangent_and_empty_half_planes (test_a4_fusion.GeometryTests) ... ok
+test_vision_mask_and_force_mask_are_independent (test_a4_fusion.GeometryTests) ... ok
+test_yaw_support_finds_interior_extremum (test_a4_fusion.GeometryTests) ... ok
+test_frozen_sources_and_no_unmatched_frames (test_a5_evidence.ArchivedAudit) ... ok
+test_independent_calibration_and_noise_extension (test_a5_evidence.ArchivedAudit) ... ok
+test_membership_and_empty_set_accounting (test_a5_evidence.ArchivedAudit) ... ok
+test_conditional_denominators_and_prior_control (test_a5_evidence.PublishedEvidence) ... ok
+test_failed_strict_decisions_have_both_window_measurements (test_a5_evidence.PublishedEvidence) ... ok
+test_file_integrity_size_and_full_recomputation (test_a5_evidence.PublishedEvidence) ... ok
+test_fourfold_counts_and_undefined_rates (test_a5_evidence.PublishedEvidence) ... ok
+test_no_leakage_or_hidden_fallback (test_a5_evidence.PublishedEvidence) ... ok
+test_regime_calibrated_and_xjc_grid_cells (test_a5_evidence.PublishedEvidence) ... ok
+test_theoretical_curves_and_geometric_scaling (test_a5_evidence.PublishedEvidence) ... ok
+test_cross_cavity_retains_pair_and_triple_where_single_wall_fails (test_a5_multipoint.MultipointTests) ... ok
+test_force_cancellation_and_single_bound (test_a5_multipoint.MultipointTests) ... ok
+test_only_sensor_input_and_masks (test_a5_multipoint.MultipointTests) ... ok
+test_post_and_low_load (test_a5_multipoint.MultipointTests) ... ok
+test_random_convex_combinations_at_arbitrary_slab_angles (test_a5_multipoint.MultipointTests) ... ok
+test_wrong_side_rejected_despite_broad_visual_disk (test_a5_multipoint.MultipointTests) ... ok
+test_grid_elimination_matches_action_lp (test_a5_multipoint.PhaseTests) ... ok
+test_phase_iv_and_empty_joint (test_a5_multipoint.PhaseTests) ... ok
+test_reproducible_grid_and_no_out_of_bound_visual_errors (test_a5_multipoint.PhaseTests) ... ok
+test_cone_backs_and_height_only_ablation (test_a6_carving.CarvingTests) ... ok
+test_contact_bands_cover_each_single_and_adjacent_double (test_a6_carving.CarvingTests) ... ok
+test_drop_thresholds_and_no_change_after_entry (test_a6_carving.CarvingTests) ... ok
+test_exact_closed_complement_and_disjoint_area (test_a6_carving.CarvingTests) ... ok
+test_initial_work_domain_and_no_yaw_grid_sampling (test_a6_carving.CarvingTests) ... ok
+test_top_removes_interior_without_removing_actual_overhang (test_a6_carving.CarvingTests) ... ok
+test_adaptive_cap_and_zero_probes (test_a6_carving.PolicyTests) ... ok
+test_certification_can_recover_and_yaw_remains_hard (test_a6_carving.PolicyTests) ... ok
+test_common_first_action_early_entry_and_budget (test_a6_carving.PolicyTests) ... ok
+test_frozen_triangle_blind_schedule_and_best_depth (test_a6_carving.PolicyTests) ... ok
+test_largest_piece_chebyshev_center (test_a6_carving.PolicyTests) ... ok
+test_sensor_only_signature (test_a6_carving.PolicyTests) ... ok
+test_native_probe_delay_reference_and_rigid_xy (test_a6_carving.ProtocolTests) ... ok
+test_protocol_and_independent_h2_geometry (test_a6_carving.ProtocolTests) ... ok
+test_visual_pairs_and_trigger_block (test_a6_carving.ProtocolTests) ... ok
+test_carving_subset_monotonicity_and_direct_entry (test_a6_evidence.PublishedEvidence) ... ok
+test_complete_matrix_common_inputs_and_trajectory_equivalence (test_a6_evidence.PublishedEvidence) ... ok
+test_mutated_readings_gate_and_score_cannot_pass_audit (test_a6_evidence.PublishedEvidence) ... ok
+test_paired_fourfold_and_budget_delta (test_a6_evidence.PublishedEvidence) ... ok
+test_policies_replay_off_arrived_channels_only (test_a6_evidence.PublishedEvidence) ... ok
+test_published_exclusions_reproduce_without_trajectory_files (test_a6_evidence.PublishedEvidence) ... ok
+test_recomputed_denominators_progress_and_errors (test_a6_evidence.PublishedEvidence) ... ok
+test_statistics_and_file_budget (test_a6_evidence.PublishedEvidence) ... ok
+test_admittance_equation_si_and_decay (test_compliant_sim.ServoTests) ... ok
+test_axes_angular_gain_and_fixed_translational_damping (test_compliant_sim.ServoTests) ... ok
+test_no_future_noise_no_double_update_and_no_z_trim (test_compliant_sim.ServoTests) ... ok
+test_no_leakage_only_arrived_time_z_and_force_are_read (test_compliant_sim.ServoTests) ... ok
+test_frozen_online_controller (test_s1_boundary.Protocol) ... ok
+test_geometry_locked_before_dynamics (test_s1_boundary.Protocol) ... ok
+test_noise_streams (test_s1_boundary.Protocol) ... ok
+test_scalar_only_and_no_oracle_inputs (test_s1_boundary.Protocol) ... ok
+test_sizes_and_strata (test_s1_boundary.Protocol) ... ok
+test_comp_budget_and_size (test_s1_boundary.Published) ... ok
+test_complete_six_arm_audit (test_s1_boundary.Published) ... ok
+test_paired_counts_and_exact_test (test_s1_boundary.Published) ... ok
+test_replay_each_geometry_and_actual_route (test_s1_boundary.Published) ... ok
+test_tampering_rejected (test_s1_boundary.Published) ... ok
+test_threshold_reuse_and_yaw_clipping (test_s1_boundary.Published) ... ok
+test_asymmetric_pentagon_strict_convexity_and_uniform_gaps (test_s1_final.Geometry) ... ok
+test_circle_intersection_area_including_tangent (test_s1_final.Geometry) ... ok
+test_native_walls_match_cad_and_bevel (test_s1_final.Geometry) ... ok
+test_prior_exact_zero_yaw_and_no_position_dependency (test_s1_final.Geometry) ... ok
+test_yaw_quadrature_refinement_and_disk_outer_approximation (test_s1_final.Geometry) ... ok
+test_blind_budget_in_place_and_deepest (test_s1_final.Protocol) ... ok
+test_identical_stream_within_pose_only (test_s1_final.Protocol) ... ok
+test_m4_outer_formula_matches_a4 (test_s1_final.Protocol) ... ok
+test_rigid_ablation_changes_gate_on_boundary_probe (test_s1_final.Protocol) ... ok
+test_seed_independence_and_stratification (test_s1_final.Protocol) ... ok
+test_tier_one_and_cap_bounds (test_s1_final.Protocol) ... ok
+test_visible_channels_and_hard_boundary (test_s1_final.Protocol) ... ok
+test_agreeing_actions_have_identical_history (test_s1_final.Published) ... ok
+test_artifact_hashes_and_size (test_s1_final.Published) ... ok
+test_complete_paired_matrix_and_all_endpoints (test_s1_final.Published) ... ok
+test_early_stops_cannot_manufacture_a_release_window (test_s1_final.Published) ... ok
+test_exact_pairs_and_correlated_pose_sensitivity (test_s1_final.Published) ... ok
+test_online_replay_every_geometry_and_error_regime (test_s1_final.Published) ... ok
+test_pareto_and_serial_timing_recomputed (test_s1_final.Published) ... ok
+test_physical_vs_strict_f2_and_held_out_fairness (test_s1_final.Published) ... ok
+test_tampering_detected (test_s1_final.Published) ... ok
+test_tier_execution_and_rigid_source (test_s1_final.Published) ... ok
+test_evaluate_reserve_and_independent_mesh_audit (test_seating.ScoringTests) ... ok
+test_pre_release_floor_and_actual_release_force (test_seating.ScoringTests) ... ok
+test_slip_and_depth_check_full_window (test_seating.ScoringTests) ... ok
+test_timeout_at_floor_partial_window_and_overload_are_failures (test_seating.ScoringTests) ... ok
+test_wider_d12_fixture_keeps_literal_legacy_score (test_seating.ScoringTests) ... ok
+
+----------------------------------------------------------------------
+Ran 168 tests in 59.610s
+
+OK
+The initial baseline run lacked linked local history and was interrupted. The complete rerun follows.
+The isolated checkout uses temporary links to the original historical outputs and adjacent repository.
+$ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VIEWER_GUI_TEST=1 .venv/bin/python -m unittest discover -s tests -v
+test_domain_intersection_and_unsupported_inputs (test_action_domain.DomainTests) ... ok
+test_snapshot_repeat_and_action_order (test_action_domain.DomainTests) ... ok
+test_split_and_preflight_guards (test_action_domain.DomainTests) ... ok
+test_whole_actions (test_action_domain.DomainTests) ... ok
+test_equal_budget (test_active_probe.ActiveProbeTests) ... ok
+test_late_drive (test_active_probe.ActiveProbeTests) ... ok
+test_matched_bootstrap (test_active_probe.ActiveProbeTests) ... ok
+test_nested_decisions (test_active_probe.ActiveProbeTests) ... ok
+test_no_future (test_active_probe.ActiveProbeTests) ... ok
+test_axis_gains_and_limits_are_independent (test_admittance.AdmittanceTests) ... ok
+test_linear_step_and_release_match_critical_response (test_admittance.AdmittanceTests) ... ok
+test_reversal_releases_position_limit_even_without_spring (test_admittance.AdmittanceTests) ... ok
+test_signed_symmetry_and_limits (test_admittance.AdmittanceTests) ... ok
+test_step_sign_reference_and_integration_order (test_admittance.AdmittanceTests) ... ok
+test_validation_keeps_state_on_failed_force (test_admittance.AdmittanceTests) ... ok
+test_zero_stiffness_release_has_geometric_velocity_decay (test_admittance.AdmittanceTests) ... ok
+test_direct_move_rotate_cancel_undo_redo_and_child (test_assembly_lab.Editor) ... ok
+test_drag_fixed_base_and_axis_handles (test_assembly_lab.Editor) ... ok
+test_editor (test_assembly_lab.Editor) ... ok
+test_start_from_placement_force_pause_and_reset (test_assembly_lab.Editor) ... ok
+test_d_part_embedded_mesh_inertia_and_hole (test_assembly_lab.Mechanics) ... ok
+test_driven_grip_has_opposing_forces_and_lifts_only_with_friction (test_assembly_lab.Mechanics) ... ok
+test_drop_weight_impact_and_synchronous_record (test_assembly_lab.Mechanics) ... ok
+test_force_and_moment_agree_with_solver_and_opposite_body (test_assembly_lab.Mechanics) ... ok
+test_geometry_and_invalid_designs (test_assembly_lab.Mechanics) ... ok
+test_hinge_and_slider_restrict_motion (test_assembly_lab.Mechanics) ... ok
+test_motion_matches_mujoco_euler (test_assembly_lab.Mechanics) ... ok
+test_obj_ascii_and_binary_stl_import (test_assembly_lab.Mechanics) ... ok
+test_sketch_concave_clearance_and_mass (test_assembly_lab.Mechanics) ... ok
+test_step_import (test_assembly_lab.Mechanics) ... ok
+test_two_stage_drive_six_dof_and_free_initial_velocity (test_assembly_lab.Mechanics) ... ok
+test_closed_loop_trim (test_assembly_studies.Studies) ... 1 / 1    线刚度 N/mm  4
+ok
+test_continuous_yaw_and_bore (test_assembly_studies.Studies) ... ok
+test_measurement_clock_offsets_seed_and_limits (test_assembly_studies.Studies) ... 1 / 2    质量 kg  0.4
+2 / 2    质量 kg  0.6
+1 / 4    质量 kg  0.4  #1
+2 / 4    质量 kg  0.4  #2
+3 / 4    质量 kg  0.6  #1
+4 / 4    质量 kg  0.6  #2
+ok
+test_native_paired_prefix_and_surface (test_assembly_studies.Studies) ... 1 / 1    history
+1 / 1    filtered
+ok
+test_p0_native_sensitivity (test_assembly_studies.Studies) ... V2    公共探测与独立分支…
+1 / 2    A
+2 / 2    V7
+ok
+test_research_recovery_does_not_write_original (test_assembly_studies.Studies) ... 1 / 1    long_outage
+ok
+test_sensor_axes_at_sample_instead_of_arrival (test_assembly_studies.Studies) ... 1 / 1    原始装配
+ok
+test_sequence_release_gravity_children_and_reset (test_assembly_studies.Studies) ... ok
+test_variant_rigid_and_independent (test_assembly_studies.Studies) ... ok
+test_background_worker_review_and_help (test_assembly_studies.StudyUI) ... ok
+test_click_arrows_and_text (test_assembly_studies.StudyUI) ... ok
+test_archive_invariance (test_baselines.BaselineTests) ... ok
+test_b1_removes_only_box_and_cone (test_baselines.BaselineTests) ... ok
+test_clipped_minimum_and_stable_ties (test_baselines.BaselineTests) ... ok
+test_different_rankings_same_progress (test_baselines.BaselineTests) ... ok
+test_empty_single_and_invalid (test_baselines.BaselineTests) ... ok
+test_frame (test_biaxial_v53.Biaxial) ... ok
+test_pairs (test_biaxial_v53.Biaxial) ... ok
+test_plane_and_translation (test_biaxial_v53.Biaxial) ... ok
+test_projection (test_biaxial_v53.Biaxial) ... ok
+test_tip_budget (test_biaxial_v53.Biaxial) ... ok
+test_disjoint_trials_and_absolute_grid (test_branch.BranchTests) ... ok
+test_physical_peak_and_retreat (test_branch.BranchTests) ... ok
+test_restore_and_independent_observations (test_branch.BranchTests) ... ok
+test_unperturbed_matches_archived_physics (test_branch.BranchTests) ... ok
+test_visibility_and_positive_control (test_branch.BranchTests) ... ok
+test_disjoint (test_calibrate.CalibrationTests) ... ok
+test_family_max (test_calibrate.CalibrationTests) ... ok
+test_hidden_peak (test_calibrate.CalibrationTests) ... ok
+test_quantile (test_calibrate.CalibrationTests) ... ok
+test_role_and_fit_exclusion (test_calibrate.CalibrationTests) ... ok
+test_aliases_conflicts_and_menu_tampering (test_candidates.CandidateTests) ... ok
+test_all_supported_margins_match_frozen_m1 (test_candidates.CandidateTests) ... ok
+test_exit_and_single_never_score (test_candidates.CandidateTests) ... ok
+test_invalid_inputs_and_ambiguous_modes (test_candidates.CandidateTests) ... ok
+test_menus_independent_and_masked (test_candidates.CandidateTests) ... ok
+test_only_screened_choices_and_stable_ties (test_candidates.CandidateTests) ... ok
+test_visible_projection_and_order_across_archive (test_candidates.CandidateTests) ... ok
+test_feedback_delay_task_y_sign_and_reference (test_closed_loop.ClosedLoopTests) ... ok
+test_period_mismatch (test_closed_loop.ClosedLoopTests) ... ok
+test_geometry_matches_t07_and_servo_has_t06_mass (test_coaxial.CoaxialTests) ... ok
+test_off_axis_positive_control (test_coaxial.CoaxialTests) ... ok
+test_paired_archive (test_coaxial.CoaxialTests) ... ok
+test_continuous (test_d_contact_check.ContactCheck) ... ok
+test_post (test_d_contact_check.ContactCheck) ... ok
+test_yaw (test_d_contact_check.ContactCheck) ... ok
+test_contact_isolation (test_d_fixture.Fixture) ... ok
+test_offsets (test_d_fixture.Fixture) ... ok
+test_three_mm (test_d_fixture.FixtureV2) ... ok
+test_arrival_boundary_expiry_and_counterfactuals (test_data_contract.ContractTests) ... ok
+test_bad_units_version_role_and_keys (test_data_contract.ContractTests) ... ok
+test_linked_tables_and_orphan_branch (test_data_contract.ContractTests) ... ok
+test_original_peg_and_two_handwritten_examples (test_data_contract.ContractTests) ... ok
+test_pending_frame_and_truth_rejected_at_row (test_data_contract.ContractTests) ... ok
+test_two_independent_runs_and_tampering (test_data_contract.ContractTests) ... ok
+test_fork_and_audit (test_direction.DirectionTests) ... ok
+test_independent_endpoints (test_direction.DirectionTests) ... ok
+test_new_noise_grid (test_direction.DirectionTests) ... ok
+test_only_direction_changes (test_direction.DirectionTests) ... ok
+test_orthogonal_guard (test_direction.DirectionTests) ... ok
+test_window_excludes_later_samples (test_direction.DirectionTests) ... ok
+test_fork_and_penetration (test_endpoints.EndpointTests) ... ok
+test_held_release_and_drop (test_endpoints.EndpointTests) ... ok
+test_hold_duration_and_failure_priority (test_endpoints.EndpointTests) ... ok
+test_invalid_clock (test_endpoints.EndpointTests) ... ok
+test_misoriented_blocked_and_reversed (test_endpoints.EndpointTests) ... ok
+test_peg_progress_and_endpoint (test_endpoints.EndpointTests) ... ok
+test_polygon_rotation (test_endpoints.EndpointTests) ... ok
+test_reference_normals_and_path_band (test_endpoints.EndpointTests) ... ok
+test_surface_union_and_loss (test_endpoints.EndpointTests) ... ok
+test_timeout_and_synchronous_failure (test_endpoints.EndpointTests) ... ok
+test_reject_wrong_bracket_and_overflow (test_envelope.ArchiveTests) ... ok
+test_t24_digest_and_visible_inputs_only (test_envelope.ArchiveTests) ... ok
+test_finite_bracket_and_direct_one_despite_coarse_search (test_envelope.CandidateTests) ... ok
+test_first_failure_by_time_then_mode (test_envelope.CandidateTests) ... ok
+test_fixed_angle_and_residual_remain_at_zero (test_envelope.CandidateTests) ... ok
+test_invalid_grid_numbers_and_search (test_envelope.CandidateTests) ... ok
+test_model_adapter_uses_both_blocks_and_no_latent_state (test_envelope.CandidateTests) ... ok
+test_nested_bounds_all_constraints_with_frozen_inputs (test_envelope.CandidateTests) ... ok
+test_only_moment_or_middle_time_or_second_mode_fails (test_envelope.CandidateTests) ... ok
+test_cross_right_angle_and_saturation (test_envelope.ProjectionTests) ... ok
+test_frame_sign_zero_error_and_orthogonal (test_envelope.ProjectionTests) ... ok
+test_joint_vertices_and_non_diagonal_sensitivity (test_envelope.ProjectionTests) ... ok
+test_poles_and_resistance_endpoint_swap (test_envelope.ProjectionTests) ... ok
+test_zero_and_separate_ball_radii (test_envelope.ProjectionTests) ... ok
+test_direction_grid (test_envelope_check.ReferenceTests) ... ok
+test_force_couple_and_shift (test_envelope_check.ReferenceTests) ... ok
+test_limit_and_assumption_regressions (test_envelope_check.ReferenceTests) ... ok
+test_too_narrow_bound_is_detected (test_envelope_check.ReferenceTests) ... ok
+test_concurrent_exits_and_counterexamples (test_episode.EpisodeTests) ... ok
+test_future_and_missing (test_episode.EpisodeTests) ... ok
+test_no_contact_and_sustained_overload (test_episode.EpisodeTests) ... ok
+test_nominal_keeps_residual_and_full_matches_legacy (test_episode.EpisodeTests) ... ok
+test_order_independent_trajectories_and_later_intervention (test_episode.EpisodeTests) ... ok
+test_pair_accounting (test_episode.EpisodeTests) ... ok
+test_storage_and_unknown (test_episode.EpisodeTests) ... ok
+test_zero_execution_and_timeout (test_episode.EpisodeTests) ... ok
+test_energy_keeps_negative_cross_term (test_error_budget.BudgetTests) ... ok
+test_full_family_and_zero_gap (test_error_budget.BudgetTests) ... ok
+test_offline_truth_cannot_shift_envelope (test_error_budget.BudgetTests) ... ok
+test_paired_guard (test_error_budget.BudgetTests) ... ok
+test_separate_radii_no_subtraction (test_error_budget.BudgetTests) ... ok
+test_truth_box_and_cone (test_error_budget.BudgetTests) ... ok
+test_units_visibility_time_and_split (test_f76_actions.FieldTests) ... ok
+test_arrival_and_visibility (test_f76_actions.JointTests) ... ok
+test_fallback (test_f76_actions.JointTests) ... ok
+test_joint_fork (test_f76_actions.JointTests) ... ok
+test_coverage_and_pairing (test_f76_actions.MenuTests) ... ok
+test_frozen_direction (test_f76_actions.MenuTests) ... ok
+test_matching (test_f76_actions.MenuTests) ... ok
+test_noise_sensitivity (test_f76_actions.MenuTests) ... ok
+test_online_and_forced_menu (test_f76_actions.MenuTests) ... ok
+test_plan (test_fasttrack.FastTrack) ... ok
+test_route (test_fasttrack.FastTrack) ... ok
+test_replay (test_fasttrack_field.NoCommands) ... ok
+test_template (test_fasttrack_field.NoCommands) ... ok
+test_fork (test_first_step.FirstStepTests) ... ok
+test_gate (test_first_step.FirstStepTests) ... ok
+test_grid (test_first_step.FirstStepTests) ... ok
+test_pair_denominators (test_first_step.FirstStepTests) ... ok
+test_clear_entry_first_hit_and_throat (test_fixture.ChamferTests) ... ok
+test_continuous_approach_detects_chamfer_before_throat (test_fixture.ChamferTests) ... ok
+test_dimensions_and_common_sector_edges (test_fixture.ChamferTests) ... ok
+test_changed_dimensions (test_fixture.FixtureTests) ... ok
+test_face_and_seam_sweeps (test_fixture.FixtureTests) ... ok
+test_original_xml_and_49_poses (test_fixture.FixtureTests) ... ok
+test_reject_invalid_inputs (test_fixture.FixtureTests) ... ok
+test_complete_design_only (test_fixture_plan.FixturePlanTests) ... ok
+test_rejects_incomplete_or_mixed_evidence (test_fixture_plan.FixturePlanTests) ... ok
+test_against_mujoco_tip_site (test_frames.InsertionTests) ... ok
+test_invalid_geometry (test_frames.InsertionTests) ... ok
+test_negative_world_z_advances_without_clipping (test_frames.InsertionTests) ... ok
+test_offset_does_not_change_axial_depth (test_frames.InsertionTests) ... ok
+test_other_fixture_dimensions (test_frames.InsertionTests) ... ok
+test_reference_heights (test_frames.InsertionTests) ... ok
+test_against_mujoco_quaternion_rotation (test_frames.TaskFrameTests) ... ok
+test_entry_origin_and_right_handed_axes (test_frames.TaskFrameTests) ... ok
+test_force_sign_and_side_load (test_frames.TaskFrameTests) ... ok
+test_reject_bad_coordinates (test_frames.TaskFrameTests) ... ok
+test_reject_degenerate_axes (test_frames.TaskFrameTests) ... ok
+test_require_complete_si_units (test_frames.TaskFrameTests) ... ok
+test_task_z_agrees_with_tip_depth (test_frames.TaskFrameTests) ... ok
+test_tilted_frame_known_answer_and_round_trip (test_frames.TaskFrameTests) ... ok
+test_hold_at_cumulative_target (test_free_advance_v53.FreeAdvanceTests) ... ok
+test_invalid (test_free_advance_v53.FreeAdvanceTests) ... ok
+test_no_contact_fallback (test_free_advance_v53.FreeAdvanceTests) ... ok
+test_old_empty_new_free (test_free_advance_v53.FreeAdvanceTests) ... ok
+test_signed_load (test_free_advance_v53.FreeAdvanceTests) ... ok
+test_stop_on_uncertain_tracking_or_clearance (test_free_advance_v53.FreeAdvanceTests) ... ok
+test_denominators (test_gate.GateTest) ... ok
+test_pair (test_gate.GateTest) ... ok
+test_protocol (test_gate.GateTest) ... ok
+test_recheck_keeps_negative_and_missing (test_gate.GateTest) ... ok
+test_selection (test_gate.GateTest) ... ok
+test_centered_path (test_geometry.GeometryTests) ... ok
+test_offset_above_hole (test_geometry.GeometryTests) ... ok
+test_radial_clearance (test_geometry.GeometryTests) ... ok
+test_hysteresis_and_strict_timeout (test_hardware_log_audit.StopAuditTests) ... ok
+test_inconsistent_records (test_hardware_log_audit.StopAuditTests) ... ok
+test_no_invented_trigger_or_sequence (test_hardware_log_audit.StopAuditTests) ... ok
+test_pinned_traces (test_hardware_log_audit.StopAuditTests) ... ok
+test_rejects_unverified_input (test_hardware_log_audit.StopAuditTests) ... ok
+test_updates_and_hold_use_previous_target (test_hardware_log_audit.StopAuditTests) ... ok
+test_zyz_and_antipodes (test_hardware_log_audit.StopAuditTests) ... ok
+test_archive_role_guard_before_payload (test_identify_dual.DualIdentificationTests) ... ok
+test_full_rank_and_declared_zero_control (test_identify_dual.DualIdentificationTests) ... ok
+test_group_weighting (test_identify_dual.DualIdentificationTests) ... ok
+test_matched_effect_and_peak (test_identify_dual.DualIdentificationTests) ... ok
+test_no_label_or_group_mixing (test_identify_dual.DualIdentificationTests) ... ok
+test_nonzero_rank_deficiency_fails_closed (test_identify_dual.DualIdentificationTests) ... ok
+test_prediction_ignores_outcomes_and_responds_to_observation (test_identify_dual.DualIdentificationTests) ... ok
+test_sign_and_zero_controls (test_identify_dual.DualIdentificationTests) ... ok
+test_continuous_design (test_info_v53.InfoTests) ... ok
+test_gap_and_backtrack (test_info_v53.InfoTests) ... ok
+test_surface_visibility (test_info_v53.InfoTests) ... ok
+test_tool_hidden (test_info_v53.InfoTests) ... ok
+test_yaw (test_info_v53.InfoTests) ... ok
+test_drop_and_observation_failure (test_labels.LabelTests) ... ok
+test_first_completion_and_violation_priority (test_labels.LabelTests) ... ok
+test_first_gain_then_stall (test_labels.LabelTests) ... ok
+test_noncontact_free_fit_and_outside_descent (test_labels.LabelTests) ... ok
+test_reject_bad_clock_or_scale (test_labels.LabelTests) ... ok
+test_relative_and_empty (test_labels.LabelTests) ... ok
+test_retreat_and_prefix_not_double_counted (test_labels.LabelTests) ... ok
+test_short_failure_cannot_profit (test_labels.LabelTests) ... ok
+test_direction_counts_and_separate_metrics (test_load_model.LoadTests) ... ok
+test_forecast_causality_negative_and_positive_controls (test_load_model.LoadTests) ... ok
+test_frozen_roles_and_checksums (test_load_model.LoadTests) ... ok
+test_geometry_box_is_not_an_oracle (test_load_model.LoadTests) ... ok
+test_invalid_history_units_and_scope (test_load_model.LoadTests) ... ok
+test_rank_and_degenerate_design (test_load_model.LoadTests) ... ok
+test_si_coefficients_against_augmented_least_squares (test_load_model.LoadTests) ... ok
+test_left_rotation_fixed_center_and_inverse (test_local_actions.LocalTests) ... ok
+test_mask_at_proposal_and_execution (test_local_actions.LocalTests) ... ok
+test_mirror_force_is_polar_moment_is_axial (test_local_actions.LocalTests) ... ok
+test_signed_arm_and_couple (test_local_actions.LocalTests) ... ok
+test_single_axes_and_nonzero_origin (test_local_actions.LocalTests) ... ok
+test_surface_projection_and_discontinuity (test_local_actions.LocalTests) ... ok
+test_symmetry_is_explicit (test_local_actions.LocalTests) ... ok
+test_v1_scale_mask_and_six_components (test_local_actions.LocalTests) ... ok
+test_b0_feedback_and_finite_search (test_lookahead.LookaheadTests) ... ok
+test_empty_and_single_skip_projection (test_lookahead.LookaheadTests) ... ok
+test_future_set_can_change_decision (test_lookahead.LookaheadTests) ... ok
+test_order_and_unobserved_data (test_lookahead.LookaheadTests) ... ok
+test_projection_does_not_mutate_observation (test_lookahead.LookaheadTests) ... ok
+test_protocol (test_lookahead.LookaheadTests) ... ok
+test_timeout_at_boundary_and_after_one_path (test_lookahead.LookaheadTests) ... ok
+test_caliper_floors_and_order (test_matching.MatchingTests) ... ok
+test_future_and_truth_are_excluded (test_matching.MatchingTests) ... ok
+test_history_requires_opposite_trends (test_matching.MatchingTests) ... ok
+test_missing_and_ambiguous (test_matching.MatchingTests) ... ok
+test_unique_and_frozen_parent_design (test_matching.MatchingTests) ... ok
+test_vision_requires_moment_and_force (test_matching.MatchingTests) ... ok
+test_wrist_fixed_boundary_and_strict_difference (test_matching.MatchingTests) ... ok
+test_clock (test_measurability.MeasurementTests) ... ok
+test_pairing (test_measurability.MeasurementTests) ... ok
+test_static_levels (test_measurability.MeasurementTests) ... ok
+test_synthetic_and_missing (test_measurability.MeasurementTests) ... ok
+test_unknown_is_not_zero (test_measurability.MeasurementTests) ... ok
+test_design (test_mm_v54.MillimetreTests) ... ok
+test_force_unknown (test_mm_v54.MillimetreTests) ... ok
+test_lateral_probe_limits (test_mm_v54.MillimetreTests) ... ok
+test_measurement_arrival (test_mm_v54.MillimetreTests) ... ok
+test_mirrored_inputs (test_mm_v54.MillimetreTests) ... ok
+test_opposite_actions (test_mm_v54.MillimetreTests) ... ok
+test_replay (test_mm_v54.MillimetreTests) ... ok
+test_surface_no_lateral_oracle (test_mm_v54.MillimetreTests) ... ok
+test_unavailable_before_force (test_mm_v54.MillimetreTests) ... ok
+test_common_error_cancels (test_pair_resolution.PairResolutionTests) ... ok
+test_family_denominator (test_pair_resolution.PairResolutionTests) ... ok
+test_menu_and_error_validation (test_pair_resolution.PairResolutionTests) ... ok
+test_strict_boundary (test_pair_resolution.PairResolutionTests) ... ok
+test_truth_only_changes_evaluation (test_pair_resolution.PairResolutionTests) ... ok
+test_clock_alignment (test_path_v53.PathTests) ... ok
+test_design_isolation (test_path_v53.PathTests) ... ok
+test_field_independence_and_missing (test_path_v53.PathTests) ... ok
+test_monotonic_at_seam_and_empty (test_path_v53.PathTests) ... ok
+test_phase_gate (test_path_v53.PathTests) ... ok
+test_robust_containment (test_path_v53.PathTests) ... ok
+test_selection (test_path_v53.PathTests) ... ok
+test_timing_and_resolution (test_path_v53.PathTests) ... ok
+test_family_max_and_paired_error (test_peak.PeakTests) ... ok
+test_joint_and_distinct_failure_denominators (test_peak.PeakTests) ... ok
+test_mode_quantiles_and_duplicate_family (test_peak.PeakTests) ... ok
+test_sets_and_strata (test_peak.PeakTests) ... ok
+test_signed_channels_and_shared_endpoints (test_peak.PeakTests) ... ok
+test_split_guards (test_peak.PeakTests) ... ok
+test_disjoint_preflight_and_action_counts (test_peg_dual.DualTests) ... ok
+test_fit_only_comparison_and_duplicate_ids (test_peg_dual.DualTests) ... ok
+test_impulses_preserve_direction_and_transient (test_peg_dual.DualTests) ... ok
+test_invalid_time_and_incomplete_trace (test_peg_dual.DualTests) ... ok
+test_restart_checks_identity_and_rebuilds_labels (test_peg_dual.DualTests) ... ok
+test_reusing_original_seed_is_blocked (test_peg_dual.DualTests) ... ok
+test_two_grids_one_parent_same_group_and_replay (test_peg_dual.DualTests) ... ok
+test_window_and_euler_boundaries (test_peg_dual.DualTests) ... ok
+test_crossed_grid (test_peg_factorial.FactorialTests) ... ok
+test_equal_information_and_step (test_peg_factorial.FactorialTests) ... ok
+test_occlusion_and_latency (test_peg_factorial.FactorialTests) ... ok
+test_portable_accounting (test_peg_factorial.FactorialTests) ... ok
+test_stress_one_factor (test_peg_factorial.FactorialTests) ... ok
+test_surface_information (test_peg_factorial.FactorialTests) ... ok
+test_extend_same_disturbance (test_peg_horizon.HorizonTests) ... ok
+test_first_suggestion_and_empty (test_peg_horizon.HorizonTests) ... ok
+test_polygon_throat_and_tolerance (test_peg_horizon.HorizonTests) ... ok
+test_replay_mismatch (test_peg_horizon.HorizonTests) ... ok
+test_conflict_prevents_collection (test_peg_pilot.PilotTests) ... ok
+test_empty_coverage_is_explicit (test_peg_pilot.PilotTests) ... ok
+test_initial_penetration_is_retained (test_peg_pilot.PilotTests) ... ok
+test_peaks_between_horizons_and_missing_steps (test_peg_pilot.PilotTests) ... ok
+test_plan_is_stable_disjoint_and_balanced (test_peg_pilot.PilotTests) ... ok
+test_reversing_future_action_preserves_visible_history (test_peg_pilot.PilotTests) ... ok
+test_visible_mode_and_ambiguity (test_peg_pilot.PilotTests) ... ok
+test_clock (test_peg_response.ResponseTests) ... ok
+test_frozen_identity (test_peg_response.ResponseTests) ... ok
+test_outer_prefix_and_reset (test_peg_response.ResponseTests) ... ok
+test_peak_window (test_peg_response.ResponseTests) ... ok
+test_saturation_and_decay (test_peg_response.ResponseTests) ... ok
+test_no_release (test_physical_pilot.PilotTests) ... ok
+test_readiness_counts_index_zero (test_physical_pilot.PilotTests) ... ok
+test_spiral (test_physical_pilot.PilotTests) ... ok
+test_strata_and_seeds (test_physical_pilot.PilotTests) ... ok
+test_cap_clipped_at_entry (test_pitch_v53.PitchGeometry) ... ok
+test_empty_or_inverted_invalid (test_pitch_v53.PitchGeometry) ... ok
+test_finite_slab_and_vertical_chamfer (test_pitch_v53.PitchGeometry) ... ok
+test_hold_withdraw_and_penetration (test_pitch_v53.PitchGeometry) ... ok
+test_ideal_and_translation (test_pitch_v53.PitchGeometry) ... ok
+test_pivot_and_inverse (test_pitch_v53.PitchGeometry) ... ok
+test_rim_does_not_complete (test_pitch_v53.PitchGeometry) ... ok
+test_shaft_conflict_and_mirror (test_pitch_v53.PitchGeometry) ... ok
+test_vertical_polygon_seam (test_pitch_v53.PitchGeometry) ... ok
+test_checkpoint_isolated (test_pitch_v53.PitchPlant) ... ok
+test_command_convention (test_pitch_v53.PitchPlant) ... ok
+test_independent_rim_and_wall_sampling (test_pitch_v53.PitchPlant) ... ok
+test_mass_and_inertia (test_pitch_v53.PitchPlant) ... ok
+test_pivot_virtual_work (test_pitch_v53.PitchPlant) ... ok
+test_pure_offset_and_couple (test_pitch_v53.PitchPlant) ... ok
+test_zero_pitch_matches_three_slide (test_pitch_v53.PitchPlant) ... ok
+test_delays_and_leakage (test_placement.PlacementTests) ... ok
+test_failure_terminal (test_placement.PlacementTests) ... ok
+test_independent_hold_and_counterexamples (test_placement.PlacementTests) ... ok
+test_menu_and_rank (test_placement.PlacementTests) ... ok
+test_restore_after_seating (test_placement.PlacementTests) ... ok
+test_slot_open_and_keyed (test_placement.PlacementTests) ... ok
+test_split_and_bad_trace (test_placement.PlacementTests) ... ok
+test_first_nonzero_command_is_integrated_not_teleported (test_plant.PlantTests) ... ok
+test_free_model_has_only_three_undamped_slides_and_servos (test_plant.PlantTests) ... ok
+test_half_step_converges_to_critical_damping_solution (test_plant.PlantTests) ... ok
+test_recorded_run (test_plant.PlantTests) ... ok
+test_reference_hold_and_physics_clock (test_plant.PlantTests) ... ok
+test_reject_invalid_settings (test_plant.PlantTests) ... ok
+test_stationary_endpoint_does_not_drift (test_plant.PlantTests) ... ok
+test_crossed_design (test_probe_choice.ChoiceTests) ... ok
+test_first_violation (test_probe_choice.ChoiceTests) ... ok
+test_probe_extent (test_probe_choice.ChoiceTests) ... ok
+test_timing (test_probe_choice.ChoiceTests) ... ok
+test_trigger_bias (test_probe_choice.ChoiceTests) ... ok
+test_block_resampling (test_probe_size.ProbeSizeTests) ... ok
+test_geometry_direction (test_probe_size.ProbeSizeTests) ... ok
+test_parent_crossing (test_probe_size.ProbeSizeTests) ... ok
+test_risk_and_tie (test_probe_size.ProbeSizeTests) ... ok
+test_routes_do_not_take_late_reading (test_probe_size.ProbeSizeTests) ... ok
+test_targets (test_probe_size.ProbeSizeTests) ... ok
+test_incomplete_or_duplicate (test_recheck.RecheckTest) ... ok
+test_negative_and_empty (test_recheck.RecheckTest) ... ok
+test_reject_leakage (test_recheck.RecheckTest) ... ok
+test_reversal_not_error (test_recheck.RecheckTest) ... ok
+test_command_staircase (test_replay.ReplayTests) ... ok
+test_first_difference_and_termination (test_replay.ReplayTests) ... ok
+test_replay_both_orders (test_replay.ReplayTests) ... ok
+test_contact_orders_and_queue (test_replay_suite.SuiteTests) ... ok
+test_load_and_release_require_contact_history (test_replay_suite.SuiteTests) ... ok
+test_review_depth_and_feedback (test_replay_suite.SuiteTests) ... ok
+test_tip_fit_is_distinct_from_positive_depth (test_replay_suite.SuiteTests) ... ok
+test_direction (test_review_v52.ReviewTests) ... ok
+test_supplement (test_review_v52.ReviewTests) ... ok
+test_archive_frame_times_and_reference (test_review_v53.SupportReviewTests) ... ok
+test_band_edges (test_review_v53.SupportReviewTests) ... ok
+test_empty_bins_and_ambiguous_modes (test_review_v53.SupportReviewTests) ... ok
+test_modes_and_failure_reasons (test_review_v53.SupportReviewTests) ... ok
+test_equal_tangent (test_route_b_fork.ForkTests) ... ok
+test_guided_release (test_route_b_fork.ForkTests) ... ok
+test_immediate_violation_is_not_future_reversal (test_route_b_fork.ForkTests) ... ok
+test_observable_only (test_route_b_fork.ForkTests) ... ok
+test_unique_and_paired (test_route_b_fork.ForkTests) ... ok
+test_future_split_and_strong_baseline (test_route_b_opportunity.OpportunityTests) ... ok
+test_missing_or_rejected (test_route_b_opportunity.OpportunityTests) ... ok
+test_no_release_credit (test_route_b_opportunity.OpportunityTests) ... ok
+test_order_conflict (test_route_b_opportunity.OpportunityTests) ... ok
+test_bad_parameters (test_runs.RunTests) ... ok
+test_config_drives_scan_and_model (test_runs.RunTests) ... ok
+test_failure_during_scan_keeps_partial_samples (test_runs.RunTests) ... ok
+test_invalid_units_recorded_before_model_creation (test_runs.RunTests) ... ok
+test_malformed_config_is_preserved (test_runs.RunTests) ... ok
+test_off_axis_approach_reports_unexpected_contact (test_runs.RunTests) ... ok
+test_replay_from_snapshot_is_independent (test_runs.RunTests) ... ok
+test_causal_filter_weights (test_scale_audit.ScaleAuditTests) ... ok
+test_menu_units (test_scale_audit.ScaleAuditTests) ... ok
+test_snapshot_and_baseline (test_scale_audit.ScaleAuditTests) ... ok
+test_source_and_model_tampering (test_scale_audit.ScaleAuditTests) ... ok
+test_unique_fitting_families (test_scale_audit.ScaleAuditTests) ... ok
+test_unobservable_ties_and_noise (test_scale_audit.ScaleAuditTests) ... ok
+test_window_keeps_endpoint_and_excludes_previous_boundary (test_scale_audit.ScaleAuditTests) ... ok
+test_config_and_grid (test_sensitivity.SensitivityTests) ... ok
+test_impulse_excludes_terminal_solve (test_sensitivity.SensitivityTests) ... ok
+test_matching_and_thresholds (test_sensitivity.SensitivityTests) ... ok
+test_t12_alignment (test_sensitivity.SensitivityTests) ... ok
+test_disk_mid_contact_and_control_boundary (test_snapshot.SnapshotTests) ... ok
+test_external_force_clock_rng_and_isolation (test_snapshot.SnapshotTests) ... ok
+test_mismatches_rejected (test_snapshot.SnapshotTests) ... ok
+test_terminal_once (test_snapshot.SnapshotTests) ... ok
+test_append_keeps_roles_and_blocks_bridge (test_split.SplitTests) ... ok
+test_excluded_sources_and_missing_keys (test_split.SplitTests) ... ok
+test_failed_run_retains_chain (test_split.SplitTests) ... ok
+test_leave_task_out_and_lock_collision (test_split.SplitTests) ... ok
+test_persisted_assignments_do_not_open_payloads (test_split.SplitTests) ... ok
+test_scopes_and_ood (test_split.SplitTests) ... ok
+test_transitive_derivations_and_order (test_split.SplitTests) ... ok
+test_contact_and_moment (test_surface.SurfaceTests) ... ok
+test_counterexamples (test_surface.SurfaceTests) ... ok
+test_flip (test_surface.SurfaceTests) ... ok
+test_gap_and_overload (test_surface.SurfaceTests) ... ok
+test_geometry (test_surface.SurfaceTests) ... ok
+test_projection_delay_and_future (test_surface.SurfaceTests) ... ok
+test_restore_history_and_order (test_surface.SurfaceTests) ... ok
+test_scope (test_surface.SurfaceTests) ... ok
+test_stable_menu_and_margins (test_surface.SurfaceTests) ... ok
+test_disjoint_balanced (test_surface_gate.SurfaceGateTests) ... ok
+test_external_clock (test_surface_gate.SurfaceGateTests) ... ok
+test_intermediate_violation (test_surface_gate.SurfaceGateTests) ... ok
+test_missing_rejected_or_leaked (test_surface_gate.SurfaceGateTests) ... ok
+test_strict_threshold_reversal_and_empty (test_surface_gate.SurfaceGateTests) ... ok
+test_all_three_examples_and_no_metadata (test_task_interfaces.InterfaceTests) ... ok
+test_arrival_and_estimate_change (test_task_interfaces.InterfaceTests) ... ok
+test_fixed_budget_and_reference_endpoint (test_task_interfaces.InterfaceTests) ... ok
+test_mask_order_features_and_rejected_choice (test_task_interfaces.InterfaceTests) ... ok
+test_offline_failure_and_rollback_do_not_affect_decision (test_task_interfaces.InterfaceTests) ... ok
+test_stale_or_unavailable_exits (test_task_interfaces.InterfaceTests) ... ok
+test_surface_force_band_and_task_match (test_task_interfaces.InterfaceTests) ... ok
+test_fixed_only (test_tilt.TiltTests) ... ok
+test_fixed_pair_and_mirror (test_tilt.TiltTests) ... ok
+test_lever_identity (test_tilt.TiltTests) ... ok
+test_bad_settings (test_timing.TimingTests) ... ok
+test_contact_decision_isolation_and_positive_controls (test_timing.TimingTests) ... ok
+test_contact_history_and_pose_source (test_timing.TimingTests) ... ok
+test_future_timestamp_does_not_change_waiting_or_reappear (test_timing.TimingTests) ... ok
+test_hand_timing (test_timing.TimingTests) ... ok
+test_initial_occlusion_restores_from_both_queue_formats (test_timing.TimingTests) ... ok
+test_live_clock_and_physics_step_jumps (test_timing.TimingTests) ... ok
+test_live_late_frame_and_duplicate_do_not_evict_history (test_timing.TimingTests) ... ok
+test_lost_frames_and_expiry_audit (test_timing.TimingTests) ... ok
+test_occlusion_and_resume (test_timing.TimingTests) ... ok
+test_registration_noise_and_history_independent (test_timing.TimingTests) ... ok
+test_select_arrival_order_duplicates_and_future (test_timing.TimingTests) ... ok
+test_select_rejects_clock_jumps_and_bad_feedback (test_timing.TimingTests) ... ok
+test_tampered_in_flight_values_become_visible_only_on_arrival (test_timing.TimingTests) ... ok
+test_admittance_vs_axial (test_translation_v53.TranslationTests) ... ok
+test_hold (test_translation_v53.TranslationTests) ... ok
+test_long_clock_verifies_time_and_step (test_translation_v53.TranslationTests) ... ok
+test_observation_and_box (test_translation_v53.TranslationTests) ... ok
+test_plan (test_translation_v53.TranslationTests) ... ok
+test_reenter_once (test_translation_v53.TranslationTests) ... ok
+test_signed_axes_and_settle (test_translation_v53.TranslationTests) ... ok
+test_unload_limit (test_translation_v53.TranslationTests) ... ok
+test_grid (test_trigger.TriggerTests) ... ok
+test_losses_and_misses (test_trigger.TriggerTests) ... ok
+test_rescue_only_changes_direction_condition (test_trigger.TriggerTests) ... ok
+test_shared_trajectory_and_audit (test_trigger.TriggerTests) ... ok
+test_thresholds_and_removal (test_trigger.TriggerTests) ... ok
+test_budget_edge (test_v60_b04_audit.ReviewCases) ... ok
+test_critical_deadlines_on_triggered_parent (test_v60_b04_audit.ReviewCases) ... ok
+test_cross_does_not_use_hidden_state (test_v60_b04_audit.ReviewCases) ... ok
+test_crossed_commands (test_v60_b04_audit.ReviewCases) ... ok
+test_fixed_routes (test_v60_b04_audit.ReviewCases) ... ok
+test_oracle_upper_bound_and_missing_subsets (test_v60_b04_audit.ReviewCases) ... ok
+test_prior (test_v60_b04_audit.ReviewCases) ... ok
+test_bore_opposite_displacements (test_v60_bore_action.BoreAction) ... ok
+test_circle_angular_refinement (test_v60_bore_action.BoreAction) ... ok
+test_continuous_bounds_and_individual_witness (test_v60_bore_action.BoreAction) ... ok
+test_fixed_post_creates_gap_plateau (test_v60_bore_action.BoreAction) ... ok
+test_matches_outer_analytic (test_v60_bore_action.BoreAction) ... ok
+test_continuous_bounds (test_v60_common_action.CommonAction) ... ok
+test_invariance_and_empty (test_v60_common_action.CommonAction) ... ok
+test_old_geometry (test_v60_common_action.CommonAction) ... ok
+test_rectangle (test_v60_common_action.CommonAction) ... ok
+test_correlated_and_lower_clamp (test_v60_counterexamples.Counterexamples) ... ok
+test_grid (test_v60_counterexamples.Counterexamples) ... ok
+test_mode_witnesses (test_v60_counterexamples.Counterexamples) ... ok
+test_unknown_and_equality (test_v60_counterexamples.Counterexamples) ... ok
+test_declared_cases (test_v60_decision_theory.DecisionTheory) ... ok
+test_exhaustive_against_all_policies (test_v60_decision_theory.DecisionTheory) ... ok
+test_existing_box_solver_crosscheck (test_v60_decision_theory.DecisionTheory) ... ok
+test_invalid_model (test_v60_decision_theory.DecisionTheory) ... ok
+test_joint_observations_preserve_correlation (test_v60_decision_theory.DecisionTheory) ... ok
+test_clock_and_duplicates (test_v60_design.Causality) ... ok
+test_four_samples (test_v60_design.Causality) ... ok
+test_no_metadata (test_v60_design.Causality) ... ok
+test_prefix_and_action (test_v60_design.Causality) ... ok
+test_stage_mask_and_stop (test_v60_design.Causality) ... ok
+test_balanced (test_v60_design.Design) ... ok
+test_prevent_overlap (test_v60_design.Design) ... ok
+test_deadline (test_v60_endpoint.Endpoint) ... ok
+test_priority (test_v60_endpoint.Endpoint) ... ok
+test_windows (test_v60_endpoint.Endpoint) ... ok
+test_exact_thresholds (test_v60_frontier.Switching) ... ok
+test_joint_overhead (test_v60_frontier.Switching) ... ok
+test_overlapping_bounds (test_v60_frontier.Switching) ... ok
+test_corrupt_digest (test_v60_pilot.Pilot) ... ok
+test_last_tick_and_stop (test_v60_pilot.Pilot) ... ok
+test_registration (test_v60_pilot.Pilot) ... ok
+test_archived_snapshot_order (test_v60_recovery.Recovery) ... ok
+test_blind (test_v60_recovery.Recovery) ... ok
+test_no_future (test_v60_recovery.Recovery) ... ok
+test_proportional (test_v60_recovery.Recovery) ... ok
+test_reserves (test_v60_recovery.Recovery) ... ok
+test_examples (test_v60_uncertainty.Uncertainty) ... ok
+test_exhaustive_model_completion (test_v60_uncertainty.Uncertainty) ... ok
+test_existing_outer_box_solver_cannot_prove_real_conflict (test_v60_uncertainty.Uncertainty) ... ok
+test_outer_false_conflict_two_possible_worlds (test_v60_uncertainty.Uncertainty) ... ok
+test_reject_bad_bounds (test_v60_uncertainty.Uncertainty) ... ok
+test_same_reading_can_hide_uncovered_state (test_v60_uncertainty.Uncertainty) ... ok
+test_contact_masks (test_v70_ablation.MaskTests) ... ok
+test_late_frame (test_v70_ablation.MaskTests) ... ok
+test_no_vision (test_v70_ablation.MaskTests) ... ok
+test_release_replay (test_v70_ablation.MaskTests) ... ok
+test_closed_failure_and_deadline (test_v70_b4r.PeriodicBaseline) ... ok
+test_dynamic_axial_target_sign_and_selected_frame (test_v70_b4r.PeriodicBaseline) ... ok
+test_force_objective_is_in_the_solve (test_v70_b4r.PeriodicBaseline) ... ok
+test_hand_solution_and_saturation (test_v70_b4r.PeriodicBaseline) ... ok
+test_recovery_cannot_mask_other_failures (test_v70_b4r.PeriodicBaseline) ... ok
+test_recovery_fresh_frame_wait_timeout_and_budget (test_v70_b4r.PeriodicBaseline) ... ok
+test_seating_uses_observation_and_resets_on_loss_or_rebound (test_v70_b4r.PeriodicBaseline) ... ok
+test_solver_exception_returns_failure (test_v70_b4r.PeriodicBaseline) ... ok
+test_tracking_arrival_and_staleness (test_v70_b4r.PeriodicBaseline) ... ok
+test_vision_changes_solution_and_future_is_ignored (test_v70_b4r.PeriodicBaseline) ... ok
+test_attainment_and_interior (test_v70_continuous.ContinuousTests) ... ok
+test_case_25 (test_v70_continuous.ContinuousTests) ... ok
+test_impossibility_and_keep (test_v70_continuous.ContinuousTests) ... ok
+test_invalid (test_v70_continuous.ContinuousTests) ... ok
+test_free_sample_and_invalid_trace_rejected (test_v70_d04_review.TestD04Replay) ... ok
+test_prediction_features_do_not_use_target_or_contact_label (test_v70_d04_review.TestD04Replay) ... ok
+test_fault_during_seating_blocks_release_until_safe (test_v70_d05_integration.SeatingIntegration) ... ok
+test_denominator (test_v70_endpoint.EndpointTests) ... ok
+test_no_missing_pass (test_v70_endpoint.EndpointTests) ... ok
+test_time_stop_and_slip (test_v70_endpoint.EndpointTests) ... ok
+test_corner_gate_uses_only_loaded_frames (test_v70_height.HeightTests) ... ok
+test_five_method_summary (test_v70_height.HeightTests) ... ok
+test_lateral_gate_rejects_high_side_load (test_v70_height.HeightTests) ... ok
+test_level_replay (test_v70_height.HeightTests) ... 100 main geometries, 3728 method rows, 262 summaries verified
+1 / 5    B4-A
+2 / 5    V7
+3 / 5    首触方向
+4 / 5    按柱高辨向
+5 / 5    槽口检查
+ok
+test_pose_and_post_clearance (test_v70_height.HeightTests) ... ok
+test_probe_stop_is_shared (test_v70_height.HeightTests) ... 1 / 4    B4-A
+2 / 4    V7
+3 / 4    首触方向
+4 / 4    按柱高辨向
+ok
+test_empty_and_uninformative (test_v70_joint.JointTest) ... ok
+test_geometry_and_common_order (test_v70_joint.JointTest) ... ok
+test_native_replay_and_lp (test_v70_joint.JointTest) ... 1 / 4    B4-A
+2 / 4    B5-N
+3 / 4    V7
+4 / 4    首触方向
+1 / 2    相容均值
+2 / 2    连续平移
+ok
+test_same_start_and_noise (test_v70_joint.JointTest) ... ok
+test_batch_equivalence_and_covariance (test_v70_lml.TestV70LML) ... ok
+test_invalid_priors_and_inputs (test_v70_lml.TestV70LML) ... ok
+test_nonzero_process_noise_one_step (test_v70_lml.TestV70LML) ... ok
+test_reset_discard_and_copy_isolation (test_v70_lml.TestV70LML) ... ok
+test_temporal_and_executed_feature_rejections_are_atomic (test_v70_lml.TestV70LML) ... ok
+test_no_action_outside_set (test_v70_p0.P0Tests) ... ok
+test_release_gates (test_v70_p0.P0Tests) ... ok
+test_robust_keeps_feasible_first (test_v70_p0.P0Tests) ... ok
+test_sensor_and_following (test_v70_p0.P0Tests) ... ok
+test_two_polygon_pairs (test_v70_p0.P0Tests) ... ok
+test_feasible_witness (test_v70_projection.ProjectionTests) ... ok
+test_intersections (test_v70_projection.ProjectionTests) ... ok
+test_relaxation_dominates_samples (test_v70_projection.ProjectionTests) ... ok
+test_two_exclusions (test_v70_projection.ProjectionTests) ... ok
+test_method (test_v70_readiness.ManifestTests) ... ok
+test_provenance (test_v70_readiness.ManifestTests) ... ok
+test_reuse (test_v70_readiness.ManifestTests) ... ok
+test_subset (test_v70_readiness.ManifestTests) ... ok
+test_bad_stream (test_v70_shadow.ShadowTests) ... ok
+test_invalid_reading (test_v70_shadow.ShadowTests) ... ok
+test_reject_each (test_v70_shadow.ShadowTests) ... ok
+test_angle (test_v70_signature.SignatureTests) ... ok
+test_exit (test_v70_signature.SignatureTests) ... ok
+test_guard (test_v70_signature.SignatureTests) ... ok
+test_mask (test_v70_signature.SignatureTests) ... ok
+test_trigger (test_v70_signature.SignatureTests) ... ok
+test_inner_polygon_is_not_an_ideal_circle (test_v70_sixd.NativeSixD) ... ok
+test_inter_sample_loss (test_v70_sixd.NativeSixD) ... ok
+test_moment_shift_and_gating (test_v70_sixd.NativeSixD) ... ok
+test_native_archive (test_v70_sixd.NativeSixD) ... 1 / 4    视觉
+2 / 4    三轴力
+3 / 4    六轴力矩
+4 / 4    保留首触
+ok
+test_seat_requires_support_and_attitude (test_v70_sixd.NativeSixD) ... ok
+test_playback_and_contact (test_viewer.GuiTests) ... ok
+test_archive_and_integrity_check (test_viewer.ViewerTests) ... ok
+test_peg_arrows_include_correct_sign_and_frame (test_viewer.ViewerTests) ... ok
+test_replay_seek_does_not_integrate (test_viewer.ViewerTests) ... ok
+test_delayed_trace (test_weak.WeakTests) ... ok
+test_frozen_boundaries (test_weak.WeakTests) ... ok
+test_grid (test_weak.WeakTests) ... ok
+test_pair_denominators (test_weak.WeakTests) ... ok
+test_both_geometry_orders_and_intrinsic_moment (test_wrench.WrenchTests) ... ok
+test_dynamic_four_directions_and_export (test_wrench.WrenchTests) ... ok
+test_intrinsic_torque_and_rotation (test_wrench.WrenchTests) ... ok
+test_invalid_vectors (test_wrench.WrenchTests) ... ok
+test_known_arm (test_wrench.WrenchTests) ... ok
+test_pure_couple (test_wrench.WrenchTests) ... ok
+test_separation_and_mirror (test_wrench.WrenchTests) ... ok
+test_fallback (test_wrist_replication.WristTests) ... ok
+test_grouping (test_wrist_replication.WristTests) ... ok
+test_quantization (test_wrist_replication.WristTests) ... ok
+test_replay (test_wrist_replication.WristTests) ... ok
+test_timing (test_wrist_replication.WristTests) ... ok
+test_visibility (test_wrist_replication.WristTests) ... ok
+test_coverage (test_yaw_sequence.SequenceTests) ... ok
+test_exit_is_loss (test_yaw_sequence.SequenceTests) ... ok
+test_mask_and_thresholds (test_yaw_sequence.SequenceTests) ... ok
+test_no_future_force (test_yaw_sequence.SequenceTests) ... ok
+test_relative_hold_and_timeout (test_yaw_sequence.SequenceTests) ... ok
+test_replay (test_yaw_sequence.SequenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 603 tests in 258.472s
+
+OK
+$ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VIEWER_GUI_TEST=1 .venv/bin/python -m unittest discover -s tests -p test_v70*.py -v
+test_contact_masks (test_v70_ablation.MaskTests) ... ok
+test_late_frame (test_v70_ablation.MaskTests) ... ok
+test_no_vision (test_v70_ablation.MaskTests) ... ok
+test_release_replay (test_v70_ablation.MaskTests) ... ok
+test_closed_failure_and_deadline (test_v70_b4r.PeriodicBaseline) ... ok
+test_dynamic_axial_target_sign_and_selected_frame (test_v70_b4r.PeriodicBaseline) ... ok
+test_force_objective_is_in_the_solve (test_v70_b4r.PeriodicBaseline) ... ok
+test_hand_solution_and_saturation (test_v70_b4r.PeriodicBaseline) ... ok
+test_recovery_cannot_mask_other_failures (test_v70_b4r.PeriodicBaseline) ... ok
+test_recovery_fresh_frame_wait_timeout_and_budget (test_v70_b4r.PeriodicBaseline) ... ok
+test_seating_uses_observation_and_resets_on_loss_or_rebound (test_v70_b4r.PeriodicBaseline) ... ok
+test_solver_exception_returns_failure (test_v70_b4r.PeriodicBaseline) ... ok
+test_tracking_arrival_and_staleness (test_v70_b4r.PeriodicBaseline) ... ok
+test_vision_changes_solution_and_future_is_ignored (test_v70_b4r.PeriodicBaseline) ... ok
+test_attainment_and_interior (test_v70_continuous.ContinuousTests) ... ok
+test_case_25 (test_v70_continuous.ContinuousTests) ... ok
+test_impossibility_and_keep (test_v70_continuous.ContinuousTests) ... ok
+test_invalid (test_v70_continuous.ContinuousTests) ... ok
+test_free_sample_and_invalid_trace_rejected (test_v70_d04_review.TestD04Replay) ... ok
+test_prediction_features_do_not_use_target_or_contact_label (test_v70_d04_review.TestD04Replay) ... ok
+test_fault_during_seating_blocks_release_until_safe (test_v70_d05_integration.SeatingIntegration) ... ok
+test_denominator (test_v70_endpoint.EndpointTests) ... ok
+test_no_missing_pass (test_v70_endpoint.EndpointTests) ... ok
+test_time_stop_and_slip (test_v70_endpoint.EndpointTests) ... ok
+test_corner_gate_uses_only_loaded_frames (test_v70_height.HeightTests) ... ok
+test_five_method_summary (test_v70_height.HeightTests) ... ok
+test_lateral_gate_rejects_high_side_load (test_v70_height.HeightTests) ... ok
+test_level_replay (test_v70_height.HeightTests) ... 1 / 5    B4-A
+2 / 5    V7
+3 / 5    首触方向
+4 / 5    按柱高辨向
+5 / 5    槽口检查
+ok
+test_pose_and_post_clearance (test_v70_height.HeightTests) ... ok
+test_probe_stop_is_shared (test_v70_height.HeightTests) ... 1 / 4    B4-A
+2 / 4    V7
+3 / 4    首触方向
+4 / 4    按柱高辨向
+ok
+test_empty_and_uninformative (test_v70_joint.JointTest) ... ok
+test_geometry_and_common_order (test_v70_joint.JointTest) ... ok
+test_native_replay_and_lp (test_v70_joint.JointTest) ... 1 / 4    B4-A
+2 / 4    B5-N
+3 / 4    V7
+4 / 4    首触方向
+1 / 2    相容均值
+2 / 2    连续平移
+ok
+test_same_start_and_noise (test_v70_joint.JointTest) ... ok
+test_batch_equivalence_and_covariance (test_v70_lml.TestV70LML) ... ok
+test_invalid_priors_and_inputs (test_v70_lml.TestV70LML) ... ok
+test_nonzero_process_noise_one_step (test_v70_lml.TestV70LML) ... ok
+test_reset_discard_and_copy_isolation (test_v70_lml.TestV70LML) ... ok
+test_temporal_and_executed_feature_rejections_are_atomic (test_v70_lml.TestV70LML) ... ok
+test_no_action_outside_set (test_v70_p0.P0Tests) ... ok
+test_release_gates (test_v70_p0.P0Tests) ... ok
+test_robust_keeps_feasible_first (test_v70_p0.P0Tests) ... ok
+test_sensor_and_following (test_v70_p0.P0Tests) ... ok
+test_two_polygon_pairs (test_v70_p0.P0Tests) ... ok
+test_feasible_witness (test_v70_projection.ProjectionTests) ... ok
+test_intersections (test_v70_projection.ProjectionTests) ... ok
+test_relaxation_dominates_samples (test_v70_projection.ProjectionTests) ... ok
+test_two_exclusions (test_v70_projection.ProjectionTests) ... ok
+test_method (test_v70_readiness.ManifestTests) ... ok
+test_provenance (test_v70_readiness.ManifestTests) ... ok
+test_reuse (test_v70_readiness.ManifestTests) ... ok
+test_subset (test_v70_readiness.ManifestTests) ... ok
+test_bad_stream (test_v70_shadow.ShadowTests) ... ok
+test_invalid_reading (test_v70_shadow.ShadowTests) ... ok
+test_reject_each (test_v70_shadow.ShadowTests) ... ok
+test_angle (test_v70_signature.SignatureTests) ... ok
+test_exit (test_v70_signature.SignatureTests) ... ok
+test_guard (test_v70_signature.SignatureTests) ... ok
+test_mask (test_v70_signature.SignatureTests) ... ok
+test_trigger (test_v70_signature.SignatureTests) ... ok
+test_inner_polygon_is_not_an_ideal_circle (test_v70_sixd.NativeSixD) ... ok
+test_inter_sample_loss (test_v70_sixd.NativeSixD) ... ok
+test_moment_shift_and_gating (test_v70_sixd.NativeSixD) ... ok
+test_native_archive (test_v70_sixd.NativeSixD) ... 1 / 4    视觉
+2 / 4    三轴力
+3 / 4    六轴力矩
+4 / 4    保留首触
+ok
+test_seat_requires_support_and_attitude (test_v70_sixd.NativeSixD) ... ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 21.688s
+
+OK
