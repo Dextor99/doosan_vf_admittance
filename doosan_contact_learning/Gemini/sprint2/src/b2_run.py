@@ -1,0 +1,326 @@
+"""S2-B2. Default is offline preview. One explicit stage per process."""
+import argparse
+import ctypes as ct
+import ipaddress
+import json
+import os
+import secrets
+import signal
+import sys
+import time
+from time import perf_counter as clock
+
+import numpy as np
+from scipy.spatial.transform import Rotation
+from b1_xjc_win import LOCAL, OUT, exclusive, read
+from b1_analysis import design, PARAMS, rotation
+from b2_control import (Touch, Trip, air, check_frame, interval, lift, limits,
+                        require, smooth, tare)
+import b2_analysis as metrics
+
+ROOT = LOCAL.parent/"B2"
+PTR = ct.POINTER(ct.c_double)
+
+
+class Arm:
+    def __init__(self, motion):
+        name = "b2_motion_win.dll" if motion else "b2_servol_win.dll"
+        with os.add_dll_directory(str(ROOT)):
+            self.dll = ct.CDLL(str(ROOT/name))
+        self.dll.feedback.argtypes = [PTR]
+        self.dll.open_connection.argtypes = [ct.c_char_p]
+        if motion:
+            self.dll.begin_path.argtypes = [ct.c_int, ct.c_double]
+            self.dll.force_pulse.argtypes = [ct.c_double, ct.c_double]
+            self.dll.send_xyz.argtypes = [PTR]
+            self.dll.stop_safe.argtypes = [ct.c_int]
+
+    def call(self, op, *args):
+        rc = getattr(self.dll, op)(*args)
+        require(rc == 0, f"{op} rc={rc}")
+
+    def frame(self):
+        data = np.zeros(28)
+        self.call("feedback", data.ctypes.data_as(PTR))
+        return data
+
+
+def confirm(label):
+    require(sys.stdin.isatty() and sys.stdout.isatty(), "live console required")
+    code = label+" "+secrets.token_hex(3)
+    print("须已获本阶段批准，核实本供电周期 B1 清零、工具和 TCP、力方向、示教器模式、"
+          "限位与碰撞保护、急停在手、夹爪空闲、净空和线缆。失联由现场接管。")
+    start = clock()
+    require(input("逐项确认后输入 "+code+"\n") == code and clock()-start < 60, "cancelled")
+
+
+def probe(arm):
+    first = prev = arm.frame()
+    times = [first[18]]
+    start = clock()
+    while clock()-start < 1:
+        time.sleep(.002)
+        f = arm.frame()
+        if f[20] != prev[20]:
+            require(f[19] > prev[19] and f[20] > prev[20], "feedback order")
+            times.append(f[18])
+            prev = f
+    print("TCP, joints, state/safety/grant/fault", prev[:6], prev[12:18], prev[23:27],
+          "observed callback dt_ms", metrics.timing(times))
+    return prev, times
+
+
+def stationary(f, park):
+    require(f[23] == 1 and f[21] <= .5 and f[22] <= .1 and
+            np.linalg.norm(f[:3]-park[:3]) <= .3 and
+            np.max(abs(f[12:18]-park[12:18])) <= .2, "park drift")
+
+
+class Sensor:
+    def __init__(self, dev, sign):
+        self.dev, self.sign = dev, sign
+        model = json.loads((OUT/"b1_gravity_model.json").read_bytes())
+        self.theta = np.array([model["parameters"][k] for k in PARAMS])
+        self.mount = model["q_flange_sensor"]
+
+    def sample(self, arm):
+        raw = read(self.dev)
+        stamp = clock()
+        f = arm.frame()
+        r = Rotation.from_euler("ZYZ", f[9:12], degrees=True)
+        expected = design(r.as_quat()[None], self.mount)[0] @ self.theta
+        w = (r*rotation(self.mount)).apply((raw-expected).reshape(2, 3))
+        return stamp, f, raw, self.sign*w.flatten()
+
+
+def baseline(arm, sensor, park, controlled=True):
+    rows = []
+    start = clock()
+    while True:
+        t, f, raw, w = sensor.sample(arm)
+        interval(t-(rows[-1][0] if rows else start))
+        check_frame(f, park, controlled)
+        stationary(f, park)
+        require(limits(w, 0, False)[0] < 1, "unloaded check")
+        rows.append((t, *w))
+        if t-rows[0][0] >= .5:
+            return tare(rows), rows
+
+
+def verify_park(arm, park):
+    start = clock()
+    while clock()-start < 2:
+        f = arm.frame()
+        check_frame(f, park)
+        if f[23] == 1 and f[21] <= .5 and f[22] <= .1:
+            stationary(f, park)
+            return
+        time.sleep(.005)
+    raise Trip("not stationary")
+
+
+def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
+    """Kinds 1 air, 2 touch, 3 upward only, 4 return along the approved corridor."""
+    touch = Touch(depth-2) if kind == 2 else None
+    prev = park[:3].copy()
+    force_rows, air_rows = [], []
+    hold_start = hold_end = None
+    t0, f, raw, w = sensor.sample(arm)
+    check_frame(f, park)
+    stationary(f, park)
+    if kind == 3:
+        require(np.linalg.norm(f[:3]-park[:3]) <= .03, "recovery drift")
+    if kind == 4:
+        require(np.linalg.norm(goal[:3]-park[:3]) <= 20.00001, "return length")
+    if kind != 3:
+        require(limits(w, bias, False)[0] < 1, "not unloaded")
+    arm.call("force_pulse", *limits(w, bias, False))
+    start = last = clock()
+    try:
+        arm.call("begin_path", kind, depth)
+        while True:
+            ts, f, raw, w = sensor.sample(arm)
+            log.append((ts, *raw, *w, *f))
+            interval(ts-t0)
+            t0 = ts
+            check_frame(f, park)
+            require(np.linalg.norm(f[:3]-prev) < 3, "tracking")
+            arm.call("force_pulse", *limits(w, bias, kind in (2, 3)))
+            local = w-bias
+            # Short QPC spin avoids a coarse Windows sleep. Never catch up by bursting.
+            while clock() < last+.020:
+                pass
+            tick = clock()
+            dt, t = tick-last, tick-start
+            interval(dt)
+            target = park[:3].copy()
+            if kind == 1:
+                target += air(min(t, 30))
+                done = t >= 30
+            elif kind == 2:
+                target[2] += touch.step(ts-start, dt, local[2])
+                if touch.phase == "hold" and hold_start is None:
+                    hold_start = ts
+                if touch.phase == "lift" and hold_end is None:
+                    hold_end = ts
+                force_rows.append((ts, *local))
+                done = touch.phase == "done"
+            elif kind == 3:
+                target[2] += lift(t)
+                done = t >= 6
+            else:
+                target += (goal[:3]-target)*smooth(t/10)
+                done = t >= 10
+            stamp = clock()
+            interval(stamp-last)
+            arm.call("send_xyz", target.ctypes.data_as(PTR))
+            last, prev = stamp, target
+            air_rows.append((stamp, *target, f[18], *f[:3]))
+            if done:
+                break
+        arm.call("stop_safe", 0)
+    except BaseException:
+        arm.call("stop_safe", 1)
+        raise
+    finally:
+        # The caller retains complete timing even for a partial trial.
+        if isinstance(log, Record):
+            log.commands = air_rows
+    final = park.copy()
+    final[:3] = target
+    verify_park(arm, final if kind <= 2 else goal)
+    if touch:
+        return force_rows, hold_start, hold_end
+    return air_rows
+
+
+class Record(list):
+    commands = ()
+
+
+def recover(arm, sensor, park, bias, contact, logs):
+    # No blind motion. A failed stop, stale sample or controller fault vetoes recovery.
+    deadline = clock()+2
+    while True:
+        f = arm.frame()
+        check_frame(f, park)
+        if f[23] == 1 and f[21] <= .5 and f[22] <= .1:
+            break
+        require(clock() < deadline, "stop not confirmed")
+        time.sleep(.005)
+    delta = park[:3]-f[:3]
+    require(abs(delta[1]) <= .05, "off corridor")
+    if contact:
+        require(abs(delta[0]) <= .05 and 0 <= delta[2] <= 32, "off vertical")
+    else:
+        require(np.linalg.norm(delta) <= 10, "off air path")
+    if np.linalg.norm(delta) <= .1:
+        return
+    print("Stopped TCP/joints", f[:6], f[12:18], "return TCP", park[:6])
+    if contact:
+        print("Vertical +20 mm to", f[2]+20, "then park")
+    confirm("RECOVER")
+    if contact:
+        up = f.copy()
+        up[2] += 20
+        logs.append(Record())
+        drive(arm, sensor, f, bias, 3, 20, logs[-1], up)
+        f = arm.frame()
+    logs.append(Record())
+    require(np.linalg.norm(f[:3]-park[:3]) <= 20.00001, "return bounds")
+    drive(arm, sensor, f, bias, 4, 20, logs[-1], park)
+    verify_park(arm, park)
+
+
+def run_stage(args, arm, sensor, park, folder):
+    contact = args.stage == "touch"
+    trials = []
+    logs = []
+    try:
+        for i in range(3 if contact else 1):
+            depth = args.gap_mm+2 if contact else 10.
+            print("park TCP/joints", park[:6], park[12:18])
+            print("XYZ bounds mm", park[:3]-([0, 0, depth] if contact else np.array([8, 0, 8])),
+                  park[:3]+([0, 0, 20] if contact else np.array([8, 0, 8])))
+            print("50 Hz, tilt <=2 deg, 0.5 Nm",
+                  "B2.1 accepted, contact 6 mm/s, 10 N, +20 mm" if contact else "30 s, 10 mm/s, 5 N")
+            confirm(args.stage.upper()+" "+str(i+1))
+            if i == 0:
+                baseline(arm, sensor, park, False)
+                arm.call("request_control")
+            bias, samples = baseline(arm, sensor, park)
+            # Persist after the active loop so local tare directly precedes descent.
+            logs.append(Record())
+            try:
+                rows = drive(arm, sensor, park, bias if contact else np.zeros(6),
+                             2 if contact else 1, depth, logs[-1])
+            except (Trip, KeyboardInterrupt) as exc:
+                if isinstance(exc, Trip) and str(exc) not in {
+                        "load limit", "contact range", "unexpected contact height",
+                        "missing surface", "bounce or load timeout", "penetration"}:
+                    raise
+                recover(arm, sensor, park, bias if contact else np.zeros(6), contact, logs)
+                raise
+            finally:
+                np.save(folder/f"baseline{i}.npy", samples)
+            if contact:
+                m = metrics.touch(*rows)
+                print(m)
+                trials.append(rows)
+                require(not m["bounce"] and not m["oscillation"] and m["peak_N"] < 7
+                        and abs(m["steady_mean_N"]-3.5) <= .35, "review touch")
+        if contact:
+            metrics.export(folder/"metrics.json", trials=trials)
+        else:
+            metrics.export(folder/"metrics.json", air_rows=rows)
+    finally:
+        for j, log in enumerate(logs):
+            np.save(folder/f"raw{j}.npy", list(log))
+            np.save(folder/f"cmd{j}.npy", log.commands)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(allow_abbrev=False)
+    flags = p.add_mutually_exclusive_group()
+    flags.add_argument("--allow-motion", action="store_true")
+    flags.add_argument("--read-only", action="store_true")
+    p.add_argument("--stage", choices=("air", "touch"))
+    p.add_argument("--gap-mm", type=float)
+    p.add_argument("--fz-sign", type=int, choices=(-1, 1))
+    p.add_argument("--air-reviewed", action="store_true")
+    p.add_argument("--port")
+    args = p.parse_args(argv)
+    if not args.allow_motion and not args.read_only:
+        print("Offline only. X/Z ±8 mm, 30 s. Separate touch x3, 3.5 N, 1 s.")
+        return
+    if args.allow_motion:
+        require(args.stage and sys.stdin.isatty(), "select stage on console")
+        if args.stage == "touch":
+            require(args.air_reviewed and args.fz_sign and args.gap_mm is not None,
+                    "review air, gap and force direction")
+            Touch(args.gap_mm)
+    host = str(ipaddress.IPv4Address(os.environ["ROBOT_HOST"])).encode()
+    arm = Arm(args.allow_motion)
+    try:
+        arm.call("open_connection", host)
+        park, times = probe(arm)
+        if args.read_only:
+            return
+        require(max(np.diff(times)) <= .040, "feedback too slow")
+        check_frame(park, park, False)
+        stationary(park, park)
+        folder = ROOT/secrets.token_hex(8)
+        folder.mkdir()
+        with exclusive(args.port) as dev:
+            run_stage(args, arm, Sensor(dev, args.fz_sign or 1), park, folder)
+    finally:
+        arm.call("close_connection")
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    try:
+        main()
+    except BaseException as e:
+        print("B2 stopped. Operator takeover.", str(e) if isinstance(e, Trip) else type(e).__name__)
+        raise SystemExit(1)
