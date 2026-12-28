@@ -1,6 +1,6 @@
 {
   "stage": "B2.1",
-  "status": "preflight_blocked_safe_off_vd_sto",
+  "status": "preflight_passed_exit_1",
   "drfl_callbacks": {
     "read_only_initial": {
       "packets": 80,
@@ -163,6 +163,24 @@
       "safety": 2,
       "grant": 0,
       "fault": 1
+    },
+    "preflight_52910d4": {
+      "packets": 80,
+      "span_s": 7.900574900035281,
+      "dt_ms": {
+        "p50": 100.01709999050945,
+        "p95": 100.38833996513858,
+        "p99": 100.4433379904367,
+        "max": 100.49240000080317,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999272331390367,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
     }
   },
   "air": {
@@ -190,6 +208,13 @@
     "fault": 0
   },
   "latest_attempt": {
+    "revision": "52910d4",
+    "exit_code": 1,
+    "diagnostic": null,
+    "observed_safety": 4
+  },
+  "probe_file_time_difference_s": 53.599,
+  "previous_attempt": {
     "revision": "47fa177",
     "exit_code": 1,
     "diagnostic": "VD_STO / VD_SOS: no control request or servo enable",
@@ -199,6 +224,5 @@
     "xjc_opened": false,
     "observed_safety": 2,
     "operator_reported_manual_servo_off": true
-  },
-  "probe_file_time_difference_s": 53.599
+  }
 }

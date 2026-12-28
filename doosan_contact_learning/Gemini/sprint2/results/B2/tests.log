@@ -97,6 +97,7 @@ test_default_never_connects (test_b2.TestB2) ... ok
 test_delay (test_b2.TestB2) ... ok
 test_early_contact (test_b2.TestB2) ... ok
 test_enable_rejected_no_retry (test_b2.TestB2) ... ok
+test_failure_record (test_b2.TestB2) ... ok
 test_feedback_budget_only (test_b2.TestB2) ... ok
 test_gap (test_b2.TestB2) ... ok
 test_grant_cancel (test_b2.TestB2) ... ok
@@ -148,6 +149,6 @@ test_status_only (test_windows_b12.SerialTests) ... ok
 test_unique_adapter_or_explicit_match (test_windows_b12.SerialTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 147 tests in 15.479s
+Ran 148 tests in 15.220s
 
 OK

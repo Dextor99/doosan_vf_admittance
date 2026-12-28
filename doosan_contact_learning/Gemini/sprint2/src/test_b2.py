@@ -143,6 +143,16 @@ class TestB2(unittest.TestCase):
             run.acquire(arm, sensor, frame(), False)
         arm.call.assert_called_once_with("enable_after_grant")
 
+    def test_failure_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            for exc, expected in ((OSError("private-port"), "OSError"),
+                                  (c.Trip("cancelled"), "cancelled"),
+                                  (c.Trip("request_control rc=3"), "request_control rc=3"),
+                                  (c.Trip("private-port"), "Trip")):
+                run.record_failure(Path(d), "serial_open", exc)
+                self.assertEqual(json.loads((Path(d)/"failure.json").read_text()),
+                                 {"phase":"serial_open", "error":expected})
+
     def test_callback_profiles(self):
         for hz, limit in ((10, .150), (50, .040), (100, .040)):
             n = np.arange(8*hz)

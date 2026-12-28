@@ -292,7 +292,29 @@ def acquire(arm, sensor, park, contact):
     arm.call("enter_autonomous")
 
 
-def run_stage(args, arm, sensor, park, folder):
+def record_failure(folder, phase, exc):
+    # Only static labels and validated SDK codes. Never persist console input,
+    # device paths or raw exception text from the OS or serial driver.
+    import re
+    label = type(exc).__name__
+    if isinstance(exc, Trip):
+        reason = str(exc)
+        if reason in {"cancelled", "live console required", "cycle gap", "feedback",
+                      "park drift", "unloaded check", "load limit", "tilt",
+                      "tare duration", "tare samples", "not unloaded", "control lost",
+                      "handover veto", "handover drift", "handover load", "tracking"}:
+            label = reason
+        elif re.fullmatch(r"[a-z_]+ rc=[0-9]+", reason):
+            label = reason
+    print("B2 failure", phase, label, flush=True)
+    try:
+        (folder/"failure.json").write_text(
+            json.dumps(dict(phase=phase, error=label)), encoding="utf8")
+    except OSError:
+        print("Could not save failure record")
+
+
+def run_stage(args, arm, sensor, park, folder, progress):
     contact = args.stage == "touch"
     trials = []
     logs = []
@@ -306,10 +328,13 @@ def run_stage(args, arm, sensor, park, folder):
                   "B2.1 accepted, contact 6 mm/s, 10 N, +20 mm" if contact else "30 s, 10 mm/s, 5 N")
             if park[23] == 3:
                 print("启动时伺服关闭。确认正常关闭原因，授权后需另行确认上电。")
+            progress[0] = "operator_confirmation"
             confirm(args.stage.upper()+" "+str(i+1))
             if i == 0:
+                progress[0] = "pre_grant_baseline"
                 baseline(arm, sensor, park, False, air_off=not contact and park[23] == 3)
                 try:
+                    progress[0] = "handover"
                     acquire(arm, sensor, park, contact)
                 except Trip as exc:
                     status = dict(error=str(exc), mode=arm.dll.current_mode())
@@ -319,10 +344,12 @@ def run_stage(args, arm, sensor, park, folder):
                     print(status)
                     (folder/"refused.json").write_text(json.dumps(status), encoding="utf8")
                     raise
+            progress[0] = "post_grant_baseline"
             bias, samples = baseline(arm, sensor, park)
             # Persist after the active loop so local tare directly precedes descent.
             logs.append(Record())
             try:
+                progress[0] = "drive"
                 rows = drive(arm, sensor, park, bias if contact else np.zeros(6),
                              2 if contact else 1, depth, logs[-1])
             except (Trip, KeyboardInterrupt) as exc:
@@ -340,6 +367,7 @@ def run_stage(args, arm, sensor, park, folder):
                 trials.append(rows)
                 require(not m["bounce"] and not m["oscillation"] and m["peak_N"] < 7
                         and abs(m["steady_mean_N"]-3.5) <= .35, "review touch")
+        progress[0] = "analysis"
         if contact:
             metrics.export(folder/"metrics.json", trials=trials)
         else:
@@ -387,8 +415,15 @@ def main(argv=None):
         stationary(park, park, air_off=air_off)
         folder = ROOT/secrets.token_hex(8)
         folder.mkdir()
-        with exclusive(args.port) as dev:
-            run_stage(args, arm, Sensor(dev, args.fz_sign or 1), park, folder)
+        progress = ["serial_open"]
+        try:
+            with exclusive(args.port) as dev:
+                progress[0] = "sensor_model"
+                sensor = Sensor(dev, args.fz_sign or 1)
+                run_stage(args, arm, sensor, park, folder, progress)
+        except BaseException as exc:
+            record_failure(folder, progress[0], exc)
+            raise
     finally:
         arm.call("close_connection")
 
