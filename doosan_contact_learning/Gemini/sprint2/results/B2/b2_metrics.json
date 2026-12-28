@@ -1,6 +1,6 @@
 {
-  "stage": "B2.1",
-  "status": "air_completed_pending_review",
+  "stage": "B2.2",
+  "status": "three_touch_trials_complete_pending_review",
   "air": {
     "dt_ms": {
       "p50": 20.034999994095415,
@@ -408,5 +408,330 @@
       "xjc_opened": false,
       "servol_commands": 0
     }
+  },
+  "air_status": "accepted",
+  "touch": [
+    {
+      "peak_N": 3.309124425211015,
+      "peak_norm_N": 3.3105860985053837,
+      "steady_mean_N": 3.289547538713809,
+      "steady_ptp_N": 0.039985137001340654,
+      "bounce": false,
+      "oscillation": false,
+      "windows_50": 2,
+      "demeaned_p995_50": [
+        0.001128975125654342,
+        0.00023092657217473346
+      ],
+      "trial": 1,
+      "baseline_frames": 33,
+      "baseline_s": 0.5118070000316948,
+      "baseline_peak_N": 0.19808329282191187,
+      "baseline_fz_N": 0.11009190340351103,
+      "hit_delay_s": 15.174396300048102,
+      "hit_cmd_depth_mm": 23.510277458112313,
+      "hit_feedback_depth_mm": 23.526199340820312,
+      "min_depth_z_mm": 251.21839904785156,
+      "load_to_hold_s": 2.8939879999961704,
+      "hold_s": 1.0073687999974936,
+      "hold_samples": 51,
+      "target_error_N": -0.2104524612861911,
+      "hold_std_N": 0.01055442600271061,
+      "hold_min_N": 3.2691392882096744,
+      "hold_max_N": 3.309124425211015,
+      "hold_first10_to_last10_N": -0.003921327976223132,
+      "min_after_trigger_N": 2.009123215006797,
+      "local_peak_torque_Nm": 0.17249843023834294,
+      "protect_peak_force_N": 3.4215330797875927,
+      "protect_peak_torque_Nm": 0.17249843023834294,
+      "max_feedback_age_ms": 100.28579999925569,
+      "max_tilt_deg": 0.06065731409693583,
+      "max_command_speed_mm_s": 6.255731519368002,
+      "feedback_speed_max_mm_s": 8.189699395009452,
+      "last_frame_error_mm": 0.03151596037975127,
+      "all_samples_granted": true,
+      "fault_samples": 0,
+      "sequence_gaps": 0,
+      "sync_strict": true,
+      "commands": {
+        "samples": 1451,
+        "span_s": 29.089569800009485,
+        "hz": 49.84604481842585,
+        "over_25_count": 0,
+        "over_40_count": 0,
+        "dt_ms": {
+          "p50": 20.04310002666898,
+          "p95": 20.084999967366457,
+          "p99": 20.815819001290947,
+          "max": 21.141899982467294,
+          "over_25_fraction": 0.0
+        }
+      },
+      "xjc_reads": {
+        "samples": 1451,
+        "span_s": 29.08553560002474,
+        "hz": 49.852958526875696,
+        "over_25_count": 369,
+        "over_40_count": 0,
+        "dt_ms": {
+          "p50": 16.004600009182468,
+          "p95": 32.05385997716803,
+          "p99": 32.19561300997157,
+          "max": 32.64119999948889,
+          "over_25_fraction": 0.25448275862068964
+        }
+      },
+      "drfl": {
+        "samples": 292,
+        "span_s": 29.101631900004577,
+        "hz": 9.999439241067241,
+        "over_25_count": 291,
+        "over_40_count": 291,
+        "dt_ms": {
+          "p50": 100.00979999313131,
+          "p95": 100.44660003040917,
+          "p99": 100.66611998481676,
+          "max": 100.78859998611733,
+          "over_25_fraction": 1.0
+        }
+      },
+      "feedback_over_8": [
+        {
+          "time_from_trigger_s": -12.115930400032084,
+          "mm_s": 8.069032642076333,
+          "phase": "approach"
+        },
+        {
+          "time_from_trigger_s": 6.685245000000577,
+          "mm_s": 8.189699395009452,
+          "phase": "lift"
+        }
+      ],
+      "trigger_to_hold_end_feedback_speed_max_mm_s": 0.08129176998324364,
+      "hold_window_span_s": [
+        0.9913673999835737,
+        0.9913744000368752
+      ],
+      "hold_all_in_band": true,
+      "hold_peak_torque_Nm": 0.022494023056158066,
+      "peak_torque_time_from_trigger_s": 4.7487237000023015
+    },
+    {
+      "peak_N": 3.387001760721089,
+      "peak_norm_N": 3.3886224929266464,
+      "steady_mean_N": 3.3419232290493324,
+      "steady_ptp_N": 0.12988707886963313,
+      "bounce": false,
+      "oscillation": false,
+      "windows_50": 2,
+      "demeaned_p995_50": [
+        0.0023538103817911478,
+        0.0003220424955192935
+      ],
+      "trial": 2,
+      "baseline_frames": 33,
+      "baseline_s": 0.5116857999819331,
+      "baseline_peak_N": 0.20683668065506428,
+      "baseline_fz_N": 0.10220773150781737,
+      "hit_delay_s": 15.318308799993247,
+      "hit_cmd_depth_mm": 23.553887546215236,
+      "hit_feedback_depth_mm": 23.5545654296875,
+      "min_depth_z_mm": 251.1827850341797,
+      "load_to_hold_s": 3.1343943000538275,
+      "hold_s": 1.0071672999765724,
+      "hold_samples": 51,
+      "target_error_N": -0.15807677095066763,
+      "hold_std_N": 0.04153801779464241,
+      "hold_min_N": 3.257114681851456,
+      "hold_max_N": 3.387001760721089,
+      "hold_first10_to_last10_N": 0.10286303783299333,
+      "min_after_trigger_N": 2.007104166919774,
+      "local_peak_torque_Nm": 0.17554557116678207,
+      "protect_peak_force_N": 3.4929919672427943,
+      "protect_peak_torque_Nm": 0.17554557116678207,
+      "max_feedback_age_ms": 99.86600000411272,
+      "max_tilt_deg": 0.060571482487731323,
+      "max_command_speed_mm_s": 6.262122608585265,
+      "feedback_speed_max_mm_s": 8.17002966104629,
+      "last_frame_error_mm": 0.033022374546874914,
+      "all_samples_granted": true,
+      "fault_samples": 0,
+      "sequence_gaps": 0,
+      "sync_strict": true,
+      "commands": {
+        "samples": 1470,
+        "span_s": 29.467477899976075,
+        "hz": 49.851568735755045,
+        "over_25_count": 0,
+        "over_40_count": 0,
+        "dt_ms": {
+          "p50": 20.042099989950657,
+          "p95": 20.085880008991808,
+          "p99": 20.827064029872417,
+          "max": 21.282500005327165,
+          "over_25_fraction": 0.0
+        }
+      },
+      "xjc_reads": {
+        "samples": 1470,
+        "span_s": 29.469235400028992,
+        "hz": 49.848595664567355,
+        "over_25_count": 374,
+        "over_40_count": 0,
+        "dt_ms": {
+          "p50": 16.00270002381876,
+          "p95": 32.05437998985872,
+          "p99": 32.139199981465936,
+          "max": 32.47570001985878,
+          "over_25_fraction": 0.2545949625595643
+        }
+      },
+      "drfl": {
+        "samples": 296,
+        "span_s": 29.501763099979144,
+        "hz": 9.999402374707854,
+        "over_25_count": 295,
+        "over_40_count": 295,
+        "dt_ms": {
+          "p50": 100.00219999346882,
+          "p95": 100.49681997625157,
+          "p99": 100.63170599984005,
+          "max": 100.78070004237816,
+          "over_25_fraction": 1.0
+        }
+      },
+      "feedback_over_8": [
+        {
+          "time_from_trigger_s": -13.616128399968147,
+          "mm_s": 8.17002966104629,
+          "phase": "approach"
+        }
+      ],
+      "trigger_to_hold_end_feedback_speed_max_mm_s": 0.06846139883881978,
+      "hold_window_span_s": [
+        0.975089899962768,
+        0.991346099996008
+      ],
+      "hold_all_in_band": true,
+      "hold_peak_torque_Nm": 0.03141424525987369,
+      "peak_torque_time_from_trigger_s": 4.95704609999666
+    },
+    {
+      "peak_N": 3.3727833879642013,
+      "peak_norm_N": 3.3755227596277146,
+      "steady_mean_N": 3.3318230264906425,
+      "steady_ptp_N": 0.11992681988262932,
+      "bounce": false,
+      "oscillation": false,
+      "windows_50": 2,
+      "demeaned_p995_50": [
+        0.0019320592976370965,
+        0.00019221428057211167
+      ],
+      "trial": 3,
+      "baseline_frames": 33,
+      "baseline_s": 0.511591500020586,
+      "baseline_peak_N": 0.20711168846116745,
+      "baseline_fz_N": 0.10645435653744834,
+      "hit_delay_s": 15.2543615999748,
+      "hit_cmd_depth_mm": 23.546232185304888,
+      "hit_feedback_depth_mm": 23.53350830078125,
+      "min_depth_z_mm": 251.18421936035156,
+      "load_to_hold_s": 2.9417933000368066,
+      "hold_s": 1.0073684999952093,
+      "hold_samples": 51,
+      "target_error_N": -0.16817697350935745,
+      "hold_std_N": 0.03542854929057944,
+      "hold_min_N": 3.252856568081572,
+      "hold_max_N": 3.3727833879642013,
+      "hold_first10_to_last10_N": 0.08192512292002085,
+      "min_after_trigger_N": 2.0028118247656574,
+      "local_peak_torque_Nm": 0.17531811548393972,
+      "protect_peak_force_N": 3.4811425294287393,
+      "protect_peak_torque_Nm": 0.17531811548393972,
+      "max_feedback_age_ms": 100.12790001928806,
+      "max_tilt_deg": 0.05910445918373819,
+      "max_command_speed_mm_s": 6.264205375881902,
+      "feedback_speed_max_mm_s": 7.587535424020768,
+      "last_frame_error_mm": 0.030254561938623352,
+      "all_samples_granted": true,
+      "fault_samples": 0,
+      "sequence_gaps": 0,
+      "sync_strict": true,
+      "commands": {
+        "samples": 1457,
+        "span_s": 29.22704159998102,
+        "hz": 49.81687917400937,
+        "over_25_count": 1,
+        "over_40_count": 0,
+        "dt_ms": {
+          "p50": 20.045500015839934,
+          "p95": 20.10342500580009,
+          "p99": 20.893199983402155,
+          "max": 28.245800000149757,
+          "over_25_fraction": 0.0006868131868131869
+        }
+      },
+      "xjc_reads": {
+        "samples": 1457,
+        "span_s": 29.229327999986708,
+        "hz": 49.812982358015965,
+        "over_25_count": 372,
+        "over_40_count": 0,
+        "dt_ms": {
+          "p50": 16.004050004994497,
+          "p95": 32.05869998782873,
+          "p99": 32.13824998529162,
+          "max": 32.45729999616742,
+          "over_25_fraction": 0.2554945054945055
+        }
+      },
+      "drfl": {
+        "samples": 293,
+        "span_s": 29.201352799951565,
+        "hz": 9.999536733807906,
+        "over_25_count": 292,
+        "over_40_count": 292,
+        "dt_ms": {
+          "p50": 100.00419997959398,
+          "p95": 100.47326497733593,
+          "p99": 100.5532279930776,
+          "max": 100.68610002053902,
+          "over_25_fraction": 1.0
+        }
+      },
+      "feedback_over_8": [],
+      "trigger_to_hold_end_feedback_speed_max_mm_s": 0.1692356806760443,
+      "hold_window_span_s": [
+        0.991429399990011,
+        0.9753085999982432
+      ],
+      "hold_all_in_band": true,
+      "hold_peak_torque_Nm": 0.02548235843505464,
+      "peak_torque_time_from_trigger_s": 4.780612700036727
+    }
+  ],
+  "touch_summary": {
+    "n": 3,
+    "target_N": 3.5,
+    "hold_mean_N": 3.3210979314179276,
+    "between_trial_sd_N": 0.027786219296077993,
+    "signed_error_N": -0.17890206858207236,
+    "signed_error_pct": -5.111487673773496,
+    "scheduled_commands": 4378,
+    "command_intervals": 4375,
+    "command_hz": 49.83818861582318,
+    "command_dt_ms": {
+      "p50": 20.0433999998495,
+      "p95": 20.09519998682663,
+      "p99": 20.847632011864334,
+      "max": 28.245800000149757
+    },
+    "over_25_count": 1,
+    "over_25_fraction": 0.00022857142857142857,
+    "over_40_count": 0,
+    "unique_feedback": 881,
+    "feedback_speed_over_8_samples": 3,
+    "independent_noise_bound_established": false
   }
 }
