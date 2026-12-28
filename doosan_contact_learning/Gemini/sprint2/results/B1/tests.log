@@ -107,3 +107,89 @@ test_unique_adapter_or_explicit_match (test_windows_b12.SerialTests) ... ok
 Ran 73 tests in 6.473s
 
 OK
+
+2026-12-28 Windows CDR offline - explicit legacy approval, 79 tests
+test_fails_on_repeated_orientation_and_bad_mount (test_b1.Gravity) ... ok
+test_historical_15_5 (test_b1.Gravity) ... ok
+test_moment_units_and_undefined_bound (test_b1.Gravity) ... ok
+test_mount_and_first_moment (test_b1.Gravity) ... ok
+test_noise_retains_model_residual_and_slow_drift (test_b1.Gravity) ... ok
+test_strict_split (test_b1.Gravity) ... ok
+test_twenty_pose_split (test_b1.Gravity) ... ok
+test_unknown_mass_cannot_identify_common_force_gain (test_b1.Gravity) ... ok
+test_window_alignment_and_order (test_b1.Gravity) ... ok
+test_bad_frames (test_b1.Static) ... ok
+test_gate_accepts_both_sensor_signs (test_b1.Static) ... ok
+test_legacy_fc04 (test_b1.Static) ... ok
+test_missing_measurements_never_pass (test_b1.Static) ... ok
+test_public_static_evidence (test_b1.Static) ... ok
+test_saturation_duration_and_mass (test_b1.Static) ... ok
+test_three_independent_rejections (test_b1.Static) ... ok
+test_all_prompts_precede_actions (test_b12.B12) ... ok
+test_emergency_no_restart (test_b12.B12) ... ok
+test_fit_split_and_freeze (test_b12.B12) ... ok
+test_guard (test_b12.B12) ... ok
+test_no_cli_confirmation (test_b12.B12) ... ok
+test_nominal_fk (test_b12.B12) ... ok
+test_off_rechecks_grant_after_confirmation (test_b12.B12) ... ok
+test_off_requires_distinct_enable_and_auto (test_b12.B12) ... ok
+test_operator_signal_and_return (test_b12.B12) ... ok
+test_real_stream_callback_with_mock_sensor (test_b12.B12) ... ok
+test_record_rejected_monitor_frame_no_restart (test_b12.B12) ... ok
+test_reject_wrong_pose_token (test_b12.B12) ... ok
+test_return_starts_at_actual_position (test_b12.B12) ... ok
+test_route_and_mid_arc_return (test_b12.B12) ... ok
+test_separate_hover_export_guards (test_b12.B12) ... ok
+test_sto_never_requests_or_enables (test_b12.B12) ... ok
+test_transfer_diagnostic_rejects_motion_or_stop (test_b12.B12) ... ok
+test_transfer_sto (test_b12.B12) ... ok
+test_approved_hash_and_confirmation_precede_import (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_cli_rejects_unknown_before_import (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_decline_before_import (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_declined_before_tmain (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_default_and_preview_have_no_io (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_failed_arrival_prevents_next_segment (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_fc04_short_response_no_retry (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_gripper_fault_aborts_before_stream (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_health_only_no_motion (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_health_outlier_aborts_and_keeps_frame (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_hover_rejects_wrong_height_before_sampling (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_interrupt_no_retry_or_automatic_return (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_interrupted_block_preserves_partial_samples (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_invalid_tcp_preserves_park (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_missing_or_misplaced_flag_before_io (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_pose_decline_prevents_next_move (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_raw_large_offset_stops_on_first_frame (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_recheck_file_after_prompt (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_refuse_motion_without_health_or_envelope (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_sensor_only_never_loads_driver (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_ten_poses_return_and_hover_roundtrip (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_unscaled_tcp_speed_limit (test_b12_win_cdrflex.CdrAcquisition) ... ok
+test_cancel (test_b1_tare.StationaryTest) ... ok
+test_capture_crc (test_b1_tare.StationaryTest) ... ok
+test_changed_wrench (test_b1_tare.StationaryTest) ... ok
+test_motion_between_writes (test_b1_tare.StationaryTest) ... ok
+test_no_retry (test_b1_tare.StationaryTest) ... ok
+test_only_bias_changes (test_b1_tare.StationaryTest) ... ok
+test_overlap_rotation_and_failed_tare (test_b1_tare.StationaryTest) ... ok
+test_public_stationary_result (test_b1_tare.StationaryTest) ... ok
+test_archive_previous_figure_and_report_in_sandbox (test_cdr_export.CdrExport) ... ok
+test_reject_hover_gap (test_cdr_export.CdrExport) ... ok
+test_reject_incomplete_and_bad_return (test_cdr_export.CdrExport) ... ok
+test_review_and_geometry (test_cdr_export.CdrExport) ... ok
+test_default_dry_and_bad_flags (test_windows_b12.Gates) ... ok
+test_dll_isolation_without_open (test_windows_b12.Gates) ... ok
+test_loss_or_contact_blocks_return (test_windows_b12.Gates) ... ok
+test_off_denied_by_default (test_windows_b12.Gates) ... ok
+test_tcp_is_not_flange (test_windows_b12.Gates) ... ok
+test_tracking_and_exact_targets (test_windows_b12.Gates) ... ok
+test_exclusive (test_windows_b12.SerialTests) ... ok
+test_fc04_integrity (test_windows_b12.SerialTests) ... ok
+test_refuse_other_frames (test_windows_b12.SerialTests) ... ok
+test_status_only (test_windows_b12.SerialTests) ... ok
+test_unique_adapter_or_explicit_match (test_windows_b12.SerialTests) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 6.457s
+
+OK

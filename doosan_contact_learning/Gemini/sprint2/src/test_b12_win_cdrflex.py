@@ -3,6 +3,7 @@ from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import builtins
 from unittest.mock import Mock, patch
 
 import numpy as np
@@ -68,25 +69,72 @@ class CdrAcquisition(unittest.TestCase):
         driver.assert_not_called()
         serial.assert_not_called()
 
-    def test_reject_unsafe_and_unknown_before_import(self):
-        path = Mock()
-        path.read_bytes.return_value=b"example"
-        for digest in (c.LEGACY,"other"):
-            with patch.object(c.hashlib,"sha256",return_value=Mock(hexdigest=lambda:digest)):
-                with self.assertRaises(c.Hazard):
-                    c.review_binary(path)
+    def test_missing_or_misplaced_flag_before_io(self):
+        with patch.object(c,"load_cdr") as driver,patch.object(c,"exclusive") as serial, \
+             patch.object(c.sys.stdin,"isatty",return_value=True),patch("sys.stderr"):
+            for args in (["--health"],["--allow-motion","--tool-radius-mm","190","--health-session","old"],
+                         ["--hover-session","old","--height-mm","310"],
+                         ["--allow-legacy-cdrflex","--xjc-only"],["--allow-legacy-cdrflex"],
+                         ["--allow-legacy-cdrflex","--allow-motion","--tool-radius-mm","190",
+                          "--health-session","old","--height-mm","310"]):
+                with self.assertRaises(SystemExit):
+                    c.main(args)
+            driver.assert_not_called()
+            serial.assert_not_called()
+        with self.assertRaisesRegex(c.Hazard,"explicit"):
+            c.review_binary(Mock())
 
-    def test_cli_rejects_unsafe_binary_before_serial(self):
+    def test_cli_rejects_unknown_before_import(self):
         path=self.root/c.MODULE
         path.write_bytes(b"fake library")
         with patch.object(c,"RELEASE",self.root),patch.object(c.sys.stdin,"isatty",return_value=True), \
-             patch.object(c.hashlib,"sha256",return_value=Mock(hexdigest=lambda:c.LEGACY)), \
              patch.object(c,"exclusive") as serial,patch.object(c.importlib.util,"find_spec") as lookup:
-            with self.assertRaisesRegex(c.Hazard,"DO10"):
-                c.main(["--health"])
+            with self.assertRaisesRegex(c.Hazard,"SHA-256"):
+                c.main(["--allow-legacy-cdrflex","--health"])
         serial.assert_not_called()
         lookup.assert_not_called()
         c.confirm.assert_not_called()
+
+    def test_approved_hash_and_confirmation_precede_import(self):
+        path=self.root/c.MODULE
+        path.write_bytes(b"fake library")
+        digest=c.hashlib.sha256(path.read_bytes()).hexdigest()
+        original=builtins.__import__
+        def intercept(name,*a,**kw):
+            if name=="cdrflex":
+                self.cd.events.append("import")
+                return self.cd
+            return original(name,*a,**kw)
+        with patch.object(c,"RELEASE",self.root),patch.object(c,"LEGACY",digest), \
+             patch.object(c.importlib.util,"find_spec",return_value=Mock(origin=str(path))), \
+             patch.object(c.os,"add_dll_directory",return_value=nullcontext()), \
+             patch.object(builtins,"__import__",side_effect=intercept):
+            with c.load_cdr(True) as mod:
+                self.assertIs(mod,self.cd)
+                self.job.connect()
+        self.assertEqual(self.cd.events,["LOAD LEGACY","import","CONNECT 50",("connect",50)])
+
+    def test_recheck_file_after_prompt(self):
+        path=self.root/c.MODULE
+        path.write_bytes(b"reviewed mock")
+        digest=c.hashlib.sha256(path.read_bytes()).hexdigest()
+        c.confirm.side_effect=lambda action:path.write_bytes(b"changed")
+        with patch.object(c,"RELEASE",self.root),patch.object(c,"LEGACY",digest), \
+             patch.object(c.importlib.util,"find_spec",return_value=Mock(origin=str(path))), \
+             patch.object(c.os,"add_dll_directory",return_value=nullcontext()):
+            with self.assertRaisesRegex(c.Hazard,"SHA-256"),c.load_cdr(True):
+                self.fail("changed module loaded")
+
+    def test_decline_before_import(self):
+        path=self.root/c.MODULE
+        path.write_bytes(b"fake")
+        c.confirm.side_effect=c.Hazard("operator declined")
+        with patch.object(c,"RELEASE",self.root), \
+             patch.object(c,"LEGACY",c.hashlib.sha256(path.read_bytes()).hexdigest()), \
+             patch.object(c.os,"add_dll_directory") as dll:
+            with self.assertRaisesRegex(c.Hazard,"declined"),c.load_cdr(True):
+                self.fail("loaded after denial")
+            dll.assert_not_called()
 
     def test_refuse_motion_without_health_or_envelope(self):
         with patch("sys.stderr"),patch.object(c,"load_cdr") as driver:
@@ -94,7 +142,7 @@ class CdrAcquisition(unittest.TestCase):
                          ["--health","--allow-motion"],["--health","--reference-joints",*map(str,self.park)],
                          ["--allow-motion","--health-session","missing","--tool-radius-mm","169"]):
                 with self.assertRaises(SystemExit):
-                    c.main(args)
+                    c.main(["--allow-legacy-cdrflex",*args])
             driver.assert_not_called()
 
     def test_sensor_only_never_loads_driver(self):
@@ -115,8 +163,8 @@ class CdrAcquisition(unittest.TestCase):
         with patch.object(c.sys.stdin,"isatty",return_value=True),patch.object(c,"LOCAL",self.root), \
              patch.object(c,"load_cdr",return_value=nullcontext(self.cd)), \
              patch.object(c,"exclusive",return_value=nullcontext(object())):
-            c.main(["--health"])
-        self.assertEqual(self.cd.events,["CONNECT 10",("connect",10)])
+            c.main(["--allow-legacy-cdrflex","--health"])
+        self.assertEqual(self.cd.events,["CONNECT 50",("connect",50)])
         self.assertEqual(self.cd.tcp_reads,1)
         d = next(self.root.glob("b12_cdr_*"))
         self.assertTrue((d/"health_complete").is_file())
@@ -129,11 +177,11 @@ class CdrAcquisition(unittest.TestCase):
         model = self.job.calibrate(190.)
         np.testing.assert_allclose(self.cd.q,self.park)
         prompts=[x for x in self.cd.events if isinstance(x,str)]
-        self.assertEqual(prompts,["CONNECT 10"]+[f"POSE {i:02}" for i in range(1,11)]+["RETURN"])
+        self.assertEqual(prompts,["CONNECT 50"]+[f"POSE {i:02}" for i in range(1,11)]+["RETURN"])
         moves=[e for e in self.cd.events if e[0]=="move"]
         self.assertTrue(moves)
         for _,start,target,v,a in moves:
-            self.assertEqual((v,a),(2,3))
+            self.assertEqual((v,a),(4,6))
             self.assertLessEqual(max(abs(target-start)),7.51)
             self.assertLessEqual(max(abs(target-self.park)),25.)
             self.assertEqual(np.count_nonzero(abs(target-start)>1e-8),1)
@@ -210,6 +258,37 @@ class CdrAcquisition(unittest.TestCase):
              patch.object(c,"load_cdr",return_value=nullcontext(self.cd)), \
              patch.object(c,"exclusive",return_value=nullcontext(object())), \
              patch.object(c,"gripper_status",return_value={"fault":1}),self.assertRaises(c.Hazard):
-            c.main(["--health","--check-gripper"])
+            c.main(["--allow-legacy-cdrflex","--health","--check-gripper"])
         c.stream.assert_not_called()
-        self.assertEqual(self.cd.events,["CONNECT 10",("connect",10)])
+        self.assertEqual(self.cd.events,["CONNECT 50",("connect",50)])
+
+    def test_raw_large_offset_stops_on_first_frame(self):
+        def bad(fd,seconds,observe):
+            observe(np.array([0.,0.,-167.,0.,0.,0.]))
+            self.fail("continued after gross offset")
+        c.stream.side_effect=bad
+        with self.assertRaisesRegex(c.Hazard,"raw force"):
+            c.static_check(self.root,object())
+        self.assertEqual(np.load(self.root/"static_partial_raw.npy")[0,3],-167.)
+        self.assertFalse((self.root/"static.npy").exists())
+
+    def test_unscaled_tcp_speed_limit(self):
+        self.job.tcp[2]+=250.
+        with self.assertRaisesRegex(c.Hazard,"unscaled TCP"):
+            self.job.calibrate(270.)
+        self.assertFalse(self.cd.events)
+
+    def test_fc04_short_response_no_retry(self):
+        port=Mock(in_waiting=0)
+        port.write.return_value=8
+        port.read.return_value=b""
+        link=c.FC04Counts(port)
+        from b1_xjc_win import read
+        with self.assertRaises(OSError):
+            read(link)
+        port.write.assert_called_once_with(c.REQUEST)
+        port.read.assert_called_once_with(29)
+        self.assertEqual((link.attempts,link.sent,link.received,link.pending),(1,8,0,0))
+        with self.assertRaises(c.Hazard):
+            link.write(b"other")
+        port.write.assert_called_once()

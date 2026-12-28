@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-from b1_xjc_win import LOCAL, OUT, exclusive, gripper_status, read, stats, stream
+from b1_xjc_win import LOCAL, OUT, REQUEST, exclusive, gripper_status, read, stats, stream
 from b1_analysis import PARAMS, design, prepare
 from b12_run import (OFFSETS, PARK, TRAIN, Hazard, console_response, fit_poses,
                      fk, nodes, posture)
@@ -21,33 +21,42 @@ RELEASE = Path(__file__).resolve().parents[3]/"Camera_calibrate/robot_out/build/
 MODULE = "cdrflex.cp310-win_amd64.pyd"
 # This specific build sets DO10 and installs automatic recovery/reconnect callbacks.
 LEGACY = "a273ea3a310d842cadcf03c14ff55ef643e7397f5ef31cf06767e35ac2bc1f94"
-# No reviewed CDR build currently meets the no-retry and no-automatic-reset contract.
-REVIEWED = frozenset()
+OVERRIDE_PERCENT = 50
+MOVE_VEL, MOVE_ACC = 4, 6
+NOMINAL_VEL = MOVE_VEL*OVERRIDE_PERCENT/100
+LEGACY_WARNING = (
+    "注意：控制箱 DO10 将被置高，请确认接线安全。原生回调会自动接管控制权、上伺服，"
+    "可能自动复位安全停机和断线重连。倍率在使能后才设置。"
+    "确认 VD_STO 原因已排除、无待处理报警、示教器就绪，物理急停在手并全程监护。"
+)
 LIMIT = np.array([.5]*3+[.05]*3)
 
 
-def review_binary(path):
+def review_binary(path,allow_legacy=False):
+    if not allow_legacy:
+        raise Hazard("explicit --allow-legacy-cdrflex required")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest == LEGACY:
-        raise Hazard("tmain writes DO10 and can auto-reset, take control and reconnect; blocked before import")
-    if digest not in REVIEWED:
-        raise Hazard("unverified cdrflex build")
+    if digest != LEGACY:
+        raise Hazard("cdrflex SHA-256 mismatch")
     return digest
 
 
 @contextmanager
-def load_cdr():
+def load_cdr(allow_legacy=False):
     path = (RELEASE/MODULE).resolve(strict=True)
     if path.parent != RELEASE.resolve() or sys.version_info[:2] != (3,10) or os.name != "nt":
         raise Hazard("expected local Windows CPython 3.10 module")
-    digest = review_binary(path)
+    digest = review_binary(path,allow_legacy)
     if "cdrflex" in sys.modules:
         raise Hazard("unexpected preloaded driver")
+    print(LEGACY_WARNING,flush=True)
+    confirm("LOAD LEGACY")
     with os.add_dll_directory(str(RELEASE)):
         sys.path.insert(0,str(RELEASE))
         try:
             spec = importlib.util.find_spec("cdrflex")
-            if not spec or Path(spec.origin).resolve()!=path or review_binary(path)!=digest:
+            if ("cdrflex" in sys.modules or not spec or not spec.origin or Path(spec.origin).resolve()!=path
+                    or review_binary(path,allow_legacy)!=digest):
                 raise Hazard("unexpected extension")
             import cdrflex as cd
             yield cd
@@ -79,7 +88,7 @@ def six(values):
 
 def plan(park, radius):
     park = six(park)
-    if not np.isfinite(radius) or radius<170 or (121.+radius)*np.deg2rad(2.)>25.:
+    if not np.isfinite(radius) or radius<170 or (121.+radius)*np.deg2rad(NOMINAL_VEL)>25.:
         raise Hazard("invalid envelope or nominal TCP speed bound")
     targets = [posture(park,d) for d in OFFSETS]
     anchor = fk(park)[0]
@@ -94,7 +103,9 @@ def plan(park, radius):
     chord = 2*np.sin(np.deg2rad(25/2))
     print("Return deg",park.round(5).tolist(),"max nominal flange mm",round(maximum,3),
           "tool displacement bound mm",round((121.+radius)*chord,3),
-          "radius mm",radius,"J4/J5 only, +/-25 deg, 2 deg/s, 3 deg/s^2.",
+          "radius mm",radius,"J4/J5 only, +/-25 deg.",
+          "movej deg/s, deg/s^2",MOVE_VEL,MOVE_ACC,"override %",OVERRIDE_PERCENT,
+          "nominal deg/s",NOMINAL_VEL,"actual speed and acceleration unverified.",
           "Check all joint limits, via-park segments and clearance on site.",flush=True)
     return targets
 
@@ -123,6 +134,32 @@ def acquire(folder, name, fd, seconds, sample):
         raise
 
 
+class FC04Counts:
+    """Record byte counts for the last XJC transaction, never device identifiers."""
+    def __init__(self,port):
+        self.port = port
+        self.sent = self.received = self.pending = None
+        self.attempts = 0
+
+    @property
+    def in_waiting(self):
+        self.pending = self.port.in_waiting
+        return self.pending
+
+    def write(self,frame):
+        if frame!=REQUEST:
+            raise Hazard("expected XJC FC04 only")
+        self.attempts += 1
+        self.sent = self.received = None
+        self.sent = self.port.write(frame)
+        return self.sent
+
+    def read(self,count):
+        data = self.port.read(count)
+        self.received = len(data)
+        return data
+
+
 def static_check(folder, fd, park=None, verify=None):
     ref = json.loads((OUT/"stationary_rebase.json").read_bytes())
     expected = None if park is None else prediction(park,ref)
@@ -134,12 +171,22 @@ def static_check(folder, fd, park=None, verify=None):
             verify()
             last=time.monotonic()
         if expected is None:
+            # Screen for a large raw offset without claiming gravity compensation.
+            if np.any(abs(w[:3])>10.):
+                print("Rejected raw FC04 N/Nm",w,flush=True)
+                raise Hazard("raw force over 10 N during unloaded check; no tare")
             return ()
         if np.any(abs(w-expected)>LIMIT):
             print("Rejected FC04 N/Nm",w,"residual",w-expected,flush=True)
             raise Hazard("static residual out of limits; no tare")
         return quat
-    data = acquire(folder,"static",fd,10.,observe)
+    link = FC04Counts(fd)
+    try:
+        data = acquire(folder,"static",link,10.,observe)
+    except (OSError,ValueError) as exc:
+        print("FC04",type(exc).__name__,"attempt",link.attempts,"tx/8",link.sent,
+              "rx/29",link.received,"last pending",link.pending,flush=True)
+        raise
     if verify:
         verify()
     print("FC04 N/Nm",stats(data),flush=True)
@@ -164,9 +211,9 @@ class Session:
         self.checks = []
 
     def connect(self):
-        print("tmain(10) 可取得控制权并上伺服，非只读连接。倍率设置不能防止启动副作用。",flush=True)
-        confirm("CONNECT 10")
-        result = self.cd.tmain(10)
+        print(LEGACY_WARNING, "本次 tmain 将设置 50% 倍率，连接会改变设备状态。",flush=True)
+        confirm("CONNECT 50")
+        result = self.cd.tmain(OVERRIDE_PERCENT)
         if result is not None and result is not True:
             raise Hazard("connection rejected")
         self.park = six(self.cd.get_current_posj())
@@ -195,7 +242,7 @@ class Session:
             w = read(self.fd)
             if np.linalg.norm(w[:3])>7 or np.linalg.norm(w[3:])>.4:
                 raise Hazard("unexpected wrench before segment")
-            result = self.cd.movej(target.tolist(),2,3)
+            result = self.cd.movej(target.tolist(),MOVE_VEL,MOVE_ACC)
             if result is not None and result is not True:
                 raise Hazard("move rejected")
             self.joint(target,.05)
@@ -235,8 +282,13 @@ class Session:
         np.save(self.folder/"checks.npy",np.asarray(self.checks,dtype=float).reshape(-1,8))
 
     def calibrate(self,radius):
-        if np.linalg.norm(self.tcp[:3]-fk(self.park)[0])>radius:
+        offset = np.linalg.norm(self.tcp[:3]-fk(self.park)[0])
+        if offset>radius:
             raise Hazard("TCP exceeds reviewed radius")
+        # tmain returns no acknowledgement of the override. Check unscaled TCP too.
+        if (121.+offset)*np.deg2rad(MOVE_VEL)>25.:
+            raise Hazard("nominal unscaled TCP speed exceeds 25 mm/s")
+        print("现场确认 50% 倍率、运动限位和覆盖全部中间点的净空。",flush=True)
         targets = plan(self.park,radius)
         current = self.park
         blocks = []
@@ -316,7 +368,7 @@ def process(args):
         if any((hover/name).exists() for name in ("hover_started","hover_complete","noise.npy")):
             raise Hazard("hover already attempted")
         model,*_ = fit_poses([np.load(hover/f"pose{i}.npy") for i in range(10)])
-    with load_cdr() as cd, exclusive(args.port) as fd:
+    with load_cdr(args.allow_legacy_cdrflex) as cd, exclusive(args.port) as fd:
         folder = create_session("b12_cdr")
         job = Session(cd,fd,folder)
         try:
@@ -336,12 +388,8 @@ def process(args):
             job.health()
             if args.health:
                 return
-            model = job.calibrate(args.tool_radius_mm)
-            if args.height_mm is not None:
-                (folder/"hover_started").touch(exist_ok=False)
-                job.hover(args.height_mm,model)
-            else:
-                print("Park verified. Separate work-height hover confirmation required.")
+            job.calibrate(args.tool_radius_mm)
+            print("Park verified. Separate work-height hover confirmation required.")
         finally:
             if job.checks:
                 job.save_checks()
@@ -355,6 +403,8 @@ def main(argv=None):
     mode.add_argument("--health",action="store_true",help="active connection, may enable servo; no moves")
     mode.add_argument("--allow-motion",action="store_true")
     mode.add_argument("--hover-session",type=Path)
+    parser.add_argument("--allow-legacy-cdrflex",action="store_true",
+                        help="enable only the approved local build after operator confirmation")
     parser.add_argument("--health-session",type=Path)
     parser.add_argument("--reference-joints",type=float,nargs=6)
     parser.add_argument("--height-mm",type=float)
@@ -364,15 +414,17 @@ def main(argv=None):
     parser.add_argument("--gripper-port")
     args = parser.parse_args(argv)
     live = args.health or args.allow_motion or args.hover_session is not None
+    if live != args.allow_legacy_cdrflex:
+        parser.error("--allow-legacy-cdrflex required exclusively for live robot modes")
     if live and args.reference_joints is not None:
         parser.error("live operation requires freshly measured joints")
     if args.allow_motion != (args.health_session is not None):
         parser.error("motion requires a completed --health-session")
     if args.allow_motion and (args.tool_radius_mm is None or not np.isfinite(args.tool_radius_mm)
-            or args.tool_radius_mm<170 or (121.+args.tool_radius_mm)*np.deg2rad(2.)>25):
+            or args.tool_radius_mm<170 or (121.+args.tool_radius_mm)*np.deg2rad(NOMINAL_VEL)>25):
         parser.error("verified tool envelope required")
     if (args.hover_session and args.height_mm is None) or (args.height_mm is not None and
-            (not (args.allow_motion or args.hover_session) or not np.isfinite(args.height_mm))):
+            (not args.hover_session or not np.isfinite(args.height_mm))):
         parser.error("supply verified work height for hover")
     if (args.gripper_port and not args.check_gripper) or (args.check_gripper and not live):
         parser.error("gripper query requires explicit opt-in with arm session")
