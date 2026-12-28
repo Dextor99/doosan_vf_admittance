@@ -109,6 +109,60 @@
       "safety": 2,
       "grant": 0,
       "fault": 1
+    },
+    "manual_check_47fa177": {
+      "packets": 80,
+      "span_s": 7.900125999993179,
+      "dt_ms": {
+        "p50": 100.00810003839433,
+        "p95": 100.42661001789384,
+        "p99": 100.53218196262605,
+        "max": 100.6125999847427,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.99984050888153,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
+    },
+    "preflight_47fa177": {
+      "packets": 80,
+      "span_s": 7.9005442999769,
+      "dt_ms": {
+        "p50": 100.04629998002201,
+        "p95": 100.38415004382841,
+        "p99": 100.4489420063328,
+        "max": 100.45760002685711,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999311060154549,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 3,
+      "safety": 2,
+      "grant": 0,
+      "fault": 1
+    },
+    "manual_off_read_only_47fa177": {
+      "packets": 80,
+      "span_s": 7.900392199982889,
+      "dt_ms": {
+        "p50": 100.01289995852858,
+        "p95": 100.15422998112626,
+        "p99": 100.83227804512717,
+        "max": 101.03890002937987,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999503568971058,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 3,
+      "safety": 2,
+      "grant": 0,
+      "fault": 1
     }
   },
   "air": {
@@ -136,12 +190,15 @@
     "fault": 0
   },
   "latest_attempt": {
-    "revision": "ff30aef",
+    "revision": "47fa177",
     "exit_code": 1,
-    "diagnostic": "feedback",
+    "diagnostic": "VD_STO / VD_SOS: no control request or servo enable",
     "request_sent": false,
     "servo_enable_sent": false,
     "servol_commands": 0,
-    "xjc_opened": false
-  }
+    "xjc_opened": false,
+    "observed_safety": 2,
+    "operator_reported_manual_servo_off": true
+  },
+  "probe_file_time_difference_s": 53.599
 }
