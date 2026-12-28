@@ -198,7 +198,7 @@ def drive(arm, sensor, park, bias, kind, depth, log, goal=None):
                 target += air(min(t, 30))
                 done = t >= 30
             elif kind == 2:
-                target[2] += touch.step(ts-start, dt, local[2])
+                target[2] += touch.step(t, dt, local[2])
                 if touch.phase == "hold" and hold_start is None:
                     hold_start = ts
                 if touch.phase == "lift" and hold_end is None:
@@ -339,6 +339,7 @@ def record_failure(folder, phase, exc, *, initial=None):
                "penetration":"下探压入量超出保护上限",
                "request_control rc=3":"未获授权或交接后状态不稳定",
                "send_xyz rc=6":"Z 轴行程或单调回提边界触发",
+               "send_xyz rc=7":"单步发令速度超过硬限（空场 15 mm/s、接触 8 mm/s）",
                "send_xyz rc=8":"servol 返回失败，须核查控制器记录",
                "send_xyz rc=11":"servol 调用耗时超过 40 ms",
                "KeyboardInterrupt":"现场中断", "EOFError":"控制台输入已关闭"}

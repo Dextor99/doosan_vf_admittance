@@ -549,3 +549,43 @@ class TestB2(unittest.TestCase):
             self.assertEqual(json.loads((folder/"failure.json").read_text()),
                              {"phase": "recover", "error": "send_xyz rc=6",
                               "initial_phase": "drive", "initial_error": "contact range"})
+
+    def test_touch_lift_speed_immune_to_bimodal_sensor_timestamps(self):
+        class BimodalPlant(Plant):
+            def __init__(self):
+                super().__init__()
+                self.k = 0
+                self.sensor_t = 100.
+                self.prev_cmd = None
+                self.prev_t = None
+
+            def sample(self, arm):
+                # Emulate FTDI 16 ms / 16 ms / 16 ms / 32 ms bimodal USB packet timestamps
+                self.sensor_t += .032 if (self.k % 4 == 3) else .016
+                self.k += 1
+                self.t = max(self.t + .0001, self.sensor_t)
+                self.f[18] = self.sensor_t
+                w = np.zeros(6)
+                w[2] = max(0, (-20. - self.f[2]) * 20)
+                return self.sensor_t, self.frame(), w, w
+
+            def call(self, op, *args):
+                if op == "send_xyz":
+                    xyz = np.array([args[0][0], args[0][1], args[0][2]], float)
+                    if self.prev_cmd is not None:
+                        step = np.linalg.norm(xyz - self.prev_cmd)
+                        dt = min(.040, self.t - self.prev_t)
+                        if step > 8. * dt + 1e-6:
+                            raise c.Trip("send_xyz rc=7")
+                    self.prev_cmd = xyz.copy()
+                    self.prev_t = self.t
+                    self.f[:3] = xyz
+                self.events.append((op, *args))
+
+        p = BimodalPlant()
+        with patch.object(run, "clock", p.clock):
+            rows = run.drive(p, p, frame(), np.zeros(6), 2, 23, run.Record())
+        result = m.touch(*rows)
+        self.assertLess(abs(result["steady_mean_N"] - 3.5), .15)
+        self.assertFalse(result["bounce"] or result["oscillation"])
+        self.assertAlmostEqual(p.f[2], 0., places=4)
