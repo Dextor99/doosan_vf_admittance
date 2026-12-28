@@ -55,6 +55,62 @@ def air_log():
 
 
 class TestB2(unittest.TestCase):
+    def handover(self, rc, state=3):
+        from unittest.mock import Mock
+        arm = Mock(feedback_limit=.150)
+        arm.dll.request_control.return_value = rc
+        f = frame()
+        f[23:25] = [state, 4]
+        arm.frame.return_value = f
+        sensor = Mock()
+        sensor.sample.return_value = (0, f, None, np.zeros(6))
+        return arm, sensor
+
+    def test_standby_skips_enable(self):
+        arm, sensor = self.handover(0, 1)
+        with patch.object(run, "baseline"), patch.object(run, "confirm") as ask:
+            run.acquire(arm, sensor, frame(), False)
+            ask.assert_not_called()
+            arm.call.assert_called_once_with("enter_autonomous")
+
+    def test_grant_off_one_enable(self):
+        from unittest.mock import call
+        arm, sensor = self.handover(7)
+        with patch.object(run, "baseline"), patch.object(run, "confirm") as ask:
+            run.acquire(arm, sensor, frame(), False)
+            self.assertEqual(ask.call_args_list, [call("SERVO"), call("AIR READY")])
+            self.assertEqual(arm.call.call_args_list,
+                             [call("enable_after_grant"), call("enter_autonomous")])
+            arm.dll.request_control.assert_called_once()
+
+    def test_grant_veto(self):
+        for k, value in ((23, 5), (24, 2), (25, 0), (26, 1), (27, .151), (0, 1)):
+            arm, sensor = self.handover(7)
+            arm.frame.return_value[k] = value
+            with patch.object(run, "confirm"), self.assertRaises(c.Trip):
+                run.acquire(arm, sensor, frame(), False)
+            arm.call.assert_not_called()
+
+    def test_grant_cancel(self):
+        arm, sensor = self.handover(7)
+        with patch.object(run, "confirm", side_effect=c.Trip("cancelled")), self.assertRaises(c.Trip):
+            run.acquire(arm, sensor, frame(), False)
+        arm.call.assert_not_called()
+
+    def test_grant_denial_or_touch(self):
+        for rc, contact in ((3, False), (7, True)):
+            arm, sensor = self.handover(rc)
+            with self.assertRaises(c.Trip):
+                run.acquire(arm, sensor, frame(), contact)
+            arm.call.assert_not_called()
+
+    def test_enable_rejected_no_retry(self):
+        arm, sensor = self.handover(7)
+        arm.call.side_effect = c.Trip("rejected")
+        with patch.object(run, "confirm"), self.assertRaises(c.Trip):
+            run.acquire(arm, sensor, frame(), False)
+        arm.call.assert_called_once_with("enable_after_grant")
+
     def test_callback_profiles(self):
         for hz, limit in ((10, .150), (50, .040), (100, .040)):
             n = np.arange(8*hz)
@@ -161,7 +217,8 @@ class TestB2(unittest.TestCase):
         if run.os.name == "nt":
             ro = run.Arm(False).dll
             rw = run.Arm(True).dll
-            for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "force_pulse", "configure_feedback"):
+            for name in ("stop_safe", "send_xyz", "request_control", "begin_path", "force_pulse", "configure_feedback",
+                         "enable_after_grant", "enter_autonomous"):
                 self.assertFalse(hasattr(ro, name))
                 self.assertTrue(hasattr(rw, name))
             for name in ("feedback", "open_connection", "close_connection", "packet_log", "current_mode"):

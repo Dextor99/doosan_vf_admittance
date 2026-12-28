@@ -18,6 +18,7 @@ std::unique_ptr<Arm> robot;
 std::mutex lock_data,lock_cmd;
 std::atomic<int> state{-1}, safety{-1}, access{-1};
 std::atomic<bool> lost{false},fault{false},owned{false},active{false},closing{false};
+std::atomic<bool> handover{false};
 std::atomic<double> feedback_limit{.040};
 std::atomic<double> last_send{0},last_force{0};
 std::thread watcher;
@@ -118,14 +119,16 @@ API open_connection(const char* ip) try {
     robot->set_on_disconnected([](){lost=true;fault=true;});
     robot->set_on_monitoring_state([](ROBOT_STATE s){
         state=s;
+        if(handover && s!=STATE_SAFE_OFF && s!=STATE_STANDBY) fault=true;
         if((owned && !allowed()) || s==STATE_SAFE_STOP || s==STATE_EMERGENCY_STOP ||
            s==STATE_SAFE_STOP2 || s==STATE_SAFE_OFF2) fault=true;
     });
     robot->set_on_monitoring_safety_state([](SAFETY_STATE s){
         safety=s;
-        if((active && !ready()) || s==SAFETY_STATE_VD_STO || s==SAFETY_STATE_VD_SOS) fault=true;
+        if((handover && s!=SAFETY_STATE_JH_SOS) || (active && !ready()) || s==SAFETY_STATE_VD_STO || s==SAFETY_STATE_VD_SOS) fault=true;
     });
     robot->set_on_monitoring_access_control([](MONITORING_ACCESS_CONTROL a){
+        if(handover && access==MONITORING_ACCESS_CONTROL_GRANT && a!=MONITORING_ACCESS_CONTROL_GRANT) fault=true;
         access=a;if(owned && !grant()) fault=true;
     });
     robot->set_on_log_alarm([](LPLOG_ALARM a){if(!a || a->_iLevel>=LOG_LEVEL_SYSWARN) fault=true;});
@@ -188,13 +191,76 @@ API configure_feedback(int after,int count,int milliseconds){
     feedback_limit=limit;
     return 0;
 }
+namespace {
+Frame parked;
+bool requested=false, pending=false, enable_used=false;
+double expires=0;
+bool stationary_at_grant(int expected){
+    auto f=snapshot();
+    if(!handover || !grant() || lost || fault || active || state!=expected ||
+       safety!=SAFETY_STATE_JH_SOS || now()-f.host>feedback_limit.load() ||
+       f.speed>.5 || f.joint_speed>.1) return false;
+    for(int i=0;i<6;i++)
+        if(std::abs(f.joints[i]-parked.joints[i])>.2) return false;
+    return true;
+}
+bool stable(int expected){
+    auto start=snapshot();
+    double until=now()+.45;
+    while(now()<until){
+        if(!stationary_at_grant(expected)) return false;
+        Sleep(5);
+    }
+    return snapshot().seq>=start.seq+3 && robot->get_robot_mode()==ROBOT_MODE_MANUAL &&
+           robot->get_robot_state()==expected && stationary_at_grant(expected);
+}
+}
 API request_control() try {
-    if(!motion_flag() || !opened || fault || lost || owned || state!=STATE_STANDBY ||
+    if(!motion_flag() || !opened || fault || lost || owned || requested || state!=STATE_STANDBY ||
        safety!=SAFETY_STATE_JH_SOS || robot->get_robot_mode()!=ROBOT_MODE_MANUAL) return 1;
-    if(!grant() && !robot->manage_access_control(MANAGE_ACCESS_CONTROL_REQUEST)) return 2;
-    for(int i=0;i<1000 && !grant() && !fault && !lost;i++) Sleep(10);
-    if(!grant() || fault || lost || state!=STATE_STANDBY || safety!=SAFETY_STATE_JH_SOS) return 3;
+    requested=true;
+    parked=snapshot();
+    handover=true;
+    const bool already=grant();
+    if(!already && !robot->manage_access_control(MANAGE_ACCESS_CONTROL_REQUEST)) return 2;
+    double until=now()+30;
+    while(now()<until && !grant() && !fault && !lost){
+        if(access==MONITORING_ACCESS_CONTROL_DENY) return 3;
+        Sleep(10);
+    }
+    if(!grant() || fault || lost) return 3;
+    // Do not treat the first asynchronous state after GRANT as definitive.
+    until=now()+2;
+    while(now()<until && grant() && !fault && !lost){
+        if(state==STATE_STANDBY && stable(STATE_STANDBY)) return 0;
+        Sleep(10);
+    }
+    if(!already && stable(STATE_SAFE_OFF)){
+        pending=true;
+        expires=now()+65;
+        return 7; // keep this connection, require a fresh local decision
+    }
+    return 3;
+}catch(...){return 6;}
+API enable_after_grant() try {
+    if(!pending || enable_used || !motion_flag() || now()>expires) return 1;
+    pending=false;
+    if(stable(STATE_STANDBY)) return 0;
+    if(!stable(STATE_SAFE_OFF) || now()>expires || !stationary_at_grant(STATE_SAFE_OFF)) return 2;
+    enable_used=true;
+    if(!robot->set_robot_control(CONTROL_SERVO_ON)) return 3;
+    double until=now()+15;
+    while(now()<until && grant() && !fault && !lost){
+        if(state==STATE_STANDBY && stable(STATE_STANDBY)) return 0;
+        Sleep(10);
+    }
+    return 4;
+}catch(...){return 5;}
+API enter_autonomous() try {
+    if(!requested || pending || owned || !motion_flag() || !stable(STATE_STANDBY)) return 1;
     owned=true;
+    handover=false;
+    if(!grant() || fault || lost || state!=STATE_STANDBY || safety!=SAFETY_STATE_JH_SOS) return 3;
     if(!robot->set_robot_mode(ROBOT_MODE_AUTONOMOUS) || fault || !grant() ||
        !robot->set_safety_mode(SAFETY_MODE_AUTONOMOUS,SAFETY_MODE_EVENT_MOVE)) return 4;
     for(int i=0;i<200 && !ready() && !fault;i++) Sleep(10);

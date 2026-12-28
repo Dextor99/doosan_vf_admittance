@@ -260,6 +260,33 @@ def recover(arm, sensor, park, bias, contact, logs):
     verify_park(arm, park)
 
 
+def acquire(arm, sensor, park, contact):
+    print("请在示教器处理普通控制权申请，最长等待 30 秒。", flush=True)
+    rc = arm.dll.request_control()
+    if rc == 7 and not contact:
+        print("已获得授权，连接保持中。SAFE_OFF / JH_SOS。请核实交接事件，"
+              "只有确认正常移交导致伺服关闭、无报警、无保护停机、现场净空时才继续。"
+              "确认后程序将上伺服一次，未确认请取消。")
+        confirm("SERVO")
+        # No motion while the operator inspects the pendant. Recheck the actual
+        # SAFE_OFF pose and unloaded wrench before the single enable request.
+        f = arm.frame()
+        require(f[23] in (1, 3) and f[24] == 4 and f[25] == 1 and f[26] == 0
+                and 0 <= f[27] <= arm.feedback_limit, "handover veto")
+        require(np.isfinite(f).all() and f[21] <= .5 and f[22] <= .1 and
+                np.linalg.norm(f[:3]-park[:3]) <= .3 and
+                np.max(abs(f[12:18]-park[12:18])) <= .2, "handover drift")
+        _, _, _, w = sensor.sample(arm)
+        require(limits(w, 0, False)[0] < 1, "handover load")
+        arm.call("enable_after_grant")
+        print("已核实 STANDBY，请再次确认空场路径后才开始运动。")
+        confirm("AIR READY")
+    else:
+        require(rc == 0, f"request_control rc={rc}")
+    baseline(arm, sensor, park, False)
+    arm.call("enter_autonomous")
+
+
 def run_stage(args, arm, sensor, park, folder):
     contact = args.stage == "touch"
     trials = []
@@ -276,7 +303,7 @@ def run_stage(args, arm, sensor, park, folder):
             if i == 0:
                 baseline(arm, sensor, park, False)
                 try:
-                    arm.call("request_control")
+                    acquire(arm, sensor, park, contact)
                 except Trip as exc:
                     status = dict(error=str(exc), mode=arm.dll.current_mode())
                     buf = (ct.c_double*28)()
