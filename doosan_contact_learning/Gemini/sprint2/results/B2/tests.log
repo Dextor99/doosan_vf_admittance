@@ -108,6 +108,7 @@ test_interrupted (test_b2.TestB2) ... ok
 test_limits_before_and_after_tare (test_b2.TestB2) ... ok
 test_native_constraints (test_b2.TestB2) ... ok
 test_never_recover_lost (test_b2.TestB2) ... ok
+test_no_random_confirmation (test_b2.TestB2) ... ok
 test_off_does_not_override_protection (test_b2.TestB2) ... ok
 test_off_only_before_air_grant (test_b2.TestB2) ... ok
 test_oscillation (test_b2.TestB2) ... ok
@@ -117,6 +118,7 @@ test_recovery_corridor (test_b2.TestB2) ... ok
 test_rotation (test_b2.TestB2) ... ok
 test_safe_off_veto (test_b2.TestB2) ... ok
 test_sanitized (test_b2.TestB2) ... ok
+test_single_start (test_b2.TestB2) ... ok
 test_standby_skips_enable (test_b2.TestB2) ... ok
 test_stop_each_channel (test_b2.TestB2) ... ok
 test_symbols (test_b2.TestB2) ... ok
@@ -149,6 +151,6 @@ test_status_only (test_windows_b12.SerialTests) ... ok
 test_unique_adapter_or_explicit_match (test_windows_b12.SerialTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 148 tests in 15.220s
+Ran 150 tests in 15.430s
 
 OK

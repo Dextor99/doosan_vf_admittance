@@ -55,11 +55,13 @@ class Arm:
 
 def confirm(label):
     require(sys.stdin.isatty() and sys.stdout.isatty(), "live console required")
-    code = label+" "+secrets.token_hex(3)
-    print("须已获本阶段批准，核实本供电周期 B1 清零、工具和 TCP、力方向、示教器模式、"
-          "限位与碰撞保护、急停在手、夹爪空闲、净空和线缆。失联由现场接管。")
-    start = clock()
-    require(input("逐项确认后输入 "+code+"\n") == code and clock()-start < 60, "cancelled")
+    print("核实本周期 XJC 清零及持续供电、无报警或保护停机、示教器和底层保护、"
+          "人员和路径净空、相机线缆、夹爪空闲、急停在手。异常由现场接管。")
+    if label.startswith("AIR"):
+        print("普通授权后，若为正常关伺服且 JH_SOS，程序将尝试一次上电，"
+              "核实待命及空载力后直接运动。未确认正常关闭原因请取消。")
+    answer = input(f"{label}  输入 y 并回车开始，q 或其他输入取消：")
+    require(answer.strip().lower() == "y", "cancelled")
 
 
 def packet_stats(data):
@@ -125,7 +127,10 @@ def baseline(arm, sensor, park, controlled=True, *, air_off=False):
         interval(t-(rows[-1][0] if rows else start))
         check_frame(f, park, controlled, getattr(arm, "feedback_limit", .040), air_off=air_off)
         stationary(f, park, air_off=air_off)
-        require(limits(w, 0, False)[0] < 1, "unloaded check")
+        force = limits(w, 0, False)[0]
+        if force >= 1:
+            print(f"空载力 {force:.3f} N，要求 < 1 N")
+            raise Trip("unloaded check")
         rows.append((t, *w))
         if t-rows[0][0] >= .5:
             return tare(rows), rows
@@ -269,12 +274,7 @@ def acquire(arm, sensor, park, contact):
     else:
         rc = arm.dll.request_control()
     if rc == 7 and not contact:
-        print("已获得授权，连接保持中。SAFE_OFF / JH_SOS。请核实交接事件，"
-              "只有确认是正常手动关闭或授权移交关闭、无报警、无保护停机、现场净空时才继续。"
-              "确认后程序将上伺服一次，未确认请取消。")
-        confirm("SERVO")
-        # No motion while the operator inspects the pendant. Recheck the actual
-        # SAFE_OFF pose and unloaded wrench before the single enable request.
+        print("授权通过，复查安全状态、静止与空载后尝试单次使能。", flush=True)
         f = arm.frame()
         require(f[23] in (1, 3) and f[24] == 4 and f[25] == 1 and f[26] == 0
                 and 0 <= f[27] <= arm.feedback_limit, "handover veto")
@@ -284,8 +284,7 @@ def acquire(arm, sensor, park, contact):
         _, _, _, w = sensor.sample(arm)
         require(limits(w, 0, False)[0] < 1, "handover load")
         arm.call("enable_after_grant")
-        print("已核实 STANDBY，请再次确认空场路径后才开始运动。")
-        confirm("AIR READY")
+        print("已核实 STANDBY。", flush=True)
     else:
         require(rc == 0, f"request_control rc={rc}")
     baseline(arm, sensor, park, False)
@@ -306,7 +305,27 @@ def record_failure(folder, phase, exc):
             label = reason
         elif re.fullmatch(r"[a-z_]+ rc=[0-9]+", reason):
             label = reason
-    print("B2 failure", phase, label, flush=True)
+    stages = {"serial_open":"串口独占打开", "sensor_model":"重力模型加载",
+              "operator_confirmation":"现场确认", "pre_grant_baseline":"授权前空载检查",
+              "handover":"控制权、使能与自主模式交接", "post_grant_baseline":"使能后空载检查",
+              "drive":"轨迹执行及回停检查", "analysis":"离线统计"}
+    reasons = {"cancelled":"操作员取消或未输入 y", "cycle gap":"采样或发令间隔非正或超过 40 ms",
+               "feedback":"反馈超时、故障锁存或机器人状态不符", "park drift":"未静止或偏离停放位",
+               "unloaded check":"空载力达到 1 N，请核实接触情况和 XJC 供电清零记录",
+               "load limit":"力或力矩达到保护阈值", "tilt":"姿态偏差超过 2 度",
+               "control lost":"未持权或安全模式未就绪", "handover veto":"交接状态或反馈不合格",
+               "handover load":"上电前空载力达到 1 N", "handover drift":"交接时姿态漂移",
+               "request_control rc=3":"未获授权或交接后状态不稳定",
+               "send_xyz rc=8":"servol 返回失败，须核查控制器记录",
+               "send_xyz rc=11":"servol 调用耗时超过 40 ms",
+               "KeyboardInterrupt":"现场中断", "EOFError":"控制台输入已关闭"}
+    detail = reasons.get(label, label)
+    if phase == "serial_open":
+        detail = ("FTDI 适配器缺失或匹配不唯一" if isinstance(exc, RuntimeError)
+                  else "串口打开失败，检查占用、驱动和权限")
+    elif isinstance(exc, OSError):
+        detail = "读取失败，检查 XJC 供电及串口响应"
+    print("B2 中止", stages.get(phase, phase), detail, label, flush=True)
     try:
         (folder/"failure.json").write_text(
             json.dumps(dict(phase=phase, error=label)), encoding="utf8")
@@ -327,7 +346,9 @@ def run_stage(args, arm, sensor, park, folder, progress):
             print("50 Hz, tilt <=2 deg, 0.5 Nm",
                   "B2.1 accepted, contact 6 mm/s, 10 N, +20 mm" if contact else "30 s, 10 mm/s, 5 N")
             if park[23] == 3:
-                print("启动时伺服关闭。确认正常关闭原因，授权后需另行确认上电。")
+                print("启动时伺服关闭。须核实为正常关闭，确认后将申请授权并尝试上电。")
+            print("发令硬限", 8 if contact else 15, "mm/s，空载力须低于 1 N，"
+                  "力矩保护 0.5 N·m，发令及力心跳上限 40 ms。")
             progress[0] = "operator_confirmation"
             confirm(args.stage.upper()+" "+str(i+1))
             if i == 0:
@@ -401,6 +422,7 @@ def main(argv=None):
     host = str(ipaddress.IPv4Address(os.environ["ROBOT_HOST"])).encode()
     arm = Arm(args.allow_motion)
     try:
+        print("正在连接并核查 8 秒连续反馈。", flush=True)
         arm.call("open_connection", host)
         park, stats, after = probe(arm)
         if args.read_only:
@@ -408,9 +430,10 @@ def main(argv=None):
         arm.feedback_limit = feedback_budget(stats)
         air_off = args.stage == "air" and park[23] == 3
         if park[24] in (2, 3):
-            raise Trip("VD_STO / VD_SOS: no control request or servo enable")
+            raise Trip("预检安全状态 VD_STO / VD_SOS，不能确认正常关闭，禁止接管或使能")
+        require(park[26] == 0, "预检发现故障锁存，请检查示教器报警和保护停机")
         check_frame(park, park, False, arm.feedback_limit, air_off=air_off)
-        require(stats["mode"] == 0 and park[24] == 4, "MANUAL / JH_SOS required")
+        require(stats["mode"] == 0 and park[24] == 4, "预检要求 MANUAL / JH_SOS")
         arm.call("configure_feedback", after, stats["packets"], round(arm.feedback_limit*1000))
         stationary(park, park, air_off=air_off)
         folder = ROOT/secrets.token_hex(8)
@@ -433,5 +456,5 @@ if __name__ == "__main__":
     try:
         main()
     except BaseException as e:
-        print("B2 stopped. Operator takeover.", str(e) if isinstance(e, Trip) else type(e).__name__)
+        print("B2 已停止，现场接管。", str(e) if isinstance(e, Trip) else type(e).__name__)
         raise SystemExit(1)

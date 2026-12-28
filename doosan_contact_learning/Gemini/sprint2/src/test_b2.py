@@ -78,7 +78,7 @@ class TestB2(unittest.TestCase):
         arm, sensor = self.handover(7)
         with patch.object(run, "baseline"), patch.object(run, "confirm") as ask:
             run.acquire(arm, sensor, frame(), False)
-            self.assertEqual(ask.call_args_list, [call("SERVO"), call("AIR READY")])
+            ask.assert_not_called()
             self.assertEqual(arm.call.call_args_list,
                              [call("enable_after_grant"), call("enter_autonomous")])
             arm.dll.request_control.assert_called_once()
@@ -124,10 +124,35 @@ class TestB2(unittest.TestCase):
             run.stationary(park, park)
 
     def test_grant_cancel(self):
+        from unittest.mock import Mock
+        args = Mock(stage="air")
         arm, sensor = self.handover(7)
         with patch.object(run, "confirm", side_effect=c.Trip("cancelled")), self.assertRaises(c.Trip):
-            run.acquire(arm, sensor, frame(), False)
+            run.run_stage(args, arm, sensor, frame(), Path("."), ["start"])
+        arm.dll.request_control.assert_not_called()
         arm.call.assert_not_called()
+
+    def test_single_start(self):
+        from unittest.mock import Mock
+        args = Mock(stage="air")
+        arm, sensor = self.handover(7)
+        with tempfile.TemporaryDirectory() as out, patch.object(run, "confirm") as ask, \
+                patch.object(run, "baseline", return_value=(np.zeros(6), [])), \
+                patch.object(run, "drive", side_effect=c.Trip("test end")), self.assertRaises(c.Trip):
+            run.run_stage(args, arm, sensor, frame(), Path(out), ["start"])
+        ask.assert_called_once()
+        arm.dll.request_control.assert_called_once()
+        self.assertEqual(arm.call.call_count, 2)
+
+    def test_no_random_confirmation(self):
+        with patch.object(run.sys.stdin, "isatty", return_value=True), \
+                patch.object(run.sys.stdout, "isatty", return_value=True), \
+                patch("builtins.input", side_effect=["y", "q", ""]), \
+                patch.object(run, "clock", side_effect=AssertionError):
+            run.confirm("AIR")
+            for _ in range(2):
+                with self.assertRaises(c.Trip):
+                    run.confirm("AIR")
 
     def test_grant_denial_or_touch(self):
         for rc, contact in ((3, False), (7, True)):

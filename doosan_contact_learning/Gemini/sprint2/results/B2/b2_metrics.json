@@ -1,6 +1,6 @@
 {
   "stage": "B2.1",
-  "status": "preflight_passed_exit_1",
+  "status": "blocked_before_confirmation_safe_off_vd_sto",
   "drfl_callbacks": {
     "read_only_initial": {
       "packets": 80,
@@ -181,6 +181,24 @@
       "safety": 4,
       "grant": 0,
       "fault": 0
+    },
+    "preflight_062acf6_single_y": {
+      "packets": 80,
+      "span_s": 7.900619599968195,
+      "dt_ms": {
+        "p50": 100.01390002435073,
+        "p95": 100.38245997857302,
+        "p99": 100.42878602165729,
+        "max": 100.46099999453872,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999215757751205,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 3,
+      "safety": 2,
+      "grant": 0,
+      "fault": 1
     }
   },
   "air": {
@@ -208,10 +226,15 @@
     "fault": 0
   },
   "latest_attempt": {
-    "revision": "52910d4",
+    "base_revision": "062acf6",
+    "startup": "single_y",
     "exit_code": 1,
-    "diagnostic": null,
-    "observed_safety": 4
+    "diagnostic": "VD_STO",
+    "observed_safety": 2,
+    "request_sent": false,
+    "servo_enable_sent": false,
+    "xjc_opened": false,
+    "servol_commands": 0
   },
   "probe_file_time_difference_s": 53.599,
   "previous_attempt": {
@@ -224,5 +247,11 @@
     "xjc_opened": false,
     "observed_safety": 2,
     "operator_reported_manual_servo_off": true
+  },
+  "attempt_52910d4": {
+    "revision": "52910d4",
+    "exit_code": 1,
+    "diagnostic": null,
+    "observed_safety": 4
   }
 }

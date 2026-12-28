@@ -194,7 +194,7 @@ API configure_feedback(int after,int count,int milliseconds){
 namespace {
 Frame parked;
 bool requested=false, pending=false, enable_used=false;
-double expires=0;
+double grant_deadline=0;
 bool stationary_at_grant(int expected){
     auto f=snapshot();
     if(!handover || !grant() || lost || fault || active || state!=expected ||
@@ -241,18 +241,18 @@ static int acquire_control(bool start_off) try {
     }
     if(!already && stable(STATE_SAFE_OFF)){
         pending=true;
-        expires=now()+65;
-        return 7; // keep this connection, require a fresh local decision
+        grant_deadline=now()+3;
+        return 7; // short-lived grant for the immediate unloaded check
     }
     return 3;
 }catch(...){return 6;}
 API request_control(){return acquire_control(false);}
 API request_air_off(){return acquire_control(true);}
 API enable_after_grant() try {
-    if(!pending || enable_used || !motion_flag() || now()>expires) return 1;
+    if(!pending || enable_used || !motion_flag() || now()>grant_deadline) return 1;
     pending=false;
     if(stable(STATE_STANDBY)) return 0;
-    if(!stable(STATE_SAFE_OFF) || now()>expires || !stationary_at_grant(STATE_SAFE_OFF)) return 2;
+    if(!stable(STATE_SAFE_OFF) || now()>grant_deadline || !stationary_at_grant(STATE_SAFE_OFF)) return 2;
     enable_used=true;
     if(!robot->set_robot_control(CONTROL_SERVO_ON)) return 3;
     double until=now()+15;
@@ -312,7 +312,8 @@ API send_xyz(const double* xyz) try {
     }
     if(std::sqrt(step)>(stage==1?15.:8.)*std::min(.040,now()-last_send.load())+1e-6) return 7;
     last_send=now();
-    if(!robot->servol(target,velocity,acceleration,0.0f) || now()-last_send.load()>.040){fault=true;return 8;}
+    if(!robot->servol(target,velocity,acceleration,0.0f)){fault=true;return 8;}
+    if(now()-last_send.load()>.040){fault=true;return 11;}
     std::copy_n(xyz,3,previous_target.begin());
     return 0;
 }catch(...){fault=true;return 9;}
