@@ -39,7 +39,7 @@ def check_frame(f, park, controlled=True, feedback_limit=.040, *, air_off=False)
     require(f.shape == (28,) and np.isfinite(f).all() and 0 <= f[27] <= feedback_limit
             and f[26] == 0 and f[23] in allowed, "feedback")
     if air_off:
-        require(not controlled and f[24] == 4 and f[25] == 0, "air off veto")
+        require(not controlled and f[24] in (2, 4), "air off veto")
     if controlled:
         require(f[25] == 1 and f[24] in (12, 14), "control lost")
     r = Rotation.from_euler("ZYZ", [f[3:6], park[3:6]], degrees=True)

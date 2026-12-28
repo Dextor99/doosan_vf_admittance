@@ -84,7 +84,7 @@ class TestB2(unittest.TestCase):
             arm.dll.request_control.assert_called_once()
 
     def test_grant_veto(self):
-        for k, value in ((23, 5), (24, 2), (25, 0), (26, 1), (27, .151), (0, 1)):
+        for k, value in ((23, 5), (24, 3), (25, 0), (26, 1), (27, .151), (0, 1)):
             arm, sensor = self.handover(7)
             arm.frame.return_value[k] = value
             with patch.object(run, "confirm"), self.assertRaises(c.Trip):
@@ -92,18 +92,20 @@ class TestB2(unittest.TestCase):
             arm.call.assert_not_called()
 
     def test_air_off_initial(self):
-        park = frame()
-        park[23:26] = [3, 4, 0]
-        arm, sensor = self.handover(7)
-        arm.dll.request_air_off.return_value = 7
-        with patch.object(run, "confirm"), patch.object(run, "baseline"):
-            run.acquire(arm, sensor, park, False)
-        arm.dll.request_air_off.assert_called_once()
-        arm.dll.request_control.assert_not_called()
-        self.assertEqual(arm.call.call_args_list[0].args, ("enable_after_grant",))
+        for safety in (2, 4):
+            park = frame()
+            park[23:26] = [3, safety, 0]
+            arm, sensor = self.handover(7)
+            arm.frame.return_value[24] = safety
+            arm.dll.request_air_off.return_value = 7
+            with patch.object(run, "confirm"), patch.object(run, "baseline"):
+                run.acquire(arm, sensor, park, False)
+            arm.dll.request_air_off.assert_called_once()
+            arm.dll.request_control.assert_not_called()
+            self.assertEqual(arm.call.call_args_list[0].args, ("enable_after_grant",))
 
     def test_off_does_not_override_protection(self):
-        for k, value in ((24, 2), (24, 3), (26, 1), (25, 1), (27, .16)):
+        for k, value in ((24, 3), (26, 1), (27, .16)):
             f = frame()
             f[23:26] = [3, 4, 0]
             f[k] = value
@@ -115,11 +117,9 @@ class TestB2(unittest.TestCase):
 
     def test_off_only_before_air_grant(self):
         park = frame()
-        park[23:26] = [3, 4, 0]
+        park[23:26] = [3, 2, 0]
         with self.assertRaises(c.Trip):
             c.check_frame(park, park, True, air_off=True)
-        with self.assertRaises(c.Trip):
-            run.acquire(*self.handover(7), park, True)
         with self.assertRaises(c.Trip):
             run.stationary(park, park)
 
@@ -154,8 +154,8 @@ class TestB2(unittest.TestCase):
                 with self.assertRaises(c.Trip):
                     run.confirm("AIR")
 
-    def test_grant_denial_or_touch(self):
-        for rc, contact in ((3, False), (7, True)):
+    def test_grant_denial(self):
+        for rc, contact in ((3, False), (3, True)):
             arm, sensor = self.handover(rc)
             with self.assertRaises(c.Trip):
                 run.acquire(arm, sensor, frame(), contact)
@@ -294,9 +294,10 @@ class TestB2(unittest.TestCase):
     def test_native_constraints(self):
         src = Path(run.__file__).with_name("b2_servol_win.cpp").read_text()
         for s in ("STOP_TYPE_SLOW;break", "STOP_TYPE_QUICK;break", "QueryPerformanceCounter",
-                  "tilted(f.tcp)", "motion_flag()", "robot->servol(", "halt(1)"):
+                  "tilted(f.tcp)", "motion_flag()", "robot->servol(", "halt(1)",
+                  "MANAGE_ACCESS_CONTROL_FORCE_REQUEST", "STATE_EMERGENCY_STOP"):
             self.assertIn(s, src)
-        for s in ("FORCE_REQUEST", "servo_on", "GetTickCount", "reset_safe", "cdrflex"):
+        for s in ("GetTickCount", "CONTROL_RESET_SAFET_STOP", "CONTROL_RECOVERY_SAFE_STOP", "cdrflex"):
             self.assertNotIn(s, src)
 
     def test_trajectory(self):

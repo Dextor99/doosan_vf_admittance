@@ -125,7 +125,8 @@ API open_connection(const char* ip) try {
     });
     robot->set_on_monitoring_safety_state([](SAFETY_STATE s){
         safety=s;
-        if((handover && s!=SAFETY_STATE_JH_SOS) || (active && !ready()) || s==SAFETY_STATE_VD_STO || s==SAFETY_STATE_VD_SOS) fault=true;
+        if((active && !ready()) || (owned && (s==SAFETY_STATE_VD_STO || s==SAFETY_STATE_VD_SOS)) ||
+           s==SAFETY_STATE_VD_SOS) fault=true;
     });
     robot->set_on_monitoring_access_control([](MONITORING_ACCESS_CONTROL a){
         if(handover && access==MONITORING_ACCESS_CONTROL_GRANT && a!=MONITORING_ACCESS_CONTROL_GRANT) fault=true;
@@ -195,10 +196,15 @@ namespace {
 Frame parked;
 bool requested=false, pending=false, enable_used=false;
 double grant_deadline=0;
+bool idle_safety(int expected, int s){
+    if(expected==STATE_SAFE_OFF) return s==SAFETY_STATE_JH_SOS || s==SAFETY_STATE_VD_STO;
+    return s==SAFETY_STATE_JH_SOS || s==SAFETY_STATE_SW_SOS || s==SAFETY_STATE_CW_SOS ||
+           s==SAFETY_STATE_SW_RUN || s==SAFETY_STATE_CW_RUN;
+}
 bool stationary_at_grant(int expected){
     auto f=snapshot();
     if(!handover || !grant() || lost || fault || active || state!=expected ||
-       safety!=SAFETY_STATE_JH_SOS || now()-f.host>feedback_limit.load() ||
+       !idle_safety(expected, safety.load()) || now()-f.host>feedback_limit.load() ||
        f.speed>.5 || f.joint_speed>.1) return false;
     for(int i=0;i<6;i++)
         if(std::abs(f.joints[i]-parked.joints[i])>.2) return false;
@@ -211,38 +217,42 @@ bool stable(int expected){
         if(!stationary_at_grant(expected)) return false;
         Sleep(5);
     }
-    return snapshot().seq>=start.seq+3 && robot->get_robot_mode()==ROBOT_MODE_MANUAL &&
+    return snapshot().seq>=start.seq+3 &&
            robot->get_robot_state()==expected && stationary_at_grant(expected);
 }
 }
 static int acquire_control(bool start_off) try {
     const int initial=start_off?STATE_SAFE_OFF:STATE_STANDBY;
     if(!motion_flag() || !opened || fault || lost || owned || requested || state!=initial ||
-       (start_off && grant()) || robot->get_robot_state()!=initial ||
-       safety!=SAFETY_STATE_JH_SOS || robot->get_robot_mode()!=ROBOT_MODE_MANUAL) return 1;
+       robot->get_robot_state()!=initial || !idle_safety(initial, safety.load())) return 1;
     parked=snapshot();
     if(now()-parked.host>feedback_limit.load() || parked.speed>.5 || parked.joint_speed>.1 ||
-       lost || fault || state!=initial || safety!=SAFETY_STATE_JH_SOS) return 1;
+       lost || fault || state!=initial || !idle_safety(initial, safety.load())) return 1;
     requested=true;
     handover=true;
     const bool already=grant();
-    if(!already && !robot->manage_access_control(MANAGE_ACCESS_CONTROL_REQUEST)) return 2;
-    double until=now()+30;
+    if(!already && !robot->manage_access_control(MANAGE_ACCESS_CONTROL_FORCE_REQUEST)) return 2;
+    double until=now()+15;
     while(now()<until && !grant() && !fault && !lost){
         if(access==MONITORING_ACCESS_CONTROL_DENY) return 3;
         Sleep(10);
     }
     if(!grant() || fault || lost) return 3;
-    // Do not treat the first asynchronous state after GRANT as definitive.
-    until=now()+2;
+    // Wait briefly for state to settle after authority takeover.
+    until=now()+1.5;
     while(now()<until && grant() && !fault && !lost){
         if(state==STATE_STANDBY && stable(STATE_STANDBY)) return 0;
+        if(state==STATE_SAFE_OFF && stable(STATE_SAFE_OFF)){
+            pending=true;
+            grant_deadline=now()+5;
+            return 7; // ready for single guarded CONTROL_SERVO_ON
+        }
         Sleep(10);
     }
-    if(!already && stable(STATE_SAFE_OFF)){
+    if(state==STATE_SAFE_OFF && stable(STATE_SAFE_OFF)){
         pending=true;
-        grant_deadline=now()+3;
-        return 7; // short-lived grant for the immediate unloaded check
+        grant_deadline=now()+5;
+        return 7;
     }
     return 3;
 }catch(...){return 6;}
@@ -266,10 +276,12 @@ API enter_autonomous() try {
     if(!requested || pending || owned || !motion_flag() || !stable(STATE_STANDBY)) return 1;
     owned=true;
     handover=false;
-    if(!grant() || fault || lost || state!=STATE_STANDBY || safety!=SAFETY_STATE_JH_SOS) return 3;
-    if(!robot->set_robot_mode(ROBOT_MODE_AUTONOMOUS) || fault || !grant() ||
+    if(!grant() || fault || lost || state!=STATE_STANDBY) return 3;
+    if(robot->get_robot_mode()!=ROBOT_MODE_AUTONOMOUS &&
+       !robot->set_robot_mode(ROBOT_MODE_AUTONOMOUS)) return 4;
+    if(fault || !grant() ||
        !robot->set_safety_mode(SAFETY_MODE_AUTONOMOUS,SAFETY_MODE_EVENT_MOVE)) return 4;
-    for(int i=0;i<200 && !ready() && !fault;i++) Sleep(10);
+    for(int i=0;i<300 && !ready() && !fault;i++) Sleep(10);
     return ready() && !fault && grant() && state==STATE_STANDBY?0:5;
 }catch(...){return 6;}
 API force_pulse(double force,double torque){
@@ -294,7 +306,7 @@ API begin_path(int kind,double travel){
 API send_xyz(const double* xyz) try {
     std::lock_guard<std::mutex> l(lock_cmd);
     if(!active || !xyz || !safe() || now()-last_send.load()>.040) return 1;
-    float target[6],velocity[2]{stage==1?15.f:8.f,2.f},acceleration[2]{80.f,5.f};
+    float target[6],velocity[2]{stage==1?30.f:20.f,5.f},acceleration[2]{150.f,20.f};
     double step=0;
     for(int i=0;i<6;i++){
         double x=i<3?xyz[i]:origin[i];

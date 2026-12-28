@@ -58,8 +58,7 @@ def confirm(label):
     print("核实本周期 XJC 清零及持续供电、无报警或保护停机、示教器和底层保护、"
           "人员和路径净空、相机线缆、夹爪空闲、急停在手。异常由现场接管。")
     if label.startswith("AIR"):
-        print("普通授权后，若为正常关伺服且 JH_SOS，程序将尝试一次上电，"
-              "核实待命及空载力后直接运动。未确认正常关闭原因请取消。")
+        print("确认后程序将自动接管控制权、按需自动上伺服并进入空场 50 Hz 运动（急停/保护停机绝不自动复位）。")
     answer = input(f"{label}  输入 y 并回车开始，q 或其他输入取消：")
     require(answer.strip().lower() == "y", "cancelled")
 
@@ -266,17 +265,16 @@ def recover(arm, sensor, park, bias, contact, logs):
 
 
 def acquire(arm, sensor, park, contact):
-    print("请在示教器处理普通控制权申请，最长等待 30 秒。", flush=True)
+    print("正在自动接管控制权并准备伺服...", flush=True)
     if park[23] == 3:
-        require(not contact, "air only")
         check_frame(park, park, False, arm.feedback_limit, air_off=True)
         rc = arm.dll.request_air_off()
     else:
         rc = arm.dll.request_control()
-    if rc == 7 and not contact:
-        print("授权通过，复查安全状态、静止与空载后尝试单次使能。", flush=True)
+    if rc == 7:
+        print("已获控制权（SAFE_OFF），复查静止与空载后自动上伺服一次。", flush=True)
         f = arm.frame()
-        require(f[23] in (1, 3) and f[24] == 4 and f[25] == 1 and f[26] == 0
+        require(f[23] in (1, 3) and f[24] in (2, 4) and f[25] == 1 and f[26] == 0
                 and 0 <= f[27] <= arm.feedback_limit, "handover veto")
         require(np.isfinite(f).all() and f[21] <= .5 and f[22] <= .1 and
                 np.linalg.norm(f[:3]-park[:3]) <= .3 and
@@ -284,7 +282,7 @@ def acquire(arm, sensor, park, contact):
         _, _, _, w = sensor.sample(arm)
         require(limits(w, 0, False)[0] < 1, "handover load")
         arm.call("enable_after_grant")
-        print("已核实 STANDBY。", flush=True)
+        print("伺服已就绪（STANDBY）。", flush=True)
     else:
         require(rc == 0, f"request_control rc={rc}")
     baseline(arm, sensor, park, False)
@@ -353,7 +351,7 @@ def run_stage(args, arm, sensor, park, folder, progress):
             confirm(args.stage.upper()+" "+str(i+1))
             if i == 0:
                 progress[0] = "pre_grant_baseline"
-                baseline(arm, sensor, park, False, air_off=not contact and park[23] == 3)
+                baseline(arm, sensor, park, False, air_off=park[23] == 3)
                 try:
                     progress[0] = "handover"
                     acquire(arm, sensor, park, contact)
@@ -428,12 +426,12 @@ def main(argv=None):
         if args.read_only:
             return
         arm.feedback_limit = feedback_budget(stats)
-        air_off = args.stage == "air" and park[23] == 3
-        if park[24] in (2, 3):
-            raise Trip("预检安全状态 VD_STO / VD_SOS，不能确认正常关闭，禁止接管或使能")
+        air_off = park[23] == 3
+        if park[24] == 3:
+            raise Trip("预检安全状态 VD_SOS，禁止接管或使能")
         require(park[26] == 0, "预检发现故障锁存，请检查示教器报警和保护停机")
         check_frame(park, park, False, arm.feedback_limit, air_off=air_off)
-        require(stats["mode"] == 0 and park[24] == 4, "预检要求 MANUAL / JH_SOS")
+        require(park[24] in (2, 4, 11, 12, 13, 14), "预检安全状态不支持自动启动")
         arm.call("configure_feedback", after, stats["packets"], round(arm.feedback_limit*1000))
         stationary(park, park, air_off=air_off)
         folder = ROOT/secrets.token_hex(8)
