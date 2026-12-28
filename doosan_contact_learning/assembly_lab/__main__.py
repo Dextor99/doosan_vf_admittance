@@ -28,8 +28,10 @@ def main():
     if args.settings and not args.study:
         parser.error("--settings 需要指定 --study")
     if args.snapshot:
-        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-        os.environ.setdefault("MUJOCO_GL", "egl")
+        if sys.platform != "win32":
+            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        if sys.platform.startswith("linux"):
+            os.environ.setdefault("MUJOCO_GL", "egl")
     from .physics import Simulation
     design = Design.load(args.scene) if args.scene else demo(args.demo)
     if args.step_ms is not None:
@@ -72,9 +74,10 @@ def main():
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     app = QApplication([sys.argv[0]])
     app.setStyle("Fusion")
-    app.setFont(QFont("Noto Sans CJK SC", 10))
+    app.setFont(QFont("Microsoft YaHei UI" if sys.platform == "win32" else "Noto Sans CJK SC", 10))
     w = Workbench(design, args.scene.stem if args.scene else DEMOS[args.demo], args.scene)
     if args.snapshot:
+        w.setAttribute(Qt.WA_DontShowOnScreen)
         w.resize(1480, 910)
     w.select(selected)
     run(w.sim)

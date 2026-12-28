@@ -14,7 +14,7 @@ from .decision_data import project
 from .identify import checked
 from .peg_pilot import STAGES, classify, ticks
 from .peg_dual import save, windows
-from .split import write_rows
+from .split import digest, partition, write_rows
 from .records import _sha256, _write_json, record_run
 
 
@@ -48,6 +48,31 @@ def box_radius(matrix, width):
     return float(np.linalg.norm(vertices @ vector(matrix,(3,3)).T,axis=1).max())
 
 
+# The original Linux plan fixes the exact coordinates used to collect T24.
+# On Windows some sin/cos results differ by one bit. Only this byte-identical
+# archive can supply the original coordinates, never a newly generated plan.
+T24_PLAN_SHA256 = "8fa7d93b7aea26dafb9cac416f781f479563ded1bb711c2957a2c7cba2d9ba9d"
+
+
+def archive_groups(plan, saved):
+    """Verify a hash-pinned plan against generated rows and recompute its split."""
+    for generated, frozen in zip(plan["episodes"], saved["episodes"], strict=True):
+        for field in ("initial", "target"):
+            a, b = generated[field], frozen[field]
+            if len(a) != 3 or len(b) != 3 or a[2] != b[2]:
+                raise ValueError("diagnostic depth mismatch")
+            try:
+                np.testing.assert_array_max_ulp(a[:2], b[:2], maxulp=2)
+            except AssertionError as exc:
+                raise ValueError("diagnostic coordinate mismatch") from exc
+            generated[field] = b
+        generated["initial_family"] = digest(generated["initial"])
+    groups, conflicts = partition(plan)
+    if conflicts or plan != saved:
+        raise ValueError("diagnostic plan mismatch")
+    return groups
+
+
 def diagnostics(folder, cfg, source):
     meta = json.loads((folder/"manifest.json").read_bytes())
     if (meta["stage"]!="calibration_data" or meta["status"]!="completed"
@@ -57,7 +82,10 @@ def diagnostics(folder, cfg, source):
         path = checked(folder/name, meta["artifact_sha256"][name])
         return np.load(path) if name.endswith(".npy") else json.loads(path.read_bytes())
     plan, groups = diagnostic_plan(cfg,source)
-    if (read("plan.json")!=plan or read("split.json")["assignments"]!=groups
+    saved = read("plan.json")
+    if saved != plan and meta["artifact_sha256"]["plan.json"] == T24_PLAN_SHA256:
+        groups = archive_groups(plan, saved)
+    if (saved!=plan or read("split.json")["assignments"]!=groups
             or {g["group_id"] for g in groups} & {g["group_id"] for g in source.groups}):
         raise ValueError("diagnostic provenance mismatch")
     return groups, read

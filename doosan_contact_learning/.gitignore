@@ -5,3 +5,4 @@ __pycache__/
 *.py[cod]
 outputs/
 MUJOCO_LOG.TXT
+/.venv-win/

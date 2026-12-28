@@ -81,7 +81,7 @@ def record_run(stage: str, config_path: Path):
         for package in ("contact_sim", "experiments", "policy", "tasks"):
             sources.extend(sorted((ROOT / package).rglob("*.py")))
         sources.extend(sorted((ROOT / "configs").glob("split*.json")))
-        manifest["source_sha256"] = {str(p.relative_to(ROOT)): _sha256(p) for p in sources}
+        manifest["source_sha256"] = {p.relative_to(ROOT).as_posix(): _sha256(p) for p in sources}
         manifest["dependencies"] = {
             name: version(name) for name in ("mujoco", "numpy", "matplotlib")
         }

@@ -8,7 +8,6 @@ import json
 import math
 from pathlib import Path
 import platform
-import resource
 import sys
 from time import perf_counter
 import mujoco
@@ -26,6 +25,14 @@ PLAN = ROOT/'outputs/v60/20261224_b01_01/planned.csv'
 PRIOR = ROOT/'outputs/v60/20261224_b023_02/summary.json'
 SLOT = 5
 LOOSE = 5000
+
+
+def peak_kib():
+    if sys.platform == "win32":
+        import psutil
+        return psutil.Process().memory_info().peak_wset // 1024
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 
 
 def pilot(plan=PLAN):
@@ -134,7 +141,7 @@ def parent(job):
     np.savez_compressed(out/(name+'.npz'),**traces)
     (out/(name+'.json')).write_text(json.dumps(dict(params=params,log=log),allow_nan=False))
     return results,dict(parent=name,seconds=perf_counter()-start,
-                        worker_peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+                        worker_peak_kib=peak_kib())
 
 
 def run(out, *, plan=PLAN, prior=PRIOR):

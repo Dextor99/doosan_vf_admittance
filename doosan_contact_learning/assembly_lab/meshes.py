@@ -3,6 +3,7 @@ from base64 import b64decode, b64encode
 from functools import lru_cache
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import numpy as np
@@ -40,9 +41,10 @@ def read_obj(path):
 
 
 def read_step(path):
-    python = ROOT / "outputs/fixture_env/bin/python"
+    python = ROOT / (".tmp/cad-win/Scripts/python.exe" if sys.platform == "win32"
+                     else "outputs/fixture_env/bin/python")
     if not python.exists():
-        raise ValueError("STEP 需要 CadQuery 环境 outputs/fixture_env，安装命令见手册")
+        raise ValueError(f"STEP 需要 CadQuery 解释器 {python}，安装命令见手册")
     with tempfile.TemporaryDirectory() as folder:
         stl = Path(folder)/"part.stl"
         code = """import sys

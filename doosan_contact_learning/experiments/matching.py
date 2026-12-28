@@ -32,7 +32,7 @@ def inputs(cfg):
     folder = ROOT/"outputs"/"action_domain"/protocol["domain_run"]
     meta = json.loads(checked(folder/"manifest.json", protocol["domain_manifest_sha256"]).read_bytes())
     original = peak_data.read(folder, meta, "config.json")
-    _, _, source, plan, _ = action_domain.inputs(original)
+    _, _, source, plan, _ = peak_data.archived_domain(folder, meta, original)
     if plan != peak_data.read(folder, meta, "plan.json"):
         raise ValueError("development plan mismatch")
     old = ROOT/"outputs"/"peg_pilot"/source.cfg["previous_run"]

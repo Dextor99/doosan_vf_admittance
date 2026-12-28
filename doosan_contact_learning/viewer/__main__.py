@@ -24,7 +24,7 @@ def main():
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     app = QApplication([sys.argv[0]])
     app.setStyle("Fusion")
-    app.setFont(QFont("Noto Sans CJK SC", 10))
+    app.setFont(QFont("Microsoft YaHei UI" if sys.platform == "win32" else "Noto Sans CJK SC", 10))
     run = Replay.load(args.run, bore=args.bore)
     view = Workbench(run)
     if args.chamfer:

@@ -4,6 +4,7 @@ import json
 
 from . import action_domain as domain
 from . import envelope
+from .calibrate import archive_groups
 from .identify import checked
 from .peg_dual import save
 from .records import ROOT, _sha256, _write_json, record_run
@@ -15,6 +16,15 @@ def read(folder, meta, name):
     return json.loads(checked(folder/name, meta["artifact_sha256"][name]).read_bytes())
 
 
+def archived_domain(folder, meta, original):
+    # Both callers verify the manifest against the frozen domain protocol first.
+    scope, model, source, plan, groups = domain.inputs(original)
+    saved = read(folder, meta, "plan.json")
+    if saved != plan:
+        groups = archive_groups(plan, saved)
+    return scope, model, source, plan, groups
+
+
 def inputs(cfg):
     folder = ROOT/"outputs"/"action_domain"/cfg["domain_run"]
     meta = json.loads(checked(folder/"manifest.json", cfg["domain_manifest_sha256"]).read_bytes())
@@ -24,7 +34,7 @@ def inputs(cfg):
     if (meta["status"] != "completed" or meta["stage"] != "action_domain"
             or cfg["action_release"] is not False or cfg["target"] != .9):
         raise ValueError("invalid R2 configuration")
-    scope, model, source, plan, groups = domain.inputs(original)
+    scope, model, source, plan, groups = archived_domain(folder, meta, original)
     deltas, mapping = domain.actions(original, scope)
     split = read(folder, meta, "split.json")
     if (plan != read(folder, meta, "plan.json") or split["assignments"] != groups

@@ -3,7 +3,8 @@ import os
 from pathlib import Path
 import re
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+if os.name != "nt":
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PyQt5.QtCore import Qt, QRect, QMarginsF
 from PyQt5.QtGui import (QColor, QFont, QFontMetrics, QGuiApplication, QImage,
                          QPageLayout, QPageSize, QPainter, QPdfWriter)
@@ -14,9 +15,11 @@ LEFT, WIDTH = 84, 1022
 
 
 def font(px, bold=False, mono=False):
-    face = QFont("DejaVu Sans Mono" if mono else "Noto Sans CJK SC")
+    fixed, latin, chinese = ("Consolas", "Arial", "Microsoft YaHei") if os.name == "nt" else (
+        "DejaVu Sans Mono", "DejaVu Sans", "Noto Sans CJK SC")
+    face = QFont(fixed if mono else chinese)
     if not mono:
-        face.setFamilies(["DejaVu Sans", "Noto Sans CJK SC"])
+        face.setFamilies([latin, chinese])
     face.setPixelSize(px)
     face.setBold(bold)
     return face

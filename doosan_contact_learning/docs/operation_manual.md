@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-27**　辨识 106 · 装配力学 107–114 · 实验中心 115–132 · 硬件通信 133 · 协议未冻结
+**2026-12-28**　辨识 106 · 装配力学 107–114 · 实验中心 115–132 · 硬件通信 133 · Windows 134–136 · 协议未冻结
 
 ### 第一次打开
 
@@ -3692,3 +3692,67 @@ timeout -k 3s 35s python -Bu tools/check_connections.py
 ### 读数限制
 
 XJC 的 Fz 原始值约 −167.1，需核对负载、零点和标定。夹爪开口值 1003 略超标称上限 1000，不能当作毫米数。控制器伺服关闭。此次仅核查通信，未验证动作或力控。
+
+## Windows 工作副本核对
+
+2026-12-28 在 Doosan_contact 根目录建立 Git 关联。稀疏检出只包含 doosan_contact_learning。旁边的 doosan_vf_admittance 是旧副本。
+
+### PowerShell 本机检查
+
+在 doosan_contact_learning 打开 PowerShell。本机已将 Visual Studio 2019 内置 Git 加入用户 PATH，并在仓库本地配置 `user.name`、`user.email` 与 `core.quotepath=false`（新开终端可直接运行 `git`）。
+
+```powershell
+git remote -v
+git sparse-checkout list
+git status -sb
+git diff --stat
+```
+
+origin 应指向 https://github.com/Dextor99/doosan_vf_admittance.git，分支显示 main...origin/main，范围为 /doosan_contact_learning/。配置保存在上级 .git。以下命令联网核对远程分支。
+
+```powershell
+git ls-remote origin refs/heads/main
+git rev-parse HEAD
+```
+
+哈希一致仍可能有未提交文件。提交前单独审查标定数据、通信原始记录和公开脱敏文件，避免全量暂存。若用户环境变量 `HOME` 指向离线路径，使用 `git config --local` 维护本仓库配置。
+
+## Windows 离线启动
+
+2026-12-28 在 doosan_contact_learning 打开 PowerShell。本机已用 PY10 的 Python 3.10.15 建好独立环境，VS Code 选择 .venv-win 下的 Scripts/python.exe。仅在环境缺失时执行前两行。
+
+```powershell
+D:\miniconda3\envs\PY10\python.exe -m venv .venv-win
+.\.venv-win\Scripts\python.exe -m pip install -r requirements-windows.txt
+.\run_windows.cmd pip check
+.\run_windows.cmd assembly_lab
+.\run_windows.cmd viewer
+```
+
+关闭一个窗口后再打开另一个。装配工作台选择夹持示例，点击运行可看接触力曲线。离线核对可直接导出 0.5 秒的 1001 个采样点与截图。
+
+```powershell
+.\run_windows.cmd assembly_lab --time 0.5 --csv .tmp/win.csv --snapshot .tmp/win.png
+```
+
+![Windows 装配工作台](assets/windows_assembly.png)
+
+若文字空白，检查终端是否设置了 QT_QPA_PLATFORM=offscreen。Windows 使用原生 Qt。实机串口和机械臂驱动仍依赖 Linux。
+
+## Windows 论文复核
+
+在项目目录运行。第一行只读 FINAL 汇总并在内存重跑六个 PG-3T 初姿。第二行运行论文和主项目测试。第三行重新生成本手册。
+
+```powershell
+.\run_windows.cmd tools.check_paper_replay
+.\run_windows.cmd pytest Gemini/sprint1/tests tests -q --tb=short
+.\run_windows.cmd docs.build_manual
+```
+
+Gemini/sprint1/results/FINAL/summary.csv 的 B 组每法 192 个初姿。按落座、无侧载落座、严格余量达标、过载的顺序，PG-3T 为 188/167/104/4，固定盲探为 189/163/85/3。
+
+每个模式取首例。changed 列出决策和四项判定差异，exact trajectory 表示轨迹哈希是否一致。抽检不能替代全量复现。原始数据和严格验收条件均保留。
+
+![Windows 接触仿真工作台](assets/windows_viewer.png)
+
+工作台按 F1 阅读当前手册。历史 Linux 命令里的 .venv/bin/python -m 可替换为 .\run_windows.cmd，仅适用于跨平台离线模块。
