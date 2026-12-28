@@ -1,6 +1,6 @@
 {
   "stage": "B2.1",
-  "status": "blocked_before_motion",
+  "status": "blocked_before_motion_safe_off_after_grant",
   "drfl_callbacks": {
     "read_only_initial": {
       "packets": 80,
@@ -55,15 +55,43 @@
       "safety": 4,
       "grant": 0,
       "fault": 0
+    },
+    "cancelled_preflight": {
+      "packets": 80,
+      "span_s": 7.900389599963091,
+      "dt_ms": {
+        "p50": 100.0044000102207,
+        "p95": 100.50219001132064,
+        "p99": 100.58870599721558,
+        "max": 100.60609999345616,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999506859809681,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
+    },
+    "retry_preflight": {
+      "packets": 80,
+      "span_s": 7.90018689999124,
+      "dt_ms": {
+        "p50": 100.02269997494295,
+        "p95": 100.32887003035285,
+        "p99": 100.65983998822048,
+        "max": 100.93049996066839,
+        "over_25_fraction": 1.0
+      },
+      "hz": 9.999763423329592,
+      "sync_strict": true,
+      "mode": 0,
+      "state": 1,
+      "safety": 4,
+      "grant": 0,
+      "fault": 0
     }
-  },
-  "request_control": {
-    "rc": 3,
-    "mode": 0,
-    "state": 1,
-    "safety": 4,
-    "grant": 0,
-    "fault": 0
   },
   "air": {
     "servol_commands": 0,
@@ -71,5 +99,21 @@
     "force_peak_N": null,
     "X": null,
     "Z": null
+  },
+  "initial_request_control": {
+    "rc": 3,
+    "mode": 0,
+    "state": 1,
+    "safety": 4,
+    "grant": 0,
+    "fault": 0
+  },
+  "request_control": {
+    "rc": 3,
+    "mode": 0,
+    "state": 3,
+    "safety": 4,
+    "grant": 1,
+    "fault": 0
   }
 }

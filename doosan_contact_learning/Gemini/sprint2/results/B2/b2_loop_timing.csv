@@ -2,4 +2,6 @@ phase,stream,samples,span_s,hz,p50_ms,p95_ms,p99_ms,max_ms,over_25_fraction,sync
 read_only_initial,DRFL_callback,80,7.9003213,9.999593,100.0055,100.13914,100.260458,100.4819,1.0,True
 read_only_enabled,DRFL_callback,80,7.9001695,9.999785,99.9874,100.48394,100.539142,100.5634,1.0,True
 air_preflight,DRFL_callback,80,7.9008471,9.998928,100.0063,100.47248,100.50719,100.5107,1.0,True
+cancelled_preflight,DRFL_callback,80,7.9003896,9.999507,100.0044,100.50219,100.588706,100.6061,1.0,True
+retry_preflight,DRFL_callback,80,7.9001869,9.999763,100.0227,100.32887,100.65984,100.9305,1.0,True
 air_not_started,servol_command,0,,,,,,,,
