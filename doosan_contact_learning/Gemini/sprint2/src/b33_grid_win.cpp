@@ -85,10 +85,10 @@ bool idle(int s,int mode){
     return s==STATE_STANDBY && (mode==SAFETY_STATE_JH_SOS || mode==SAFETY_STATE_SW_SOS ||
         mode==SAFETY_STATE_CW_SOS || mode==SAFETY_STATE_SW_RUN || mode==SAFETY_STATE_CW_RUN);
 }
-bool parked_now(){
+bool parked_now(bool settling=false){
     auto f=snapshot();
     if(fault || lost || !opened || closing || now()>=startup_deadline || !corridor(f) ||
-       !close_to(f.tcp,anchor.tcp,.15,.06) || f.speed>.15 || f.joint_speed>.1) return false;
+       !close_to(f.tcp,anchor.tcp,.15,.06) || f.speed>(settling?.5:.15) || f.joint_speed>.1) return false;
     for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>.2) return false;
     return true;
 }
@@ -99,6 +99,38 @@ bool stable_idle(int s){
         Sleep(5);
     }
     return parked_now() && grant() && state==s && idle(s,safety);
+}
+bool startup_error(const char* why){
+    auto f=snapshot();
+    std::fprintf(stderr,"B33 startup: %s state=%d safety=%d grant=%d fault=%d lost=%d "
+        "age_ms=%.2f speed=%.4f joint=%.4f angle=%.4f boundary=%d\n",
+        why,state.load(),safety.load(),int(grant()),int(fault.load()),int(lost.load()),
+        1000*(now()-f.host),f.speed,f.joint_speed,angle(f.tcp,anchor.tcp),boundary(f));
+    std::fflush(stderr);
+    return false;
+}
+bool await_standby(){
+    const double limit=std::min(now()+15,startup_deadline);
+    double since=0,seq=0;
+    bool seen_standby=false;
+    while(now()<limit){
+        if(!grant() || lost || fault || !parked_now(true))
+            return startup_error("handover guard");
+        auto f=snapshot();
+        int s=state.load();
+        if(s==STATE_STANDBY) seen_standby=true;
+        else if(s!=STATE_SAFE_OFF || seen_standby) return startup_error("unexpected state");
+        if(s!=STATE_STANDBY || !idle(s,safety) || f.speed>.15){
+            since=0;
+        }else if(!since){
+            since=f.host; seq=f.seq;
+        }else if(f.host-since>=.5 && f.seq>=seq+4 && grant() && parked_now() &&
+                 state==STATE_STANDBY && idle(STATE_STANDBY,safety)){
+            return true;
+        }
+        Sleep(5);
+    }
+    return startup_error("standby timeout");
 }
 bool take_over(int initial,int initial_safety){
     if(!idle(initial,initial_safety) || !parked_now() || grant()) return false;
@@ -119,12 +151,7 @@ bool take_over(int initial,int initial_safety){
            !stage("servo on once") || !grant() || !parked_now() || state!=STATE_SAFE_OFF ||
            safety!=initial_safety || !robot->set_robot_control(CONTROL_SERVO_ON)) return false;
         if(!stage("wait for standby")) return false;
-        const double limit=std::min(now()+15,startup_deadline);
-        while(state!=STATE_STANDBY || !idle(STATE_STANDBY,safety)){
-            if(!grant() || !parked_now() || now()>=limit ||
-               (state!=STATE_SAFE_OFF && state!=STATE_STANDBY)) return false;
-            Sleep(5);
-        }
+        return await_standby();
     }
     return stable_idle(STATE_STANDBY);
 }
@@ -184,7 +211,7 @@ API grid_arm(const double* expected,int initial,int initial_safety) try {
     if(!close_to(anchor.tcp,reference,.15,.06) || !parked_now() ||
        std::abs(anchor.tcp[2]-380)>2 || std::abs(anchor.tcp[3])>180 ||
        std::abs(anchor.joints[4])<30) return 2;
-    if(!take_over(initial,initial_safety)) return 3;
+    if(!take_over(initial,initial_safety)){startup_error("takeover refused");return 3;}
     owned=true;
     handover=false;
     if(!stage("set autonomous mode") || !grant() || !still() || !parked_now() ||

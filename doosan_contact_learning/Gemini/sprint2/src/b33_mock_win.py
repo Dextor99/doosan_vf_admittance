@@ -23,6 +23,11 @@ struct Sim {
         servo++;
         if(scenario=="servo_failure") return false;
         state=STATE_STANDBY; safety=SAFETY_STATE_JH_SOS;
+        if(scenario=="servo_alarm") fault=true;
+        if(scenario=="settling"){
+            std::lock_guard<std::mutex> guard(lock_data);
+            frame.speed=.22;
+        }
         return true;
     }
     bool set_robot_mode(int mode){
@@ -61,13 +66,13 @@ int main(int argc,char** argv){
         while(!closing){
             Sleep(100);
             std::lock_guard<std::mutex> guard(lock_data);
-            frame.host=now();frame.seq++;
+            frame.host=now();frame.seq++;frame.speed=0;
         }
     });
     int result=grid_arm(p.data(),state,safety);
-    bool pass=sim.scenario=="off" || sim.scenario=="standby";
+    bool pass=sim.scenario=="off" || sim.scenario=="standby" || sim.scenario=="settling";
     assert(sim.requests==1 && sim.checks==0 && (result==0)==pass);
-    assert(sim.servo==int(sim.scenario=="off" || sim.scenario=="servo_failure"));
+    assert(sim.servo==int((pass && off) || sim.scenario=="servo_failure" || sim.scenario=="servo_alarm"));
     assert(sim.modes==int(pass));
     if(pass){
         assert(grid_step(0)==0 && sim.checks==1 && grid_poll()==0);
@@ -99,7 +104,7 @@ def main():
                     "/MD","/DNOMINMAX","/I"+str(SRC.parent),"/I"+str(SDK/"include"),str(path),
                     "/link","/LIBPATH:"+str(LIB),"DRFLWin64.lib","PocoFoundation.lib","PocoNet.lib"],
                    cwd=OUT,env=env,check=True)
-    for case in ["alarm","stop","deny","servo_failure","off","standby"]:
+    for case in ["alarm","stop","deny","servo_failure","off","standby","settling","servo_alarm"]:
         subprocess.run([str(OUT/"offline_mock.exe"),"--allow-motion",case],cwd=OUT,check=True,timeout=10)
         print("mock PASS",case,flush=True)
 
