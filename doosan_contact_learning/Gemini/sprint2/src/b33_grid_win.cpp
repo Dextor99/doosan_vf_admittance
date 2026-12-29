@@ -70,10 +70,15 @@ bool reject(int code){
     fault=true;
     return false;
 }
+bool autonomous_safe(){
+    const int s=safety.load();
+    return s==SAFETY_STATE_SW_SOS || s==SAFETY_STATE_SW_RUN ||
+           s==SAFETY_STATE_CW_SOS || s==SAFETY_STATE_CW_RUN;
+}
 bool good(){
     if(!opened || closing || lost) return reject(10);
     if(!owned || !grant()) return reject(11);
-    if(!ready()) return reject(12);
+    if(!autonomous_safe()) return reject(12);
     if(!allowed()) return reject(13);
     if(fault) return reject(14);
     int code=boundary(snapshot());
@@ -82,6 +87,27 @@ bool good(){
 bool still(){
     auto f=snapshot();
     return state==STATE_STANDBY && corridor(f) && settled(f);
+}
+// Called only between completed slots. A stationary SOS is never a move permit.
+bool prepare_move(const Pose& previous){
+    auto at_rest=[&](){
+        return good() && still() && close_to(snapshot().tcp,previous,at_mm,at_deg);
+    };
+    if(!at_rest()) return false;
+    const int s=safety.load();
+    if(s==SAFETY_STATE_SW_SOS || s==SAFETY_STATE_CW_SOS){
+        std::fprintf(stderr,"B33 step: stationary safety=%d, requesting EVENT_MOVE\n",s);
+        std::fflush(stderr);
+        const double deadline=now()+3.;
+        if(!at_rest() || !robot->set_safety_mode(SAFETY_MODE_AUTONOMOUS,SAFETY_MODE_EVENT_MOVE))
+            return false;
+        while(!ready()){
+            if(now()>=deadline || !at_rest()) return false;
+            Sleep(5);
+        }
+        if(now()>=deadline) return false;
+    }
+    return at_rest() && ready();
 }
 bool idle(int s,int mode){
     if(s==STATE_SAFE_OFF) return mode==SAFETY_STATE_JH_SOS || mode==SAFETY_STATE_VD_STO;
@@ -230,7 +256,7 @@ API grid_arm(const double* expected,int initial,int initial_safety) try {
        !stage("verify ready")) return 6;
     double until=now()+3;
     while(!ready() && now()<until && grant() && parked_now()) Sleep(10);
-    if(!stage("verify stationary") || !good() || !still() || !parked_now()) return 7;
+    if(!stage("verify stationary") || !ready() || !good() || !still() || !parked_now()) return 7;
     watcher=std::thread(supervise);
     return 0;
 }catch(...){fault=true;return 8;}
@@ -243,12 +269,14 @@ API grid_step(int slot) try {
     if(slot==0 && (!stage("C0 check motion") || robot->check_motion()!=0 ||
        !stage("C0 verify origin") || !good() || !still())) return 2;
     if(slot && !close_to(snapshot().tcp,target,at_mm,at_deg)) return 2;
-    target=goal(slot,anchor.tcp);
-    if(close_to(snapshot().tcp,target,at_mm,at_deg)){next_slot++;return 0;}
+    const Pose next=goal(slot,anchor.tcp);
+    if(close_to(snapshot().tcp,next,at_mm,at_deg)){target=next;next_slot++;return 0;}
     if(slot==0){fault=true;return 2;}
+    if(!prepare_move(target)){reject(12);return 6;}
+    target=next;
     float dest[6],vel[2]={5.f,2.f},acc[2]={10.f,4.f};
     for(int i=0;i<6;i++) dest[i]=float(target[i]);
-    if(!good() || !still()) return 3;
+    if(!good() || !still() || !ready()){fault=true;return 3;}
     next_motion_check=0;
     pulse=now(); moving=true;
     if(!robot->amovel(dest,vel,acc,0.f,MOVE_MODE_ABSOLUTE,MOVE_REFERENCE_BASE)){
