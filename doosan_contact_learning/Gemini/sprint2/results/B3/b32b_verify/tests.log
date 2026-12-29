@@ -1,0 +1,15 @@
+B3.2b pre-trial freeze | Windows | offline | 2026-12-29
+python -B Gemini/sprint2/src/run_offline_win.py
+Indexed Sprint 2 tree + local B1/B2 DLL fixtures:
+.venv-win 168/168 passed, 0 skipped
+PY10 169/169 passed, 0 skipped
+Working tree including preexisting uncommitted tests:
+.venv-win 187/187 passed, 0 skipped
+PY10 190/190 passed, 0 skipped
+python -B Gemini/sprint2/results/B3/handeye/test_self_calibration.py
+7/7 passed in each environment, 0 skipped
+PY10 4 original archives match frozen V1. All 12 replayed frames matched prior
+2px ratio, height, height SD and median pixel distance at 1e-6 tolerance.
+Second V2 history-only replay matched all archived historical metrics.
+B01 cropped before/after reviewed. No raw data in public export.
+Independent acceptance: not started. No B3.3 motion.
