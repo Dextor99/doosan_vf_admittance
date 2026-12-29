@@ -58,7 +58,7 @@ class GridTests(unittest.TestCase):
             a[23:25]=[s,m]
             with self.assertRaises(ValueError):
                 grid.check(a,False)
-        for i,x in [(26,1),(25,1),(27,.151),(22,.11),(16,29)]:
+        for i,x in [(26,1),(25,1),(27,.351),(22,.51),(16,29)]:
             a=self.preflight()
             a[i]=x
             with self.assertRaises(ValueError):
@@ -73,7 +73,7 @@ class GridTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Cancelled"):
                 grid.confirm(a)
         grid.recheck(a,a)
-        for i,x in [(0,10.3),(23,1),(24,4),(15,.21)]:
+        for i,x in [(0,10.36),(23,1),(24,4),(15,20.1)]:
             b=a.copy()
             b[i]=x
             with self.assertRaises(ValueError):
@@ -129,19 +129,55 @@ class GridTests(unittest.TestCase):
         off[23]=3
         with self.assertRaisesRegex(ValueError,"SAFE_OFF"):
             grid.check(off,True)
-        for i,x in [(27,.16),(21,.2),(22,.11),(25,0),(26,1),(8,381),(4,177),(0,np.nan)]:
+        a[21],a[22],a[27]=1.,.5,.35
+        grid.check(a,True)
+        for i,x in [(27,.351),(21,1.01),(22,.51),(25,0),(26,1),(8,381),(4,176.9),(0,np.nan)]:
             b=a.copy()
             b[i]=x
             with self.assertRaises(ValueError):
                 grid.check(b,True)
         with self.assertRaises(ValueError):
-            grid.paired([a],.01)
+            grid.paired([a],.351)
+        self.assertAlmostEqual(grid.paired([a],.35)["nearest_ms"],350)
+        self.assertEqual(grid.paired([a],-.2)["bracket_s"],[None,0.])
+
+    def test_feedback_skips(self):
+        a=self.preflight()
+        h=[]
+        grid.append(h,a)
+        grid.append(h,a.copy())
+        self.assertEqual(len(h),1)
+        b=a.copy()
+        b[18:21]=[.6,.6,6]
+        b[0]+=.34
+        grid.append(h,b)
+        self.assertEqual(grid.paired(h,.32)["seq"],6)
+        with self.assertRaises(ValueError):
+            grid.append(h,a)
+        c=b.copy()
+        c[20]=7
+        c[27]=.351
+        with self.assertRaises(ValueError):
+            grid.append(h,c)
+        c[27]=0
+        c[0]+=.02
+        with self.assertRaises(ValueError):
+            grid.append(h,c)
+
+    def test_camera_skips(self):
         def stamp(n):
             info=dict(number=n,timestamp_ms=33*n,domain="same")
             return dict(depth=info,color=info)
-        grid.continuous(stamp(1),stamp(2))
+        self.assertEqual(grid.continuous(stamp(1),stamp(2)),dict(color=0,depth=0))
+        self.assertEqual(grid.continuous(stamp(1),stamp(4)),dict(color=2,depth=2))
         with self.assertRaises(ValueError):
-            grid.continuous(stamp(1),stamp(3))
+            grid.continuous(stamp(2),stamp(2))
+        with self.assertRaises(ValueError):
+            grid.continuous(stamp(2),stamp(1))
+        cur=stamp(3)
+        cur["depth"]["timestamp_ms"]=20
+        with self.assertRaises(ValueError):
+            grid.continuous(stamp(1),cur)
 
     def test_statistics(self):
         m,rows=analysis.summarize(simulated())

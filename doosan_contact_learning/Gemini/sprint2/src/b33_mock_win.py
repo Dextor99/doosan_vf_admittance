@@ -7,7 +7,7 @@ FAKE = r"""
 #include <cassert>
 #include <string>
 struct Sim {
-    int requests=0, servo=0, modes=0, checks=0;
+    int requests=0, servo=0, modes=0, checks=0, stops=0;
     std::string scenario;
     bool manage_access_control(int op){
         assert(op==MANAGE_ACCESS_CONTROL_FORCE_REQUEST && !owned && !checks);
@@ -24,9 +24,11 @@ struct Sim {
         if(scenario=="servo_failure") return false;
         state=STATE_STANDBY; safety=SAFETY_STATE_JH_SOS;
         if(scenario=="servo_alarm") fault=true;
-        if(scenario=="settling"){
+        if(scenario=="settling" || scenario=="shift" || scenario=="overspeed"){
             std::lock_guard<std::mutex> guard(lock_data);
-            frame.speed=.22;
+            frame.speed=scenario=="overspeed"?15.01:1.5;
+            frame.joint_speed=.8;
+            if(scenario=="shift") frame.tcp[0]=frame.flange[0]=1.;
         }
         return true;
     }
@@ -42,8 +44,12 @@ struct Sim {
         return true;
     }
     int check_motion(){assert(grant() && owned && ready() && modes==1);checks++;return 0;}
-    bool stop(int){std::abort();}
-    template<typename... Args> bool amovel(Args...){std::abort();}
+    bool stop(int type){assert(type==STOP_TYPE_QUICK);stops++;return true;}
+    template<typename... Args> bool amovel(float*,float* vel,Args...){
+        assert(vel[0]==5.f && vel[1]==2.f);
+        state=STATE_MOVING;
+        return true;
+    }
 } sim;
 Sim *fake_robot=&sim;
 #define robot fake_robot
@@ -66,13 +72,14 @@ int main(int argc,char** argv){
         while(!closing){
             Sleep(100);
             std::lock_guard<std::mutex> guard(lock_data);
-            frame.host=now();frame.seq++;frame.speed=0;
+            frame.host=now();frame.seq++;frame.speed=frame.joint_speed=0;
         }
     });
     int result=grid_arm(p.data(),state,safety);
     bool pass=sim.scenario=="off" || sim.scenario=="standby" || sim.scenario=="settling";
     assert(sim.requests==1 && sim.checks==0 && (result==0)==pass);
-    assert(sim.servo==int((pass && off) || sim.scenario=="servo_failure" || sim.scenario=="servo_alarm"));
+    assert(sim.servo==int((pass && off) || sim.scenario=="servo_failure" || sim.scenario=="servo_alarm"
+                         || sim.scenario=="shift" || sim.scenario=="overspeed"));
     assert(sim.modes==int(pass));
     if(pass){
         assert(grid_step(0)==0 && sim.checks==1 && grid_poll()==0);
@@ -81,10 +88,29 @@ int main(int argc,char** argv){
         assert(corridor(f));
         f.speed=15.01;assert(!corridor(f));
         f=snapshot();f.joint_speed=14.33;assert(!corridor(f));
-        f=snapshot();f.tcp[0]=f.flange[0]=6.61;assert(!corridor(f));
-        f=snapshot();f.tcp[2]=f.flange[2]=381.49;assert(!corridor(f));
-        f=snapshot();f.tcp[3]=f.flange[3]=-173.4;assert(!corridor(f));
-        f=snapshot();f.host-=.151;assert(!corridor(f));
+        f=snapshot();f.tcp[0]=f.flange[0]=10.;assert(corridor(f));
+        f.tcp[0]=f.flange[0]=10.01;assert(!corridor(f));
+        f=snapshot();f.tcp[2]=f.flange[2]=378.99;assert(!corridor(f));
+        f=snapshot();f.tcp[3]=f.flange[3]=-170.9;assert(!corridor(f));
+        f=snapshot();f.tcp[4]=f.flange[4]=-176.9;assert(!corridor(f));
+        f=snapshot();f.joints[0]=20.1;assert(!corridor(f));
+        f=snapshot();f.host=now()-.351;assert(!corridor(f));
+        assert(grid_step(1)==0);
+        for(int i=0;i<50;i++) assert(grid_poll()==1);
+        assert(sim.checks==1);
+        {
+            std::lock_guard<std::mutex> guard(lock_data);
+            frame.tcp=frame.flange=target;
+            frame.speed=.6515; frame.joint_speed=.0936;
+        }
+        state=STATE_STANDBY;
+        for(int i=0;i<50;i++) assert(grid_poll()==0);
+        assert(sim.checks==2);
+        assert(grid_step(2)==0);
+        if(sim.scenario=="off") pulse=now()-1.01;
+        else fault=true;
+        for(int i=0;i<100 && moving;i++) Sleep(5);
+        assert(!moving && fault && sim.stops==1);
     }
     closing=true;
     feedback_sim.join();
@@ -104,7 +130,8 @@ def main():
                     "/MD","/DNOMINMAX","/I"+str(SRC.parent),"/I"+str(SDK/"include"),str(path),
                     "/link","/LIBPATH:"+str(LIB),"DRFLWin64.lib","PocoFoundation.lib","PocoNet.lib"],
                    cwd=OUT,env=env,check=True)
-    for case in ["alarm","stop","deny","servo_failure","off","standby","settling","servo_alarm"]:
+    for case in ["alarm","stop","deny","servo_failure","off","standby","settling","servo_alarm",
+                 "overspeed","shift"]:
         subprocess.run([str(OUT/"offline_mock.exe"),"--allow-motion",case],cwd=OUT,check=True,timeout=10)
         print("mock PASS",case,flush=True)
 

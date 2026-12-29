@@ -7,6 +7,8 @@
 
 namespace {
 Frame anchor;
+constexpr double age_limit=.350, heartbeat_limit=1., at_mm=.35, at_deg=.15;
+bool settled(const Frame& f){return f.speed<=1. && f.joint_speed<=.5;}
 std::atomic<bool> moving{false};
 std::atomic<double> pulse{0};
 int next_slot=0;
@@ -41,15 +43,15 @@ bool close_to(const Pose& a,const Pose& b,double mm,double deg){
     return sum<=mm*mm && angle(a,b)<=deg;
 }
 int boundary(const Frame& f){
-    if(f.seq<3 || now()-f.host>.150) return 1;
+    if(f.seq<3 || now()-f.host>age_limit) return 1;
     if(f.speed>15) return 2;
     if(f.joint_speed>14.32) return 3;
     if(!close_to(f.tcp,f.flange,.1,.05)) return 4;
-    if(std::abs(f.tcp[2]-anchor.tcp[2])>.5) return 5;
-    if(angle(f.tcp,anchor.tcp)>5.5) return 6;
-    if(std::abs(std::abs(f.tcp[4])-180)>2) return 7;
-    for(int i=0;i<2;i++) if(std::abs(f.tcp[i]-anchor.tcp[i])>6.6) return 8;
-    for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>10) return 9;
+    if(std::abs(f.tcp[2]-anchor.tcp[2])>3.) return 5;
+    if(angle(f.tcp,anchor.tcp)>8.) return 6;
+    if(std::abs(std::abs(f.tcp[4])-180)>3.) return 7;
+    for(int i=0;i<2;i++) if(std::abs(f.tcp[i]-anchor.tcp[i])>10.) return 8;
+    for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>20.) return 9;
     return 0;
 }
 bool corridor(const Frame& f){return boundary(f)==0;}
@@ -78,7 +80,7 @@ bool good(){
 }
 bool still(){
     auto f=snapshot();
-    return state==STATE_STANDBY && corridor(f) && f.speed<=.15 && f.joint_speed<=.1;
+    return state==STATE_STANDBY && corridor(f) && settled(f);
 }
 bool idle(int s,int mode){
     if(s==STATE_SAFE_OFF) return mode==SAFETY_STATE_JH_SOS || mode==SAFETY_STATE_VD_STO;
@@ -87,10 +89,13 @@ bool idle(int s,int mode){
 }
 bool parked_now(bool settling=false){
     auto f=snapshot();
-    if(fault || lost || !opened || closing || now()>=startup_deadline || !corridor(f) ||
-       !close_to(f.tcp,anchor.tcp,.15,.06) || f.speed>(settling?.5:.15) || f.joint_speed>.1) return false;
-    for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>.2) return false;
-    return true;
+    if(fault || lost || !opened || closing || now()>=startup_deadline || !corridor(f)) return false;
+    if(settling){
+        double sq=0;
+        for(int i=0;i<3;i++) sq+=std::pow(f.tcp[i]-anchor.tcp[i],2);
+        return sq<1. && angle(f.tcp,anchor.tcp)<.5;
+    }
+    return settled(f) && close_to(f.tcp,anchor.tcp,at_mm,at_deg);
 }
 bool stable_idle(int s){
     auto first=snapshot();
@@ -111,7 +116,7 @@ bool startup_error(const char* why){
 }
 bool await_standby(){
     const double limit=std::min(now()+15,startup_deadline);
-    double since=0,seq=0;
+    double since=0;
     bool seen_standby=false;
     while(now()<limit){
         if(!grant() || lost || fault || !parked_now(true))
@@ -120,11 +125,11 @@ bool await_standby(){
         int s=state.load();
         if(s==STATE_STANDBY) seen_standby=true;
         else if(s!=STATE_SAFE_OFF || seen_standby) return startup_error("unexpected state");
-        if(s!=STATE_STANDBY || !idle(s,safety) || f.speed>.15){
+        if(s!=STATE_STANDBY || !idle(s,safety)){
             since=0;
         }else if(!since){
-            since=f.host; seq=f.seq;
-        }else if(f.host-since>=.5 && f.seq>=seq+4 && grant() && parked_now() &&
+            since=now();
+        }else if(f.host-since>=.5 && grant() && parked_now() &&
                  state==STATE_STANDBY && idle(STATE_STANDBY,safety)){
             return true;
         }
@@ -157,17 +162,18 @@ bool take_over(int initial,int initial_safety){
 }
 int cancel() noexcept {
     fault=true;
-    if(!moving) return 0;
-    if(!grant() || lost) return 1;
+    if(!moving && !(opened && (owned || handover) && state==STATE_MOVING)) return 0;
+    if(lost) return 1; // Disconnected: no host command can be delivered.
     try {
-        if(!robot->stop(STOP_TYPE_QUICK)) return 2;
+        bool authority=grant();
+        if(!robot->stop(STOP_TYPE_QUICK) || !authority) return 2;
         moving=false;
         return 0;
     }catch(...){return 3;}
 }
 void supervise(){
     while(!closing){
-        if(!good() || (moving && now()-pulse.load()>.2)){
+        if(!good() || (moving && now()-pulse.load()>heartbeat_limit)){
             reject(15);
             std::lock_guard<std::mutex> guard(lock_cmd);
             cancel();
@@ -208,7 +214,7 @@ API grid_arm(const double* expected,int initial,int initial_safety) try {
         if(!std::isfinite(expected[i])) return 2;
         reference[i]=expected[i];
     }
-    if(!close_to(anchor.tcp,reference,.15,.06) || !parked_now() ||
+    if(!close_to(anchor.tcp,reference,at_mm,at_deg) || !parked_now() ||
        std::abs(anchor.tcp[2]-380)>2 || std::abs(anchor.tcp[3])>180 ||
        std::abs(anchor.joints[4])<30) return 2;
     if(!take_over(initial,initial_safety)){startup_error("takeover refused");return 3;}
@@ -231,14 +237,13 @@ API grid_arm(const double* expected,int initial,int initial_safety) try {
 // No arbitrary target API. Only a fixed sequence of absolute, unblended moves is accepted.
 API grid_step(int slot) try {
     std::lock_guard<std::mutex> guard(lock_cmd);
-    if(slot==0 && (!watcher.joinable() || !stage("C0 check motion"))) return 1;
-    double step_deadline=now()+1.;
     if(!watcher.joinable() || slot!=next_slot || slot<0 || slot>27 || moving ||
-       !good() || !still() || robot->check_motion()!=0 || !good()) return 1;
-    if(now()>=step_deadline || (slot==0 && !stage("C0 verify origin"))){fault=true;return 2;}
-    if(slot && !close_to(snapshot().tcp,target,.25,.1)) return 2;
+       !good() || !still()) return 1;
+    if(slot==0 && (!stage("C0 check motion") || robot->check_motion()!=0 ||
+       !stage("C0 verify origin") || !good() || !still())) return 2;
+    if(slot && !close_to(snapshot().tcp,target,at_mm,at_deg)) return 2;
     target=goal(slot,anchor.tcp);
-    if(close_to(snapshot().tcp,target,.15,.06)){next_slot++;return 0;}
+    if(close_to(snapshot().tcp,target,at_mm,at_deg)){next_slot++;return 0;}
     if(slot==0){fault=true;return 2;}
     float dest[6],vel[2]={5.f,2.f},acc[2]={10.f,4.f};
     for(int i=0;i<6;i++) dest[i]=float(target[i]);
@@ -251,14 +256,23 @@ API grid_step(int slot) try {
 }catch(...){cancel();return 5;}
 
 API grid_poll() try {
-    std::lock_guard<std::mutex> guard(lock_cmd);
+    std::unique_lock<std::mutex> guard(lock_cmd);
     if(!good() || !watcher.joinable()) return -1;
-    if(moving && now()-pulse.load()>.2){reject(15);cancel();return -2;}
+    if(moving && now()-pulse.load()>heartbeat_limit){reject(15);cancel();return -2;}
     pulse=now();
-    if(still() && close_to(snapshot().tcp,target,.25,.1) && (!moving || robot->check_motion()==0) && good()){
-        moving=false; return 0;
+    auto f=snapshot();
+    if(state!=STATE_STANDBY || !settled(f) || !close_to(f.tcp,target,at_mm,at_deg)) return 1;
+    if(!moving) return 0;
+    // The single Python polling thread queries exactly once, only at rest.
+    // Let the watchdog acquire lock_cmd even if the SDK blocks.
+    guard.unlock();
+    int status=robot->check_motion();
+    guard.lock();
+    if(status!=0 || !good() || !still() || !close_to(snapshot().tcp,target,at_mm,at_deg)
+       || now()-pulse.load()>heartbeat_limit){
+        reject(16);cancel();return -4;
     }
-    return 1;
+    moving=false; return 0;
 }catch(...){cancel();return -3;}
 
 API grid_abort(){

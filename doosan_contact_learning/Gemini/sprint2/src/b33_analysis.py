@@ -157,6 +157,8 @@ def process(folder):
             s["lock"]==d.v1.digest(LOCK) and s["plan"]==json.loads(json.dumps(grid.PLAN)),"Invalid manifest")
     rows=[]
     details=[]
+    gaps=Counter()
+    pairing=[]
     for k,delta in grid.PLAN:
         h=np.load(folder/k/"dwell.npy",allow_pickle=False)
         history=[]
@@ -171,8 +173,11 @@ def process(folder):
                     m["depth_scale"]==s["depth_scale"] and m["robot"]==grid.paired(h,t) and
                     all(d.v1.digest(path/f)==m["sha256"][f] for f in ("color.png","depth.npy")),
                     "Frame mismatch")
+            pairing.append(m["robot"]["nearest_ms"])
             if i:
-                grid.continuous(prev,m)
+                skipped=grid.continuous(prev,m)
+                require(m.get("skipped_frames",skipped)==skipped,"Skip record mismatch")
+                gaps.update(skipped)
             else:
                 require(t-h[0][18]>=1,"Dwell too short")
             prev=m
@@ -181,7 +186,10 @@ def process(folder):
             if not rows:
                 t0,c0,start=tcp,cam,t
             x=inputs(tcp,cam,t0,c0,t-start)
-            require(np.max(np.abs(np.subtract(list(x.values())[:3],delta)))<.6,"Feedback vs plan")
+            # Both the C0 observation and this observation have a bounded arrival error.
+            diff=np.subtract(list(x.values())[:3],delta)
+            require(np.hypot(*diff[:2])<=2*grid.STILL_MM+1e-6 and
+                    abs(diff[2])<=2*grid.STILL_DEG+.001,"Feedback vs plan")
             r=fit(*d.read(path))
             reasons=v.acceptance(r)
             status="failed" if "regions" not in r else ("rejected" if reasons else "ok")
@@ -196,7 +204,8 @@ def process(folder):
             details.append(dict(T_base_cam=cam,T_cam_part=r["pose"],T_base_part=part,fit=r))
         print(k,flush=True)
     metrics,public=summarize(rows)
-    metrics.update(git=s["git"],lock=s["lock"],setup=s["setup"])
+    metrics.update(git=s["git"],lock=s["lock"],setup=s["setup"],
+                   skipped_in_bursts=dict(gaps),nearest_feedback_ms=stats(pairing))
     for row,detail in zip(rows,details):
         detail["result"]=row
     (folder/"derived.json").write_text(json.dumps(details,default=lambda a:a.tolist(),allow_nan=False))

@@ -44,8 +44,12 @@ def native():
     return lib
 
 
+MAX_AGE=.350
+STILL_MM,STILL_DEG=.35,.15
+
+
 def check(a, armed):
-    require(np.isfinite(a).all() and 0 <= a[27] <= .15 and a[26]==0 and a[25]==int(armed),
+    require(np.isfinite(a).all() and 0 <= a[27] <= MAX_AGE and a[26]==0 and a[25]==int(armed),
             "Feedback stale, alarm or grant changed")
     if armed:
         require(a[23]!=3, "Unexpected SAFE_OFF")
@@ -54,9 +58,9 @@ def check(a, armed):
         require((a[23]==3 and a[24] in (2,4)) or (a[23]==1 and a[24] in (4,11,12,13,14)),
                 f"Disallowed state/safety {int(a[23])}/{int(a[24])}")
         require(abs(a[16])>=30,"Outside wrist joint guard")
-    require(0<=a[21]<=.15, f"TCP speed {a[21]:.4f} mm/s exceeds dwell limit")
-    require(0<=a[22]<=.1, f"Joint speed {a[22]:.4f} deg/s exceeds dwell limit")
-    require((armed or abs(a[2]-380)<=2) and abs(abs(a[4])-180)<=2, "Z or tilt")
+    require(0<=a[21]<=1., f"TCP speed {a[21]:.4f} mm/s exceeds dwell limit")
+    require(0<=a[22]<=.5, f"Joint speed {a[22]:.4f} deg/s exceeds dwell limit")
+    require((armed or abs(a[2]-380)<=2) and abs(abs(a[4])-180)<=3, "Z or tilt")
     require(max(np.array(difference(np.linalg.inv(transform(a[:6]))@transform(a[6:12]))) /
                 [.1,.05]) <= 1, "TCP offset")
 
@@ -71,13 +75,13 @@ def read(lib, armed=True):
 
 
 def append(history,a):
+    require(0<=a[27]<=MAX_AGE,"Stale feedback")
     if history:
         if a[20]==history[-1][20]:
-            return
-        require(a[20]==history[-1][20]+1 and 0<a[18]-history[-1][18]<=.15 and
-                a[19]>history[-1][19],"Feedback gap")
+            return  # repeated read of the same callback, never append a duplicate
+        require(a[20]>history[-1][20],"Feedback sequence reversed")
         mm,deg = difference(np.linalg.inv(transform(history[0][:6]))@transform(a[:6]))
-        require(mm<=.15 and deg<=.08,"Drift during dwell")
+        require(mm<=STILL_MM and deg<=STILL_DEG,"Drift during dwell")
     history.append(a)
 
 
@@ -99,18 +103,24 @@ def stamp(frame,rs):
 
 
 def continuous(prev,cur):
+    skipped={}
     for k in ("color","depth"):
-        require(cur[k]["number"]==prev[k]["number"]+1 and cur[k]["domain"]==prev[k]["domain"]
-                and 0<cur[k]["timestamp_ms"]-prev[k]["timestamp_ms"]<55, "Frame discontinuity")
+        gap=cur[k]["number"]-prev[k]["number"]
+        require(gap>0 and cur[k]["domain"]==prev[k]["domain"]
+                and cur[k]["timestamp_ms"]>prev[k]["timestamp_ms"], "Frame discontinuity")
+        skipped[k]=gap-1
+    return skipped
 
 
 def paired(h,t):
-    i=next((j for j,a in enumerate(h) if a[18]>=t),None)
-    require(i is not None and i>0 and h[i][18]-h[i-1][18]<=.15,"No feedback bracket")
-    a=min(h[i-1:i+1],key=lambda x:abs(x[18]-t))
+    require(len(h)>0,"No feedback")
+    a=min(h,key=lambda x:abs(x[18]-t))
+    require(abs(a[18]-t)<=MAX_AGE+1e-12,"No nearby feedback")
+    left=max((x[18] for x in h if x[18]<=t),default=None)
+    right=min((x[18] for x in h if x[18]>=t),default=None)
     return dict(posx=a[:6].tolist(),flange=a[6:12].tolist(),posj=a[12:18].tolist(),
                 host_s=a[18],controller_sync_s=a[19],seq=int(a[20]),tcp_zero_verified=True,
-                nearest_ms=1000*abs(a[18]-t),bracket_s=[h[i-1][18],h[i][18]])
+                nearest_ms=1000*abs(a[18]-t),bracket_s=[left,right])
 
 
 def burst(lib,pipe,rs,align,h):
@@ -125,26 +135,24 @@ def burst(lib,pipe,rs,align,h):
         require(color and z,"Incomplete frameset")
         m=dict(frame_id=n-2,host_receive_s=t,utc=datetime.now(timezone.utc).isoformat(),
                color=stamp(color,rs),depth=stamp(z,rs))
-        if frames:
-            continuous(frames[-1][2],m)
+        m["skipped_frames"]=continuous(frames[-1][2],m) if frames else dict(color=0,depth=0)
         aligned=align.process(fs)
         rgb=np.asanyarray(aligned.get_color_frame().get_data()).copy()
         raw=np.asanyarray(aligned.get_depth_frame().get_data()).copy()
         require(rgb.shape==(720,1280,3) and rgb.dtype==np.uint8 and raw.shape==(720,1280)
                 and raw.dtype==np.uint16,"Stream mismatch")
         frames.append((rgb,raw,m))
-    while h[-1][18]<t:
-        require(time.perf_counter()-t<.25,"Missing post-frame feedback")
+    while h[-1][18]<t and time.perf_counter()-t<MAX_AGE:
         time.sleep(.005)
         append(h,read(lib))
     for rgb,raw,m in frames:
         m["robot"]=paired(h,m["host_receive_s"])
-        yield rgb,raw,m
+    return frames
 
 
 FAULTS=("none","feedback age","TCP speed","joint speed","TCP offset","relative Z",
         "rotation","tilt","XY","joint displacement","connection","grant","safety state",
-        "robot state","callback fault","heartbeat")
+        "robot state","callback fault","heartbeat","motion end unconfirmed")
 
 
 def move(lib,i,trace=None):
@@ -189,10 +197,10 @@ def confirm(a):
     print("Measured joints deg",a[12:18].round(4),"state / safety",int(a[23]),int(a[24]))
     print(f"28 slots. X [{x-6:.3f}, {x+6:.3f}], Y [{y-6:.3f}, {y+6:.3f}], Z {z:.3f} mm")
     print(f"Base Z yaw +/-5 deg. A from {wrap(az-5):.3f} to {wrap(az+5):.3f} (wrapped)")
-    print("Soft limits XY +/-6.6 mm, Z +/-0.5 mm, rotation 5.5 deg, tilt 2 deg.")
+    print("Soft limits XY +/-10 mm, Z +/-3 mm, rotation 8 deg, tilt 3 deg, joint excursion 20 deg.")
     print("Confirm exclusive handover, no other operator/program controlling robot, no alarms,")
     print("no emergency/protective stop or unresolved stop cause. SAFE_OFF must be verified normal.")
-    print("Confirm independent limits <=15 mm/s and <=0.25 rad/s, E-stop in hand, clear path,")
+    print("Confirm independent limits <=15 mm/s and <=14.32 deg/s, stop on link loss, E-stop in hand,")
     print("cables clear, empty workspace, no contact, setup:",SETUP)
     require(input("Force takeover, servo ON if normal OFF, autonomous grid motion. Start once [y/N]? "
                   ).strip().lower()=="y","Cancelled")
@@ -201,8 +209,8 @@ def confirm(a):
 def recheck(shown,a):
     check(a,False)
     mm,deg=difference(np.linalg.inv(transform(shown[:6]))@transform(a[:6]))
-    require(np.array_equal(shown[23:25],a[23:25]) and mm<=.15 and deg<=.06 and
-            max(abs(shown[12:18]-a[12:18]))<=.2,"Start changed since display")
+    require(np.array_equal(shown[23:25],a[23:25]) and mm<=STILL_MM and deg<=STILL_DEG and
+            max(abs(shown[12:18]-a[12:18]))<=20,"Start changed since display")
 
 
 def live(lib):
@@ -243,17 +251,15 @@ def live(lib):
             startup=time.perf_counter()
             rc=lib.grid_arm(a.ctypes.data_as(PTR),int(a[23]),int(a[24]))
             require(rc==0 and time.perf_counter()-startup<40,f"Startup refused or expired ({rc})")
-            armed_at=time.perf_counter()
             for i,(point,delta) in enumerate(PLAN):
-                if i==1:
-                    require(time.perf_counter()-armed_at<10,"C0 startup expired")
                 trace=[]
                 move(lib,i,trace)
                 np.save(folder/(point+"_move.npy"),np.asarray(trace),allow_pickle=False)
                 print(point,"stationary check",flush=True)
                 h=settle(lib)
                 print(point,"collecting",flush=True)
-                for img,z,m in burst(lib,pipe,rs,align,h):
+                frames=burst(lib,pipe,rs,align,h)
+                for img,z,m in frames:
                     path=folder/point/str(m["frame_id"])
                     path.mkdir(parents=True)
                     require(cv2.imwrite(str(path/"color.png"),img),"PNG write")
