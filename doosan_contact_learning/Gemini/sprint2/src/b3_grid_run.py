@@ -138,7 +138,9 @@ def burst(lib,pipe,rs,align,h):
 
 
 def move(lib,i):
-    require(lib.grid_step(i)==0,"Step refused")
+    print(PLAN[i][0],"checking step",flush=True)
+    rc=lib.grid_step(i)
+    require(rc==0,f"Step refused ({rc})")
     deadline=time.perf_counter()+12
     while True:
         status=lib.grid_poll()
@@ -197,10 +199,17 @@ def live(lib):
             mm,deg=difference(np.linalg.inv(transform(reference["flange"]))@transform(a[6:12]))
             require(mm<1 and deg<.5 and max(abs(a[12:18]-reference["posj"]))<2,"Outside E01 start")
             save(folder/"session.json",dict(manifest,depth_scale=scale))
-            require(lib.grid_arm(a[6:12].ctypes.data_as(PTR))==0,"Arm refused")
+            print("Preflight recorded. Entering native startup.",flush=True)
+            startup=time.perf_counter()
+            rc=lib.grid_arm(a[6:12].ctypes.data_as(PTR))
+            require(rc==0 and time.perf_counter()-startup<20,f"Startup refused or expired ({rc})")
             for i,(point,delta) in enumerate(PLAN):
+                if i==1:
+                    require(time.perf_counter()-startup<30,"C0 startup expired")
                 move(lib,i)
+                print(point,"stationary check",flush=True)
                 h=settle(lib)
+                print(point,"collecting",flush=True)
                 for img,z,m in burst(lib,pipe,rs,align,h):
                     path=folder/point/str(m["frame_id"])
                     path.mkdir(parents=True)
@@ -217,6 +226,7 @@ def live(lib):
                 print("STOP NOT CONFIRMED. CHECK CONTROLLER IMMEDIATELY.",flush=True)
             raise
         finally:
+            print("Closing DRFL connection",flush=True)
             require(lib.close_connection()==0,"Check controller: close failed")
     finally:
         pipe.stop()

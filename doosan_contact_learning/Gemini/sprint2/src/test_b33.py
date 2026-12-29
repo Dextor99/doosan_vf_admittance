@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock, patch
 import numpy as np
 from b33_v21 import runner, gate
 
@@ -40,6 +41,20 @@ def simulated():
 
 
 class GridTests(unittest.TestCase):
+    def test_refused_or_stalled_step(self):
+        lib=Mock()
+        lib.grid_step.return_value=2
+        with self.assertRaisesRegex(ValueError,"Step refused"):
+            grid.move(lib,0)
+        lib.grid_poll.assert_not_called()
+        lib.grid_step.return_value=0
+        lib.grid_poll.return_value=1
+        with patch.object(grid.time,"perf_counter",side_effect=[0.,13.]):
+            with self.assertRaisesRegex(ValueError,"timeout"):
+                grid.move(lib,0)
+        self.assertEqual(lib.grid_step.call_count,2)
+        lib.grid_poll.assert_called_once()
+
     def test_plan(self):
         self.assertEqual([i for i,(k,_) in enumerate(grid.PLAN) if k.startswith("C")],[0,14,27])
         self.assertEqual(len({d[:2] for _,d in grid.GRID}),25)
