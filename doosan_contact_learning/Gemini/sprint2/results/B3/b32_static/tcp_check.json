@@ -1,0 +1,32 @@
+{
+  "scope": "B3.2 sampled feedback only",
+  "tcp_zero_verified": true,
+  "tolerance_mm": 0.1,
+  "tolerance_deg": 0.05,
+  "samples": [
+    {
+      "packets": 5,
+      "nearest_host_ms": 43.558300007134676,
+      "frameset_skew_ms": 0.02392578125,
+      "max_tcp_mm": 5.684341886080802e-14,
+      "max_tcp_deg": 2.7601017267238337e-19
+    },
+    {
+      "packets": 5,
+      "nearest_host_ms": 36.73059993889183,
+      "frameset_skew_ms": 0.02294921875,
+      "max_tcp_mm": 5.684341886080802e-14,
+      "max_tcp_deg": 2.7601017267238337e-19
+    },
+    {
+      "packets": 5,
+      "nearest_host_ms": -0.23499992676079273,
+      "frameset_skew_ms": 0.02392578125,
+      "max_tcp_mm": 5.684341886080802e-14,
+      "max_tcp_deg": 2.7601017267238337e-19
+    }
+  ],
+  "max_flange_delta_mm": 5.684341886080802e-14,
+  "max_flange_delta_deg": 2.7601017267238337e-19,
+  "max_joint_range_deg": 0.0
+}

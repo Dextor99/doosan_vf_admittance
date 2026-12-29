@@ -1,0 +1,19 @@
+S2-B3.2 2026-12-29 | Windows | offline verification
+python -B Gemini/sprint2/src/run_offline_win.py
+Staged Sprint 2 tree with local B1/B2 DLL fixtures, no connections:
+  .venv-win 161/161 OK, skipped 0
+  PY10      161/161 OK, skipped 0
+Initial isolated checkout lacked local DLL fixtures. Both suites rerun with local copies.
+Working tree including existing uncommitted B1 and B3 tests:
+  .venv-win 180/180 OK, skipped 0
+  PY10      182/182 OK, skipped 0
+python -B Gemini/sprint2/results/B3/handeye/test_self_calibration.py
+  .venv-win 7/7 OK, skipped 0
+  PY10      7/7 OK, skipped 0
+python -B Gemini/sprint2/src/b32_static.py
+  PY10 OpenCV 4.8.0. Three real samples passed height, scatter and 2 px gates.
+  Frozen replay reproduced all metrics except elapsed time. Three PNGs byte-identical.
+  Same-frameset skew below 0.025 ms. Three bracketed passive samples, 15 packets.
+  Raw uint16 depth, PNG size, depth scales, pose vector lengths checked locally.
+  Crops reviewed; only IHDR, IDAT, IEND chunks. No full RGB, depth, local poses, DLLs or endpoint identifiers staged.
+  No B3.3 trials.
