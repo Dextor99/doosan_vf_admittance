@@ -103,6 +103,9 @@ class GridTests(unittest.TestCase):
                 grid.move(lib,0)
         self.assertEqual(lib.grid_step.call_count,2)
         lib.grid_poll.assert_called_once()
+        lib.grid_poll.return_value=-1
+        with self.assertRaisesRegex(ValueError,"Motion guard rc=-1"):
+            grid.move(lib,1)
 
     def test_plan(self):
         self.assertEqual([i for i,(k,_) in enumerate(grid.PLAN) if k.startswith("C")],[0,14,27])

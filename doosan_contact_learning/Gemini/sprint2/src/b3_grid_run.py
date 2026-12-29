@@ -34,7 +34,7 @@ def native():
         lib = ct.CDLL(str(build.OUT/"b33_grid_win.dll"))
     for name,args in dict(open_connection=[ct.c_char_p], feedback=[PTR], close_connection=[],
                           grid_preview=[ct.c_int,PTR], grid_arm=[PTR,ct.c_int,ct.c_int], grid_step=[ct.c_int],
-                          grid_poll=[],grid_abort=[]).items():
+                          grid_poll=[],grid_abort=[],grid_fault_code=[],grid_fault_info=[PTR]).items():
         getattr(lib,name).argtypes = args
     require(not any(hasattr(lib,k) for k in ("send_xyz","request_control","enable_after_grant")),
             "Wrong DLL")
@@ -142,16 +142,28 @@ def burst(lib,pipe,rs,align,h):
         yield rgb,raw,m
 
 
-def move(lib,i):
+FAULTS=("none","feedback age","TCP speed","joint speed","TCP offset","relative Z",
+        "rotation","tilt","XY","joint displacement","connection","grant","safety state",
+        "robot state","callback fault","heartbeat")
+
+
+def move(lib,i,trace=None):
     print(PLAN[i][0],"checking step",flush=True)
     rc=lib.grid_step(i)
     require(rc==0,f"Step refused ({rc})")
-    deadline=time.perf_counter()+12
+    start=time.perf_counter()
     while True:
         status=lib.grid_poll()
+        elapsed=time.perf_counter()-start
+        require(status in (0,1),f"Motion guard rc={status}, elapsed={elapsed:.3f}s")
+        require(elapsed<12,f"Motion timeout after {elapsed:.3f}s")
+        if trace is not None:
+            a=np.empty(28)
+            require(lib.feedback(a.ctypes.data_as(PTR))==0,"Trace feedback unavailable")
+            if not trace or a[20]!=trace[-1][20]:
+                trace.append(a)
         if status==0:
             return
-        require(status==1 and time.perf_counter()<deadline,"Motion guard or timeout")
         time.sleep(.01)
 
 
@@ -218,6 +230,8 @@ def live(lib):
         for _ in range(30):
             pipe.wait_for_frames(3000)
         try:
+            trace=[]
+            point="startup"
             require(lib.open_connection(str(host).encode())==0,"Open refused")
             shown=settle(lib,False)[-1]
             confirm(shown)
@@ -233,7 +247,9 @@ def live(lib):
             for i,(point,delta) in enumerate(PLAN):
                 if i==1:
                     require(time.perf_counter()-armed_at<10,"C0 startup expired")
-                move(lib,i)
+                trace=[]
+                move(lib,i,trace)
+                np.save(folder/(point+"_move.npy"),np.asarray(trace),allow_pickle=False)
                 print(point,"stationary check",flush=True)
                 h=settle(lib)
                 print(point,"collecting",flush=True)
@@ -251,6 +267,18 @@ def live(lib):
         except BaseException:
             if lib.grid_abort()!=0:
                 print("STOP NOT CONFIRMED. CHECK CONTROLLER IMMEDIATELY.",flush=True)
+            code=lib.grid_fault_code()
+            print("Guard:",FAULTS[code],"point:",point,flush=True)
+            info=np.empty(7)
+            if code and lib.grid_fault_info(info.ctypes.data_as(PTR))==0:
+                print("Trip state/safety, speeds, feedback ms, heartbeat ms:",info[:6].round(4),flush=True)
+                if folder.exists():
+                    save(folder/"trip.json",dict(code=code,point=point,info=info.tolist()))
+            if folder.exists() and trace:
+                last=trace[-1]
+                print("Last feedback: state/safety",int(last[23]),int(last[24]),
+                      "speeds mm/s, deg/s",last[21:23].round(4),"age ms",round(last[27]*1000,1))
+                np.save(folder/(point+"_interrupted.npy"),np.asarray(trace),allow_pickle=False)
             raise
         finally:
             print("Closing DRFL connection",flush=True)

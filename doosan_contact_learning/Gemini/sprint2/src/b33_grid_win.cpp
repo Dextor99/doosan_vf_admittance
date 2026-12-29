@@ -40,18 +40,41 @@ bool close_to(const Pose& a,const Pose& b,double mm,double deg){
     for(int i=0;i<3;i++) sum+=(a[i]-b[i])*(a[i]-b[i]);
     return sum<=mm*mm && angle(a,b)<=deg;
 }
-bool corridor(const Frame& f){
-    if(f.seq<3 || now()-f.host>.150 || f.speed>15 || f.joint_speed>14.32 ||
-       !close_to(f.tcp,f.flange,.1,.05) ||
-       std::abs(f.tcp[2]-anchor.tcp[2])>.5 || angle(f.tcp,anchor.tcp)>5.5 ||
-       std::abs(std::abs(f.tcp[4])-180)>2) return false;
-    for(int i=0;i<2;i++) if(std::abs(f.tcp[i]-anchor.tcp[i])>6.6) return false;
-    for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>10) return false;
-    return true;
+int boundary(const Frame& f){
+    if(f.seq<3 || now()-f.host>.150) return 1;
+    if(f.speed>15) return 2;
+    if(f.joint_speed>14.32) return 3;
+    if(!close_to(f.tcp,f.flange,.1,.05)) return 4;
+    if(std::abs(f.tcp[2]-anchor.tcp[2])>.5) return 5;
+    if(angle(f.tcp,anchor.tcp)>5.5) return 6;
+    if(std::abs(std::abs(f.tcp[4])-180)>2) return 7;
+    for(int i=0;i<2;i++) if(std::abs(f.tcp[i]-anchor.tcp[i])>6.6) return 8;
+    for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>10) return 9;
+    return 0;
+}
+bool corridor(const Frame& f){return boundary(f)==0;}
+std::atomic<int> first_failure{0};
+std::array<double,7> failure_info{};
+std::atomic<bool> failure_info_ready{false};
+bool reject(int code){
+    int unset=0;
+    if(first_failure.compare_exchange_strong(unset,code)){
+        auto f=snapshot();
+        failure_info={double(state.load()),double(safety.load()),f.speed,f.joint_speed,
+                      1000*(now()-f.host),1000*(now()-pulse.load()),f.seq};
+        failure_info_ready=true;
+    }
+    fault=true;
+    return false;
 }
 bool good(){
-    return opened && !closing && !lost && !fault && owned && grant() && ready()
-        && allowed() && corridor(snapshot());
+    if(!opened || closing || lost) return reject(10);
+    if(!owned || !grant()) return reject(11);
+    if(!ready()) return reject(12);
+    if(!allowed()) return reject(13);
+    if(fault) return reject(14);
+    int code=boundary(snapshot());
+    return code==0 || reject(code);
 }
 bool still(){
     auto f=snapshot();
@@ -118,7 +141,7 @@ int cancel() noexcept {
 void supervise(){
     while(!closing){
         if(!good() || (moving && now()-pulse.load()>.2)){
-            fault=true;
+            reject(15);
             std::lock_guard<std::mutex> guard(lock_cmd);
             cancel();
             return;
@@ -203,7 +226,7 @@ API grid_step(int slot) try {
 API grid_poll() try {
     std::lock_guard<std::mutex> guard(lock_cmd);
     if(!good() || !watcher.joinable()) return -1;
-    if(moving && now()-pulse.load()>.2){cancel();return -2;}
+    if(moving && now()-pulse.load()>.2){reject(15);cancel();return -2;}
     pulse=now();
     if(still() && close_to(snapshot().tcp,target,.25,.1) && (!moving || robot->check_motion()==0) && good()){
         moving=false; return 0;
@@ -214,4 +237,11 @@ API grid_poll() try {
 API grid_abort(){
     std::lock_guard<std::mutex> guard(lock_cmd);
     return cancel();
+}
+
+API grid_fault_code(){return first_failure.load();}
+API grid_fault_info(double* out){
+    if(!out || !failure_info_ready) return 1;
+    std::copy(failure_info.begin(),failure_info.end(),out);
+    return 0;
 }
