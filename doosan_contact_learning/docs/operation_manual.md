@@ -2,7 +2,7 @@
 
 ## 快速启动
 
-**2026-12-28**　辨识 106 · 装配 107–114 · 实验 115–132 · 通信 133 · Windows 134–138 · 协议未冻结
+**2026-12-29**　辨识 106 · 装配 107–114 · 实验 115–132 · 通信 133 · Windows 134–138 · 手眼 139 · 协议未冻结
 
 ### 第一次打开
 
@@ -3807,3 +3807,31 @@ FINAL 的 B 组含 192 个初姿，每例独立执行五个方法，共 960 条�
 在 outputs/windows_final_20261228/audit 查看 totals.csv、paired.csv、differences.csv 和 metrics.json。若出现判定或分级差异，另有 repeated.csv。先按 case 和 method 定位对应行，再比较余量、侧载、峰值力和释放步。
 
 归档回放与新轨迹分开报告。摘要一致性、分级、终点与统计结果是不同的检查项。正式结果及差异说明见 docs/windows_reproduction/README.md。该流程不连接硬件。
+
+## B3 手眼标定离线复核
+
+### 查看归档
+
+从主项目根目录打开 PowerShell。以下命令只读，不连接相机或控制器。
+
+```powershell
+$a = 'Gemini/sprint2/results/B3/handeye'
+Get-Content "$a/REPORT.md" -Encoding UTF8
+Import-Csv "$a/comparison.csv" | Format-Table
+```
+
+calibration.json 保存两套内参和八组相机到末端的矩阵，平移单位为毫米。index_map.csv 对照原编号与 V2 编号。V2_lza2 是现场定性验证采用的候选。
+
+### 用本机原始数据复算
+
+在含 OpenCV、NumPy 和 SciPy 的 PY10 环境中执行。输入目录应含原始 30 张图片和 record.json。仅有公开归档时可直接查看上面的比较表。
+
+```powershell
+$root = 'Camera_calibrate/Camera_calibrate/record/eye_in_hand'
+$d = "$root/eye_in_hand_1229_wjc_1280_720"
+python -B "$a/replay.py" $d
+```
+
+检查输出的 16 行数据。V2_lza2 在全部 30 帧上的三维和 XY 角点均方根偏差分别约 1.456 和 0.537 mm。若图片或角点检查失败，按报错编号核对文件、分辨率与棋盘方向。
+
+这些指标衡量同一棋盘角点跨姿态的一致性。绝对定位误差、TCP 与法兰关系、显示像素到深度图的映射仍需独立核实。
