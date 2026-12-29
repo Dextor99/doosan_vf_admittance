@@ -12,4 +12,11 @@ PY10 4 original archives match frozen V1. All 12 replayed frames matched prior
 2px ratio, height, height SD and median pixel distance at 1e-6 tolerance.
 Second V2 history-only replay matched all archived historical metrics.
 B01 cropped before/after reviewed. No raw data in public export.
-Independent acceptance: not started. No B3.3 motion.
+Final protocol lock before E01 (minimum component 200 px, full ROI, support and measured height):
+Both offline suites rerun with the same counts above, 0 skips.
+E01..E10 acquired through passive interface only, independently repositioned by operator.
+Geometry and depth 10/10. Released 8/10, no visible gross false accept among eight.
+E04 and E09 rejected (no distinct second yaw minimum). No retuning.
+22 frames: repeated numerical results identical excluding manual review annotations.
+All 11 cropped PNG and both CSV exports byte-identical on replay.
+No B3.3 capture or robot motion. Pending Gemini review.

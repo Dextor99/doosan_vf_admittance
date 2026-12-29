@@ -104,4 +104,4 @@ if __name__ == "__main__":
         v1.save(LOCAL/"historical_replay.json", result)
     else:
         result["independent"] = independent()
-        v1.save(PUBLIC/"b32b_metrics.json", result)
+        v1.save(LOCAL/"independent_replay.json", result)
