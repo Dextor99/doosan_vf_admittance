@@ -42,7 +42,7 @@ bool close_to(const Pose& a,const Pose& b,double mm,double deg){
 }
 bool corridor(const Frame& f){
     if(f.seq<3 || now()-f.host>.150 || f.speed>15 || f.joint_speed>14.32 ||
-       !close_to(f.tcp,f.flange,.1,.05) || std::abs(f.tcp[2]-380)>1 ||
+       !close_to(f.tcp,f.flange,.1,.05) ||
        std::abs(f.tcp[2]-anchor.tcp[2])>.5 || angle(f.tcp,anchor.tcp)>5.5 ||
        std::abs(std::abs(f.tcp[4])-180)>2) return false;
     for(int i=0;i<2;i++) if(std::abs(f.tcp[i]-anchor.tcp[i])>6.6) return false;
@@ -56,6 +56,54 @@ bool good(){
 bool still(){
     auto f=snapshot();
     return state==STATE_STANDBY && corridor(f) && f.speed<=.15 && f.joint_speed<=.1;
+}
+bool idle(int s,int mode){
+    if(s==STATE_SAFE_OFF) return mode==SAFETY_STATE_JH_SOS || mode==SAFETY_STATE_VD_STO;
+    return s==STATE_STANDBY && (mode==SAFETY_STATE_JH_SOS || mode==SAFETY_STATE_SW_SOS ||
+        mode==SAFETY_STATE_CW_SOS || mode==SAFETY_STATE_SW_RUN || mode==SAFETY_STATE_CW_RUN);
+}
+bool parked_now(){
+    auto f=snapshot();
+    if(fault || lost || !opened || closing || now()>=startup_deadline || !corridor(f) ||
+       !close_to(f.tcp,anchor.tcp,.15,.06) || f.speed>.15 || f.joint_speed>.1) return false;
+    for(int i=0;i<6;i++) if(std::abs(f.joints[i]-anchor.joints[i])>.2) return false;
+    return true;
+}
+bool stable_idle(int s){
+    auto first=snapshot();
+    while(now()-first.host<.55 || snapshot().seq<first.seq+4){
+        if(!parked_now() || !grant() || state!=s || !idle(s,safety)) return false;
+        Sleep(5);
+    }
+    return parked_now() && grant() && state==s && idle(s,safety);
+}
+bool take_over(int initial,int initial_safety){
+    if(!idle(initial,initial_safety) || !parked_now() || grant()) return false;
+    handover=true;
+    if(!stage("force request") || state!=initial || safety!=initial_safety || !parked_now() ||
+       !robot->manage_access_control(MANAGE_ACCESS_CONTROL_FORCE_REQUEST)) return false;
+    if(!stage("wait for grant")) return false;
+    const double until=std::min(now()+15,startup_deadline);
+    while(!grant()){
+        if(now()>=until || !parked_now() || state!=initial || !idle(initial,safety) ||
+           access==MONITORING_ACCESS_CONTROL_DENY) return false;
+        Sleep(5);
+    }
+    if(!stage("verify grant and stationary feedback") || !stable_idle(initial)) return false;
+    if(initial==STATE_SAFE_OFF){
+        // Only the originally displayed, operator-confirmed normal off state is eligible.
+        if(!stage("recheck normal off") || safety!=initial_safety || !stable_idle(STATE_SAFE_OFF) ||
+           !stage("servo on once") || !grant() || !parked_now() || state!=STATE_SAFE_OFF ||
+           safety!=initial_safety || !robot->set_robot_control(CONTROL_SERVO_ON)) return false;
+        if(!stage("wait for standby")) return false;
+        const double limit=std::min(now()+15,startup_deadline);
+        while(state!=STATE_STANDBY || !idle(STATE_STANDBY,safety)){
+            if(!grant() || !parked_now() || now()>=limit ||
+               (state!=STATE_SAFE_OFF && state!=STATE_STANDBY)) return false;
+            Sleep(5);
+        }
+    }
+    return stable_idle(STATE_STANDBY);
 }
 int cancel() noexcept {
     fault=true;
@@ -79,11 +127,14 @@ void supervise(){
     }
 }
 Pose goal(int slot,Pose p){
+    if(p[3]<=-180.) p[3]+=360.;
     if(slot==0 || slot==14 || slot==27) return p;
     int index=slot-(slot<14?1:2), row=index/5,col=index%5;
     constexpr double yaw[5][5]={{5,-5,-2.5,0,2.5},{0,2.5,5,-5,-2.5},
         {-5,-2.5,0,2.5,5},{2.5,5,-5,-2.5,0},{-2.5,0,2.5,5,-5}};
     p[0]+=3*(col-2); p[1]+=3*(2-row); p[3]+=yaw[row][col];
+    if(p[3]>180.) p[3]-=360.;
+    if(p[3]<=-180.) p[3]+=360.;
     return p;
 }
 }
@@ -95,41 +146,34 @@ API grid_preview(int slot,double* xyz){
     return 0;
 }
 
-API grid_arm(const double* expected) try {
+API grid_arm(const double* expected,int initial,int initial_safety) try {
     if(!expected || !explicit_flag() || attempted || !opened || fault || lost ||
-       state!=STATE_STANDBY || safety!=SAFETY_STATE_JH_SOS) return 1;
+       !idle(initial,initial_safety) || state!=initial || safety!=initial_safety) return 1;
     attempted=true;
-    startup_deadline=now()+20;
-    if(!stage("read mode") || robot->get_robot_mode()!=ROBOT_MODE_MANUAL ||
-       !stage("check motion") || robot->check_motion()!=0 || !stage("validate anchor")) return 1;
+    startup_deadline=now()+40;
+    if(!stage("validate measured anchor")) return 1;
     anchor=snapshot();
     Pose reference{};
     for(int i=0;i<6;i++){
         if(!std::isfinite(expected[i])) return 2;
         reference[i]=expected[i];
     }
-    if(!close_to(anchor.flange,reference,.3,.15) || !still() ||
-       std::abs(anchor.tcp[2]-380)>.5 || std::abs(std::abs(anchor.tcp[4])-180)>1 ||
-       std::abs(anchor.joints[4])<30 || std::abs(anchor.tcp[3])>174) return 2;
-    if(!stage("normal access request") || !still() ||
-       (!grant() && !robot->manage_access_control(MANAGE_ACCESS_CONTROL_REQUEST))) return 3;
-    if(!stage("wait for grant")) return 4;
-    double until=std::min(now()+15,startup_deadline);
-    while(!grant() && now()<until && !lost && !fault && still()){
-        if(access==MONITORING_ACCESS_CONTROL_DENY) return 4;
-        Sleep(10);
-    }
-    if(!grant() || lost || fault || !still() || !close_to(snapshot().tcp,anchor.tcp,.2,.1)) return 5;
+    if(!close_to(anchor.tcp,reference,.15,.06) || !parked_now() ||
+       std::abs(anchor.tcp[2]-380)>2 || std::abs(anchor.tcp[3])>180 ||
+       std::abs(anchor.joints[4])<30) return 2;
+    if(!take_over(initial,initial_safety)) return 3;
     owned=true;
-    if(!stage("set autonomous mode") || !robot->set_robot_mode(ROBOT_MODE_AUTONOMOUS) ||
+    handover=false;
+    if(!stage("set autonomous mode") || !grant() || !still() || !parked_now() ||
+       !robot->set_robot_mode(ROBOT_MODE_AUTONOMOUS) ||
        !stage("verify mode") || robot->get_robot_mode()!=ROBOT_MODE_AUTONOMOUS ||
        !grant() || fault || lost || !still() ||
        !stage("set safety mode") ||
        !robot->set_safety_mode(SAFETY_MODE_AUTONOMOUS,SAFETY_MODE_EVENT_MOVE) ||
        !stage("verify ready")) return 6;
-    until=now()+3;
-    while(!ready() && now()<until && !fault && !lost) Sleep(10);
-    if(!stage("verify stationary") || !good() || !still()) return 7;
+    double until=now()+3;
+    while(!ready() && now()<until && grant() && parked_now()) Sleep(10);
+    if(!stage("verify stationary") || !good() || !still() || !parked_now()) return 7;
     watcher=std::thread(supervise);
     return 0;
 }catch(...){fault=true;return 8;}

@@ -41,6 +41,55 @@ def simulated():
 
 
 class GridTests(unittest.TestCase):
+    @staticmethod
+    def preflight():
+        a=np.zeros(28)
+        a[:6]=a[6:12]=[10,20,378,179,-180,0]
+        a[16]=70
+        a[23:25]=[3,2]
+        return a
+
+    def test_preflight_only_normal_idle(self):
+        a=self.preflight()
+        for s,m in [(3,2),(3,4),(1,4),(1,11),(1,12),(1,13),(1,14)]:
+            a[23:25]=[s,m]
+            grid.check(a,False)
+        for s,m in [(3,3),(1,2),(5,4),(4,4),(9,2),(10,4),(3,12)]:
+            a[23:25]=[s,m]
+            with self.assertRaises(ValueError):
+                grid.check(a,False)
+        for i,x in [(26,1),(25,1),(27,.151),(22,.11),(16,29)]:
+            a=self.preflight()
+            a[i]=x
+            with self.assertRaises(ValueError):
+                grid.check(a,False)
+
+    def test_single_confirmation(self):
+        a=self.preflight()
+        with patch("builtins.input",return_value="y") as ask, patch("builtins.print"):
+            grid.confirm(a)
+            ask.assert_called_once()
+        with patch("builtins.input",return_value=""), patch("builtins.print"):
+            with self.assertRaisesRegex(ValueError,"Cancelled"):
+                grid.confirm(a)
+        grid.recheck(a,a)
+        for i,x in [(0,10.3),(23,1),(24,4),(15,.21)]:
+            b=a.copy()
+            b[i]=x
+            with self.assertRaises(ValueError):
+                grid.recheck(a,b)
+
+    def test_anchor_edges(self):
+        for z in (378,382):
+            a=self.preflight()
+            a[2]=a[8]=z
+            a[4]=a[10]=-178
+            grid.check(a,False)
+        for z in (377.99,382.01):
+            a[2]=a[8]=z
+            with self.assertRaises(ValueError):
+                grid.check(a,False)
+
     def test_refused_or_stalled_step(self):
         lib=Mock()
         lib.grid_step.return_value=2

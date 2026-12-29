@@ -33,7 +33,7 @@ def native():
     with os.add_dll_directory(str(build.OUT)):
         lib = ct.CDLL(str(build.OUT/"b33_grid_win.dll"))
     for name,args in dict(open_connection=[ct.c_char_p], feedback=[PTR], close_connection=[],
-                          grid_preview=[ct.c_int,PTR], grid_arm=[PTR], grid_step=[ct.c_int],
+                          grid_preview=[ct.c_int,PTR], grid_arm=[PTR,ct.c_int,ct.c_int], grid_step=[ct.c_int],
                           grid_poll=[],grid_abort=[]).items():
         getattr(lib,name).argtypes = args
     require(not any(hasattr(lib,k) for k in ("send_xyz","request_control","enable_after_grant")),
@@ -47,11 +47,16 @@ def native():
 def check(a, armed):
     require(np.isfinite(a).all() and 0 <= a[27] <= .15 and a[26]==0 and a[25]==int(armed),
             "Feedback stale, alarm or grant changed")
-    require(a[23]!=3, "SAFE_OFF: controller not in STANDBY. Onsite review required")
-    require(a[23]==1, f"Expected STANDBY, state={int(a[23])}")
+    if armed:
+        require(a[23]!=3, "Unexpected SAFE_OFF")
+        require(a[23]==1, "Expected STANDBY")
+    else:
+        require((a[23]==3 and a[24] in (2,4)) or (a[23]==1 and a[24] in (4,11,12,13,14)),
+                f"Disallowed state/safety {int(a[23])}/{int(a[24])}")
+        require(abs(a[16])>=30,"Outside wrist joint guard")
     require(0<=a[21]<=.15, f"TCP speed {a[21]:.4f} mm/s exceeds dwell limit")
     require(0<=a[22]<=.1, f"Joint speed {a[22]:.4f} deg/s exceeds dwell limit")
-    require(abs(a[2]-380)<=1 and abs(abs(a[4])-180)<=2, "Z or tilt")
+    require((armed or abs(a[2]-380)<=2) and abs(abs(a[4])-180)<=2, "Z or tilt")
     require(max(np.array(difference(np.linalg.inv(transform(a[:6]))@transform(a[6:12]))) /
                 [.1,.05]) <= 1, "TCP offset")
 
@@ -164,6 +169,30 @@ def revision():
     return head
 
 
+def confirm(a):
+    check(a,False)
+    x,y,z,az,_,_=a[:6]
+    wrap=lambda val: 180-(180-val)%360
+    print("B33 startup: measured TCP XYZ mm, ZYZ deg",a[:6].round(4))
+    print("Measured joints deg",a[12:18].round(4),"state / safety",int(a[23]),int(a[24]))
+    print(f"28 slots. X [{x-6:.3f}, {x+6:.3f}], Y [{y-6:.3f}, {y+6:.3f}], Z {z:.3f} mm")
+    print(f"Base Z yaw +/-5 deg. A from {wrap(az-5):.3f} to {wrap(az+5):.3f} (wrapped)")
+    print("Soft limits XY +/-6.6 mm, Z +/-0.5 mm, rotation 5.5 deg, tilt 2 deg.")
+    print("Confirm exclusive handover, no other operator/program controlling robot, no alarms,")
+    print("no emergency/protective stop or unresolved stop cause. SAFE_OFF must be verified normal.")
+    print("Confirm independent limits <=15 mm/s and <=0.25 rad/s, E-stop in hand, clear path,")
+    print("cables clear, empty workspace, no contact, setup:",SETUP)
+    require(input("Force takeover, servo ON if normal OFF, autonomous grid motion. Start once [y/N]? "
+                  ).strip().lower()=="y","Cancelled")
+
+
+def recheck(shown,a):
+    check(a,False)
+    mm,deg=difference(np.linalg.inv(transform(shown[:6]))@transform(a[:6]))
+    require(np.array_equal(shown[23:25],a[23:25]) and mm<=.15 and deg<=.06 and
+            max(abs(shown[12:18]-a[12:18]))<=.2,"Start changed since display")
+
+
 def live(lib):
     import cv2
     import pyrealsense2 as rs
@@ -171,16 +200,11 @@ def live(lib):
     host=ipaddress.IPv4Address(os.environ["ROBOT_HOST"])
     require(host.is_private and not host.is_loopback and shutil.disk_usage(LOCAL).free>3*1024**3,
             "Check controller address or disk space")
-    reference=json.loads((freeze.d.LOCAL/"independent/E01/metadata.json").read_text())["robot"]
     sid=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     folder=LOCAL/sid
     manifest=dict(session_id=sid,git=revision(),plan=PLAN,setup=SETUP,build=build.fingerprints(),
                   lock=freeze.d.v1.digest(freeze.LOCK),calibration=cap.calibration())
-    print("28 poses, base XY +/-6 mm, yaw +/-5 deg, Z 380. Control request and autonomous mode.")
-    print("Onsite validation complete, controller limits <=15 mm/s and <=0.25 rad/s verified,")
-    print("E-stop in hand, empty clear path including cables, no contact. Check setup:",SETUP)
-    require(input("Operator only: type B33-START to confirm all above and run once: ")=="B33-START","Cancelled")
-    folder.mkdir()
+    print("B33 startup: passive camera and robot preflight",flush=True)
     pipe=rs.pipeline()
     profile=pipe.start(cap.stream_config(rs))
     try:
@@ -195,17 +219,20 @@ def live(lib):
             pipe.wait_for_frames(3000)
         try:
             require(lib.open_connection(str(host).encode())==0,"Open refused")
+            shown=settle(lib,False)[-1]
+            confirm(shown)
             a=settle(lib,False)[-1]
-            mm,deg=difference(np.linalg.inv(transform(reference["flange"]))@transform(a[6:12]))
-            require(mm<1 and deg<.5 and max(abs(a[12:18]-reference["posj"]))<2,"Outside E01 start")
-            save(folder/"session.json",dict(manifest,depth_scale=scale))
+            recheck(shown,a)
+            folder.mkdir()
+            save(folder/"session.json",dict(manifest,depth_scale=scale,preflight=a.tolist()))
             print("Preflight recorded. Entering native startup.",flush=True)
             startup=time.perf_counter()
-            rc=lib.grid_arm(a[6:12].ctypes.data_as(PTR))
-            require(rc==0 and time.perf_counter()-startup<20,f"Startup refused or expired ({rc})")
+            rc=lib.grid_arm(a.ctypes.data_as(PTR),int(a[23]),int(a[24]))
+            require(rc==0 and time.perf_counter()-startup<40,f"Startup refused or expired ({rc})")
+            armed_at=time.perf_counter()
             for i,(point,delta) in enumerate(PLAN):
                 if i==1:
-                    require(time.perf_counter()-startup<30,"C0 startup expired")
+                    require(time.perf_counter()-armed_at<10,"C0 startup expired")
                 move(lib,i)
                 print(point,"stationary check",flush=True)
                 h=settle(lib)

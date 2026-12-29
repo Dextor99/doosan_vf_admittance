@@ -18,7 +18,7 @@ def fingerprints():
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
-def main():
+def compiler_environment():
     OUT.mkdir(exist_ok=True, parents=True)
     env = dict(os.environ, TMP=str(OUT), TEMP=str(OUT))
     if not shutil.which("cl"):
@@ -30,6 +30,11 @@ def main():
         lines = subprocess.check_output('cmd.exe /d /s /c ""'+str(bat)+'" >nul && set"',
                                         cwd=OUT, env=env).decode("mbcs", errors="replace")
         env.update({k.upper():v for k,_,v in (line.partition("=") for line in lines.splitlines()) if k})
+    return env
+
+
+def main():
+    env = compiler_environment()
     for dll in ("DRFLWin64","PocoFoundation64","PocoNet64"):
         shutil.copyfile(LIB/(dll+".dll"), OUT/(dll+".dll"))
     for name, flags in (("b33_grid_win", []),):
