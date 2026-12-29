@@ -7,12 +7,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 from scipy.spatial.transform import Rotation
+from self_calibration import candidates, comparison, verify
 
 HERE = Path(__file__).resolve().parent
 
 
-def replay(folder):
+def legacy(folder):
     cfg = json.loads((HERE / "calibration.json").read_text())
+    cfg["intrinsics"] = {key: cfg["intrinsics"][key] for key in ("1", "2")}
+    cfg["T_cam2end"] = {k: v for k, v in cfg["T_cam2end"].items() if "_self_" not in k}
     with (HERE / "index_map.csv").open() as f:
         rows = list(csv.DictReader(f))
     keep = [int(r["original_num"]) for r in rows if r["status"] == "kept"]
@@ -52,7 +55,30 @@ def replay(folder):
             yield [name, len(sample), *[f"{val:.6f}" for val in rms]]
 
 
+def replay(folder, legacy_only=False):
+    yield from legacy(folder)
+    if legacy_only:
+        return
+    cfg = json.loads((HERE / "calibration.json").read_text())
+    report, base, cameras = verify(folder, cfg)
+    _, matrices = candidates(report)
+    with (HERE / "index_map.csv").open() as f:
+        keep = [int(r["original_num"]) for r in csv.DictReader(f) if r["status"] == "kept"]
+    yield from comparison(base, cameras, matrices, keep)
+
+
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--legacy-only", action="store_true")
+    mode.add_argument("--verify", action="store_true", help="Emit fresh two-track metrics as JSON")
+    args = parser.parse_args()
+    if args.verify:
+        cfg = json.loads((HERE / "calibration.json").read_text())
+        print(json.dumps(verify(args.folder, cfg)[0], indent=2, allow_nan=False))
+        sys.exit(0)
     writer = csv.writer(sys.stdout)
     writer.writerow(["candidate", "frames", "xyz_rms_mm", "xy_rms_mm"])
-    writer.writerows(replay(Path(sys.argv[1])))
+    writer.writerows(replay(args.folder, args.legacy_only))

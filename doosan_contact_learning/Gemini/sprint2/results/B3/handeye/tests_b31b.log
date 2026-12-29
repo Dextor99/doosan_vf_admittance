@@ -1,0 +1,15 @@
+S2-B3.1b | Windows | 2026-12-29 | offline, no devices
+Local working tree (includes pre-existing uncommitted B1/B3 tests).
+python -B Gemini/sprint2/src/run_offline_win.py
+.venv-win 172 passed, 0 skipped
+PY10      174 passed, 0 skipped
+Direct unittest discovery lacked POSIX termios. The entry above uses the repository's Windows bootstrap.
+python -B Gemini/sprint2/results/B3/handeye/test_self_calibration.py
+.venv-win 7 passed, 0 skipped
+PY10      7 passed, 0 skipped
+PY10 OpenCV 4.8.0 replay of all original images: 46/46 CSV data rows matched.
+Historical calibration.json reconstructed by removing new entries: SHA256 matches 8daa8cb.
+Historical comparison.csv and REPORT.md prefixes: byte matches.
+Local calibration notes: original 8 blocks preserved by binary append.
+Cross-track pose thresholds: 4/5 meet both limits. Daniilidis rotation exceeds 0.1 deg.
+TCP zero offset: unconfirmed.
