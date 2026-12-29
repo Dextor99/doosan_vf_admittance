@@ -4,11 +4,15 @@ PY10 b3_grid_run.py --check-build PASS 28/28 native targets matched
 PY10 b33_freeze.py replay PASS 22/22 baseline comparisons, only E04 and E09 released
 PY10 E04 depth and projected mask pipeline PASS
 PY10 synthetic 280-row statistics, CSV, JSON, drift and distribution plots PASS (temporary only)
-.venv-win run_offline_win.py 195 passed, 0 skipped
+.venv-win run_offline_win.py 200 passed, 0 skipped
 .venv-win test_self_calibration.py 7 passed, 0 skipped
-PY10 run_offline_win.py 198 passed, 0 skipped
+PY10 run_offline_win.py 203 passed, 0 skipped
 PY10 test_self_calibration.py 7 passed, 0 skipped
 Includes asymmetric and symmetric yaw gates, grid, lever arm, stationary feedback, frame discontinuity, circular statistics and missing/rejected data.
 Post-interruption rebuild and 28-slot check PASS. Mocked refused step and polling timeout PASS.
-Onsite attempts yielded 0 frames. No post-interruption hardware retry.
+§5.3 native mock (alarm, protective stop, denial, servo failure, normal off,
+standby, settling, alarm after servo command, overspeed, shift, busy, init) 12/12 passed.
+80188f6 checks: native 2 -> 0 and 1 -> 0 pending then idle, minimum 100 ms recheck,
+negative SDK status triggers Guard 16 and QUICK, timeout accepts 13 s and rejects 20 s.
+Onsite sessions tracked separately in REPORT.md.
 No physical safety validation is implied by offline tests.
