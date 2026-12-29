@@ -14,5 +14,11 @@ Post-interruption rebuild and 28-slot check PASS. Mocked refused step and pollin
 standby, settling, alarm after servo command, overspeed, shift, busy, init) 12/12 passed.
 80188f6 checks: native 2 -> 0 and 1 -> 0 pending then idle, minimum 100 ms recheck,
 negative SDK status triggers Guard 16 and QUICK, timeout accepts 13 s and rejects 20 s.
+9e2ad77 rebuild, 28 native targets and 16/16 native mock scenarios PASS.
+Added SW/CW SOS at P01, dwell and ten sample polls, P02 EVENT_MOVE and completion,
+VD_SOS / VD_STO stop and latch, rejection and three-second timeout without dispatch.
 Onsite sessions tracked separately in REPORT.md.
+9e2ad77 completed session: 28 x 10 frames, 560 file hashes, paired feedback and build lock checked.
+Frozen replay: 280 frames processed, 267 accepted, 13 rejected, 0 unsolved.
+Verified 267 accepted transforms and aggregate RMS from 336 public CSV records.
 No physical safety validation is implied by offline tests.
