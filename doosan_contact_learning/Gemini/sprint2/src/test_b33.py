@@ -58,6 +58,10 @@ class GridTests(unittest.TestCase):
         a[4]=a[10]=180
         a[23]=a[25]=1
         grid.check(a,True)
+        off=a.copy()
+        off[23]=3
+        with self.assertRaisesRegex(ValueError,"SAFE_OFF"):
+            grid.check(off,True)
         for i,x in [(27,.16),(21,.2),(22,.11),(25,0),(26,1),(8,381),(4,177),(0,np.nan)]:
             b=a.copy()
             b[i]=x

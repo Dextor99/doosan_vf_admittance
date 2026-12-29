@@ -47,7 +47,10 @@ def native():
 def check(a, armed):
     require(np.isfinite(a).all() and 0 <= a[27] <= .15 and a[26]==0 and a[25]==int(armed),
             "Feedback stale, alarm or grant changed")
-    require(a[23]==1 and 0<=a[21]<=.15 and 0<=a[22]<=.1, "Not stationary")
+    require(a[23]!=3, "SAFE_OFF: controller not in STANDBY. Onsite review required")
+    require(a[23]==1, f"Expected STANDBY, state={int(a[23])}")
+    require(0<=a[21]<=.15, f"TCP speed {a[21]:.4f} mm/s exceeds dwell limit")
+    require(0<=a[22]<=.1, f"Joint speed {a[22]:.4f} deg/s exceeds dwell limit")
     require(abs(a[2]-380)<=1 and abs(abs(a[4])-180)<=2, "Z or tilt")
     require(max(np.array(difference(np.linalg.inv(transform(a[:6]))@transform(a[6:12]))) /
                 [.1,.05]) <= 1, "TCP offset")
