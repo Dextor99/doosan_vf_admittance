@@ -11,6 +11,7 @@ constexpr double age_limit=.350, heartbeat_limit=1., at_mm=.35, at_deg=.15;
 bool settled(const Frame& f){return f.speed<=1. && f.joint_speed<=.5;}
 std::atomic<bool> moving{false};
 std::atomic<double> pulse{0};
+double next_motion_check=0; // protected by lock_cmd, per dispatched move
 int next_slot=0;
 bool attempted=false;
 double startup_deadline=0;
@@ -248,6 +249,7 @@ API grid_step(int slot) try {
     float dest[6],vel[2]={5.f,2.f},acc[2]={10.f,4.f};
     for(int i=0;i<6;i++) dest[i]=float(target[i]);
     if(!good() || !still()) return 3;
+    next_motion_check=0;
     pulse=now(); moving=true;
     if(!robot->amovel(dest,vel,acc,0.f,MOVE_MODE_ABSOLUTE,MOVE_REFERENCE_BASE)){
         cancel();return 4;
@@ -257,21 +259,29 @@ API grid_step(int slot) try {
 
 API grid_poll() try {
     std::unique_lock<std::mutex> guard(lock_cmd);
-    if(!good() || !watcher.joinable()) return -1;
+    if(!watcher.joinable()) return -1;
+    if(!good()){cancel();return -1;}
     if(moving && now()-pulse.load()>heartbeat_limit){reject(15);cancel();return -2;}
     pulse=now();
     auto f=snapshot();
     if(state!=STATE_STANDBY || !settled(f) || !close_to(f.tcp,target,at_mm,at_deg)) return 1;
     if(!moving) return 0;
-    // The single Python polling thread queries exactly once, only at rest.
+    if(now()<next_motion_check) return 1;
+    // The polling thread can see a stationary sample before the controller is idle.
     // Let the watchdog acquire lock_cmd even if the SDK blocks.
     guard.unlock();
     int status=robot->check_motion();
     guard.lock();
-    if(status!=0 || !good() || !still() || !close_to(snapshot().tcp,target,at_mm,at_deg)
-       || now()-pulse.load()>heartbeat_limit){
+    if(status<0 || !good() || now()-pulse.load()>heartbeat_limit){
         reject(16);cancel();return -4;
     }
+    const double returned=now();
+    pulse=returned;
+    next_motion_check=returned+.100;
+    // INIT (1) and BUSY (2) are pending. Never infer completion from an
+    // undocumented positive status either; the step deadline remains active.
+    if(status>0) return 1;
+    if(!still() || !close_to(snapshot().tcp,target,at_mm,at_deg)) return 1;
     moving=false; return 0;
 }catch(...){cancel();return -3;}
 

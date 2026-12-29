@@ -43,7 +43,18 @@ struct Sim {
         safety=SAFETY_STATE_SW_RUN;
         return true;
     }
-    int check_motion(){assert(grant() && owned && ready() && modes==1);checks++;return 0;}
+    double pending_at=0;
+    int check_motion(){
+        assert(grant() && owned && ready() && modes==1);
+        checks++;
+        if(checks==3 && scenario=="settling") return -1;
+        if(checks==2 && (scenario=="busy" || scenario=="init")){
+            pending_at=now();
+            return scenario=="busy"?2:1;
+        }
+        if(checks==3 && pending_at) assert(now()-pending_at>=.100);
+        return 0;
+    }
     bool stop(int type){assert(type==STOP_TYPE_QUICK);stops++;return true;}
     template<typename... Args> bool amovel(float*,float* vel,Args...){
         assert(vel[0]==5.f && vel[1]==2.f);
@@ -76,7 +87,8 @@ int main(int argc,char** argv){
         }
     });
     int result=grid_arm(p.data(),state,safety);
-    bool pass=sim.scenario=="off" || sim.scenario=="standby" || sim.scenario=="settling";
+    bool pending=sim.scenario=="busy" || sim.scenario=="init";
+    bool pass=pending || sim.scenario=="off" || sim.scenario=="standby" || sim.scenario=="settling";
     assert(sim.requests==1 && sim.checks==0 && (result==0)==pass);
     assert(sim.servo==int((pass && off) || sim.scenario=="servo_failure" || sim.scenario=="servo_alarm"
                          || sim.scenario=="shift" || sim.scenario=="overspeed"));
@@ -104,10 +116,24 @@ int main(int argc,char** argv){
             frame.speed=.6515; frame.joint_speed=.0936;
         }
         state=STATE_STANDBY;
+        if(pending){
+            assert(grid_poll()==1 && moving && !fault && sim.stops==0 && sim.checks==2);
+            assert(grid_poll()==1 && sim.checks==2);
+            Sleep(110);
+            assert(grid_poll()==0 && !moving && !fault && sim.stops==0);
+        }
         for(int i=0;i<50;i++) assert(grid_poll()==0);
-        assert(sim.checks==2);
+        assert(sim.checks==(pending?3:2));
         assert(grid_step(2)==0);
-        if(sim.scenario=="off") pulse=now()-1.01;
+        if(sim.scenario=="settling"){
+            {
+                std::lock_guard<std::mutex> guard(lock_data);
+                frame.tcp=frame.flange=target;
+            }
+            state=STATE_STANDBY;
+            assert(grid_poll()==-4 && grid_fault_code()==16);
+        }
+        else if(sim.scenario=="off") pulse=now()-1.01;
         else fault=true;
         for(int i=0;i<100 && moving;i++) Sleep(5);
         assert(!moving && fault && sim.stops==1);
@@ -131,7 +157,7 @@ def main():
                     "/link","/LIBPATH:"+str(LIB),"DRFLWin64.lib","PocoFoundation.lib","PocoNet.lib"],
                    cwd=OUT,env=env,check=True)
     for case in ["alarm","stop","deny","servo_failure","off","standby","settling","servo_alarm",
-                 "overspeed","shift"]:
+                 "overspeed","shift","busy","init"]:
         subprocess.run([str(OUT/"offline_mock.exe"),"--allow-motion",case],cwd=OUT,check=True,timeout=10)
         print("mock PASS",case,flush=True)
 

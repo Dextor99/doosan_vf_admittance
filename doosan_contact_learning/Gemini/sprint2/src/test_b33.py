@@ -98,11 +98,11 @@ class GridTests(unittest.TestCase):
         lib.grid_poll.assert_not_called()
         lib.grid_step.return_value=0
         lib.grid_poll.return_value=1
-        with patch.object(grid.time,"perf_counter",side_effect=[0.,13.]):
+        with patch.object(grid.time,"perf_counter",side_effect=[0.,13.,20.]):
             with self.assertRaisesRegex(ValueError,"timeout"):
                 grid.move(lib,0)
         self.assertEqual(lib.grid_step.call_count,2)
-        lib.grid_poll.assert_called_once()
+        self.assertEqual(lib.grid_poll.call_count,2)
         lib.grid_poll.return_value=-1
         with self.assertRaisesRegex(ValueError,"Motion guard rc=-1"):
             grid.move(lib,1)

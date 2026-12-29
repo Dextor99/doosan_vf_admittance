@@ -164,7 +164,7 @@ def move(lib,i,trace=None):
         status=lib.grid_poll()
         elapsed=time.perf_counter()-start
         require(status in (0,1),f"Motion guard rc={status}, elapsed={elapsed:.3f}s")
-        require(elapsed<12,f"Motion timeout after {elapsed:.3f}s")
+        require(elapsed<20,f"Motion timeout after {elapsed:.3f}s")
         if trace is not None:
             a=np.empty(28)
             require(lib.feedback(a.ctypes.data_as(PTR))==0,"Trace feedback unavailable")
