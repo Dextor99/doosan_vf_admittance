@@ -17,7 +17,10 @@ def spec():
                 hashes={Path(module.__file__).name:v1.digest(Path(module.__file__))
                         for module in (algo, diag, passive)},
                 union=dict(window_mm=[33,47], diameter_mm=105, gap_mm=20,
-                           area_fraction=[.50,1.25], min_pixels=50),
+                           area_fraction=[.50,1.25], min_pixels=200),
+                reference_height_mm=40.10, min_roi_coverage=1., depth_support=[.50,1.25],
+                calibration_sha256=v1.digest(passive.CAL),
+                session_sha256=v1.digest(Path(__file__)),
                 roi=dict(radius_mm=diag.CAD.radius_max_mm, padding_px=55, ring_samples=720),
                 confidence=dict(outer075=.80, chamfer075=.75, hole075=.60, median_mm=.50,
                                 yaw_separation_deg=20, relative_loss_gap=.05),

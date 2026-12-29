@@ -49,6 +49,9 @@ def historic():
     b = {}
     require(len(a)==12, "Incomplete history")
     for key, folder, old in history():
+        a[key].update(median_px=old["median_edge_dist_px"], p95_px=old["p95_edge_dist_px"],
+                      height_error_nominal=old["height_error_mm"], top_pixels=old["top_pixel_count"],
+                      top_z=old["top_z_cam_mm"])
         img, depth = read(folder)
         b[key] = v2.register(img, depth)
         if key=="B01":

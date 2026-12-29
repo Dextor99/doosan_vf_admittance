@@ -82,7 +82,7 @@
     "opencv": "4.8.0"
   },
   "hashes": {
-    "b32b_v2.py": "e0657ff64c6f3f4d74a08bbbc166c9588aaeb759d9dca6343beddc1159ad6b7e",
+    "b32b_v2.py": "4c3c99fc6e73e386283ddbcae3f726dd920206060813399ac868c3fa635fae0d",
     "b32b_diagnostics.py": "44dce9c0027bb57ae91c9fd2d280ba695c7c1e9e8913f94cdc5714d697c9a75c",
     "b3_capture_win.py": "8e2ae88b5f2555fac675a553095a39c094365ba1d51c2803a80d7ca18d275581"
   },
@@ -97,8 +97,16 @@
       0.5,
       1.25
     ],
-    "min_pixels": 50
+    "min_pixels": 200
   },
+  "reference_height_mm": 40.1,
+  "min_roi_coverage": 1.0,
+  "depth_support": [
+    0.5,
+    1.25
+  ],
+  "calibration_sha256": "79195b284a5a3551237b18066dab3a05042a85a98affdc5768f691ae5972e9cc",
+  "session_sha256": "5acfabfc1bda23802430dc096a1e3484d62d9b32ad1be24ea01e4edc5aad136a",
   "roi": {
     "radius_mm": 53.00943312279429,
     "padding_px": 55,

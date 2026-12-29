@@ -1,0 +1,29 @@
+{
+  "source": "operator digital caliper, corrected bore reading",
+  "units": "mm",
+  "dimensions": [
+    "width",
+    "length",
+    "height",
+    "bore_diameter"
+  ],
+  "nominal": [
+    62,
+    86,
+    40,
+    50
+  ],
+  "measured": [
+    61.78,
+    86.2,
+    40.1,
+    50.2
+  ],
+  "delta": [
+    -0.22,
+    0.2,
+    0.1,
+    0.2
+  ],
+  "cad_modified": false
+}

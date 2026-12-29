@@ -12,11 +12,11 @@ def clustered_mask(labels, valid, x, y, depth, fx, fy, expected):
     """Union nearby supports only when the full 3D hull and physical area agree."""
     from scipy.spatial import ConvexHull, distance
     items = []
-    for label in np.flatnonzero(np.bincount(labels.ravel()) >= 50):
+    for label in np.flatnonzero(np.bincount(labels.ravel()) >= 200):
         if not label:
             continue
         v, u = np.where((labels == label) & valid)
-        if len(v) < 50:
+        if len(v) < 200:
             continue
         z = depth[v, u]
         area = float(np.sum(z*z)/(fx*fy))
@@ -357,7 +357,7 @@ def acceptance(r):
     all_points = r["regions"]["all"]
     failed = list(r["reasons"])
     for ok, name in [(all_points["r075"] >= .8, "coverage"), (all_points["p95"] <= 1.2, "p95"),
-                     (abs(r["height"]-40) <= 3, "height"), (r["sd"] <= 2, "scatter")]:
+                     (abs(r["height"]-40.10) <= 3, "height"), (r["sd"] <= 2, "scatter")]:
         if not ok:
             failed.append(name)
     return failed
@@ -371,7 +371,20 @@ def register(img, depth_mm):
     except (ValueError, RuntimeError) as error:
         return dict(confidence_ok=False, reasons=[str(error)], pose=None, diagnostic_pose=None)
     reasons = gate(regions, fit["gap"])
+    t = fit["T_cam_part"]
+    uv = project_points_pinhole(CAD.sample_points_mm @ t[:3,:2].T + t[:3,3], K, D)
+    u,v,x,y = fit["roi_bbox_uv"]
+    coverage = float(np.mean((uv[:,0]>=u) & (uv[:,0]<=x-1) & (uv[:,1]>=v) & (uv[:,1]<=y-1)))
+    support = float(fit["top_pixel_count"] * fit["top_z_cam_mm"]**2 /
+                    (K[0,0]*K[1,1]*CAD.solid_area_mm2))
+    if not .5 <= support <= 1.25:
+        reasons.append("depth_support")
+    if coverage < 1:
+        reasons.append("roi_clipped")
     return dict(confidence_ok=not reasons, reasons=reasons, regions=regions, gap=fit["gap"],
+                depth_support=support, roi_coverage=coverage, height_error_nominal=abs(fit["measured_height_mm"]-40),
+                height_error_caliper=abs(fit["measured_height_mm"]-40.10),
+                median_px=fit["median_edge_dist_px"], p95_px=fit["p95_edge_dist_px"],
                 score=fit["score"], runner_up=fit["runner_up"], components=fit["components"],
                 height=fit["measured_height_mm"], sd=fit["height_std_mm"],
                 px2=fit["inlier_ratio_2px"], yaw=fit["pose_plane"]["theta_deg"],
