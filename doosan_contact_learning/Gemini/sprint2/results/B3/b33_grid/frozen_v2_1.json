@@ -1,0 +1,172 @@
+{
+  "version": "v2.1",
+  "baseline": "02d6058",
+  "v2": {
+    "version": "B3.2b-v2",
+    "baseline": "f122230",
+    "inherited": {
+      "settings": {
+        "sample_step_mm": 0.5,
+        "use_cv2_canny": true,
+        "edge_sigma": 0.8,
+        "canny_thresholds": [
+          20,
+          60
+        ],
+        "orient_weight": 2.0,
+        "coarse_yaw_step_deg": 5.0,
+        "roi_pad_px": 55,
+        "local_radius_mm": 80.0
+      },
+      "intrinsics": "3_self_all30",
+      "extrinsics": "all30_self_horaud",
+      "calibration": {
+        "K": [
+          [
+            899.379865232574,
+            0.0,
+            638.8493263067224
+          ],
+          [
+            0.0,
+            899.7713754218013,
+            371.92324242784116
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "D": [
+          0.10070714809814665,
+          -0.12831609942262764,
+          0.0008257666189824123,
+          0.0010824793817535842,
+          -0.2065469528455924
+        ],
+        "cam2end": [
+          [
+            -0.7079574603261496,
+            -0.7041804285590305,
+            0.05409397751107456,
+            65.36766340553602
+          ],
+          [
+            0.7058001597896966,
+            -0.7081717767500173,
+            0.01840839633327142,
+            18.49296605374219
+          ],
+          [
+            0.02534499574644558,
+            0.051211899487756715,
+            0.9983661515403397,
+            52.23315796715367
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "depth_frame": "raw_color_aligned_z16",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 30,
+      "imu": false,
+      "model_sha256": "3ece37e39ebdbb0d81132e663863a63df971ced4dfad0f92f81b9726025a72a9",
+      "algorithm_sha256": "27b121995a54c09cd11927d50baa8528a2a4c4c1c8b3259d081e56926d152670",
+      "replay_sha256": "ebe736e0b691eacc595efdb47392f7f73b19b3d553331f0da50d6d634f7b10f0",
+      "opencv": "4.8.0"
+    },
+    "hashes": {
+      "b32b_v2.py": "4c3c99fc6e73e386283ddbcae3f726dd920206060813399ac868c3fa635fae0d",
+      "b32b_diagnostics.py": "44dce9c0027bb57ae91c9fd2d280ba695c7c1e9e8913f94cdc5714d697c9a75c",
+      "b3_capture_win.py": "8e2ae88b5f2555fac675a553095a39c094365ba1d51c2803a80d7ca18d275581"
+    },
+    "union": {
+      "window_mm": [
+        33,
+        47
+      ],
+      "diameter_mm": 105,
+      "gap_mm": 20,
+      "area_fraction": [
+        0.5,
+        1.25
+      ],
+      "min_pixels": 200
+    },
+    "reference_height_mm": 40.1,
+    "min_roi_coverage": 1.0,
+    "depth_support": [
+      0.5,
+      1.25
+    ],
+    "calibration_sha256": "79195b284a5a3551237b18066dab3a05042a85a98affdc5768f691ae5972e9cc",
+    "session_sha256": "5acfabfc1bda23802430dc096a1e3484d62d9b32ad1be24ea01e4edc5aad136a",
+    "roi": {
+      "radius_mm": 53.00943312279429,
+      "padding_px": 55,
+      "ring_samples": 720
+    },
+    "confidence": {
+      "outer075": 0.8,
+      "chamfer075": 0.75,
+      "hole075": 0.6,
+      "median_mm": 0.5,
+      "yaw_separation_deg": 20,
+      "relative_loss_gap": 0.05
+    },
+    "acceptance": {
+      "all075": 0.8,
+      "p95_mm": 1.2,
+      "height_error_mm": 3,
+      "height_sd_mm": 2,
+      "require_confidence": true,
+      "silent_false_accepts": 0
+    },
+    "trial": {
+      "slots": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "nominal_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        0,
+        45,
+        90,
+        135,
+        180
+      ],
+      "tcp_z_mm": 380,
+      "tcp_z_tolerance_mm": 1,
+      "pairs": "01/06 through 05/10",
+      "background": "matte wood",
+      "lighting": "fixed",
+      "no_retune": true
+    }
+  },
+  "v2_lock_sha256": "19e086d2f0da37099897e07eac544664110ba9ca714ce08345ee043a607dd599",
+  "registration_sha256": "a8d1783cb1dd88de7822972682951ac6ca4b2fa18edb55e6de909cf5c9d7f52a",
+  "patch": "best non-neighbor coarse seed and 180 at final XY; tau 4, subpixel",
+  "tolerance_deg": 20,
+  "minimum_gap": 0.05
+}

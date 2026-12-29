@@ -1,0 +1,98 @@
+import unittest
+import numpy as np
+from b33_v21 import runner, gate
+
+
+class RivalTests(unittest.TestCase):
+    def check(self, order):
+        calls = []
+        def score(x,y,r,tau_px,subpixel):
+            self.assertEqual((tau_px,subpixel),(4.,True))
+            calls.append((x,y))
+            return 1-np.cos(order*r)+.1
+        coarse = [(1,2,np.deg2rad(a)) for a in [0,355,20,180]]
+        r = runner([(.1,a) for a in [0,1,359,0]],.1,0,3,4,coarse,range(4),score)
+        self.assertTrue(r["unanimous_starts"])
+        self.assertEqual(calls,[(1,2),(3,4)])
+        self.assertEqual(r["rival_source"],"coarse_and_180_fallback")
+        good = {name:dict(r075=.98,median=.2) for name in ("all","outer","hole","chamfer")}
+        return gate(good,r["gap"])
+
+    def test_asymmetric(self):
+        self.assertEqual(self.check(1),[])
+
+    def test_symmetric(self):
+        self.assertEqual(self.check(2),["ambiguous_yaw"])
+
+
+import b3_grid_run as grid
+import b33_analysis as analysis
+
+
+def simulated():
+    data=[]
+    for j,(k,(x,y,z)) in enumerate(grid.PLAN):
+        for i in range(10):
+            values=dict(zip(analysis.INPUTS,[x,y,z,x+.1*z,y,0.,j+i/30]))
+            data.append(dict(point=k,frame=i,pose=[.02*x,.01*y,179 if i%2 else -179],
+                             status="ok",reasons=[],**values))
+    return data
+
+
+class GridTests(unittest.TestCase):
+    def test_plan(self):
+        self.assertEqual([i for i,(k,_) in enumerate(grid.PLAN) if k.startswith("C")],[0,14,27])
+        self.assertEqual(len({d[:2] for _,d in grid.GRID}),25)
+        for line in (*grid.YAW,*zip(*grid.YAW)):
+            self.assertEqual(sorted(line),[-5,-2.5,0,2.5,5])
+
+    def test_offsets(self):
+        cam=np.array(grid.cap.calibration()["cam2end"])
+        p=grid.transform([0,0,0,5,0,0])
+        x=analysis.inputs(p,p@cam,np.eye(4),cam,1)
+        self.assertAlmostEqual(np.hypot(x["cam_x_mm"],x["cam_y_mm"]),5.93,places=2)
+
+    def test_guards(self):
+        a=np.zeros(28)
+        a[2]=a[8]=380
+        a[4]=a[10]=180
+        a[23]=a[25]=1
+        grid.check(a,True)
+        for i,x in [(27,.16),(21,.2),(22,.11),(25,0),(26,1),(8,381),(4,177),(0,np.nan)]:
+            b=a.copy()
+            b[i]=x
+            with self.assertRaises(ValueError):
+                grid.check(b,True)
+        with self.assertRaises(ValueError):
+            grid.paired([a],.01)
+        def stamp(n):
+            info=dict(number=n,timestamp_ms=33*n,domain="same")
+            return dict(depth=info,color=info)
+        grid.continuous(stamp(1),stamp(2))
+        with self.assertRaises(ValueError):
+            grid.continuous(stamp(1),stamp(3))
+
+    def test_statistics(self):
+        m,rows=analysis.summarize(simulated())
+        self.assertEqual(len(rows),336)
+        self.assertEqual(len(m["centers"]),3)
+        for mode,n in [("single",250),("mean10",25),("median10",25)]:
+            self.assertEqual(m[mode]["accepted"],n)
+            self.assertAlmostEqual(m[mode]["drift"]["tcp_x_mm"]["dx_mm"]["slope"],.02)
+            self.assertAlmostEqual(m[mode]["errors"]["dyaw_deg"]["Max"],float(n==250))
+
+    def test_incomplete(self):
+        data=simulated()
+        with self.assertRaises(ValueError):
+            analysis.summarize(data[:-1])
+        data[10].update(status="rejected",pose=None,reasons=["ambiguous_yaw"])
+        data[20].update(status="failed",pose=None,reasons=["registration_failure"])
+        m,_=analysis.summarize(data)
+        self.assertEqual(m["mean10"]["accepted"],23)
+        self.assertEqual(m["single"]["accepted"],248)
+        self.assertEqual(m["single"]["failure_rate"],1/250)
+        self.assertEqual(m["single"]["rejection_rate"],1/250)
+
+
+if __name__ == "__main__":
+    unittest.main()
