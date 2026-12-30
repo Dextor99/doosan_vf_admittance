@@ -1,0 +1,14 @@
+S2-B3.4 offline verification | source baseline 58dc02e
+Windows .venv-win, -B
+  Gemini/sprint2/src/run_offline_win.py                 206 passed, 0 skipped
+  Gemini/sprint2/results/B3/handeye/test_self_calibration.py  7 passed, 0 skipped
+Conda PY10, -B
+  Gemini/sprint2/src/run_offline_win.py                 209 passed, 0 skipped
+  Gemini/sprint2/results/B3/handeye/test_self_calibration.py  7 passed, 0 skipped
+The discovery suites include 6 B3.4 tests. PY10 also ran test_b34.py separately (6 passed).
+Original G2/G4 vs adapted S1-Final: 6/6 route, margin and funnel comparisons passed.
+B3.3 main points: 25/25 with >=7 observations, 17/25 complete. Full-set P95/Max reproduced.
+.venv-win design run: 2 profiles x 30 budgets x 3 widths x 27 clearances = 4860.
+JSON vector lengths and funnel range checked. D tight independent tolerance spans tiers 2-3.
+Controlled mouth bounds give tiers 1/2/3 for each profile under C_linear_B_single.
+PY10 figure rendered from A5 grid and design JSON. No device or contact experiment.
