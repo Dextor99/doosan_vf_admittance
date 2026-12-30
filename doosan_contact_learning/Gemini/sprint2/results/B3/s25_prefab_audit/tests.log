@@ -1,0 +1,21 @@
+S2.5-3 | d43a905 | offline only | final suite results
+-B src/run_offline_win.py + -B results/B3/handeye/test_self_calibration.py
+.venv-win  215 + 7 = 222 passed (213 existing + 9 new), 0 skipped
+PY10       218 + 7 = 225 passed (216 existing + 9 new), 0 skipped
+Both discovery and standalone hand-eye suites exited 0.
+First .venv-win run exposed two new test defects (wrong radius row count and
+backend import order). Corrected to 27 rows and a fresh interpreter for the
+original lock, then repeated the full suite. No changes to frozen assets.
+OpenCV 4.8.0 from registered PY10, read-only, no dependency installation.
+b33_freeze.verify() passed in both environments.
+S1 and tracked B2/B3 frozen paths: no changes from d43a905.
+Pre-existing B1 worktree differences retained. Same pre/post tracked diff digest
+11308952a04eb26945644b329edb5b8894b1d165 (git hash-object of scoped diff).
+Staged files only: new S2.5-3 sources, numeric data, report, figures and test log.
+Source scan passed for local paths, IP addresses and device identifiers.
+302 real frames x 4 variants, 0 exceptions. Frozen vs generic exact region match.
+All 280 C0 statuses and accepted residuals matched B3.3 within 1e-9.
+Reviewed accepted outlines on 22 historical frames, no evident gross mismatch.
+Synthetic R84: 12 poses x 2 distinct objectives. All accepted, no flips.
+60 budget rows, 24 rotation-center cases with 2 radii, 27 fillet rows.
+Only aggregate plots and synthetic image overlays included. PNG pixel chunks only.
